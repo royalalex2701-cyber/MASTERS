@@ -1,0 +1,5 @@
+﻿structure,cif,atom_count,scale_to_Fobs,R1_all_59_rows,R1_nonoverlap_rows,R1_overlap_intensity_grouped,pearson_F_all_rows
+Tashiro_reference,D:\ProgramFiles\Desktop\聚合物晶体结构预测\output\两阶段混合路线_实施包\examples\polyethylene\lammps_stage\02_tashiro_reference_benchmark\tashiro_reference_full_cell_P1.cif,12,0.9939164129904636,0.11586612357037816,0.09859197188826271,0.11214806798978717,0.9887427666787754
+qe_relaxed_seed_0070,D:\ProgramFiles\Desktop\聚合物晶体结构预测\output\两阶段混合路线_实施包\examples\polyethylene\qe_stage\05_qe_candidate_analysis\cifs\qe_relaxed_seed_0070.cif,12,0.9903699179540056,0.12030881005890337,0.10311714080128805,0.1152264082487941,0.9881688822459865
+qe_relaxed_seed_0098,D:\ProgramFiles\Desktop\聚合物晶体结构预测\output\两阶段混合路线_实施包\examples\polyethylene\qe_stage\05_qe_candidate_analysis\cifs\qe_relaxed_seed_0098.cif,12,0.9728430796905027,0.3560205173130722,0.34566152551240276,0.3417998317686582,0.8661477647272974
+qe_relaxed_seed_0087,D:\ProgramFiles\Desktop\聚合物晶体结构预测\output\两阶段混合路线_实施包\examples\polyethylene\qe_stage\05_qe_candidate_analysis\cifs\qe_relaxed_seed_0087.cif,12,0.9290011175378293,0.6146591087702756,0.5113451750139365,0.5280503105319677,0.8097983225278458

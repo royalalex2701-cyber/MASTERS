@@ -1,0 +1,33 @@
+data_tashiro_pe_S1_fixed_experimental_cell
+# S1: PBE-D3 atom-only relaxation; the experimental cell is unchanged.
+_audit_creation_method 'polycrystal-data QE PBE-D3 S1 v1'
+_cell_length_a 7.432
+_cell_length_b 4.929
+_cell_length_c 2.545
+_cell_angle_alpha 90
+_cell_angle_beta 90
+_cell_angle_gamma 90
+_space_group_name_H-M_alt 'P 1'
+loop_
+_space_group_symop_id
+_space_group_symop_operation_xyz
+1 'x,y,z'
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_occupancy
+C_1 C 0.4614822090 0.5621366480 0.2499999939 1
+C_2 C 0.5385177874 0.4378633587 0.7499999938 1
+C_3 C 0.9614822121 0.9378633522 0.2499999998 1
+C_4 C 0.0385177911 0.0621366408 0.7499999998 1
+H(A)_1 H 0.3137706703 0.5394064222 0.2499999977 1
+H(A)_2 H 0.6862293260 0.4605935869 0.7499999979 1
+H(A)_3 H 0.8137706737 0.9605935802 0.2500000057 1
+H(A)_4 H 0.1862293297 0.0394064121 0.7500000059 1
+H(B)_1 H 0.4873688215 0.7827674722 0.2499999972 1
+H(B)_2 H 0.5126311764 0.2172325342 0.7499999974 1
+H(B)_3 H 0.9873688229 0.7172325273 0.2500000053 1
+H(B)_4 H 0.0126311799 0.2827674652 0.7500000054 1

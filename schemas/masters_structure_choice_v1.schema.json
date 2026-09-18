@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:masters:schema:structure-choice:1.0.0",
+  "title": "MASTERS Purpose-specific Structure Choice 1.0.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_id", "schema_version", "decision_id", "case_id", "created_at", "purpose", "selected_candidate_id", "selected_stage", "rationale", "selection_scope", "parent_comparison", "selected_stage_record", "selected_structure", "metrics_at_selection", "interpretation"],
+  "properties": {
+    "schema_id": {"const": "urn:masters:schema:structure-choice:1.0.0"},
+    "schema_version": {"const": "1.0.0"},
+    "decision_id": {"type": "string", "minLength": 1},
+    "case_id": {"type": "string", "minLength": 1},
+    "created_at": {"type": "string", "format": "date-time"},
+    "purpose": {"enum": ["experimental_anchored_properties", "zero_pressure_properties"]},
+    "selected_candidate_id": {"type": "string", "minLength": 1},
+    "selected_stage": {"enum": ["S1", "S2b"]},
+    "rationale": {"type": "string", "minLength": 1},
+    "selection_scope": {"enum": ["pareto_recommended_candidates", "known_structure_stage_chain"]},
+    "parent_comparison": {"$ref": "#/$defs/fileRef"},
+    "selected_stage_record": {"$ref": "#/$defs/fileRef"},
+    "selected_structure": {"$ref": "#/$defs/fileRef"},
+    "metrics_at_selection": {
+      "type": "object", "additionalProperties": false,
+      "required": ["energy_per_repeat_ev", "diffraction_mismatch_name", "diffraction_mismatch", "warning_count"],
+      "properties": {
+        "energy_per_repeat_ev": {"type": "number"},
+        "diffraction_mismatch_name": {"type": "string"},
+        "diffraction_mismatch": {"type": "number", "minimum": 0},
+        "warning_count": {"type": "integer", "minimum": 0}
+      }
+    },
+    "interpretation": {"type": "string", "minLength": 1}
+  },
+  "$defs": {
+    "fileRef": {
+      "type": "object", "additionalProperties": false, "required": ["path", "sha256"],
+      "properties": {"path": {"type": "string"}, "sha256": {"type": "string", "pattern": "^[A-Fa-f0-9]{64}$"}}
+    }
+  }
+}

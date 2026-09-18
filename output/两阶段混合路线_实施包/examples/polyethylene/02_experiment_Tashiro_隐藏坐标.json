@@ -1,0 +1,65 @@
+{
+  "schema": "polymer_experiment_input_v1",
+  "sample_id": "Tashiro_1997_orthorhombic_PE_benchmark",
+  "input_mode": "B_cell_space_group_hkl_Fobs_no_search_coordinates",
+  "source_input": {
+    "file": "D:/ProgramFiles/Desktop/刘国明-聚合物晶体结构解析程序/extractions/1997_tashiro_orthorhombic_polyethylene_source_report_only.cif",
+    "sha256": "5DCC1ED739786CFE53A502DA69E66C733E880A7D0111FAF2712B6CDDA70B061D",
+    "file_size_bytes": 6561,
+    "use_as_authoritative_input_for_this_example": true
+  },
+  "conditions": {
+    "temperature_K": null,
+    "pressure_GPa": null,
+    "sample_form": "literature_record_requires_original_source_check",
+    "processing_history": null
+  },
+  "unit_cell": {
+    "a_angstrom": 7.432,
+    "b_angstrom": 4.929,
+    "c_angstrom": 2.545,
+    "alpha_deg": 90.0,
+    "beta_deg": 90.0,
+    "gamma_deg": 90.0,
+    "uncertainty": null,
+    "source": "1997_tashiro_orthorhombic_polyethylene_source_report_only.cif; original paper check pending"
+  },
+  "space_group": {
+    "reported_symbol": "Pnam",
+    "reported_number": 62,
+    "setting": "retain_original_Pnam_setting; do_not_rename_to_Pnma_without_axis_and_coordinate_transform",
+    "confidence": "reported_but_original_source_check_pending",
+    "source": "1997_tashiro_orthorhombic_polyethylene_source_report_only.cif"
+  },
+  "diffraction": {
+    "radiation": null,
+    "wavelength_angstrom": null,
+    "data_kind": "hkl_Fobs",
+    "data_file": "D:/ProgramFiles/Desktop/刘国明-聚合物晶体结构解析程序/extractions/1997_tashiro_orthorhombic_polyethylene_source_report_only.cif",
+    "intensity_definition": "F_observed_amplitude_not_powder_peak_height",
+    "uncertainties_available": false,
+    "background_processed": null,
+    "preferred_orientation_model": null,
+    "multiple_phases_suspected": null,
+    "approved_for_automatic_scoring": false
+  },
+  "other_constraints": {
+    "measured_density_g_cm3": null,
+    "solid_state_nmr": null,
+    "ir_raman": null,
+    "electron_diffraction": null
+  },
+  "coordinates": {
+    "available_in_original_record": true,
+    "role": "validation_only",
+    "file": "D:/ProgramFiles/Desktop/刘国明-聚合物晶体结构解析程序/extractions/1997_tashiro_orthorhombic_polyethylene_source_report_only.cif",
+    "excluded_from_search": true
+  },
+  "data_audit": {
+    "units_checked": true,
+    "source_checked": false,
+    "independent_observations_checked": false,
+    "model_derived_values_separated": true
+  },
+  "warning": "反射表包含需要审核的重叠处理；在完成原文核查前不得启用自动Fobs评分。"
+}

@@ -1,0 +1,39 @@
+{
+  "audit_id": "qe_runtime_audit_20260916",
+  "checked_at": "2026-09-16T20:55:04+08:00",
+  "host_environment": "WSL",
+  "engine_executable": "/usr/bin/pw.x",
+  "engine_version": "6.7MaX",
+  "pseudo_dir": "/usr/share/espresso/pseudo",
+  "pseudopotentials": [
+    {
+      "element": "C",
+      "filename": "C.pbe-n-kjpaw_psl.1.0.0.UPF",
+      "installed_path": "/usr/share/espresso/pseudo/C.pbe-n-kjpaw_psl.1.0.0.UPF",
+      "sha256": "9900d1efd50b9848e31849f39094b33348486b400ee51e0f3922f716137cf3d7",
+      "upf_format_version": "2.0.1",
+      "pseudopotential_type": "PAW",
+      "exchange_correlation": "PBE",
+      "generator": "atomic by A. Dal Corso v.5.1",
+      "generation_date": "2014-10-10",
+      "suggested_ecutwfc_Ry": 40.0,
+      "suggested_ecutrho_Ry": 326.0,
+      "integrity_status": "verified"
+    },
+    {
+      "element": "H",
+      "filename": "H.pbe-rrkjus_psl.1.0.0.UPF",
+      "installed_path": "/usr/share/espresso/pseudo/H.pbe-rrkjus_psl.1.0.0.UPF",
+      "sha256": "27f8a7e87851d59a2698237d6ab4578d62950640f4f175781b015a0ce731f962",
+      "upf_format_version": "2.0.1",
+      "pseudopotential_type": "USPP",
+      "exchange_correlation": "PBE",
+      "generator": "atomic by A. Dal Corso v.5.1",
+      "generation_date": "2014-10-10",
+      "suggested_ecutwfc_Ry": 46.0,
+      "suggested_ecutrho_Ry": 221.0,
+      "integrity_status": "verified"
+    }
+  ],
+  "audit_note_zh": "通过当前 WSL 环境只读检查 pw.x、两个 UPF 文件头和 SHA-256；该文件只登记环境事实，不包含结构推导。"
+}

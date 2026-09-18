@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema", "$id": "urn:masters:schema:kpoint-convergence-result:1.0.0",
+  "title": "MASTERS K-point Convergence Result 1.0.0", "type": "object", "additionalProperties": false,
+  "required": ["schema_id", "schema_version", "result_id", "case_id", "created_at", "plan", "thresholds", "reference", "points", "comparisons_to_finest_grid", "decision", "warnings"],
+  "properties": {
+    "schema_id": {"const": "urn:masters:schema:kpoint-convergence-result:1.0.0"}, "schema_version": {"const": "1.0.0"},
+    "result_id": {"type": "string"}, "case_id": {"type": "string"}, "created_at": {"type": "string", "format": "date-time"}, "plan": {"$ref": "#/$defs/artifact"},
+    "thresholds": {"type": "object", "additionalProperties": false, "required": ["energy_meV_per_atom", "maximum_force_Ry_per_bohr", "pressure_kbar"], "properties": {"energy_meV_per_atom": {"type": "number", "exclusiveMinimum": 0}, "maximum_force_Ry_per_bohr": {"type": "number", "exclusiveMinimum": 0}, "pressure_kbar": {"type": "number", "exclusiveMinimum": 0}}},
+    "reference": {"$ref": "#/$defs/grid_pair"}, "points": {"type": "array", "minItems": 3, "items": {"$ref": "#/$defs/point"}},
+    "comparisons_to_finest_grid": {"type": "array", "minItems": 2, "items": {"$ref": "#/$defs/comparison"}},
+    "decision": {"type": "object", "additionalProperties": false, "required": ["status", "recommended"], "properties": {"status": {"enum": ["converged", "needs_denser_grid"]}, "recommended": {"oneOf": [{"type": "null"}, {"type": "object", "additionalProperties": false, "required": ["k_grid", "k_offset", "reason"], "properties": {"k_grid": {"$ref": "#/$defs/grid"}, "k_offset": {"$ref": "#/$defs/offset"}, "reason": {"type": "string"}}}]}}},
+    "warnings": {"type": "array", "items": {"type": "string"}}
+  },
+  "$defs": {
+    "artifact": {"type": "object", "additionalProperties": false, "required": ["path", "sha256"], "properties": {"path": {"type": "string"}, "sha256": {"type": "string", "pattern": "^[A-F0-9]{64}$"}}},
+    "grid": {"type": "array", "prefixItems": [{"type": "integer", "minimum": 1}, {"type": "integer", "minimum": 1}, {"type": "integer", "minimum": 1}], "minItems": 3, "maxItems": 3},
+    "offset": {"type": "array", "prefixItems": [{"enum": [0,1]}, {"enum": [0,1]}, {"enum": [0,1]}], "minItems": 3, "maxItems": 3},
+    "grid_pair": {"type": "object", "additionalProperties": false, "required": ["k_grid", "k_offset"], "properties": {"k_grid": {"$ref": "#/$defs/grid"}, "k_offset": {"$ref": "#/$defs/offset"}}},
+    "point": {"type": "object", "additionalProperties": false, "required": ["k_grid", "k_offset", "output", "total_energy_Ry", "total_energy_per_atom_Ry", "maximum_force_Ry_per_bohr", "total_force_Ry_per_bohr", "pressure_kbar", "scf_iterations", "electronic_convergence", "job_done"], "properties": {"k_grid": {"$ref": "#/$defs/grid"}, "k_offset": {"$ref": "#/$defs/offset"}, "output": {"$ref": "#/$defs/artifact"}, "total_energy_Ry": {"type": "number"}, "total_energy_per_atom_Ry": {"type": "number"}, "maximum_force_Ry_per_bohr": {"type": "number", "minimum": 0}, "total_force_Ry_per_bohr": {"type": ["number", "null"], "minimum": 0}, "pressure_kbar": {"type": "number"}, "scf_iterations": {"type": "integer", "minimum": 1}, "electronic_convergence": {"const": true}, "job_done": {"const": true}}},
+    "comparison": {"type": "object", "additionalProperties": false, "required": ["k_grid", "reference_k_grid", "delta_energy_meV_per_atom", "delta_maximum_force_Ry_per_bohr", "delta_pressure_kbar", "checks", "pass"], "properties": {"k_grid": {"$ref": "#/$defs/grid"}, "reference_k_grid": {"$ref": "#/$defs/grid"}, "delta_energy_meV_per_atom": {"type": "number", "minimum": 0}, "delta_maximum_force_Ry_per_bohr": {"type": "number", "minimum": 0}, "delta_pressure_kbar": {"type": "number", "minimum": 0}, "checks": {"type": "object", "additionalProperties": false, "required": ["energy", "maximum_force", "pressure"], "properties": {"energy": {"type": "boolean"}, "maximum_force": {"type": "boolean"}, "pressure": {"type": "boolean"}}}, "pass": {"type": "boolean"}}}
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "record_type": "masters_kpoint_gui_task_state",
+  "status": "qe_finished",
+  "updated_at": "2026-09-17T09:21:18.085960+00:00",
+  "manifest_path": "D:\\ProgramFiles\\Desktop\\聚合物晶体结构预测\\output\\gui_kpoint_tests\\case_record_tashiro_1997_orthorhombic_pe_state_pe_as_measured\\kpoint_plan_60c7593d1e25e6e9\\manifest.json",
+  "returncode": 0
+}

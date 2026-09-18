@@ -1,0 +1,41 @@
+{
+  "workflow_mode": "literature_assisted_reconstruction",
+  "items": [
+    {
+      "field": "cell",
+      "role": "experimental_observation",
+      "used": true,
+      "usage": "S0/S1 experimental cell",
+      "constraint_type": "hard",
+      "source_location": "source_report.unit_cells[0]",
+      "reason": null
+    },
+    {
+      "field": "reported atomic coordinates",
+      "role": "refined_model_parameter",
+      "used": true,
+      "usage": "S0 reported structure",
+      "constraint_type": "none",
+      "source_location": "source_report.structure_models[0]",
+      "reason": null
+    },
+    {
+      "field": "Fobs",
+      "role": "experimental_observation",
+      "used": true,
+      "usage": "diffraction validation",
+      "constraint_type": "none",
+      "source_location": "source_report.datasets[0]",
+      "reason": null
+    },
+    {
+      "field": "reported Fcalc",
+      "role": "model_derived_quantity",
+      "used": true,
+      "usage": "implementation validation only",
+      "constraint_type": "none",
+      "source_location": "source_report.datasets[0]",
+      "reason": "不是第二套独立实验观测。"
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+&CONTROL
+  calculation = 'vc-relax'
+  restart_mode = 'from_scratch'
+  prefix = 'masters_S2b_full_lengths'
+  pseudo_dir = '/usr/share/espresso/pseudo'
+  outdir = './scratch/masters_S2b_full_lengths'
+  tstress = .true.
+  tprnfor = .true.
+  disk_io = 'low'
+  nstep = 100
+  etot_conv_thr = 1.00000000e-05
+  forc_conv_thr = 1.00000000e-04
+/
+&SYSTEM
+  ibrav = 0
+  nat = 12
+  ntyp = 2
+  ecutwfc = 70
+  ecutrho = 570
+  input_dft = 'PBE'
+  vdw_corr = 'grimme-d3'
+  dftd3_version = 3
+  occupations = 'fixed'
+  nosym = .true.
+/
+&ELECTRONS
+  electron_maxstep = 200
+  conv_thr = 1.00000000e-08
+  mixing_beta = 0.3000
+/
+&IONS
+  ion_dynamics = 'bfgs'
+/
+&CELL
+  cell_dynamics = 'bfgs'
+  press = 0.0
+  press_conv_thr = 0.5
+  cell_dofree = 'xyz'
+/
+
+ATOMIC_SPECIES
+C 12.01100000 C.pbe-n-kjpaw_psl.1.0.0.UPF
+H 1.00800000 H.pbe-rrkjus_psl.1.0.0.UPF
+
+CELL_PARAMETERS angstrom
+7.1341150800 0.0000000000 0.0000000000
+0.0000000000 4.9109837200 0.0000000000
+0.0000000000 0.0000000000 2.5450000000
+
+ATOMIC_POSITIONS crystal
+C 0.459767545200 0.562078140900 0.250000167200
+C 0.540232415900 0.437922100300 0.750000166300
+C 0.959767597200 0.937921872600 0.250000216000
+C 0.040232438900 0.062078193600 0.750000219500
+H 0.306005381600 0.538600050600 0.249999911000
+H 0.693994630300 0.461399408700 0.749999887100
+H 0.806005415200 0.961399560700 0.249999899100
+H 0.193994586700 0.038600170600 0.749999948400
+H 0.486162900100 0.783627281600 0.249999871800
+H 0.513836720900 0.216373072900 0.749999876800
+H 0.986163295800 0.716373027000 0.249999906400
+H 0.013837072000 0.283627120600 0.749999930600
+
+K_POINTS automatic
+2 3 5 0 0 0

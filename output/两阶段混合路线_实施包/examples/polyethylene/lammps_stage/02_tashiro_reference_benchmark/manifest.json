@@ -1,0 +1,21 @@
+{
+  "purpose": "validation-only AIREBO benchmark against Tashiro coordinates",
+  "source_holdout": "D:\\ProgramFiles\\Desktop\\聚合物晶体结构预测\\output\\两阶段混合路线_实施包\\examples\\polyethylene\\prepared_from_source_cif\\reference_holdout_partial.json",
+  "source_sha256": "5DCC1ED739786CFE53A502DA69E66C733E880A7D0111FAF2712B6CDDA70B061D",
+  "reported_space_group_setting": "Pnam (#62, non-standard setting)",
+  "symmetry_operations_source": "https://xraytools.com/spacegroups?sg=Pnam",
+  "asymmetric_unit_atoms": 3,
+  "full_cell_atoms": 12,
+  "supercell_atoms": 1620,
+  "experimental_cell_angstrom": [
+    7.432,
+    4.929,
+    2.545
+  ],
+  "replication": [
+    3,
+    5,
+    9
+  ],
+  "success_marker": "TASHIRO_REFERENCE_AIREBO_BENCHMARK_OK"
+}

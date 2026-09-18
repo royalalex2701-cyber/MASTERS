@@ -1,0 +1,37 @@
+# Python environments and caches
+.venv/
+venv/
+.pytest_cache/
+**/__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Editor and operating-system files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Local temporary files
+/tmp/
+/input_tmp.in
+*.log
+
+# Copyrighted reference documents and generated archives are kept locally.
+*.pdf
+*.zip
+
+# Quantum ESPRESSO / pseudopotential working data.  Human-readable inputs,
+# outputs, JSON/CSV records, CIF structures and manifests remain versioned.
+*.UPF
+*.upf
+output/**/tmp/
+output/**/scratch/
+output/**/*.save/
+output/**/*.dat
+output/**/*.xml
+output/**/*.wfc*
+output/**/*.mix*
+

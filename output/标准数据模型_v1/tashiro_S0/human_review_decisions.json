@@ -1,0 +1,22 @@
+{
+  "record_type": "human_review_decision",
+  "case_id": "case_record_tashiro_1997_orthorhombic_pe_state_pe_as_measured",
+  "reviewed_at": "2026-09-16T12:48:01.030898+00:00",
+  "reviewer": "project_user",
+  "source_prepared_case": "D:\\ProgramFiles\\Desktop\\聚合物晶体结构预测\\output\\标准数据模型_v1\\tashiro_1997_pe_case_prepared.json",
+  "decisions": [
+    {
+      "assumption_id": "unreported_occupancy_full",
+      "decision": "accepted",
+      "value": 1.0,
+      "evidence": "用户在当前项目对话中明确同意。"
+    },
+    {
+      "assumption_id": "project_registry_polyethylene_graph",
+      "decision": "accepted",
+      "value": "C2H4 head-tail periodic graph",
+      "evidence": "用户在当前项目对话中明确同意，且周期近邻价态检查通过。"
+    }
+  ],
+  "result": "ready_for_s0"
+}

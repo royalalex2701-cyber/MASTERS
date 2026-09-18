@@ -1,0 +1,173 @@
+{
+  "record_type": "polycryst_stage_comparison",
+  "version": "1.0.0",
+  "created_at": "2026-09-16T14:05:15.098824+00:00",
+  "case_id": "case_record_tashiro_1997_orthorhombic_pe_state_pe_as_measured",
+  "stages": [
+    {
+      "stage": "S0",
+      "role": "reported_experimental_baseline",
+      "cell": {
+        "a_angstrom": 7.432,
+        "b_angstrom": 4.929,
+        "c_angstrom": 2.545,
+        "alpha_deg": 90.0,
+        "beta_deg": 90.0,
+        "gamma_deg": 90.0,
+        "crystal_system": "orthorhombic",
+        "source_refs": [
+          {
+            "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+            "json_pointer": "/source_report/unit_cells/0",
+            "claim_ids": [],
+            "note": "角度若未直接报告，则由晶系约束补全。"
+          }
+        ],
+        "derived_fields": [
+          "angle_alpha",
+          "angle_beta",
+          "angle_gamma"
+        ]
+      },
+      "energy_Ry": null,
+      "total_force_Ry_per_Bohr": null,
+      "max_atom_force_Ry_per_Bohr": null,
+      "space_group": "Pnma",
+      "space_group_number": 62,
+      "periodic_bond_status": "pass",
+      "R1": 0.11586644392519603,
+      "delta_R1_from_S0": 0.0,
+      "status": "complete_with_warnings",
+      "delta_energy_from_S1_eV_per_cell": null,
+      "delta_energy_from_S1_meV_per_repeat": null,
+      "a_angstrom": 7.432,
+      "a_delta_percent_from_S0": 0.0,
+      "b_angstrom": 4.929,
+      "b_delta_percent_from_S0": 0.0,
+      "c_angstrom": 2.545,
+      "c_delta_percent_from_S0": 0.0
+    },
+    {
+      "stage": "S1",
+      "role": "experiment_anchored_DFT_atomic_relaxation",
+      "cell": {
+        "a_angstrom": 7.432,
+        "b_angstrom": 4.929,
+        "c_angstrom": 2.545,
+        "alpha_deg": 90.0,
+        "beta_deg": 90.0,
+        "gamma_deg": 90.0,
+        "crystal_system": "orthorhombic",
+        "source_refs": [
+          {
+            "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+            "json_pointer": "/source_report/unit_cells/0",
+            "claim_ids": [],
+            "note": "角度若未直接报告，则由晶系约束补全。"
+          }
+        ],
+        "derived_fields": [
+          "angle_alpha",
+          "angle_beta",
+          "angle_gamma"
+        ]
+      },
+      "energy_Ry": -83.3012300189,
+      "total_force_Ry_per_Bohr": 0.000123,
+      "max_atom_force_Ry_per_Bohr": 4.645468867617132e-05,
+      "space_group": "Pnma",
+      "space_group_number": 62,
+      "periodic_bond_status": "pass",
+      "R1": 0.12109223094287323,
+      "delta_R1_from_S0": 0.0052257870176772026,
+      "status": "complete",
+      "delta_energy_from_S1_eV_per_cell": 0.0,
+      "delta_energy_from_S1_meV_per_repeat": 0.0,
+      "a_angstrom": 7.432,
+      "a_delta_percent_from_S0": 0.0,
+      "b_angstrom": 4.929,
+      "b_delta_percent_from_S0": 0.0,
+      "c_angstrom": 2.545,
+      "c_delta_percent_from_S0": 0.0
+    },
+    {
+      "stage": "S2a",
+      "role": "transverse_packing_sensitivity_fixed_chain_period",
+      "cell": {
+        "a_angstrom": 7.131022992,
+        "b_angstrom": 4.911457815,
+        "c_angstrom": 2.545,
+        "alpha_deg": 90.0,
+        "beta_deg": 90.0,
+        "gamma_deg": 90.0,
+        "crystal_system": "orthorhombic",
+        "source_refs": [],
+        "derived_fields": [
+          "all_cell_parameters_from_S2a_QE_vc_relax"
+        ]
+      },
+      "energy_Ry": -83.30159107,
+      "total_force_Ry_per_Bohr": 0.000314,
+      "max_atom_force_Ry_per_Bohr": 9.542206139043528e-05,
+      "space_group": "Pnma",
+      "space_group_number": 62,
+      "periodic_bond_status": "pass",
+      "R1": 0.12347010888455552,
+      "delta_R1_from_S0": 0.007603664959359491,
+      "status": "complete",
+      "delta_energy_from_S1_eV_per_cell": -0.004912350468326344,
+      "delta_energy_from_S1_meV_per_repeat": -2.456175234163172,
+      "a_angstrom": 7.131022992,
+      "a_delta_percent_from_S0": -4.049744456404736,
+      "b_angstrom": 4.911457815,
+      "b_delta_percent_from_S0": -0.355897443700548,
+      "c_angstrom": 2.545,
+      "c_delta_percent_from_S0": 0.0
+    },
+    {
+      "stage": "S2b",
+      "role": "zero_pressure_DFT_full_length_sensitivity",
+      "cell": {
+        "a_angstrom": 7.140632395,
+        "b_angstrom": 4.878856441,
+        "c_angstrom": 2.55777493,
+        "alpha_deg": 90.0,
+        "beta_deg": 90.0,
+        "gamma_deg": 90.0,
+        "crystal_system": "orthorhombic",
+        "source_refs": [],
+        "derived_fields": [
+          "all_cell_parameters_from_S2b_QE_vc_relax"
+        ]
+      },
+      "energy_Ry": -83.30177257,
+      "total_force_Ry_per_Bohr": 0.000267,
+      "max_atom_force_Ry_per_Bohr": 9.209237644886791e-05,
+      "space_group": "Pnma",
+      "space_group_number": 62,
+      "periodic_bond_status": "pass",
+      "R1": 0.12347051104298373,
+      "delta_R1_from_S0": 0.007604067117787702,
+      "status": "complete",
+      "delta_energy_from_S1_eV_per_cell": -0.007381783770102188,
+      "delta_energy_from_S1_meV_per_repeat": -3.690891885051094,
+      "a_angstrom": 7.140632395,
+      "a_delta_percent_from_S0": -3.9204467841765456,
+      "b_angstrom": 4.878856441,
+      "b_delta_percent_from_S0": -1.017317082572533,
+      "c_angstrom": 2.55777493,
+      "c_delta_percent_from_S0": 0.5019618860510722
+    }
+  ],
+  "interpretation": {
+    "best_experimental_baseline": "S0",
+    "recommended_experiment_anchored_DFT_structure": "S1",
+    "recommended_zero_pressure_DFT_structure": "S2b",
+    "S2a_role": "separates transverse packing relaxation from chain-period relaxation",
+    "selection_policy": "retain all stages; the downstream property module chooses a structure by physical purpose and records that choice"
+  },
+  "artifacts": {
+    "json": "D:\\ProgramFiles\\Desktop\\聚合物晶体结构预测\\output\\标准数据模型_v1\\tashiro_stage_comparison\\S0_S1_S2a_S2b_comparison.json",
+    "csv": "D:\\ProgramFiles\\Desktop\\聚合物晶体结构预测\\output\\标准数据模型_v1\\tashiro_stage_comparison\\S0_S1_S2a_S2b_comparison.csv"
+  }
+}

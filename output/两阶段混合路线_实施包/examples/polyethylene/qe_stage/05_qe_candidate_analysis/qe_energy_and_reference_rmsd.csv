@@ -1,0 +1,4 @@
+﻿rank,candidate,final_energy_Ry,relative_energy_meV_per_cell,relative_energy_meV_per_atom,bfgs_steps,rmsd_to_Tashiro_reference_A
+1,seed_0070,-83.3012309968,0.0000,0.0000,21,0.020461800316613987
+2,seed_0098,-83.3008250107,5.5237,0.4603,8,0.8272049881444112
+3,seed_0087,-83.2989229028,31.4032,2.6169,8,0.6310034089106541

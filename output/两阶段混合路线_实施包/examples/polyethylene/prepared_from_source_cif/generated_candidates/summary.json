@@ -1,0 +1,9 @@
+{
+  "total_grid_points": 216,
+  "geometry_pass": 216,
+  "rejected_by_distance": 0,
+  "symmetry_deduplicated": false,
+  "DFT_or_MM_performed": false,
+  "prediction_completed": false,
+  "note": "Distance is a geometric filter, not energy or experimental evidence."
+}

@@ -1,0 +1,33 @@
+data_tashiro_working_pnam_c_full_cell
+# REVIEW PREVIEW ONLY: source occupancies were not reported; 1.0 is used below for display, not written back to JSON.
+_audit_creation_method 'polycrystal-data crystallography review preview'
+_cell_length_a 7.432
+_cell_length_b 4.929
+_cell_length_c 2.545
+_cell_angle_alpha 90
+_cell_angle_beta 90
+_cell_angle_gamma 90
+_space_group_name_H-M_alt 'P 1'
+loop_
+_space_group_symop_id
+_space_group_symop_operation_xyz
+1 'x,y,z'
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_occupancy
+C_1 C 0.4604 0.564 0.25 1
+C_2 C 0.5396 0.436 0.75 1
+C_3 C 0.9604 0.936 0.25 1
+C_4 C 0.0396 0.064 0.75 1
+H(A)_1 H 0.31412 0.53706 0.25 1
+H(A)_2 H 0.68588 0.46294 0.75 1
+H(A)_3 H 0.81412 0.96294 0.25 1
+H(A)_4 H 0.18588 0.03706 0.75 1
+H(B)_1 H 0.48892 0.78196 0.25 1
+H(B)_2 H 0.51108 0.21804 0.75 1
+H(B)_3 H 0.98892 0.71804 0.25 1
+H(B)_4 H 0.01108 0.28196 0.75 1

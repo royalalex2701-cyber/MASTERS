@@ -1,0 +1,26 @@
+{
+  "status": "S1_complete",
+  "job_done": true,
+  "bfgs_converged": true,
+  "fixed_experimental_cell": true,
+  "final_energy_Ry": -83.3012300189,
+  "final_total_force_Ry_per_bohr": 0.000123,
+  "gradient_error_Ry_per_bohr": 3.9e-05,
+  "gradient_error_eV_per_angstrom": 0.0010027303157883547,
+  "scf_cycles": 9,
+  "bfgs_steps": 8,
+  "pressure_kbar": 2.9,
+  "maximum_abs_stress_GPa": 1.5650000000000002,
+  "rms_atomic_displacement_from_S0_angstrom": 0.012087026433743604,
+  "maximum_atomic_displacement_from_S0_angstrom": 0.012208393139046661,
+  "diffraction": {
+    "row_count": 59,
+    "scale_to_Fobs": 0.990216900925277,
+    "R1_all_59_rows": 0.1211251664893957,
+    "R1_nonoverlap_rows": 0.10421091183753536,
+    "R1_overlap_intensity_grouped": 0.11644212216539633,
+    "pearson_F_all_rows": 0.9881034016213593,
+    "adp_treatment": "沿用 S0 的实验 ADP 仅用于阶段后可比评分；ADP 未进入 DFT。"
+  },
+  "qe_output_sha256": "7F30CB503716C655453C3A05C43175957751BBB9D5163711DD56716BBC8BBD79"
+}

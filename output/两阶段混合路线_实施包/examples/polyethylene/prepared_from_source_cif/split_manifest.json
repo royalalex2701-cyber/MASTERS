@@ -1,0 +1,23 @@
+{
+  "schema": "cif_blind_split_manifest_v1",
+  "source": {
+    "path": "D:/ProgramFiles/Desktop/刘国明-聚合物晶体结构解析程序/extractions/1997_tashiro_orthorhombic_polyethylene_source_report_only.cif",
+    "size_bytes": 6561,
+    "sha256": "5DCC1ED739786CFE53A502DA69E66C733E880A7D0111FAF2712B6CDDA70B061D"
+  },
+  "search_layer": {
+    "files": [
+      "search_input.json",
+      "experiment_input_NEEDS_REVIEW.json"
+    ],
+    "contains_atomic_coordinates": false,
+    "contains_Fcalc": false,
+    "automatic_experimental_scoring": false
+  },
+  "holdout_layer": {
+    "file": "reference_holdout_partial.json",
+    "contains_atomic_coordinates": true,
+    "contains_Fcalc": true,
+    "use": "validation_only"
+  }
+}

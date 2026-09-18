@@ -1,0 +1,3729 @@
+{
+  "$schema": "../../schemas/polycryst_case_input_v1.schema.json",
+  "schema_id": "urn:polycryst:schema:case-input:1.0.0",
+  "schema_version": "1.0.0",
+  "case_id": "case_record_tashiro_1997_orthorhombic_pe_state_pe_as_measured",
+  "created_at": "2026-09-16T12:47:53.954774+00:00",
+  "generator": {
+    "name": "polycrystal-data PolyCryst v1 adapter",
+    "version": "polycrystal-data/0.1.0",
+    "algorithm_or_rule": "select one main phase; preserve source; enumerate all pending completions"
+  },
+  "source_record": {
+    "path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+    "sha256": "CA1EFA9C62A5CFC01F8B927EF4D532C9F6371E0EDD854A1F623E19F3D73A1281",
+    "schema_id": "urn:polycryst:schema:literature-record:1.0.0",
+    "schema_version": "1.0.0",
+    "record_id": "record_tashiro_1997_orthorhombic_pe",
+    "revision_global_id": "urn:polycryst:record-revision:tashiro-1997-orthorhombic-pe:1",
+    "immutable": true,
+    "associated_artifacts": [
+      {
+        "artifact_id": "artifact_tashiro_1997_pdf",
+        "role": "primary_document",
+        "availability": "available",
+        "relative_path": "../J Polym Sci B Polym Phys - 1998 - Tashiro - Development of a new software for the X‐ray structural analysis of polymer.pdf",
+        "sha256": "5CA1D825DC9C1336189C1703DB655EFC7D07B6AA6A6B7811E1D964CA40F56FAA",
+        "media_type": "application/pdf"
+      }
+    ]
+  },
+  "selection": {
+    "single_main_phase": true,
+    "phase_state_id": "state_pe_as_measured",
+    "unit_cell_id": "cell_pe_refined",
+    "symmetry_id": "symmetry_pe_pnam",
+    "structure_model_id": "model_pe_refined",
+    "experiment_ids": [
+      "experiment_pe_fiber_xray"
+    ],
+    "dataset_ids": [
+      "dataset_pe_table_i",
+      "dataset_pe_ip_image"
+    ],
+    "selection_basis": "记录只有一个纳入本次范围的 phase_state，且晶胞、空间群和结构模型均为作者接受结果。",
+    "excluded_phase_state_ids": []
+  },
+  "chemistry": {
+    "polymer_id": "polymer_pe",
+    "name": "polyethylene",
+    "sequence_rule": "linear head-to-tail homopolymer",
+    "regioregularity": "not_applicable_for_symmetric_polyethylene_repeat",
+    "tacticity": "not_applicable_for_unsubstituted_polyethylene",
+    "target_conformation": "planar zigzag",
+    "repeat_graph": {
+      "graph_id": "repeat_graph_polyethylene_C2H4",
+      "formula": "C2H4",
+      "atoms": [
+        {
+          "atom_id": "C1",
+          "element": "C",
+          "formal_charge": 0
+        },
+        {
+          "atom_id": "C2",
+          "element": "C",
+          "formal_charge": 0
+        },
+        {
+          "atom_id": "H11",
+          "element": "H",
+          "formal_charge": 0
+        },
+        {
+          "atom_id": "H12",
+          "element": "H",
+          "formal_charge": 0
+        },
+        {
+          "atom_id": "H21",
+          "element": "H",
+          "formal_charge": 0
+        },
+        {
+          "atom_id": "H22",
+          "element": "H",
+          "formal_charge": 0
+        }
+      ],
+      "bonds": [
+        {
+          "bond_id": "bond_C1_C2",
+          "atom_1": "C1",
+          "atom_2": "C2",
+          "order": 1.0,
+          "aromatic": false
+        },
+        {
+          "bond_id": "bond_C1_H11",
+          "atom_1": "C1",
+          "atom_2": "H11",
+          "order": 1.0,
+          "aromatic": false
+        },
+        {
+          "bond_id": "bond_C1_H12",
+          "atom_1": "C1",
+          "atom_2": "H12",
+          "order": 1.0,
+          "aromatic": false
+        },
+        {
+          "bond_id": "bond_C2_H21",
+          "atom_1": "C2",
+          "atom_2": "H21",
+          "order": 1.0,
+          "aromatic": false
+        },
+        {
+          "bond_id": "bond_C2_H22",
+          "atom_1": "C2",
+          "atom_2": "H22",
+          "order": 1.0,
+          "aromatic": false
+        }
+      ],
+      "connection_ports": [
+        {
+          "port_id": "head",
+          "atom_id": "C1",
+          "connects_to_port": "tail",
+          "bond_order": 1.0,
+          "cell_translation_working": [
+            0,
+            0,
+            -1
+          ]
+        },
+        {
+          "port_id": "tail",
+          "atom_id": "C2",
+          "connects_to_port": "head",
+          "bond_order": 1.0,
+          "cell_translation_working": [
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "net_charge": 0,
+      "origin": "project_registry",
+      "source_refs": [
+        {
+          "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+          "json_pointer": "/source_report/polymer_entities/0",
+          "claim_ids": [],
+          "note": "文献确认聚合物身份；原子—键图来自项目聚乙烯参考定义，仍需人工审核与坐标映射。"
+        }
+      ],
+      "review_status": "unreviewed"
+    },
+    "periodicity": {
+      "source_chain_axis": "c axis",
+      "working_chain_axis": "c",
+      "translation_angstrom": 2.545,
+      "constitutional_repeats_per_translation": 1.0,
+      "screw_rotation_deg": 0.0,
+      "origin": "source_reported",
+      "source_refs": [
+        {
+          "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+          "json_pointer": "/source_report/polymer_crystal_features/0/chain_axis",
+          "claim_ids": [
+            "claim_chain_axis"
+          ]
+        },
+        {
+          "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+          "json_pointer": "/source_report/polymer_crystal_features/0/fiber_repeat",
+          "claim_ids": [
+            "claim_fiber_repeat"
+          ]
+        }
+      ]
+    },
+    "topology_validation_status": "needs_human_review"
+  },
+  "symmetry_resolution": {
+    "source_identity": {
+      "hm_symbol": "Pnam",
+      "it_number": 62,
+      "hall_symbol": "-P 2c 2n",
+      "setting": "Pnam",
+      "origin_choice": null,
+      "operations": [
+        {
+          "operation_id": "symop_001",
+          "xyz": "x,y,z",
+          "rotation": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              1
+            ]
+          ],
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "operation_id": "symop_002",
+          "xyz": "-x,-y,z+1/2",
+          "rotation": [
+            [
+              -1,
+              0,
+              0
+            ],
+            [
+              0,
+              -1,
+              0
+            ],
+            [
+              0,
+              0,
+              1
+            ]
+          ],
+          "translation": [
+            0.0,
+            0.0,
+            0.5
+          ]
+        },
+        {
+          "operation_id": "symop_003",
+          "xyz": "x+1/2,-y+1/2,-z+1/2",
+          "rotation": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              -1,
+              0
+            ],
+            [
+              0,
+              0,
+              -1
+            ]
+          ],
+          "translation": [
+            0.5,
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "operation_id": "symop_004",
+          "xyz": "-x+1/2,y+1/2,-z",
+          "rotation": [
+            [
+              -1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              -1
+            ]
+          ],
+          "translation": [
+            0.5,
+            0.5,
+            0.0
+          ]
+        },
+        {
+          "operation_id": "symop_005",
+          "xyz": "-x,-y,-z",
+          "rotation": [
+            [
+              -1,
+              0,
+              0
+            ],
+            [
+              0,
+              -1,
+              0
+            ],
+            [
+              0,
+              0,
+              -1
+            ]
+          ],
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "operation_id": "symop_006",
+          "xyz": "x,y,-z+1/2",
+          "rotation": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              -1
+            ]
+          ],
+          "translation": [
+            0.0,
+            0.0,
+            0.5
+          ]
+        },
+        {
+          "operation_id": "symop_007",
+          "xyz": "-x+1/2,y+1/2,z+1/2",
+          "rotation": [
+            [
+              -1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              1
+            ]
+          ],
+          "translation": [
+            0.5,
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "operation_id": "symop_008",
+          "xyz": "x+1/2,-y+1/2,z",
+          "rotation": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              -1,
+              0
+            ],
+            [
+              0,
+              0,
+              1
+            ]
+          ],
+          "translation": [
+            0.5,
+            0.5,
+            0.0
+          ]
+        }
+      ]
+    },
+    "completion_status": "completed",
+    "operation_source": "gemmi_database",
+    "database_version": "gemmi-0.7.5",
+    "standard_identity": {
+      "hm_symbol": "Pnma",
+      "it_number": 62,
+      "hall_symbol": "-P 2ac 2n",
+      "setting": "Pnma",
+      "origin_choice": null,
+      "operations": [
+        {
+          "operation_id": "symop_001",
+          "xyz": "x,y,z",
+          "rotation": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              1
+            ]
+          ],
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "operation_id": "symop_002",
+          "xyz": "-x+1/2,-y,z+1/2",
+          "rotation": [
+            [
+              -1,
+              0,
+              0
+            ],
+            [
+              0,
+              -1,
+              0
+            ],
+            [
+              0,
+              0,
+              1
+            ]
+          ],
+          "translation": [
+            0.5,
+            0.0,
+            0.5
+          ]
+        },
+        {
+          "operation_id": "symop_003",
+          "xyz": "x+1/2,-y+1/2,-z+1/2",
+          "rotation": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              -1,
+              0
+            ],
+            [
+              0,
+              0,
+              -1
+            ]
+          ],
+          "translation": [
+            0.5,
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "operation_id": "symop_004",
+          "xyz": "-x,y+1/2,-z",
+          "rotation": [
+            [
+              -1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              -1
+            ]
+          ],
+          "translation": [
+            0.0,
+            0.5,
+            0.0
+          ]
+        },
+        {
+          "operation_id": "symop_005",
+          "xyz": "-x,-y,-z",
+          "rotation": [
+            [
+              -1,
+              0,
+              0
+            ],
+            [
+              0,
+              -1,
+              0
+            ],
+            [
+              0,
+              0,
+              -1
+            ]
+          ],
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "operation_id": "symop_006",
+          "xyz": "x+1/2,y,-z+1/2",
+          "rotation": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              -1
+            ]
+          ],
+          "translation": [
+            0.5,
+            0.0,
+            0.5
+          ]
+        },
+        {
+          "operation_id": "symop_007",
+          "xyz": "-x+1/2,y+1/2,z+1/2",
+          "rotation": [
+            [
+              -1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              1
+            ]
+          ],
+          "translation": [
+            0.5,
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "operation_id": "symop_008",
+          "xyz": "x,-y+1/2,z",
+          "rotation": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              -1,
+              0
+            ],
+            [
+              0,
+              0,
+              1
+            ]
+          ],
+          "translation": [
+            0.0,
+            0.5,
+            0.0
+          ]
+        }
+      ]
+    },
+    "gemmi_status": "pass",
+    "spglib_crosscheck_status": "pass",
+    "systematic_absence_status": "pass",
+    "source_refs": [
+      {
+        "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+        "json_pointer": "/source_report/symmetry_assignments/0",
+        "claim_ids": []
+      }
+    ]
+  },
+  "coordinate_assessment": {
+    "source_model_completeness": "full",
+    "source_coordinate_scope": "asymmetric_unit",
+    "classification": "asymmetric_unit",
+    "hydrogen_status": "complete",
+    "heavy_atom_status": "complete",
+    "occupancy_status": "unreported",
+    "asu_expansion_required": true,
+    "repair_required": "symmetry_expansion",
+    "classification_basis": [
+      "source model_completeness=full",
+      "source coordinate_scope=asymmetric_unit",
+      "reported elements=['C', 'H']",
+      "occupancy status=unreported"
+    ]
+  },
+  "crystallography_preparation": {
+    "status": "needs_review",
+    "automatic_steps_complete": true,
+    "software_versions": {
+      "gemmi": "0.7.5",
+      "spglib": "2.7.0"
+    },
+    "source_asu_atom_count": 3,
+    "expanded_atom_count": 12,
+    "duplicate_positions_removed": 12,
+    "element_counts": {
+      "C": 4,
+      "H": 8
+    },
+    "empirical_formula": "C4H8",
+    "repeat_units_per_cell": 2.0,
+    "chains_per_cell": 2.0,
+    "full_cell_bonds": [
+      {
+        "bond_id": "bond_001",
+        "atom_1": "site_c__eq_01",
+        "atom_2": "site_c__eq_02",
+        "cell_translation": [
+          0,
+          0,
+          -1
+        ],
+        "order": 1.0,
+        "distance_angstrom": 1.537457,
+        "bond_type": "periodic",
+        "origin": "geometry_inferred"
+      },
+      {
+        "bond_id": "bond_002",
+        "atom_1": "site_c__eq_01",
+        "atom_2": "site_c__eq_02",
+        "cell_translation": [
+          0,
+          0,
+          0
+        ],
+        "order": 1.0,
+        "distance_angstrom": 1.537457,
+        "bond_type": "intra_cell",
+        "origin": "geometry_inferred"
+      },
+      {
+        "bond_id": "bond_003",
+        "atom_1": "site_c__eq_01",
+        "atom_2": "site_ha__eq_01",
+        "cell_translation": [
+          0,
+          0,
+          0
+        ],
+        "order": 1.0,
+        "distance_angstrom": 1.095232,
+        "bond_type": "intra_cell",
+        "origin": "geometry_inferred"
+      },
+      {
+        "bond_id": "bond_004",
+        "atom_1": "site_c__eq_01",
+        "atom_2": "site_hb__eq_01",
+        "cell_translation": [
+          0,
+          0,
+          0
+        ],
+        "order": 1.0,
+        "distance_angstrom": 1.095035,
+        "bond_type": "intra_cell",
+        "origin": "geometry_inferred"
+      },
+      {
+        "bond_id": "bond_005",
+        "atom_1": "site_c__eq_02",
+        "atom_2": "site_ha__eq_02",
+        "cell_translation": [
+          0,
+          0,
+          0
+        ],
+        "order": 1.0,
+        "distance_angstrom": 1.095232,
+        "bond_type": "intra_cell",
+        "origin": "geometry_inferred"
+      },
+      {
+        "bond_id": "bond_006",
+        "atom_1": "site_c__eq_02",
+        "atom_2": "site_hb__eq_02",
+        "cell_translation": [
+          0,
+          0,
+          0
+        ],
+        "order": 1.0,
+        "distance_angstrom": 1.095035,
+        "bond_type": "intra_cell",
+        "origin": "geometry_inferred"
+      },
+      {
+        "bond_id": "bond_007",
+        "atom_1": "site_c__eq_03",
+        "atom_2": "site_c__eq_04",
+        "cell_translation": [
+          1,
+          1,
+          -1
+        ],
+        "order": 1.0,
+        "distance_angstrom": 1.537457,
+        "bond_type": "periodic",
+        "origin": "geometry_inferred"
+      },
+      {
+        "bond_id": "bond_008",
+        "atom_1": "site_c__eq_03",
+        "atom_2": "site_c__eq_04",
+        "cell_translation": [
+          1,
+          1,
+          0
+        ],
+        "order": 1.0,
+        "distance_angstrom": 1.537457,
+        "bond_type": "periodic",
+        "origin": "geometry_inferred"
+      },
+      {
+        "bond_id": "bond_009",
+        "atom_1": "site_c__eq_03",
+        "atom_2": "site_ha__eq_03",
+        "cell_translation": [
+          0,
+          0,
+          0
+        ],
+        "order": 1.0,
+        "distance_angstrom": 1.095232,
+        "bond_type": "intra_cell",
+        "origin": "geometry_inferred"
+      },
+      {
+        "bond_id": "bond_010",
+        "atom_1": "site_c__eq_03",
+        "atom_2": "site_hb__eq_03",
+        "cell_translation": [
+          0,
+          0,
+          0
+        ],
+        "order": 1.0,
+        "distance_angstrom": 1.095035,
+        "bond_type": "intra_cell",
+        "origin": "geometry_inferred"
+      },
+      {
+        "bond_id": "bond_011",
+        "atom_1": "site_c__eq_04",
+        "atom_2": "site_ha__eq_04",
+        "cell_translation": [
+          0,
+          0,
+          0
+        ],
+        "order": 1.0,
+        "distance_angstrom": 1.095232,
+        "bond_type": "intra_cell",
+        "origin": "geometry_inferred"
+      },
+      {
+        "bond_id": "bond_012",
+        "atom_1": "site_c__eq_04",
+        "atom_2": "site_hb__eq_04",
+        "cell_translation": [
+          0,
+          0,
+          0
+        ],
+        "order": 1.0,
+        "distance_angstrom": 1.095035,
+        "bond_type": "intra_cell",
+        "origin": "geometry_inferred"
+      }
+    ],
+    "bond_validation_status": "pass",
+    "spglib_detected_number": 62,
+    "spglib_detected_symbol": "Pnma",
+    "forbidden_observed_reflection_ids": [],
+    "reported_absence_mismatches": [],
+    "checks": {
+      "space_group_lookup": "pass",
+      "asu_expansion": "pass",
+      "periodic_deduplication": "pass",
+      "composition": "pass",
+      "periodic_topology": "pass"
+    },
+    "messages": [
+      "Gemmi 将 Pnam 识别为国际空间群编号 62，共 8 个操作。",
+      "3 个 ASU 位点展开为 12 个完整晶胞原子；删除 12 个特殊位置重复。",
+      "完整晶胞组成为 C4H8，对应 2.0 个 C2H4 重复单元和 2.0 条链。",
+      "按共价半径和周期最小镜像检测到 12 条键；原子度数为 {'site_c__eq_01': 4, 'site_c__eq_02': 4, 'site_c__eq_03': 4, 'site_c__eq_04': 4, 'site_ha__eq_01': 1, 'site_ha__eq_02': 1, 'site_ha__eq_03': 1, 'site_ha__eq_04': 1, 'site_hb__eq_01': 1, 'site_hb__eq_02': 1, 'site_hb__eq_03': 1, 'site_hb__eq_04': 1}。",
+      "spglib 独立识别结果为 Pnma（#62）。"
+    ]
+  },
+  "representations": {
+    "source": {
+      "representation_id": "repr_source",
+      "kind": "source_representation",
+      "status": "available",
+      "cell": {
+        "a_angstrom": 7.432,
+        "b_angstrom": 4.929,
+        "c_angstrom": 2.545,
+        "alpha_deg": 90.0,
+        "beta_deg": 90.0,
+        "gamma_deg": 90.0,
+        "crystal_system": "orthorhombic",
+        "source_refs": [
+          {
+            "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+            "json_pointer": "/source_report/unit_cells/0",
+            "claim_ids": [],
+            "note": "角度若未直接报告，则由晶系约束补全。"
+          }
+        ],
+        "derived_fields": [
+          "angle_alpha",
+          "angle_beta",
+          "angle_gamma"
+        ]
+      },
+      "symmetry": {
+        "hm_symbol": "Pnam",
+        "it_number": null,
+        "hall_symbol": null,
+        "setting": null,
+        "origin_choice": null,
+        "operations": []
+      },
+      "coordinate_scope": "asymmetric_unit",
+      "atoms": [
+        {
+          "atom_site_id": "site_c",
+          "label": "C",
+          "element": "C",
+          "fractional_xyz": [
+            0.4604,
+            0.564,
+            0.25
+          ],
+          "occupancy": null,
+          "displacement_parameters": {
+            "parameterization": "Uij",
+            "u_iso_angstrom2": 0.06,
+            "u_aniso_angstrom2": [
+              [
+                0.076,
+                null,
+                null
+              ],
+              [
+                null,
+                0.055,
+                null
+              ],
+              [
+                null,
+                null,
+                0.05
+              ]
+            ],
+            "component_completeness": "diagonal_only",
+            "origin": "source_reported"
+          },
+          "origin": "source_reported",
+          "source_refs": [
+            {
+              "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+              "json_pointer": "/source_report/structure_models/0/atom_sites/0",
+              "claim_ids": []
+            }
+          ]
+        },
+        {
+          "atom_site_id": "site_ha",
+          "label": "H(A)",
+          "element": "H",
+          "fractional_xyz": [
+            0.31412,
+            0.53706,
+            0.25
+          ],
+          "occupancy": null,
+          "displacement_parameters": {
+            "parameterization": "Uiso",
+            "u_iso_angstrom2": 0.101,
+            "u_aniso_angstrom2": null,
+            "component_completeness": "complete",
+            "origin": "source_reported"
+          },
+          "origin": "source_reported",
+          "source_refs": [
+            {
+              "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+              "json_pointer": "/source_report/structure_models/0/atom_sites/1",
+              "claim_ids": []
+            }
+          ]
+        },
+        {
+          "atom_site_id": "site_hb",
+          "label": "H(B)",
+          "element": "H",
+          "fractional_xyz": [
+            0.48892,
+            0.78196,
+            0.25
+          ],
+          "occupancy": null,
+          "displacement_parameters": {
+            "parameterization": "Uiso",
+            "u_iso_angstrom2": 0.101,
+            "u_aniso_angstrom2": null,
+            "component_completeness": "complete",
+            "origin": "source_reported"
+          },
+          "origin": "source_reported",
+          "source_refs": [
+            {
+              "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+              "json_pointer": "/source_report/structure_models/0/atom_sites/2",
+              "claim_ids": []
+            }
+          ]
+        }
+      ],
+      "chain_axis": "c axis",
+      "parent_representation_id": null,
+      "transform_from_parent": null
+    },
+    "standard": {
+      "representation_id": "repr_standard",
+      "kind": "standard_crystallographic_representation",
+      "status": "available",
+      "cell": {
+        "a_angstrom": 7.432,
+        "b_angstrom": 2.545,
+        "c_angstrom": 4.929,
+        "alpha_deg": 90.0,
+        "beta_deg": 90.0,
+        "gamma_deg": 90.0,
+        "crystal_system": "orthorhombic",
+        "source_refs": [
+          {
+            "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+            "json_pointer": "/source_report/unit_cells/0",
+            "claim_ids": [],
+            "note": "角度若未直接报告，则由晶系约束补全。"
+          }
+        ],
+        "derived_fields": [
+          "angle_alpha",
+          "angle_beta",
+          "angle_gamma"
+        ]
+      },
+      "symmetry": {
+        "hm_symbol": "Pnma",
+        "it_number": 62,
+        "hall_symbol": "-P 2ac 2n",
+        "setting": "Pnma",
+        "origin_choice": null,
+        "operations": [
+          {
+            "operation_id": "symop_001",
+            "xyz": "x,y,z",
+            "rotation": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                1
+              ]
+            ],
+            "translation": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "operation_id": "symop_002",
+            "xyz": "-x+1/2,-y,z+1/2",
+            "rotation": [
+              [
+                -1,
+                0,
+                0
+              ],
+              [
+                0,
+                -1,
+                0
+              ],
+              [
+                0,
+                0,
+                1
+              ]
+            ],
+            "translation": [
+              0.5,
+              0.0,
+              0.5
+            ]
+          },
+          {
+            "operation_id": "symop_003",
+            "xyz": "x+1/2,-y+1/2,-z+1/2",
+            "rotation": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                -1,
+                0
+              ],
+              [
+                0,
+                0,
+                -1
+              ]
+            ],
+            "translation": [
+              0.5,
+              0.5,
+              0.5
+            ]
+          },
+          {
+            "operation_id": "symop_004",
+            "xyz": "-x,y+1/2,-z",
+            "rotation": [
+              [
+                -1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                -1
+              ]
+            ],
+            "translation": [
+              0.0,
+              0.5,
+              0.0
+            ]
+          },
+          {
+            "operation_id": "symop_005",
+            "xyz": "-x,-y,-z",
+            "rotation": [
+              [
+                -1,
+                0,
+                0
+              ],
+              [
+                0,
+                -1,
+                0
+              ],
+              [
+                0,
+                0,
+                -1
+              ]
+            ],
+            "translation": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "operation_id": "symop_006",
+            "xyz": "x+1/2,y,-z+1/2",
+            "rotation": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                -1
+              ]
+            ],
+            "translation": [
+              0.5,
+              0.0,
+              0.5
+            ]
+          },
+          {
+            "operation_id": "symop_007",
+            "xyz": "-x+1/2,y+1/2,z+1/2",
+            "rotation": [
+              [
+                -1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                1
+              ]
+            ],
+            "translation": [
+              0.5,
+              0.5,
+              0.5
+            ]
+          },
+          {
+            "operation_id": "symop_008",
+            "xyz": "x,-y+1/2,z",
+            "rotation": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                -1,
+                0
+              ],
+              [
+                0,
+                0,
+                1
+              ]
+            ],
+            "translation": [
+              0.0,
+              0.5,
+              0.0
+            ]
+          }
+        ]
+      },
+      "coordinate_scope": "full_cell",
+      "atoms": [
+        {
+          "atom_site_id": "site_c__eq_01",
+          "label": "C_1",
+          "element": "C",
+          "fractional_xyz": [
+            0.5396000000000001,
+            0.25,
+            0.564
+          ],
+          "occupancy": null,
+          "displacement_parameters": {
+            "parameterization": "Uij",
+            "u_iso_angstrom2": 0.06,
+            "u_aniso_angstrom2": [
+              [
+                0.076,
+                null,
+                null
+              ],
+              [
+                null,
+                0.05,
+                null
+              ],
+              [
+                null,
+                null,
+                0.055
+              ]
+            ],
+            "component_completeness": "diagonal_only",
+            "origin": "source_reported"
+          },
+          "origin": "symmetry_generated",
+          "source_refs": [
+            {
+              "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+              "json_pointer": "/source_report/structure_models/0/atom_sites/0",
+              "claim_ids": []
+            },
+            {
+              "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+              "json_pointer": "/source_report/structure_models/0/atom_sites/0",
+              "claim_ids": [],
+              "note": "由空间群操作 symop_001 生成。"
+            }
+          ]
+        },
+        {
+          "atom_site_id": "site_c__eq_02",
+          "label": "C_2",
+          "element": "C",
+          "fractional_xyz": [
+            0.4603999999999999,
+            0.75,
+            0.4360000000000001
+          ],
+          "occupancy": null,
+          "displacement_parameters": {
+            "parameterization": "Uij",
+            "u_iso_angstrom2": 0.06,
+            "u_aniso_angstrom2": [
+              [
+                0.076,
+                null,
+                null
+              ],
+              [
+                null,
+                0.05,
+                null
+              ],
+              [
+                null,
+                null,
+                0.055
+              ]
+            ],
+            "component_completeness": "diagonal_only",
+            "origin": "source_reported"
+          },
+          "origin": "symmetry_generated",
+          "source_refs": [
+            {
+              "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+              "json_pointer": "/source_report/structure_models/0/atom_sites/0",
+              "claim_ids": []
+            },
+            {
+              "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+              "json_pointer": "/source_report/structure_models/0/atom_sites/0",
+              "claim_ids": [],
+              "note": "由空间群操作 symop_002 生成。"
+            }
+          ]
+        },
+        {
+          "atom_site_id": "site_c__eq_03",
+          "label": "C_3",
+          "element": "C",
+          "fractional_xyz": [
+            0.03960000000000008,
+            0.25,
+            0.936
+          ],
+          "occupancy": null,
+          "displacement_parameters": {
+            "parameterization": "Uij",
+            "u_iso_angstrom2": 0.06,
+            "u_aniso_angstrom2": [
+              [
+                0.076,
+                null,
+                null
+              ],
+              [
+                null,
+                0.05,
+                null
+              ],
+              [
+                null,
+                null,
+                0.055
+              ]
+            ],
+            "component_completeness": "diagonal_only",
+            "origin": "source_reported"
+          },
+          "origin": "symmetry_generated",
+          "source_refs": [
+            {
+              "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+              "json_pointer": "/source_report/structure_models/0/atom_sites/0",
+              "claim_ids": []
+            },
+            {
+              "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+              "json_pointer": "/source_report/structure_models/0/atom_sites/0",
+              "claim_ids": [],
+              "note": "由空间群操作 symop_003 生成。"
+            }
+          ]
+        },
+        {
+          "atom_site_id": "site_c__eq_04",
+          "label": "C_4",
+          "element": "C",
+          "fractional_xyz": [
+            0.9604,
+            0.75,
+            0.06399999999999983
+          ],
+          "occupancy": null,
+          "displacement_parameters": {
+            "parameterization": "Uij",
+            "u_iso_angstrom2": 0.06,
+            "u_aniso_angstrom2": [
+              [
+                0.076,
+                null,
+                null
+              ],
+              [
+                null,
+                0.05,
+                null
+              ],
+              [
+                null,
+                null,
+                0.055
+              ]
+            ],
+            "component_completeness": "diagonal_only",
+            "origin": "source_reported"
+          },
+          "origin": "symmetry_generated",
+          "source_refs": [
+            {
+              "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+              "json_pointer": "/source_report/structure_models/0/atom_sites/0",
+              "claim_ids": []
+            },
+            {
+              "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+              "json_pointer": "/source_report/structure_models/0/atom_sites/0",
+              "claim_ids": [],
+              "note": "由空间群操作 symop_004 生成。"
+            }
+          ]
+        },
+        {
+          "atom_site_id": "site_ha__eq_01",
+          "label": "H(A)_1",
+          "element": "H",
+          "fractional_xyz": [
+            0.68588,
+            0.25,
+            0.53706
+          ],
+          "occupancy": null,
+          "displacement_parameters": {
+            "parameterization": "Uiso",
+            "u_iso_angstrom2": 0.101,
+            "u_aniso_angstrom2": null,
+            "component_completeness": "complete",
+            "origin": "source_reported"
+          },
+          "origin": "symmetry_generated",
+          "source_refs": [
+            {
+              "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+              "json_pointer": "/source_report/structure_models/0/atom_sites/1",
+              "claim_ids": []
+            },
+            {
+              "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+              "json_pointer": "/source_report/structure_models/0/atom_sites/1",
+              "claim_ids": [],
+              "note": "由空间群操作 symop_001 生成。"
+            }
+          ]
+        },
+        {
+          "atom_site_id": "site_ha__eq_02",
+          "label": "H(A)_2",
+          "element": "H",
+          "fractional_xyz": [
+            0.31411999999999995,
+            0.75,
+            0.46293999999999996
+          ],
+          "occupancy": null,
+          "displacement_parameters": {
+            "parameterization": "Uiso",
+            "u_iso_angstrom2": 0.101,
+            "u_aniso_angstrom2": null,
+            "component_completeness": "complete",
+            "origin": "source_reported"
+          },
+          "origin": "symmetry_generated",
+          "source_refs": [
+            {
+              "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+              "json_pointer": "/source_report/structure_models/0/atom_sites/1",
+              "claim_ids": []
+            },
+            {
+              "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+              "json_pointer": "/source_report/structure_models/0/atom_sites/1",
+              "claim_ids": [],
+              "note": "由空间群操作 symop_002 生成。"
+            }
+          ]
+        },
+        {
+          "atom_site_id": "site_ha__eq_03",
+          "label": "H(A)_3",
+          "element": "H",
+          "fractional_xyz": [
+            0.18588000000000005,
+            0.25,
+            0.96294
+          ],
+          "occupancy": null,
+          "displacement_parameters": {
+            "parameterization": "Uiso",
+            "u_iso_angstrom2": 0.101,
+            "u_aniso_angstrom2": null,
+            "component_completeness": "complete",
+            "origin": "source_reported"
+          },
+          "origin": "symmetry_generated",
+          "source_refs": [
+            {
+              "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+              "json_pointer": "/source_report/structure_models/0/atom_sites/1",
+              "claim_ids": []
+            },
+            {
+              "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+              "json_pointer": "/source_report/structure_models/0/atom_sites/1",
+              "claim_ids": [],
+              "note": "由空间群操作 symop_003 生成。"
+            }
+          ]
+        },
+        {
+          "atom_site_id": "site_ha__eq_04",
+          "label": "H(A)_4",
+          "element": "H",
+          "fractional_xyz": [
+            0.8141200000000001,
+            0.75,
+            0.03706000000000009
+          ],
+          "occupancy": null,
+          "displacement_parameters": {
+            "parameterization": "Uiso",
+            "u_iso_angstrom2": 0.101,
+            "u_aniso_angstrom2": null,
+            "component_completeness": "complete",
+            "origin": "source_reported"
+          },
+          "origin": "symmetry_generated",
+          "source_refs": [
+            {
+              "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+              "json_pointer": "/source_report/structure_models/0/atom_sites/1",
+              "claim_ids": []
+            },
+            {
+              "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+              "json_pointer": "/source_report/structure_models/0/atom_sites/1",
+              "claim_ids": [],
+              "note": "由空间群操作 symop_004 生成。"
+            }
+          ]
+        },
+        {
+          "atom_site_id": "site_hb__eq_01",
+          "label": "H(B)_1",
+          "element": "H",
+          "fractional_xyz": [
+            0.51108,
+            0.25,
+            0.7819600000000001
+          ],
+          "occupancy": null,
+          "displacement_parameters": {
+            "parameterization": "Uiso",
+            "u_iso_angstrom2": 0.101,
+            "u_aniso_angstrom2": null,
+            "component_completeness": "complete",
+            "origin": "source_reported"
+          },
+          "origin": "symmetry_generated",
+          "source_refs": [
+            {
+              "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+              "json_pointer": "/source_report/structure_models/0/atom_sites/2",
+              "claim_ids": []
+            },
+            {
+              "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+              "json_pointer": "/source_report/structure_models/0/atom_sites/2",
+              "claim_ids": [],
+              "note": "由空间群操作 symop_001 生成。"
+            }
+          ]
+        },
+        {
+          "atom_site_id": "site_hb__eq_02",
+          "label": "H(B)_2",
+          "element": "H",
+          "fractional_xyz": [
+            0.48892,
+            0.75,
+            0.2180399999999999
+          ],
+          "occupancy": null,
+          "displacement_parameters": {
+            "parameterization": "Uiso",
+            "u_iso_angstrom2": 0.101,
+            "u_aniso_angstrom2": null,
+            "component_completeness": "complete",
+            "origin": "source_reported"
+          },
+          "origin": "symmetry_generated",
+          "source_refs": [
+            {
+              "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+              "json_pointer": "/source_report/structure_models/0/atom_sites/2",
+              "claim_ids": []
+            },
+            {
+              "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+              "json_pointer": "/source_report/structure_models/0/atom_sites/2",
+              "claim_ids": [],
+              "note": "由空间群操作 symop_002 生成。"
+            }
+          ]
+        },
+        {
+          "atom_site_id": "site_hb__eq_03",
+          "label": "H(B)_3",
+          "element": "H",
+          "fractional_xyz": [
+            0.01108000000000009,
+            0.25,
+            0.7180399999999999
+          ],
+          "occupancy": null,
+          "displacement_parameters": {
+            "parameterization": "Uiso",
+            "u_iso_angstrom2": 0.101,
+            "u_aniso_angstrom2": null,
+            "component_completeness": "complete",
+            "origin": "source_reported"
+          },
+          "origin": "symmetry_generated",
+          "source_refs": [
+            {
+              "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+              "json_pointer": "/source_report/structure_models/0/atom_sites/2",
+              "claim_ids": []
+            },
+            {
+              "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+              "json_pointer": "/source_report/structure_models/0/atom_sites/2",
+              "claim_ids": [],
+              "note": "由空间群操作 symop_003 生成。"
+            }
+          ]
+        },
+        {
+          "atom_site_id": "site_hb__eq_04",
+          "label": "H(B)_4",
+          "element": "H",
+          "fractional_xyz": [
+            0.98892,
+            0.75,
+            0.28196
+          ],
+          "occupancy": null,
+          "displacement_parameters": {
+            "parameterization": "Uiso",
+            "u_iso_angstrom2": 0.101,
+            "u_aniso_angstrom2": null,
+            "component_completeness": "complete",
+            "origin": "source_reported"
+          },
+          "origin": "symmetry_generated",
+          "source_refs": [
+            {
+              "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+              "json_pointer": "/source_report/structure_models/0/atom_sites/2",
+              "claim_ids": []
+            },
+            {
+              "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+              "json_pointer": "/source_report/structure_models/0/atom_sites/2",
+              "claim_ids": [],
+              "note": "由空间群操作 symop_004 生成。"
+            }
+          ]
+        }
+      ],
+      "chain_axis": "b",
+      "parent_representation_id": "repr_source",
+      "transform_from_parent": {
+        "basis_matrix": [
+          [
+            -1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0
+          ]
+        ],
+        "origin_shift_fractional": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "inverse_basis_matrix": [
+          [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ]
+        ],
+        "transformed_fields": [
+          "cell",
+          "coordinates",
+          "symmetry_operations",
+          "hkl",
+          "adp",
+          "chain_axis",
+          "orientation_tensors"
+        ],
+        "validation_status": "pass"
+      }
+    },
+    "working": {
+      "representation_id": "repr_working",
+      "kind": "polymer_working_representation",
+      "status": "available",
+      "cell": {
+        "a_angstrom": 7.432,
+        "b_angstrom": 4.929,
+        "c_angstrom": 2.545,
+        "alpha_deg": 90.0,
+        "beta_deg": 90.0,
+        "gamma_deg": 90.0,
+        "crystal_system": "orthorhombic",
+        "source_refs": [
+          {
+            "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+            "json_pointer": "/source_report/unit_cells/0",
+            "claim_ids": [],
+            "note": "角度若未直接报告，则由晶系约束补全。"
+          }
+        ],
+        "derived_fields": [
+          "angle_alpha",
+          "angle_beta",
+          "angle_gamma"
+        ]
+      },
+      "symmetry": {
+        "hm_symbol": "Pnam",
+        "it_number": 62,
+        "hall_symbol": "-P 2c 2n",
+        "setting": "Pnam",
+        "origin_choice": null,
+        "operations": [
+          {
+            "operation_id": "symop_001",
+            "xyz": "x,y,z",
+            "rotation": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                1
+              ]
+            ],
+            "translation": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "operation_id": "symop_002",
+            "xyz": "-x,-y,z+1/2",
+            "rotation": [
+              [
+                -1,
+                0,
+                0
+              ],
+              [
+                0,
+                -1,
+                0
+              ],
+              [
+                0,
+                0,
+                1
+              ]
+            ],
+            "translation": [
+              0.0,
+              0.0,
+              0.5
+            ]
+          },
+          {
+            "operation_id": "symop_003",
+            "xyz": "x+1/2,-y+1/2,-z+1/2",
+            "rotation": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                -1,
+                0
+              ],
+              [
+                0,
+                0,
+                -1
+              ]
+            ],
+            "translation": [
+              0.5,
+              0.5,
+              0.5
+            ]
+          },
+          {
+            "operation_id": "symop_004",
+            "xyz": "-x+1/2,y+1/2,-z",
+            "rotation": [
+              [
+                -1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                -1
+              ]
+            ],
+            "translation": [
+              0.5,
+              0.5,
+              0.0
+            ]
+          },
+          {
+            "operation_id": "symop_005",
+            "xyz": "-x,-y,-z",
+            "rotation": [
+              [
+                -1,
+                0,
+                0
+              ],
+              [
+                0,
+                -1,
+                0
+              ],
+              [
+                0,
+                0,
+                -1
+              ]
+            ],
+            "translation": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "operation_id": "symop_006",
+            "xyz": "x,y,-z+1/2",
+            "rotation": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                -1
+              ]
+            ],
+            "translation": [
+              0.0,
+              0.0,
+              0.5
+            ]
+          },
+          {
+            "operation_id": "symop_007",
+            "xyz": "-x+1/2,y+1/2,z+1/2",
+            "rotation": [
+              [
+                -1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                1
+              ]
+            ],
+            "translation": [
+              0.5,
+              0.5,
+              0.5
+            ]
+          },
+          {
+            "operation_id": "symop_008",
+            "xyz": "x+1/2,-y+1/2,z",
+            "rotation": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                -1,
+                0
+              ],
+              [
+                0,
+                0,
+                1
+              ]
+            ],
+            "translation": [
+              0.5,
+              0.5,
+              0.0
+            ]
+          }
+        ]
+      },
+      "coordinate_scope": "full_cell",
+      "atoms": [
+        {
+          "atom_site_id": "site_c__eq_01",
+          "label": "C_1",
+          "element": "C",
+          "fractional_xyz": [
+            0.4603999999999999,
+            0.564,
+            0.25
+          ],
+          "occupancy": null,
+          "displacement_parameters": {
+            "parameterization": "Uij",
+            "u_iso_angstrom2": 0.06,
+            "u_aniso_angstrom2": [
+              [
+                0.076,
+                null,
+                null
+              ],
+              [
+                null,
+                0.055,
+                null
+              ],
+              [
+                null,
+                null,
+                0.05
+              ]
+            ],
+            "component_completeness": "diagonal_only",
+            "origin": "source_reported"
+          },
+          "origin": "symmetry_generated",
+          "source_refs": [
+            {
+              "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+              "json_pointer": "/source_report/structure_models/0/atom_sites/0",
+              "claim_ids": []
+            },
+            {
+              "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+              "json_pointer": "/source_report/structure_models/0/atom_sites/0",
+              "claim_ids": [],
+              "note": "由空间群操作 symop_001 生成。"
+            }
+          ]
+        },
+        {
+          "atom_site_id": "site_c__eq_02",
+          "label": "C_2",
+          "element": "C",
+          "fractional_xyz": [
+            0.5396000000000001,
+            0.4360000000000001,
+            0.75
+          ],
+          "occupancy": null,
+          "displacement_parameters": {
+            "parameterization": "Uij",
+            "u_iso_angstrom2": 0.06,
+            "u_aniso_angstrom2": [
+              [
+                0.076,
+                null,
+                null
+              ],
+              [
+                null,
+                0.055,
+                null
+              ],
+              [
+                null,
+                null,
+                0.05
+              ]
+            ],
+            "component_completeness": "diagonal_only",
+            "origin": "source_reported"
+          },
+          "origin": "symmetry_generated",
+          "source_refs": [
+            {
+              "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+              "json_pointer": "/source_report/structure_models/0/atom_sites/0",
+              "claim_ids": []
+            },
+            {
+              "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+              "json_pointer": "/source_report/structure_models/0/atom_sites/0",
+              "claim_ids": [],
+              "note": "由空间群操作 symop_002 生成。"
+            }
+          ]
+        },
+        {
+          "atom_site_id": "site_c__eq_03",
+          "label": "C_3",
+          "element": "C",
+          "fractional_xyz": [
+            0.9603999999999999,
+            0.936,
+            0.25
+          ],
+          "occupancy": null,
+          "displacement_parameters": {
+            "parameterization": "Uij",
+            "u_iso_angstrom2": 0.06,
+            "u_aniso_angstrom2": [
+              [
+                0.076,
+                null,
+                null
+              ],
+              [
+                null,
+                0.055,
+                null
+              ],
+              [
+                null,
+                null,
+                0.05
+              ]
+            ],
+            "component_completeness": "diagonal_only",
+            "origin": "source_reported"
+          },
+          "origin": "symmetry_generated",
+          "source_refs": [
+            {
+              "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+              "json_pointer": "/source_report/structure_models/0/atom_sites/0",
+              "claim_ids": []
+            },
+            {
+              "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+              "json_pointer": "/source_report/structure_models/0/atom_sites/0",
+              "claim_ids": [],
+              "note": "由空间群操作 symop_003 生成。"
+            }
+          ]
+        },
+        {
+          "atom_site_id": "site_c__eq_04",
+          "label": "C_4",
+          "element": "C",
+          "fractional_xyz": [
+            0.03959999999999997,
+            0.06399999999999983,
+            0.75
+          ],
+          "occupancy": null,
+          "displacement_parameters": {
+            "parameterization": "Uij",
+            "u_iso_angstrom2": 0.06,
+            "u_aniso_angstrom2": [
+              [
+                0.076,
+                null,
+                null
+              ],
+              [
+                null,
+                0.055,
+                null
+              ],
+              [
+                null,
+                null,
+                0.05
+              ]
+            ],
+            "component_completeness": "diagonal_only",
+            "origin": "source_reported"
+          },
+          "origin": "symmetry_generated",
+          "source_refs": [
+            {
+              "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+              "json_pointer": "/source_report/structure_models/0/atom_sites/0",
+              "claim_ids": []
+            },
+            {
+              "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+              "json_pointer": "/source_report/structure_models/0/atom_sites/0",
+              "claim_ids": [],
+              "note": "由空间群操作 symop_004 生成。"
+            }
+          ]
+        },
+        {
+          "atom_site_id": "site_ha__eq_01",
+          "label": "H(A)_1",
+          "element": "H",
+          "fractional_xyz": [
+            0.31411999999999995,
+            0.53706,
+            0.25
+          ],
+          "occupancy": null,
+          "displacement_parameters": {
+            "parameterization": "Uiso",
+            "u_iso_angstrom2": 0.101,
+            "u_aniso_angstrom2": null,
+            "component_completeness": "complete",
+            "origin": "source_reported"
+          },
+          "origin": "symmetry_generated",
+          "source_refs": [
+            {
+              "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+              "json_pointer": "/source_report/structure_models/0/atom_sites/1",
+              "claim_ids": []
+            },
+            {
+              "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+              "json_pointer": "/source_report/structure_models/0/atom_sites/1",
+              "claim_ids": [],
+              "note": "由空间群操作 symop_001 生成。"
+            }
+          ]
+        },
+        {
+          "atom_site_id": "site_ha__eq_02",
+          "label": "H(A)_2",
+          "element": "H",
+          "fractional_xyz": [
+            0.68588,
+            0.46293999999999996,
+            0.75
+          ],
+          "occupancy": null,
+          "displacement_parameters": {
+            "parameterization": "Uiso",
+            "u_iso_angstrom2": 0.101,
+            "u_aniso_angstrom2": null,
+            "component_completeness": "complete",
+            "origin": "source_reported"
+          },
+          "origin": "symmetry_generated",
+          "source_refs": [
+            {
+              "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+              "json_pointer": "/source_report/structure_models/0/atom_sites/1",
+              "claim_ids": []
+            },
+            {
+              "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+              "json_pointer": "/source_report/structure_models/0/atom_sites/1",
+              "claim_ids": [],
+              "note": "由空间群操作 symop_002 生成。"
+            }
+          ]
+        },
+        {
+          "atom_site_id": "site_ha__eq_03",
+          "label": "H(A)_3",
+          "element": "H",
+          "fractional_xyz": [
+            0.81412,
+            0.96294,
+            0.25
+          ],
+          "occupancy": null,
+          "displacement_parameters": {
+            "parameterization": "Uiso",
+            "u_iso_angstrom2": 0.101,
+            "u_aniso_angstrom2": null,
+            "component_completeness": "complete",
+            "origin": "source_reported"
+          },
+          "origin": "symmetry_generated",
+          "source_refs": [
+            {
+              "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+              "json_pointer": "/source_report/structure_models/0/atom_sites/1",
+              "claim_ids": []
+            },
+            {
+              "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+              "json_pointer": "/source_report/structure_models/0/atom_sites/1",
+              "claim_ids": [],
+              "note": "由空间群操作 symop_003 生成。"
+            }
+          ]
+        },
+        {
+          "atom_site_id": "site_ha__eq_04",
+          "label": "H(A)_4",
+          "element": "H",
+          "fractional_xyz": [
+            0.18587999999999993,
+            0.03706000000000009,
+            0.75
+          ],
+          "occupancy": null,
+          "displacement_parameters": {
+            "parameterization": "Uiso",
+            "u_iso_angstrom2": 0.101,
+            "u_aniso_angstrom2": null,
+            "component_completeness": "complete",
+            "origin": "source_reported"
+          },
+          "origin": "symmetry_generated",
+          "source_refs": [
+            {
+              "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+              "json_pointer": "/source_report/structure_models/0/atom_sites/1",
+              "claim_ids": []
+            },
+            {
+              "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+              "json_pointer": "/source_report/structure_models/0/atom_sites/1",
+              "claim_ids": [],
+              "note": "由空间群操作 symop_004 生成。"
+            }
+          ]
+        },
+        {
+          "atom_site_id": "site_hb__eq_01",
+          "label": "H(B)_1",
+          "element": "H",
+          "fractional_xyz": [
+            0.48892,
+            0.7819600000000001,
+            0.25
+          ],
+          "occupancy": null,
+          "displacement_parameters": {
+            "parameterization": "Uiso",
+            "u_iso_angstrom2": 0.101,
+            "u_aniso_angstrom2": null,
+            "component_completeness": "complete",
+            "origin": "source_reported"
+          },
+          "origin": "symmetry_generated",
+          "source_refs": [
+            {
+              "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+              "json_pointer": "/source_report/structure_models/0/atom_sites/2",
+              "claim_ids": []
+            },
+            {
+              "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+              "json_pointer": "/source_report/structure_models/0/atom_sites/2",
+              "claim_ids": [],
+              "note": "由空间群操作 symop_001 生成。"
+            }
+          ]
+        },
+        {
+          "atom_site_id": "site_hb__eq_02",
+          "label": "H(B)_2",
+          "element": "H",
+          "fractional_xyz": [
+            0.51108,
+            0.2180399999999999,
+            0.75
+          ],
+          "occupancy": null,
+          "displacement_parameters": {
+            "parameterization": "Uiso",
+            "u_iso_angstrom2": 0.101,
+            "u_aniso_angstrom2": null,
+            "component_completeness": "complete",
+            "origin": "source_reported"
+          },
+          "origin": "symmetry_generated",
+          "source_refs": [
+            {
+              "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+              "json_pointer": "/source_report/structure_models/0/atom_sites/2",
+              "claim_ids": []
+            },
+            {
+              "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+              "json_pointer": "/source_report/structure_models/0/atom_sites/2",
+              "claim_ids": [],
+              "note": "由空间群操作 symop_002 生成。"
+            }
+          ]
+        },
+        {
+          "atom_site_id": "site_hb__eq_03",
+          "label": "H(B)_3",
+          "element": "H",
+          "fractional_xyz": [
+            0.9889199999999999,
+            0.7180399999999999,
+            0.25
+          ],
+          "occupancy": null,
+          "displacement_parameters": {
+            "parameterization": "Uiso",
+            "u_iso_angstrom2": 0.101,
+            "u_aniso_angstrom2": null,
+            "component_completeness": "complete",
+            "origin": "source_reported"
+          },
+          "origin": "symmetry_generated",
+          "source_refs": [
+            {
+              "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+              "json_pointer": "/source_report/structure_models/0/atom_sites/2",
+              "claim_ids": []
+            },
+            {
+              "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+              "json_pointer": "/source_report/structure_models/0/atom_sites/2",
+              "claim_ids": [],
+              "note": "由空间群操作 symop_003 生成。"
+            }
+          ]
+        },
+        {
+          "atom_site_id": "site_hb__eq_04",
+          "label": "H(B)_4",
+          "element": "H",
+          "fractional_xyz": [
+            0.01108000000000009,
+            0.28196,
+            0.75
+          ],
+          "occupancy": null,
+          "displacement_parameters": {
+            "parameterization": "Uiso",
+            "u_iso_angstrom2": 0.101,
+            "u_aniso_angstrom2": null,
+            "component_completeness": "complete",
+            "origin": "source_reported"
+          },
+          "origin": "symmetry_generated",
+          "source_refs": [
+            {
+              "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+              "json_pointer": "/source_report/structure_models/0/atom_sites/2",
+              "claim_ids": []
+            },
+            {
+              "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+              "json_pointer": "/source_report/structure_models/0/atom_sites/2",
+              "claim_ids": [],
+              "note": "由空间群操作 symop_004 生成。"
+            }
+          ]
+        }
+      ],
+      "chain_axis": "c",
+      "parent_representation_id": "repr_standard",
+      "transform_from_parent": {
+        "basis_matrix": [
+          [
+            -1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0
+          ]
+        ],
+        "origin_shift_fractional": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "inverse_basis_matrix": [
+          [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ]
+        ],
+        "transformed_fields": [
+          "cell",
+          "coordinates",
+          "symmetry_operations",
+          "hkl",
+          "adp",
+          "chain_axis",
+          "orientation_tensors"
+        ],
+        "validation_status": "pass"
+      }
+    }
+  },
+  "diffraction_inputs": [
+    {
+      "input_id": "input_dataset_pe_table_i",
+      "source_dataset_id": "dataset_pe_table_i",
+      "kind": "hkl_fobs",
+      "usage": "compute_and_compare",
+      "wavelength_angstrom": 0.71073,
+      "radiation": "x_ray",
+      "position_axis": "d_spacing",
+      "intensity_semantics": "structure_factor",
+      "reflections": [
+        {
+          "datum_id": "refl_001",
+          "h": 1,
+          "k": 1,
+          "l": 0,
+          "d_angstrom": 4.1338,
+          "f_observed": 16.5,
+          "i_observed": null,
+          "reported_f_calculated": 16.22,
+          "overlap_group": null,
+          "source_refs": [
+            {
+              "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+              "json_pointer": "/source_report/datasets/0/reflections/0",
+              "claim_ids": []
+            }
+          ]
+        },
+        {
+          "datum_id": "refl_002",
+          "h": 2,
+          "k": 0,
+          "l": 0,
+          "d_angstrom": 3.7372,
+          "f_observed": 15.64,
+          "i_observed": null,
+          "reported_f_calculated": 15.03,
+          "overlap_group": null,
+          "source_refs": [
+            {
+              "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+              "json_pointer": "/source_report/datasets/0/reflections/1",
+              "claim_ids": []
+            }
+          ]
+        },
+        {
+          "datum_id": "refl_003",
+          "h": 2,
+          "k": 1,
+          "l": 0,
+          "d_angstrom": 2.9786,
+          "f_observed": 3.09,
+          "i_observed": null,
+          "reported_f_calculated": 3.18,
+          "overlap_group": null,
+          "source_refs": [
+            {
+              "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+              "json_pointer": "/source_report/datasets/0/reflections/2",
+              "claim_ids": []
+            }
+          ]
+        },
+        {
+          "datum_id": "refl_004",
+          "h": 0,
+          "k": 2,
+          "l": 0,
+          "d_angstrom": 2.4764,
+          "f_observed": 7.45,
+          "i_observed": null,
+          "reported_f_calculated": 8.06,
+          "overlap_group": null,
+          "source_refs": [
+            {
+              "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+              "json_pointer": "/source_report/datasets/0/reflections/3",
+              "claim_ids": []
+            }
+          ]
+        },
+        {
+          "datum_id": "refl_005",
+          "h": 1,
+          "k": 2,
+          "l": 0,
+          "d_angstrom": 2.3457,
+          "f_observed": 2.11,
+          "i_observed": null,
+          "reported_f_calculated": 2.5,
+          "overlap_group": null,
+          "source_refs": [
+            {
+              "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+              "json_pointer": "/source_report/datasets/0/reflections/4",
+              "claim_ids": []
+            }
+          ]
+        },
+        {
+          "datum_id": "refl_006",
+          "h": 3,
+          "k": 1,
+          "l": 0,
+          "d_angstrom": 2.2141,
+          "f_observed": 5.1,
+          "i_observed": null,
+          "reported_f_calculated": 5.01,
+          "overlap_group": null,
+          "source_refs": [
+            {
+              "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+              "json_pointer": "/source_report/datasets/0/reflections/5",
+              "claim_ids": []
+            }
+          ]
+        },
+        {
+          "datum_id": "refl_007",
+          "h": 2,
+          "k": 2,
+          "l": 0,
+          "d_angstrom": 2.0567,
+          "f_observed": 3.71,
+          "i_observed": null,
+          "reported_f_calculated": 3.77,
+          "overlap_group": null,
+          "source_refs": [
+            {
+              "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+              "json_pointer": "/source_report/datasets/0/reflections/6",
+              "claim_ids": []
+            }
+          ]
+        },
+        {
+          "datum_id": "refl_008",
+          "h": 4,
+          "k": 0,
+          "l": 0,
+          "d_angstrom": 1.8559,
+          "f_observed": 4.3,
+          "i_observed": null,
+          "reported_f_calculated": 4.69,
+          "overlap_group": null,
+          "source_refs": [
+            {
+              "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+              "json_pointer": "/source_report/datasets/0/reflections/7",
+              "claim_ids": []
+            }
+          ]
+        },
+        {
+          "datum_id": "refl_009",
+          "h": 4,
+          "k": 1,
+          "l": 0,
+          "d_angstrom": 1.7446,
+          "f_observed": 1.88,
+          "i_observed": null,
+          "reported_f_calculated": 2.13,
+          "overlap_group": "410+320",
+          "source_refs": [
+            {
+              "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+              "json_pointer": "/source_report/datasets/0/reflections/8",
+              "claim_ids": []
+            }
+          ]
+        },
+        {
+          "datum_id": "refl_010",
+          "h": 3,
+          "k": 2,
+          "l": 0,
+          "d_angstrom": 1.7446,
+          "f_observed": 2.79,
+          "i_observed": null,
+          "reported_f_calculated": 3.16,
+          "overlap_group": "410+320",
+          "source_refs": [
+            {
+              "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+              "json_pointer": "/source_report/datasets/0/reflections/9",
+              "claim_ids": []
+            }
+          ]
+        },
+        {
+          "datum_id": "refl_011",
+          "h": 1,
+          "k": 3,
+          "l": 0,
+          "d_angstrom": 1.608,
+          "f_observed": 2.36,
+          "i_observed": null,
+          "reported_f_calculated": 2.68,
+          "overlap_group": null,
+          "source_refs": [
+            {
+              "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+              "json_pointer": "/source_report/datasets/0/reflections/10",
+              "claim_ids": []
+            }
+          ]
+        },
+        {
+          "datum_id": "refl_012",
+          "h": 2,
+          "k": 3,
+          "l": 0,
+          "d_angstrom": 1.5034,
+          "f_observed": 1.7,
+          "i_observed": null,
+          "reported_f_calculated": 2.61,
+          "overlap_group": "230+420",
+          "source_refs": [
+            {
+              "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+              "json_pointer": "/source_report/datasets/0/reflections/11",
+              "claim_ids": []
+            }
+          ]
+        },
+        {
+          "datum_id": "refl_013",
+          "h": 4,
+          "k": 2,
+          "l": 0,
+          "d_angstrom": 1.5034,
+          "f_observed": 0.95,
+          "i_observed": null,
+          "reported_f_calculated": 1.45,
+          "overlap_group": "230+420",
+          "source_refs": [
+            {
+              "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+              "json_pointer": "/source_report/datasets/0/reflections/12",
+              "claim_ids": []
+            }
+          ]
+        },
+        {
+          "datum_id": "refl_014",
+          "h": 5,
+          "k": 1,
+          "l": 0,
+          "d_angstrom": 1.4202,
+          "f_observed": 1.51,
+          "i_observed": null,
+          "reported_f_calculated": 1.5,
+          "overlap_group": null,
+          "source_refs": [
+            {
+              "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+              "json_pointer": "/source_report/datasets/0/reflections/13",
+              "claim_ids": []
+            }
+          ]
+        },
+        {
+          "datum_id": "refl_015",
+          "h": 3,
+          "k": 3,
+          "l": 0,
+          "d_angstrom": 1.366,
+          "f_observed": 1.04,
+          "i_observed": null,
+          "reported_f_calculated": 1.11,
+          "overlap_group": null,
+          "source_refs": [
+            {
+              "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+              "json_pointer": "/source_report/datasets/0/reflections/14",
+              "claim_ids": []
+            }
+          ]
+        },
+        {
+          "datum_id": "refl_016",
+          "h": 5,
+          "k": 2,
+          "l": 0,
+          "d_angstrom": 1.2698,
+          "f_observed": 1.95,
+          "i_observed": null,
+          "reported_f_calculated": 2.24,
+          "overlap_group": null,
+          "source_refs": [
+            {
+              "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+              "json_pointer": "/source_report/datasets/0/reflections/15",
+              "claim_ids": []
+            }
+          ]
+        },
+        {
+          "datum_id": "refl_017",
+          "h": 0,
+          "k": 4,
+          "l": 0,
+          "d_angstrom": 1.2298,
+          "f_observed": 0.13,
+          "i_observed": null,
+          "reported_f_calculated": 0.11,
+          "overlap_group": "040+430",
+          "source_refs": [
+            {
+              "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+              "json_pointer": "/source_report/datasets/0/reflections/16",
+              "claim_ids": []
+            }
+          ]
+        },
+        {
+          "datum_id": "refl_018",
+          "h": 4,
+          "k": 3,
+          "l": 0,
+          "d_angstrom": 1.2298,
+          "f_observed": 2.94,
+          "i_observed": null,
+          "reported_f_calculated": 2.49,
+          "overlap_group": "040+430",
+          "source_refs": [
+            {
+              "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+              "json_pointer": "/source_report/datasets/0/reflections/17",
+              "claim_ids": []
+            }
+          ]
+        },
+        {
+          "datum_id": "refl_019",
+          "h": 6,
+          "k": 1,
+          "l": 0,
+          "d_angstrom": 1.1978,
+          "f_observed": 0.71,
+          "i_observed": null,
+          "reported_f_calculated": 1.17,
+          "overlap_group": null,
+          "source_refs": [
+            {
+              "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+              "json_pointer": "/source_report/datasets/0/reflections/18",
+              "claim_ids": []
+            }
+          ]
+        },
+        {
+          "datum_id": "refl_020",
+          "h": 3,
+          "k": 4,
+          "l": 0,
+          "d_angstrom": 1.1046,
+          "f_observed": 2.01,
+          "i_observed": null,
+          "reported_f_calculated": 1.88,
+          "overlap_group": "340+530+620",
+          "source_refs": [
+            {
+              "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+              "json_pointer": "/source_report/datasets/0/reflections/19",
+              "claim_ids": []
+            }
+          ]
+        },
+        {
+          "datum_id": "refl_021",
+          "h": 5,
+          "k": 3,
+          "l": 0,
+          "d_angstrom": 1.1046,
+          "f_observed": 0.44,
+          "i_observed": null,
+          "reported_f_calculated": 0.41,
+          "overlap_group": "340+530+620",
+          "source_refs": [
+            {
+              "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+              "json_pointer": "/source_report/datasets/0/reflections/20",
+              "claim_ids": []
+            }
+          ]
+        },
+        {
+          "datum_id": "refl_022",
+          "h": 6,
+          "k": 2,
+          "l": 0,
+          "d_angstrom": 1.1046,
+          "f_observed": 0.11,
+          "i_observed": null,
+          "reported_f_calculated": 0.11,
+          "overlap_group": "340+530+620",
+          "source_refs": [
+            {
+              "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+              "json_pointer": "/source_report/datasets/0/reflections/21",
+              "claim_ids": []
+            }
+          ]
+        },
+        {
+          "datum_id": "refl_023",
+          "h": 6,
+          "k": 3,
+          "l": 0,
+          "d_angstrom": 0.9852,
+          "f_observed": 1.59,
+          "i_observed": null,
+          "reported_f_calculated": 1.6,
+          "overlap_group": "630+150+720",
+          "source_refs": [
+            {
+              "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+              "json_pointer": "/source_report/datasets/0/reflections/22",
+              "claim_ids": []
+            }
+          ]
+        },
+        {
+          "datum_id": "refl_024",
+          "h": 1,
+          "k": 5,
+          "l": 0,
+          "d_angstrom": 0.9852,
+          "f_observed": 0.92,
+          "i_observed": null,
+          "reported_f_calculated": 0.93,
+          "overlap_group": "630+150+720",
+          "source_refs": [
+            {
+              "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+              "json_pointer": "/source_report/datasets/0/reflections/23",
+              "claim_ids": []
+            }
+          ]
+        },
+        {
+          "datum_id": "refl_025",
+          "h": 7,
+          "k": 2,
+          "l": 0,
+          "d_angstrom": 0.9852,
+          "f_observed": 1.06,
+          "i_observed": null,
+          "reported_f_calculated": 1.07,
+          "overlap_group": "630+150+720",
+          "source_refs": [
+            {
+              "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+              "json_pointer": "/source_report/datasets/0/reflections/24",
+              "claim_ids": []
+            }
+          ]
+        },
+        {
+          "datum_id": "refl_026",
+          "h": 5,
+          "k": 4,
+          "l": 0,
+          "d_angstrom": 0.9482,
+          "f_observed": 2.07,
+          "i_observed": null,
+          "reported_f_calculated": 1.56,
+          "overlap_group": "540+250",
+          "source_refs": [
+            {
+              "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+              "json_pointer": "/source_report/datasets/0/reflections/25",
+              "claim_ids": []
+            }
+          ]
+        },
+        {
+          "datum_id": "refl_027",
+          "h": 2,
+          "k": 5,
+          "l": 0,
+          "d_angstrom": 0.9482,
+          "f_observed": 1.17,
+          "i_observed": null,
+          "reported_f_calculated": 0.88,
+          "overlap_group": "540+250",
+          "source_refs": [
+            {
+              "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+              "json_pointer": "/source_report/datasets/0/reflections/26",
+              "claim_ids": []
+            }
+          ]
+        },
+        {
+          "datum_id": "refl_028",
+          "h": 3,
+          "k": 5,
+          "l": 0,
+          "d_angstrom": 0.9123,
+          "f_observed": 0.56,
+          "i_observed": null,
+          "reported_f_calculated": 0.56,
+          "overlap_group": null,
+          "source_refs": [
+            {
+              "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+              "json_pointer": "/source_report/datasets/0/reflections/27",
+              "claim_ids": []
+            }
+          ]
+        },
+        {
+          "datum_id": "refl_029",
+          "h": 0,
+          "k": 1,
+          "l": 1,
+          "d_angstrom": 2.2653,
+          "f_observed": 5.45,
+          "i_observed": null,
+          "reported_f_calculated": 5.86,
+          "overlap_group": null,
+          "source_refs": [
+            {
+              "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+              "json_pointer": "/source_report/datasets/0/reflections/28",
+              "claim_ids": []
+            }
+          ]
+        },
+        {
+          "datum_id": "refl_030",
+          "h": 1,
+          "k": 1,
+          "l": 1,
+          "d_angstrom": 2.1669,
+          "f_observed": 4.13,
+          "i_observed": null,
+          "reported_f_calculated": 3.39,
+          "overlap_group": null,
+          "source_refs": [
+            {
+              "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+              "json_pointer": "/source_report/datasets/0/reflections/29",
+              "claim_ids": []
+            }
+          ]
+        },
+        {
+          "datum_id": "refl_031",
+          "h": 2,
+          "k": 0,
+          "l": 1,
+          "d_angstrom": 2.103,
+          "f_observed": 5.66,
+          "i_observed": null,
+          "reported_f_calculated": 5.52,
+          "overlap_group": null,
+          "source_refs": [
+            {
+              "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+              "json_pointer": "/source_report/datasets/0/reflections/30",
+              "claim_ids": []
+            }
+          ]
+        },
+        {
+          "datum_id": "refl_032",
+          "h": 2,
+          "k": 1,
+          "l": 1,
+          "d_angstrom": 1.9342,
+          "f_observed": 3.52,
+          "i_observed": null,
+          "reported_f_calculated": 3.68,
+          "overlap_group": null,
+          "source_refs": [
+            {
+              "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+              "json_pointer": "/source_report/datasets/0/reflections/31",
+              "claim_ids": []
+            }
+          ]
+        },
+        {
+          "datum_id": "refl_033",
+          "h": 1,
+          "k": 2,
+          "l": 1,
+          "d_angstrom": 1.723,
+          "f_observed": 4.66,
+          "i_observed": null,
+          "reported_f_calculated": 4.87,
+          "overlap_group": null,
+          "source_refs": [
+            {
+              "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+              "json_pointer": "/source_report/datasets/0/reflections/32",
+              "claim_ids": []
+            }
+          ]
+        },
+        {
+          "datum_id": "refl_034",
+          "h": 3,
+          "k": 1,
+          "l": 1,
+          "d_angstrom": 1.6709,
+          "f_observed": 4.19,
+          "i_observed": null,
+          "reported_f_calculated": 3.77,
+          "overlap_group": null,
+          "source_refs": [
+            {
+              "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+              "json_pointer": "/source_report/datasets/0/reflections/33",
+              "claim_ids": []
+            }
+          ]
+        },
+        {
+          "datum_id": "refl_035",
+          "h": 2,
+          "k": 2,
+          "l": 1,
+          "d_angstrom": 1.5995,
+          "f_observed": 2.16,
+          "i_observed": null,
+          "reported_f_calculated": 2.35,
+          "overlap_group": null,
+          "source_refs": [
+            {
+              "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+              "json_pointer": "/source_report/datasets/0/reflections/34",
+              "claim_ids": []
+            }
+          ]
+        },
+        {
+          "datum_id": "refl_036",
+          "h": 4,
+          "k": 0,
+          "l": 1,
+          "d_angstrom": 1.4694,
+          "f_observed": 3.21,
+          "i_observed": null,
+          "reported_f_calculated": 3.92,
+          "overlap_group": null,
+          "source_refs": [
+            {
+              "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+              "json_pointer": "/source_report/datasets/0/reflections/35",
+              "claim_ids": []
+            }
+          ]
+        },
+        {
+          "datum_id": "refl_037",
+          "h": 4,
+          "k": 1,
+          "l": 1,
+          "d_angstrom": 1.439,
+          "f_observed": 1.02,
+          "i_observed": null,
+          "reported_f_calculated": 1.35,
+          "overlap_group": "411+321",
+          "source_refs": [
+            {
+              "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+              "json_pointer": "/source_report/datasets/0/reflections/36",
+              "claim_ids": []
+            }
+          ]
+        },
+        {
+          "datum_id": "refl_038",
+          "h": 3,
+          "k": 2,
+          "l": 1,
+          "d_angstrom": 1.439,
+          "f_observed": 1.76,
+          "i_observed": null,
+          "reported_f_calculated": 2.31,
+          "overlap_group": "411+321",
+          "source_refs": [
+            {
+              "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+              "json_pointer": "/source_report/datasets/0/reflections/37",
+              "claim_ids": []
+            }
+          ]
+        },
+        {
+          "datum_id": "refl_039",
+          "h": 0,
+          "k": 3,
+          "l": 1,
+          "d_angstrom": 1.379,
+          "f_observed": 3.72,
+          "i_observed": null,
+          "reported_f_calculated": 4.53,
+          "overlap_group": null,
+          "source_refs": [
+            {
+              "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+              "json_pointer": "/source_report/datasets/0/reflections/38",
+              "claim_ids": []
+            }
+          ]
+        },
+        {
+          "datum_id": "refl_040",
+          "h": 4,
+          "k": 2,
+          "l": 1,
+          "d_angstrom": 1.2916,
+          "f_observed": 1.76,
+          "i_observed": null,
+          "reported_f_calculated": 1.91,
+          "overlap_group": "421+231",
+          "source_refs": [
+            {
+              "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+              "json_pointer": "/source_report/datasets/0/reflections/39",
+              "claim_ids": []
+            }
+          ]
+        },
+        {
+          "datum_id": "refl_041",
+          "h": 2,
+          "k": 3,
+          "l": 1,
+          "d_angstrom": 1.2916,
+          "f_observed": 2.87,
+          "i_observed": null,
+          "reported_f_calculated": 3.13,
+          "overlap_group": "421+231",
+          "source_refs": [
+            {
+              "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+              "json_pointer": "/source_report/datasets/0/reflections/40",
+              "claim_ids": []
+            }
+          ]
+        },
+        {
+          "datum_id": "refl_042",
+          "h": 5,
+          "k": 1,
+          "l": 1,
+          "d_angstrom": 1.2396,
+          "f_observed": 3.22,
+          "i_observed": null,
+          "reported_f_calculated": 2.75,
+          "overlap_group": null,
+          "source_refs": [
+            {
+              "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+              "json_pointer": "/source_report/datasets/0/reflections/41",
+              "claim_ids": []
+            }
+          ]
+        },
+        {
+          "datum_id": "refl_043",
+          "h": 3,
+          "k": 3,
+          "l": 1,
+          "d_angstrom": 1.2066,
+          "f_observed": 0.8,
+          "i_observed": null,
+          "reported_f_calculated": 0.82,
+          "overlap_group": null,
+          "source_refs": [
+            {
+              "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+              "json_pointer": "/source_report/datasets/0/reflections/42",
+              "claim_ids": []
+            }
+          ]
+        },
+        {
+          "datum_id": "refl_044",
+          "h": 1,
+          "k": 4,
+          "l": 1,
+          "d_angstrom": 1.1016,
+          "f_observed": 4.12,
+          "i_observed": null,
+          "reported_f_calculated": 2.99,
+          "overlap_group": null,
+          "source_refs": [
+            {
+              "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+              "json_pointer": "/source_report/datasets/0/reflections/43",
+              "claim_ids": []
+            }
+          ]
+        },
+        {
+          "datum_id": "refl_045",
+          "h": 3,
+          "k": 4,
+          "l": 1,
+          "d_angstrom": 1.0128,
+          "f_observed": 2.15,
+          "i_observed": null,
+          "reported_f_calculated": 1.67,
+          "overlap_group": "341+531+621",
+          "source_refs": [
+            {
+              "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+              "json_pointer": "/source_report/datasets/0/reflections/44",
+              "claim_ids": []
+            }
+          ]
+        },
+        {
+          "datum_id": "refl_046",
+          "h": 5,
+          "k": 3,
+          "l": 1,
+          "d_angstrom": 1.0128,
+          "f_observed": 0.86,
+          "i_observed": null,
+          "reported_f_calculated": 0.67,
+          "overlap_group": "341+531+621",
+          "source_refs": [
+            {
+              "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+              "json_pointer": "/source_report/datasets/0/reflections/45",
+              "claim_ids": []
+            }
+          ]
+        },
+        {
+          "datum_id": "refl_047",
+          "h": 6,
+          "k": 2,
+          "l": 1,
+          "d_angstrom": 1.0128,
+          "f_observed": 1.68,
+          "i_observed": null,
+          "reported_f_calculated": 1.3,
+          "overlap_group": "341+531+621",
+          "source_refs": [
+            {
+              "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+              "json_pointer": "/source_report/datasets/0/reflections/46",
+              "claim_ids": []
+            }
+          ]
+        },
+        {
+          "datum_id": "refl_048",
+          "h": 4,
+          "k": 4,
+          "l": 1,
+          "d_angstrom": 0.959,
+          "f_observed": 1.79,
+          "i_observed": null,
+          "reported_f_calculated": 0.07,
+          "overlap_group": null,
+          "source_refs": [
+            {
+              "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+              "json_pointer": "/source_report/datasets/0/reflections/47",
+              "claim_ids": []
+            }
+          ]
+        },
+        {
+          "datum_id": "refl_049",
+          "h": 2,
+          "k": 1,
+          "l": 2,
+          "d_angstrom": 1.1704,
+          "f_observed": 0.72,
+          "i_observed": null,
+          "reported_f_calculated": 0.7,
+          "overlap_group": null,
+          "source_refs": [
+            {
+              "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+              "json_pointer": "/source_report/datasets/0/reflections/48",
+              "claim_ids": []
+            }
+          ]
+        },
+        {
+          "datum_id": "refl_050",
+          "h": 0,
+          "k": 2,
+          "l": 2,
+          "d_angstrom": 1.1312,
+          "f_observed": 2.41,
+          "i_observed": null,
+          "reported_f_calculated": 2.33,
+          "overlap_group": null,
+          "source_refs": [
+            {
+              "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+              "json_pointer": "/source_report/datasets/0/reflections/49",
+              "claim_ids": []
+            }
+          ]
+        },
+        {
+          "datum_id": "refl_051",
+          "h": 3,
+          "k": 1,
+          "l": 2,
+          "d_angstrom": 1.1018,
+          "f_observed": 2.4,
+          "i_observed": null,
+          "reported_f_calculated": 1.88,
+          "overlap_group": null,
+          "source_refs": [
+            {
+              "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+              "json_pointer": "/source_report/datasets/0/reflections/50",
+              "claim_ids": []
+            }
+          ]
+        },
+        {
+          "datum_id": "refl_052",
+          "h": 2,
+          "k": 2,
+          "l": 2,
+          "d_angstrom": 1.0816,
+          "f_observed": 1.49,
+          "i_observed": null,
+          "reported_f_calculated": 1.65,
+          "overlap_group": null,
+          "source_refs": [
+            {
+              "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+              "json_pointer": "/source_report/datasets/0/reflections/51",
+              "claim_ids": []
+            }
+          ]
+        },
+        {
+          "datum_id": "refl_053",
+          "h": 4,
+          "k": 0,
+          "l": 2,
+          "d_angstrom": 1.0499,
+          "f_observed": 0.99,
+          "i_observed": null,
+          "reported_f_calculated": 1.42,
+          "overlap_group": null,
+          "source_refs": [
+            {
+              "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+              "json_pointer": "/source_report/datasets/0/reflections/52",
+              "claim_ids": []
+            }
+          ]
+        },
+        {
+          "datum_id": "refl_054",
+          "h": 3,
+          "k": 2,
+          "l": 2,
+          "d_angstrom": 1.0282,
+          "f_observed": 1.23,
+          "i_observed": null,
+          "reported_f_calculated": 1.2,
+          "overlap_group": "322+412",
+          "source_refs": [
+            {
+              "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+              "json_pointer": "/source_report/datasets/0/reflections/53",
+              "claim_ids": []
+            }
+          ]
+        },
+        {
+          "datum_id": "refl_055",
+          "h": 4,
+          "k": 1,
+          "l": 2,
+          "d_angstrom": 1.0282,
+          "f_observed": 0.79,
+          "i_observed": null,
+          "reported_f_calculated": 0.77,
+          "overlap_group": "322+412",
+          "source_refs": [
+            {
+              "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+              "json_pointer": "/source_report/datasets/0/reflections/54",
+              "claim_ids": []
+            }
+          ]
+        },
+        {
+          "datum_id": "refl_056",
+          "h": 1,
+          "k": 3,
+          "l": 2,
+          "d_angstrom": 0.9981,
+          "f_observed": 0.7,
+          "i_observed": null,
+          "reported_f_calculated": 0.89,
+          "overlap_group": null,
+          "source_refs": [
+            {
+              "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+              "json_pointer": "/source_report/datasets/0/reflections/55",
+              "claim_ids": []
+            }
+          ]
+        },
+        {
+          "datum_id": "refl_057",
+          "h": 2,
+          "k": 3,
+          "l": 2,
+          "d_angstrom": 0.9702,
+          "f_observed": 1.13,
+          "i_observed": null,
+          "reported_f_calculated": 1.0,
+          "overlap_group": "232+422",
+          "source_refs": [
+            {
+              "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+              "json_pointer": "/source_report/datasets/0/reflections/56",
+              "claim_ids": []
+            }
+          ]
+        },
+        {
+          "datum_id": "refl_058",
+          "h": 4,
+          "k": 2,
+          "l": 2,
+          "d_angstrom": 0.9702,
+          "f_observed": 0.8,
+          "i_observed": null,
+          "reported_f_calculated": 0.71,
+          "overlap_group": "232+422",
+          "source_refs": [
+            {
+              "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+              "json_pointer": "/source_report/datasets/0/reflections/57",
+              "claim_ids": []
+            }
+          ]
+        },
+        {
+          "datum_id": "refl_059",
+          "h": 5,
+          "k": 2,
+          "l": 2,
+          "d_angstrom": 0.8982,
+          "f_observed": 1.19,
+          "i_observed": null,
+          "reported_f_calculated": 1.01,
+          "overlap_group": null,
+          "source_refs": [
+            {
+              "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+              "json_pointer": "/source_report/datasets/0/reflections/58",
+              "claim_ids": []
+            }
+          ]
+        }
+      ],
+      "profile_points": [],
+      "peaks": [],
+      "artifact_ids": [],
+      "setting_alignment_status": "pass",
+      "source_refs": [
+        {
+          "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+          "json_pointer": "/source_report/datasets/0",
+          "claim_ids": []
+        }
+      ]
+    },
+    {
+      "input_id": "input_dataset_pe_ip_image",
+      "source_dataset_id": "dataset_pe_ip_image",
+      "kind": "two_dimensional_source_only",
+      "usage": "source_only",
+      "wavelength_angstrom": 0.71073,
+      "radiation": "x_ray",
+      "position_axis": null,
+      "intensity_semantics": null,
+      "reflections": [],
+      "profile_points": [],
+      "peaks": [],
+      "artifact_ids": [],
+      "setting_alignment_status": "not_applicable",
+      "source_refs": [
+        {
+          "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+          "json_pointer": "/source_report/datasets/1",
+          "claim_ids": []
+        }
+      ]
+    }
+  ],
+  "occupancy_treatment": {
+    "source_status": "unreported",
+    "s0_policy": "保留来源空值；人工确认满占位后才能建立确定 S0。",
+    "dft_policy": "不得把未报告占位率静默设为 1；确认后才进入 S1/S2。",
+    "ordered_branch_required": false,
+    "status": "pending_review"
+  },
+  "assumption_manifest": [
+    {
+      "assumption_id": "derive_angle_alpha",
+      "subject": "source cell angle_alpha",
+      "value": 90.0,
+      "reason": "来源声明晶系为 orthorhombic，该角度由晶系度量约束唯一确定。",
+      "origin": "crystallographic_rule",
+      "used_in": [
+        "source_representation",
+        "symmetry_validation"
+      ],
+      "allowed_to_vary": false,
+      "alternatives": [],
+      "status": "accepted"
+    },
+    {
+      "assumption_id": "derive_angle_beta",
+      "subject": "source cell angle_beta",
+      "value": 90.0,
+      "reason": "来源声明晶系为 orthorhombic，该角度由晶系度量约束唯一确定。",
+      "origin": "crystallographic_rule",
+      "used_in": [
+        "source_representation",
+        "symmetry_validation"
+      ],
+      "allowed_to_vary": false,
+      "alternatives": [],
+      "status": "accepted"
+    },
+    {
+      "assumption_id": "derive_angle_gamma",
+      "subject": "source cell angle_gamma",
+      "value": 90.0,
+      "reason": "来源声明晶系为 orthorhombic，该角度由晶系度量约束唯一确定。",
+      "origin": "crystallographic_rule",
+      "used_in": [
+        "source_representation",
+        "symmetry_validation"
+      ],
+      "allowed_to_vary": false,
+      "alternatives": [],
+      "status": "accepted"
+    },
+    {
+      "assumption_id": "project_registry_polyethylene_graph",
+      "subject": "polyethylene repeat graph and connection ports",
+      "value": "C2H4 head-tail periodic graph",
+      "reason": "来源明确确认聚乙烯身份，但未提供机器可读周期化学图。",
+      "origin": "project_registry",
+      "used_in": [
+        "topology_validation",
+        "asu_expansion",
+        "S0",
+        "S1",
+        "S2"
+      ],
+      "allowed_to_vary": false,
+      "alternatives": [],
+      "status": "proposed"
+    },
+    {
+      "assumption_id": "unreported_occupancy_full",
+      "subject": "atom occupancies",
+      "value": 1.0,
+      "reason": "来源未逐原子报告占位率；仅作为待审核的计算准备建议。",
+      "origin": "program_default",
+      "used_in": [
+        "asu_expansion",
+        "S0",
+        "S1",
+        "S2"
+      ],
+      "allowed_to_vary": false,
+      "alternatives": [],
+      "status": "proposed"
+    }
+  ],
+  "route_decision": {
+    "route": "known_asymmetric_unit",
+    "status": "preparation_required",
+    "global_search_required": false,
+    "blind_search_allowed_as_separate_task": true,
+    "next_steps": [
+      "人工确认聚乙烯参考重复单元图与展开后周期键图的映射",
+      "人工确认来源未报告占位率时采用满占位",
+      "确认后冻结完整晶胞并建立 S0_reported",
+      "用完整晶胞复算 59 条 Fcalc 并分别比较 Fobs 与文献 Fcalc"
+    ],
+    "reasons": [
+      "来源提供了作者接受的完整 ASU 原子坐标，包括氢原子。",
+      "已有结构不需要默认全局搜索。",
+      "显式对称操作和完整晶胞尚未生成，因此当前还不能进入 S0。",
+      "自动晶体学准备已完成：12 个原子、空间群 #62、spglib=Pnma。"
+    ]
+  },
+  "validation_summary": {
+    "schema_valid": true,
+    "status": "preparation_required",
+    "fatal_errors": [],
+    "warnings": [
+      {
+        "code": "OCCUPANCY_UNREPORTED",
+        "message": "来源坐标没有逐原子报告占位率；程序尚未把空值改成 1。",
+        "field_path": "/representations/source/atoms"
+      }
+    ],
+    "auto_completions": [],
+    "human_review_items": [
+      {
+        "code": "REPEAT_GRAPH_MAPPING_REVIEW",
+        "message": "项目聚乙烯重复单元图需要与来源 ASU 原子及展开后的周期连接建立经审核映射。",
+        "field_path": "/chemistry/repeat_graph"
+      },
+      {
+        "code": "FULL_OCCUPANCY_ASSUMPTION_REVIEW",
+        "message": "正式计算前需要确认是否采用满占位。",
+        "field_path": "/occupancy_treatment"
+      }
+    ]
+  }
+}

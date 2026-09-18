@@ -1,0 +1,61 @@
+{
+  "record_type": "polycryst_stage_input",
+  "stage": "S1_fixed_cell",
+  "status": "ready_to_run",
+  "created_at": "2026-09-17T10:21:07.376596+00:00",
+  "case": {
+    "path": "D:\\ProgramFiles\\Desktop\\聚合物晶体结构预测\\output\\标准数据模型_v1\\tashiro_1997_pe_case_confirmed.json",
+    "sha256": "74BC9D251B3705B20A209E52751A3122FF3BE1919D30CD8421E4E0CD63217D0A"
+  },
+  "parent_s0": {
+    "path": "D:\\ProgramFiles\\Desktop\\聚合物晶体结构预测\\output\\gui_workflows\\case_record_tashiro_1997_orthorhombic_pe_state_pe_as_measured\\CA1EFA9C62A5\\03_S0\\S0_reported_record.json",
+    "sha256": "7FD91CC87DC55DC307762BCE1E4CCDB648CDEEF8C0DE3E97D2F823CD9959FE80"
+  },
+  "engine": {
+    "name": "Quantum ESPRESSO pw.x",
+    "expected_version": "6.7MaX"
+  },
+  "method": {
+    "calculation": "relax",
+    "cell_policy": "fixed_to_experimental_S0",
+    "ion_dynamics": "BFGS",
+    "symmetry_policy": "nosym=true; complete full-cell atoms are explicitly optimized",
+    "exchange_correlation": "PBE",
+    "dispersion": "Grimme D3 version 3",
+    "ecutwfc_Ry": 70,
+    "ecutrho_Ry": 570,
+    "k_points": [
+      2,
+      3,
+      5
+    ],
+    "k_point_shift": [
+      0,
+      0,
+      0
+    ],
+    "scf_conv_thr_Ry": 1e-08,
+    "energy_conv_thr_Ry": 1e-05,
+    "force_conv_thr_Ry_per_Bohr": 0.0001
+  },
+  "pseudopotentials": {
+    "C": "C.pbe-n-kjpaw_psl.1.0.0.UPF",
+    "H": "H.pbe-rrkjus_psl.1.0.0.UPF",
+    "directory": "/usr/share/espresso/pseudo"
+  },
+  "artifacts": {
+    "qe_input": "D:\\ProgramFiles\\Desktop\\聚合物晶体结构预测\\output\\gui_workflows\\case_record_tashiro_1997_orthorhombic_pe_state_pe_as_measured\\CA1EFA9C62A5\\04_S1\\masters_S1_fixed_cell.in",
+    "runner": "D:\\ProgramFiles\\Desktop\\聚合物晶体结构预测\\output\\gui_workflows\\case_record_tashiro_1997_orthorhombic_pe_state_pe_as_measured\\CA1EFA9C62A5\\04_S1\\run_S1_fixed_cell.sh",
+    "expected_output": "D:\\ProgramFiles\\Desktop\\聚合物晶体结构预测\\output\\gui_workflows\\case_record_tashiro_1997_orthorhombic_pe_state_pe_as_measured\\CA1EFA9C62A5\\04_S1\\masters_S1_fixed_cell.out"
+  },
+  "parameter_basis": [
+    "冻结 DFT 基线：dft_baseline_58b30d95173aa6cc。",
+    "截断能收敛结果选择 70/570 Ry。",
+    "k 点收敛结果选择 2x3x5。",
+    "S1 固定 S0 实验晶胞，只优化原子坐标。"
+  ],
+  "dft_baseline": {
+    "path": "D:\\ProgramFiles\\Desktop\\聚合物晶体结构预测\\output\\gui_dft_baselines\\case_record_tashiro_1997_orthorhombic_pe_state_pe_as_measured\\dft_baseline_58b30d95173aa6cc.json",
+    "sha256": "8E68D3129F795FCD44734BCC764D7D2F37D915DCD068C580F200BB91C00882BA"
+  }
+}

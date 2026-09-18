@@ -1,0 +1,4 @@
+rank,candidate,final_energy_Ry,relative_energy_meV_per_cell,relative_energy_meV_per_atom,bfgs_steps
+1,seed_0070,-83.3012309968,0.0000,0.0000,21
+2,seed_0098,-83.3008250107,5.5237,0.4603,8
+3,seed_0087,-83.2989229028,31.4032,2.6169,8

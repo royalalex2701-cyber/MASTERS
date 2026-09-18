@@ -1,0 +1,68 @@
+{
+  "schema_id": "urn:masters:schema:cutoff-convergence-plan:1.0.0",
+  "schema_version": "1.0.0",
+  "plan_id": "cutoff_plan_15456d734b26fafc",
+  "case_id": "case_record_tashiro_1997_orthorhombic_pe_state_pe_as_measured",
+  "created_at": "2026-09-17T08:30:20.457090+00:00",
+  "source": {
+    "path": "D:\\ProgramFiles\\Desktop\\聚合物晶体结构预测\\output\\标准数据模型_v1\\tashiro_1997_pe_case_confirmed.json",
+    "sha256": "74BC9D251B3705B20A209E52751A3122FF3BE1919D30CD8421E4E0CD63217D0A"
+  },
+  "upf_selection": {
+    "path": "D:\\ProgramFiles\\Desktop\\聚合物晶体结构预测\\output\\gui_upf_selections\\case_record_tashiro_1997_orthorhombic_pe_state_pe_as_measured\\upf_selection_20a1af2c65d8c842.json",
+    "sha256": "78340365190B214E2F0E17047EC0E43C953ED5A14C9DBDEF1E3A12A153BA0AD3"
+  },
+  "method": {
+    "engine": "Quantum ESPRESSO pw.x",
+    "calculation": "scf",
+    "functional": "PBE",
+    "dispersion": "Grimme D3",
+    "dispersion_version": 3,
+    "pseudo_dir": "/usr/share/espresso/pseudo",
+    "fixed_k_grid": [
+      2,
+      3,
+      5
+    ],
+    "k_offset": [
+      0,
+      0,
+      0
+    ],
+    "structure_fixed": true
+  },
+  "cutoff_series": {
+    "basis": "不低于全部已选 UPF 中最大的建议值，并按约 20% 递增；电荷密度截断能保持不低于 UPF 建议比例。",
+    "max_recommended_ecutwfc_Ry": 45.65575245953494,
+    "max_recommended_ecutrho_Ry": 326.260572947506,
+    "rho_to_wfc_ratio": 8.11860878286332,
+    "points": [
+      {
+        "ecutwfc_Ry": 50,
+        "ecutrho_Ry": 410,
+        "path": "D:\\ProgramFiles\\Desktop\\聚合物晶体结构预测\\output\\gui_cutoff_tests\\case_record_tashiro_1997_orthorhombic_pe_state_pe_as_measured\\cutoff_plan_15456d734b26fafc\\inputs\\ecutwfc_050_ecutrho_0410.in"
+      },
+      {
+        "ecutwfc_Ry": 60,
+        "ecutrho_Ry": 490,
+        "path": "D:\\ProgramFiles\\Desktop\\聚合物晶体结构预测\\output\\gui_cutoff_tests\\case_record_tashiro_1997_orthorhombic_pe_state_pe_as_measured\\cutoff_plan_15456d734b26fafc\\inputs\\ecutwfc_060_ecutrho_0490.in"
+      },
+      {
+        "ecutwfc_Ry": 70,
+        "ecutrho_Ry": 570,
+        "path": "D:\\ProgramFiles\\Desktop\\聚合物晶体结构预测\\output\\gui_cutoff_tests\\case_record_tashiro_1997_orthorhombic_pe_state_pe_as_measured\\cutoff_plan_15456d734b26fafc\\inputs\\ecutwfc_070_ecutrho_0570.in"
+      },
+      {
+        "ecutwfc_Ry": 80,
+        "ecutrho_Ry": 650,
+        "path": "D:\\ProgramFiles\\Desktop\\聚合物晶体结构预测\\output\\gui_cutoff_tests\\case_record_tashiro_1997_orthorhombic_pe_state_pe_as_measured\\cutoff_plan_15456d734b26fafc\\inputs\\ecutwfc_080_ecutrho_0650.in"
+      }
+    ]
+  },
+  "status": "inputs_generated",
+  "selection_rule": "比较相邻点的每原子总能、最大原子力和压力变化；达到项目阈值后选择最低的已收敛截断能。",
+  "warnings": [
+    "本阶段只生成输入，不代表已经完成收敛测试。",
+    "所有测试点使用同一固定结构和同一初始 k 网格；完成截断能测试后仍需单独做 k 点收敛测试。"
+  ]
+}

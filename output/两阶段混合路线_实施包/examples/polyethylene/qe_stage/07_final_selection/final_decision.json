@@ -1,0 +1,53 @@
+{
+  "system": "orthorhombic polyethylene calibration example",
+  "selected_candidate": "seed_0070",
+  "selection_status": "selected_by_energy_and_diffraction_consensus",
+  "cell_constraint": {
+    "source": "Tashiro experimental cell",
+    "a_A": 7.432,
+    "b_A": 4.929,
+    "c_A": 2.545,
+    "alpha_deg": 90.0,
+    "beta_deg": 90.0,
+    "gamma_deg": 90.0
+  },
+  "fixed_cell_relaxation": {
+    "code": "Quantum ESPRESSO pw.x 6.7MaX",
+    "method": "PBE-D3",
+    "pseudopotentials": [
+      "C.pbe-n-kjpaw_psl.1.0.0.UPF",
+      "H.pbe-rrkjus_psl.1.0.0.UPF"
+    ],
+    "ecutwfc_Ry": 70.0,
+    "ecutrho_Ry": 560.0,
+    "k_grid": [2, 3, 6],
+    "final_energy_Ry": -83.3012309968,
+    "bfgs_steps": 21,
+    "gradient_error_Ry_per_bohr": 0.000074
+  },
+  "high_accuracy_energy_validation": {
+    "ecutwfc_Ry": 80.0,
+    "ecutrho_Ry": 640.0,
+    "k_grid": [3, 5, 9],
+    "seed_0070_energy_Ry": -83.30167045,
+    "seed_0098_energy_Ry": -83.30123803,
+    "seed_0098_minus_seed_0070_meV_per_cell": 5.883374,
+    "ordering_stable": true
+  },
+  "diffraction_diagnostic": {
+    "transcribed_rows": 59,
+    "reported_reflections_in_source": 68,
+    "selected_R1_overlap_intensity_grouped": 0.1152264082,
+    "Tashiro_reference_R1_overlap_intensity_grouped": 0.1121480680,
+    "pearson_F_all_rows": 0.9881688822
+  },
+  "hidden_reference_validation": {
+    "RMSD_to_Tashiro_coordinates_A": 0.0204618,
+    "usage": "calibration only; not part of blind candidate selection"
+  },
+  "limitations": [
+    "Only 59 transcribed reflection rows are available although the paper reports 68 reflections.",
+    "Some reflections are overlapped and complete experimental uncertainties are unavailable.",
+    "The reported diffraction score is a diagnostic ranking metric rather than a full crystallographic least-squares refinement."
+  ]
+}

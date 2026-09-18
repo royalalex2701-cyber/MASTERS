@@ -1,0 +1,56 @@
+{
+  "record_type": "polycryst_stage_input",
+  "stage": "S1_fixed_cell",
+  "status": "ready_to_run",
+  "created_at": "2026-09-16T12:55:15.753511+00:00",
+  "case": {
+    "path": "D:\\ProgramFiles\\Desktop\\聚合物晶体结构预测\\output\\标准数据模型_v1\\tashiro_1997_pe_case_confirmed.json",
+    "sha256": "74BC9D251B3705B20A209E52751A3122FF3BE1919D30CD8421E4E0CD63217D0A"
+  },
+  "parent_s0": {
+    "path": "D:\\ProgramFiles\\Desktop\\聚合物晶体结构预测\\output\\标准数据模型_v1\\tashiro_S0\\S0_reported_record.json",
+    "sha256": "48DF5511F11FC9DA18AF93B9A3A3EB67EF6412451721910582EF25F8CF05D246"
+  },
+  "engine": {
+    "name": "Quantum ESPRESSO pw.x",
+    "expected_version": "6.7MaX"
+  },
+  "method": {
+    "calculation": "relax",
+    "cell_policy": "fixed_to_experimental_S0",
+    "ion_dynamics": "BFGS",
+    "symmetry_policy": "preserve_detected_input_symmetry",
+    "exchange_correlation": "PBE",
+    "dispersion": "Grimme D3 version 3",
+    "ecutwfc_Ry": 70.0,
+    "ecutrho_Ry": 560.0,
+    "k_points": [
+      2,
+      3,
+      6
+    ],
+    "k_point_shift": [
+      0,
+      0,
+      0
+    ],
+    "scf_conv_thr_Ry": 1e-08,
+    "energy_conv_thr_Ry": 1e-05,
+    "force_conv_thr_Ry_per_Bohr": 0.0001
+  },
+  "pseudopotentials": {
+    "C": "C.pbe-n-kjpaw_psl.1.0.0.UPF",
+    "H": "H.pbe-rrkjus_psl.1.0.0.UPF",
+    "directory": "/usr/share/espresso/pseudo"
+  },
+  "artifacts": {
+    "qe_input": "D:\\ProgramFiles\\Desktop\\聚合物晶体结构预测\\output\\标准数据模型_v1\\tashiro_S1_fixed_cell\\tashiro_pe_S1_fixed_cell.in",
+    "runner": "D:\\ProgramFiles\\Desktop\\聚合物晶体结构预测\\output\\标准数据模型_v1\\tashiro_S1_fixed_cell\\run_S1_fixed_cell.sh",
+    "expected_output": "D:\\ProgramFiles\\Desktop\\聚合物晶体结构预测\\output\\标准数据模型_v1\\tashiro_S1_fixed_cell\\tashiro_pe_S1_fixed_cell.out"
+  },
+  "parameter_basis": [
+    "同一聚乙烯晶胞的截断能测试选择 70/560 Ry。",
+    "同一聚乙烯晶胞的 k 点测试选择 2x3x6。",
+    "S1 固定 S0 实验晶胞，只优化原子坐标。"
+  ]
+}

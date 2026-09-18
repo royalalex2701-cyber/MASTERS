@@ -1,0 +1,89 @@
+{
+  "status": "S2a_complete",
+  "job_done": true,
+  "bfgs_converged": true,
+  "final_energy_Ry": -83.3015916,
+  "optimizer_final_enthalpy_Ry": -83.3016710788,
+  "energy_value_policy_zh": "阶段能量采用最终晶胞重建 G 向量后的末次 SCF；优化器 Final enthalpy 单独保存。",
+  "final_total_force_Ry_per_bohr": 0.000257,
+  "final_max_atom_force_Ry_per_bohr": 9.879204472021015e-05,
+  "gradient_error_Ry_per_bohr": 9.6e-05,
+  "scf_cycles": 23,
+  "bfgs_steps": 22,
+  "final_pressure_kbar": 5.29,
+  "final_stress_tensor_kbar": [
+    [
+      -0.15,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      -0.2,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      16.21
+    ]
+  ],
+  "maximum_allowed_transverse_stress_kbar": 0.2,
+  "fixed_c_axis_stress_kbar": 16.21,
+  "initial_cell_angstrom": {
+    "a": 7.432,
+    "b": 4.929,
+    "c": 2.545,
+    "alpha": 90.0,
+    "beta": 90.0,
+    "gamma": 90.0
+  },
+  "final_cell": {
+    "a_angstrom": 7.134369624,
+    "b_angstrom": 4.910600157,
+    "c_angstrom": 2.545,
+    "alpha_deg": 90.0,
+    "beta_deg": 90.0,
+    "gamma_deg": 90.0,
+    "crystal_system": "orthorhombic",
+    "volume_angstrom3": 89.16162313608305
+  },
+  "a_change_percent": -4.004714424111954,
+  "b_change_percent": -0.37329768715763656,
+  "c_change_percent": 0.0,
+  "volume_change_percent": -4.363062604947099,
+  "structure_validation": {
+    "status": "pass",
+    "detected_space_group_number": 62,
+    "detected_space_group_symbol": "Pnma",
+    "spglib_symprec_angstrom": 0.001,
+    "periodic_bond_status": "pass",
+    "periodic_bond_count": 12,
+    "coordination_numbers": {
+      "C_1": 4,
+      "C_2": 4,
+      "H(A)_1": 1,
+      "H(B)_1": 1,
+      "H(A)_2": 1,
+      "H(B)_2": 1,
+      "C_3": 4,
+      "C_4": 4,
+      "H(A)_3": 1,
+      "H(B)_3": 1,
+      "H(A)_4": 1,
+      "H(B)_4": 1
+    },
+    "fixed_c_drift_angstrom": 0.0,
+    "maximum_angle_deviation_deg": 0.0
+  },
+  "diffraction": {
+    "row_count": 59,
+    "scale_to_Fobs": 1.008169803344626,
+    "R1_all_59_rows": 0.12275376665703894,
+    "R1_nonoverlap_rows": 0.1043566199179819,
+    "R1_overlap_intensity_grouped": 0.11753062042432291,
+    "pearson_F_all_rows": 0.987798066599253,
+    "adp_treatment": "沿用 S0 实验 ADP 仅用于阶段后同口径评分。"
+  },
+  "qe_output_sha256": "2C319E308F4993DDF6F47FF1CD8D018473ACFC2E3C3E9DBAF1A437B83437711D"
+}

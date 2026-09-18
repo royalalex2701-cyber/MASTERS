@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:masters:schema:upf-selection:1.0.0",
+  "title": "MASTERS UPF Selection 1.0.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_id", "schema_version", "selection_id", "case_id", "created_at", "compute_setup", "functional_consistency", "elements", "status", "blocking_conditions", "warnings"],
+  "properties": {
+    "schema_id": {"const": "urn:masters:schema:upf-selection:1.0.0"},
+    "schema_version": {"const": "1.0.0"},
+    "selection_id": {"type": "string", "minLength": 1},
+    "case_id": {"type": "string", "minLength": 1},
+    "created_at": {"type": "string", "format": "date-time"},
+    "compute_setup": {"$ref": "#/$defs/artifact"},
+    "functional_consistency": {
+      "type": "object", "additionalProperties": false,
+      "required": ["status", "normalized_functionals"],
+      "properties": {
+        "status": {"const": "pass"},
+        "normalized_functionals": {"type": "array", "items": {"type": "string"}, "minItems": 1, "maxItems": 1}
+      }
+    },
+    "elements": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/element_selection"}},
+    "status": {"const": "confirmed"},
+    "blocking_conditions": {"type": "array", "maxItems": 0},
+    "warnings": {"type": "array", "items": {"type": "string"}}
+  },
+  "$defs": {
+    "artifact": {
+      "type": "object", "additionalProperties": false, "required": ["path", "sha256"],
+      "properties": {"path": {"type": "string", "minLength": 1}, "sha256": {"type": "string", "pattern": "^[A-F0-9]{64}$"}}
+    },
+    "selected_file": {
+      "type": "object", "additionalProperties": false, "required": ["filename", "installed_path", "sha256"],
+      "properties": {
+        "filename": {"type": "string", "minLength": 1}, "installed_path": {"type": "string", "minLength": 1},
+        "sha256": {"type": "string", "pattern": "^[A-F0-9]{64}$"}
+      }
+    },
+    "metadata": {
+      "type": "object", "additionalProperties": false,
+      "required": ["upf_format_version", "element", "pseudopotential_type", "exchange_correlation", "exchange_correlation_raw", "generator", "author", "generation_date", "suggested_ecutwfc_Ry", "suggested_ecutrho_Ry"],
+      "properties": {
+        "upf_format_version": {"type": ["string", "null"]}, "element": {"type": "string", "pattern": "^[A-Z][a-z]?$"},
+        "pseudopotential_type": {"type": "string", "minLength": 1}, "exchange_correlation": {"type": "string", "minLength": 1},
+        "exchange_correlation_raw": {"type": ["string", "null"]},
+        "generator": {"type": ["string", "null"]}, "author": {"type": ["string", "null"]}, "generation_date": {"type": ["string", "null"]},
+        "suggested_ecutwfc_Ry": {"type": "number", "exclusiveMinimum": 0}, "suggested_ecutrho_Ry": {"type": "number", "exclusiveMinimum": 0}
+      }
+    },
+    "element_selection": {
+      "type": "object", "additionalProperties": false,
+      "required": ["element", "selected_file", "metadata", "checks", "status", "message", "user_confirmed", "confirmed_at"],
+      "properties": {
+        "element": {"type": "string", "pattern": "^[A-Z][a-z]?$"}, "selected_file": {"$ref": "#/$defs/selected_file"},
+        "metadata": {"$ref": "#/$defs/metadata"},
+        "checks": {"type": "object", "additionalProperties": {"enum": ["pass", "fail"]}},
+        "status": {"const": "ready_for_confirmation"}, "message": {"type": "string"},
+        "user_confirmed": {"const": true}, "confirmed_at": {"type": "string", "format": "date-time"}
+      }
+    }
+  }
+}

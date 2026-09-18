@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:polycryst:schema:s0-record:1.0.0",
+  "title": "PolyCryst S0 Reported Structure Record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_id", "schema_version", "s0_id", "created_at", "stage", "status",
+    "parent_case", "structure", "scattering_model", "reflection_validation",
+    "limitations", "next_step"
+  ],
+  "properties": {
+    "schema_id": {"const": "urn:polycryst:schema:s0-record:1.0.0"},
+    "schema_version": {"const": "1.0.0"},
+    "s0_id": {"type": "string", "minLength": 1},
+    "created_at": {"type": "string", "format": "date-time"},
+    "stage": {"const": "S0_reported"},
+    "status": {"type": "string", "enum": ["complete", "complete_with_warnings", "failed"]},
+    "parent_case": {
+      "type": "object", "additionalProperties": false,
+      "required": ["case_id", "path", "sha256"],
+      "properties": {
+        "case_id": {"type": "string"}, "path": {"type": "string"},
+        "sha256": {"type": "string", "pattern": "^[A-Fa-f0-9]{64}$"}
+      }
+    },
+    "structure": {"type": "object"},
+    "scattering_model": {"type": "object"},
+    "reflection_validation": {"type": "object"},
+    "limitations": {"type": "array", "items": {"type": "string"}},
+    "next_step": {"type": "array", "items": {"type": "string"}}
+  }
+}

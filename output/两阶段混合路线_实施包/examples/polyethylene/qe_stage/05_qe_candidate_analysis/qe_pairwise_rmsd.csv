@@ -1,0 +1,4 @@
+﻿structure_1,structure_2,symmetry_tolerant_RMSD_A
+qe_relaxed_seed_0070,qe_relaxed_seed_0087,0.6295393328819008
+qe_relaxed_seed_0070,qe_relaxed_seed_0098,0.8272136982118066
+qe_relaxed_seed_0087,qe_relaxed_seed_0098,0.6760734060802196

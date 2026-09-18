@@ -1,0 +1,68 @@
+{
+  "record_type": "polycryst_stage_input",
+  "stage": "S2b_full_lengths_relax",
+  "status": "ready_to_run",
+  "created_at": "2026-09-17T11:44:57.441791+00:00",
+  "case": {
+    "path": "D:\\ProgramFiles\\Desktop\\聚合物晶体结构预测\\output\\标准数据模型_v1\\tashiro_1997_pe_case_confirmed.json",
+    "sha256": "74BC9D251B3705B20A209E52751A3122FF3BE1919D30CD8421E4E0CD63217D0A"
+  },
+  "parent_S2a": {
+    "path": "D:\\ProgramFiles\\Desktop\\聚合物晶体结构预测\\output\\gui_workflows\\case_record_tashiro_1997_orthorhombic_pe_state_pe_as_measured\\CA1EFA9C62A5\\05_S2a\\S2a_transverse_record.json",
+    "sha256": "00B2AAD0D5F3A32F1BC827FC9C81234D06E73E0EDC16BAE58267BF7B7CA41FDF"
+  },
+  "engine": {
+    "name": "Quantum ESPRESSO pw.x",
+    "expected_version": "6.7MaX"
+  },
+  "method": {
+    "calculation": "vc-relax",
+    "cell_dynamics": "BFGS",
+    "ion_dynamics": "BFGS",
+    "cell_dofree": "xyz",
+    "free_lengths": [
+      "a",
+      "b",
+      "c"
+    ],
+    "angle_policy": "orthorhombic axes remain orthogonal; no shear freedom",
+    "target_pressure_kbar": 0.0,
+    "pressure_convergence_kbar": 0.5,
+    "exchange_correlation": "PBE",
+    "dispersion": "Grimme D3 version 3",
+    "ecutwfc_Ry": 70,
+    "ecutrho_Ry": 570,
+    "k_points": [
+      2,
+      3,
+      5
+    ],
+    "k_point_shift": [
+      0,
+      0,
+      0
+    ],
+    "scf_conv_thr_Ry": 1e-08,
+    "energy_conv_thr_Ry": 1e-05,
+    "force_conv_thr_Ry_per_Bohr": 0.0001
+  },
+  "pseudopotentials": {
+    "C": "C.pbe-n-kjpaw_psl.1.0.0.UPF",
+    "H": "H.pbe-rrkjus_psl.1.0.0.UPF",
+    "directory": "/usr/share/espresso/pseudo"
+  },
+  "cell_dofree_basis": {
+    "source": "Quantum ESPRESSO official INPUT_PW documentation",
+    "url": "https://www.quantum-espresso.org/Doc/INPUT_PW.html#cell_dofree",
+    "interpretation": "xyz moves only v1_x, v2_y and v3_z; all three orthorhombic lengths vary while shear and angles remain fixed."
+  },
+  "artifacts": {
+    "qe_input": "D:\\ProgramFiles\\Desktop\\聚合物晶体结构预测\\output\\gui_workflows\\case_record_tashiro_1997_orthorhombic_pe_state_pe_as_measured\\CA1EFA9C62A5\\06_S2b\\masters_S2b_full_lengths.in",
+    "runner": "D:\\ProgramFiles\\Desktop\\聚合物晶体结构预测\\output\\gui_workflows\\case_record_tashiro_1997_orthorhombic_pe_state_pe_as_measured\\CA1EFA9C62A5\\06_S2b\\run_S2b_full_lengths.sh",
+    "expected_output": "D:\\ProgramFiles\\Desktop\\聚合物晶体结构预测\\output\\gui_workflows\\case_record_tashiro_1997_orthorhombic_pe_state_pe_as_measured\\CA1EFA9C62A5\\06_S2b\\masters_S2b_full_lengths.out"
+  },
+  "dft_baseline": {
+    "path": "D:\\ProgramFiles\\Desktop\\聚合物晶体结构预测\\output\\gui_dft_baselines\\case_record_tashiro_1997_orthorhombic_pe_state_pe_as_measured\\dft_baseline_58b30d95173aa6cc.json",
+    "sha256": "8E68D3129F795FCD44734BCC764D7D2F37D915DCD068C580F200BB91C00882BA"
+  }
+}

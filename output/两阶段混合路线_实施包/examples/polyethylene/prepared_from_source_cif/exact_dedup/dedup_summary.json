@@ -1,0 +1,594 @@
+{
+  "schema": "pe_exact_seed_dedup_v1",
+  "input_candidate_count": 216,
+  "exact_unique_count": 50,
+  "duplicates_removed": 166,
+  "largest_group_size": 8,
+  "group_size_histogram": {
+    "1": 4,
+    "2": 12,
+    "4": 21,
+    "8": 13
+  },
+  "fractional_coordinate_tolerance": 1e-06,
+  "allowed_equivalences": [
+    "global periodic origin translation anchored on each carbon",
+    "independent sign flips along a, b and c",
+    "permutation of atoms of the same element",
+    "implicit exchange of identical polymer chains when coordinates coincide"
+  ],
+  "not_included": [
+    "axis permutation because the fixed orthorhombic cell lengths are unequal",
+    "near-duplicate matching after relaxation",
+    "energy or diffraction similarity",
+    "general graph-isomorphism proof for arbitrary polymers"
+  ],
+  "groups": [
+    {
+      "group_id": "group_0001",
+      "representative": "seed_0001",
+      "size": 1,
+      "members": [
+        "seed_0001"
+      ]
+    },
+    {
+      "group_id": "group_0002",
+      "representative": "seed_0002",
+      "size": 2,
+      "members": [
+        "seed_0002",
+        "seed_0006"
+      ]
+    },
+    {
+      "group_id": "group_0003",
+      "representative": "seed_0003",
+      "size": 2,
+      "members": [
+        "seed_0003",
+        "seed_0005"
+      ]
+    },
+    {
+      "group_id": "group_0004",
+      "representative": "seed_0004",
+      "size": 1,
+      "members": [
+        "seed_0004"
+      ]
+    },
+    {
+      "group_id": "group_0005",
+      "representative": "seed_0007",
+      "size": 4,
+      "members": [
+        "seed_0007",
+        "seed_0034",
+        "seed_0037",
+        "seed_0184"
+      ]
+    },
+    {
+      "group_id": "group_0006",
+      "representative": "seed_0008",
+      "size": 8,
+      "members": [
+        "seed_0008",
+        "seed_0012",
+        "seed_0033",
+        "seed_0035",
+        "seed_0038",
+        "seed_0042",
+        "seed_0183",
+        "seed_0185"
+      ]
+    },
+    {
+      "group_id": "group_0007",
+      "representative": "seed_0009",
+      "size": 8,
+      "members": [
+        "seed_0009",
+        "seed_0011",
+        "seed_0032",
+        "seed_0036",
+        "seed_0039",
+        "seed_0041",
+        "seed_0182",
+        "seed_0186"
+      ]
+    },
+    {
+      "group_id": "group_0008",
+      "representative": "seed_0010",
+      "size": 4,
+      "members": [
+        "seed_0010",
+        "seed_0031",
+        "seed_0040",
+        "seed_0181"
+      ]
+    },
+    {
+      "group_id": "group_0009",
+      "representative": "seed_0013",
+      "size": 4,
+      "members": [
+        "seed_0013",
+        "seed_0028",
+        "seed_0073",
+        "seed_0148"
+      ]
+    },
+    {
+      "group_id": "group_0010",
+      "representative": "seed_0014",
+      "size": 8,
+      "members": [
+        "seed_0014",
+        "seed_0018",
+        "seed_0027",
+        "seed_0029",
+        "seed_0074",
+        "seed_0078",
+        "seed_0147",
+        "seed_0149"
+      ]
+    },
+    {
+      "group_id": "group_0011",
+      "representative": "seed_0015",
+      "size": 8,
+      "members": [
+        "seed_0015",
+        "seed_0017",
+        "seed_0026",
+        "seed_0030",
+        "seed_0075",
+        "seed_0077",
+        "seed_0146",
+        "seed_0150"
+      ]
+    },
+    {
+      "group_id": "group_0012",
+      "representative": "seed_0016",
+      "size": 4,
+      "members": [
+        "seed_0016",
+        "seed_0025",
+        "seed_0076",
+        "seed_0145"
+      ]
+    },
+    {
+      "group_id": "group_0013",
+      "representative": "seed_0019",
+      "size": 4,
+      "members": [
+        "seed_0019",
+        "seed_0022",
+        "seed_0109",
+        "seed_0112"
+      ]
+    },
+    {
+      "group_id": "group_0014",
+      "representative": "seed_0020",
+      "size": 8,
+      "members": [
+        "seed_0020",
+        "seed_0021",
+        "seed_0023",
+        "seed_0024",
+        "seed_0110",
+        "seed_0111",
+        "seed_0113",
+        "seed_0114"
+      ]
+    },
+    {
+      "group_id": "group_0015",
+      "representative": "seed_0043",
+      "size": 2,
+      "members": [
+        "seed_0043",
+        "seed_0211"
+      ]
+    },
+    {
+      "group_id": "group_0016",
+      "representative": "seed_0044",
+      "size": 4,
+      "members": [
+        "seed_0044",
+        "seed_0048",
+        "seed_0212",
+        "seed_0216"
+      ]
+    },
+    {
+      "group_id": "group_0017",
+      "representative": "seed_0045",
+      "size": 4,
+      "members": [
+        "seed_0045",
+        "seed_0047",
+        "seed_0213",
+        "seed_0215"
+      ]
+    },
+    {
+      "group_id": "group_0018",
+      "representative": "seed_0046",
+      "size": 2,
+      "members": [
+        "seed_0046",
+        "seed_0214"
+      ]
+    },
+    {
+      "group_id": "group_0019",
+      "representative": "seed_0049",
+      "size": 4,
+      "members": [
+        "seed_0049",
+        "seed_0079",
+        "seed_0175",
+        "seed_0205"
+      ]
+    },
+    {
+      "group_id": "group_0020",
+      "representative": "seed_0050",
+      "size": 8,
+      "members": [
+        "seed_0050",
+        "seed_0054",
+        "seed_0080",
+        "seed_0084",
+        "seed_0176",
+        "seed_0180",
+        "seed_0206",
+        "seed_0210"
+      ]
+    },
+    {
+      "group_id": "group_0021",
+      "representative": "seed_0051",
+      "size": 8,
+      "members": [
+        "seed_0051",
+        "seed_0053",
+        "seed_0081",
+        "seed_0083",
+        "seed_0177",
+        "seed_0179",
+        "seed_0207",
+        "seed_0209"
+      ]
+    },
+    {
+      "group_id": "group_0022",
+      "representative": "seed_0052",
+      "size": 4,
+      "members": [
+        "seed_0052",
+        "seed_0082",
+        "seed_0178",
+        "seed_0208"
+      ]
+    },
+    {
+      "group_id": "group_0023",
+      "representative": "seed_0055",
+      "size": 4,
+      "members": [
+        "seed_0055",
+        "seed_0115",
+        "seed_0139",
+        "seed_0199"
+      ]
+    },
+    {
+      "group_id": "group_0024",
+      "representative": "seed_0056",
+      "size": 8,
+      "members": [
+        "seed_0056",
+        "seed_0060",
+        "seed_0116",
+        "seed_0120",
+        "seed_0140",
+        "seed_0144",
+        "seed_0200",
+        "seed_0204"
+      ]
+    },
+    {
+      "group_id": "group_0025",
+      "representative": "seed_0057",
+      "size": 8,
+      "members": [
+        "seed_0057",
+        "seed_0059",
+        "seed_0117",
+        "seed_0119",
+        "seed_0141",
+        "seed_0143",
+        "seed_0201",
+        "seed_0203"
+      ]
+    },
+    {
+      "group_id": "group_0026",
+      "representative": "seed_0058",
+      "size": 4,
+      "members": [
+        "seed_0058",
+        "seed_0118",
+        "seed_0142",
+        "seed_0202"
+      ]
+    },
+    {
+      "group_id": "group_0027",
+      "representative": "seed_0061",
+      "size": 4,
+      "members": [
+        "seed_0061",
+        "seed_0103",
+        "seed_0151",
+        "seed_0193"
+      ]
+    },
+    {
+      "group_id": "group_0028",
+      "representative": "seed_0062",
+      "size": 8,
+      "members": [
+        "seed_0062",
+        "seed_0066",
+        "seed_0104",
+        "seed_0108",
+        "seed_0152",
+        "seed_0156",
+        "seed_0194",
+        "seed_0198"
+      ]
+    },
+    {
+      "group_id": "group_0029",
+      "representative": "seed_0063",
+      "size": 8,
+      "members": [
+        "seed_0063",
+        "seed_0065",
+        "seed_0105",
+        "seed_0107",
+        "seed_0153",
+        "seed_0155",
+        "seed_0195",
+        "seed_0197"
+      ]
+    },
+    {
+      "group_id": "group_0030",
+      "representative": "seed_0064",
+      "size": 4,
+      "members": [
+        "seed_0064",
+        "seed_0106",
+        "seed_0154",
+        "seed_0196"
+      ]
+    },
+    {
+      "group_id": "group_0031",
+      "representative": "seed_0067",
+      "size": 2,
+      "members": [
+        "seed_0067",
+        "seed_0187"
+      ]
+    },
+    {
+      "group_id": "group_0032",
+      "representative": "seed_0068",
+      "size": 4,
+      "members": [
+        "seed_0068",
+        "seed_0072",
+        "seed_0188",
+        "seed_0192"
+      ]
+    },
+    {
+      "group_id": "group_0033",
+      "representative": "seed_0069",
+      "size": 4,
+      "members": [
+        "seed_0069",
+        "seed_0071",
+        "seed_0189",
+        "seed_0191"
+      ]
+    },
+    {
+      "group_id": "group_0034",
+      "representative": "seed_0070",
+      "size": 2,
+      "members": [
+        "seed_0070",
+        "seed_0190"
+      ]
+    },
+    {
+      "group_id": "group_0035",
+      "representative": "seed_0085",
+      "size": 2,
+      "members": [
+        "seed_0085",
+        "seed_0169"
+      ]
+    },
+    {
+      "group_id": "group_0036",
+      "representative": "seed_0086",
+      "size": 4,
+      "members": [
+        "seed_0086",
+        "seed_0090",
+        "seed_0170",
+        "seed_0174"
+      ]
+    },
+    {
+      "group_id": "group_0037",
+      "representative": "seed_0087",
+      "size": 4,
+      "members": [
+        "seed_0087",
+        "seed_0089",
+        "seed_0171",
+        "seed_0173"
+      ]
+    },
+    {
+      "group_id": "group_0038",
+      "representative": "seed_0088",
+      "size": 2,
+      "members": [
+        "seed_0088",
+        "seed_0172"
+      ]
+    },
+    {
+      "group_id": "group_0039",
+      "representative": "seed_0091",
+      "size": 4,
+      "members": [
+        "seed_0091",
+        "seed_0121",
+        "seed_0133",
+        "seed_0163"
+      ]
+    },
+    {
+      "group_id": "group_0040",
+      "representative": "seed_0092",
+      "size": 8,
+      "members": [
+        "seed_0092",
+        "seed_0096",
+        "seed_0122",
+        "seed_0126",
+        "seed_0134",
+        "seed_0138",
+        "seed_0164",
+        "seed_0168"
+      ]
+    },
+    {
+      "group_id": "group_0041",
+      "representative": "seed_0093",
+      "size": 8,
+      "members": [
+        "seed_0093",
+        "seed_0095",
+        "seed_0123",
+        "seed_0125",
+        "seed_0135",
+        "seed_0137",
+        "seed_0165",
+        "seed_0167"
+      ]
+    },
+    {
+      "group_id": "group_0042",
+      "representative": "seed_0094",
+      "size": 4,
+      "members": [
+        "seed_0094",
+        "seed_0124",
+        "seed_0136",
+        "seed_0166"
+      ]
+    },
+    {
+      "group_id": "group_0043",
+      "representative": "seed_0097",
+      "size": 2,
+      "members": [
+        "seed_0097",
+        "seed_0157"
+      ]
+    },
+    {
+      "group_id": "group_0044",
+      "representative": "seed_0098",
+      "size": 4,
+      "members": [
+        "seed_0098",
+        "seed_0102",
+        "seed_0158",
+        "seed_0162"
+      ]
+    },
+    {
+      "group_id": "group_0045",
+      "representative": "seed_0099",
+      "size": 4,
+      "members": [
+        "seed_0099",
+        "seed_0101",
+        "seed_0159",
+        "seed_0161"
+      ]
+    },
+    {
+      "group_id": "group_0046",
+      "representative": "seed_0100",
+      "size": 2,
+      "members": [
+        "seed_0100",
+        "seed_0160"
+      ]
+    },
+    {
+      "group_id": "group_0047",
+      "representative": "seed_0127",
+      "size": 1,
+      "members": [
+        "seed_0127"
+      ]
+    },
+    {
+      "group_id": "group_0048",
+      "representative": "seed_0128",
+      "size": 2,
+      "members": [
+        "seed_0128",
+        "seed_0132"
+      ]
+    },
+    {
+      "group_id": "group_0049",
+      "representative": "seed_0129",
+      "size": 2,
+      "members": [
+        "seed_0129",
+        "seed_0131"
+      ]
+    },
+    {
+      "group_id": "group_0050",
+      "representative": "seed_0130",
+      "size": 1,
+      "members": [
+        "seed_0130"
+      ]
+    }
+  ]
+}

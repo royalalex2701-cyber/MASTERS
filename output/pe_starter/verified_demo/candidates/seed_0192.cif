@@ -1,0 +1,32 @@
+data_seed_0192
+# Geometric seed only. Not an optimized prediction.
+_cell_length_a 7.432000000
+_cell_length_b 4.929000000
+_cell_length_c 2.545000000
+_cell_angle_alpha 90
+_cell_angle_beta 90
+_cell_angle_gamma 90
+_symmetry_space_group_name_H-M 'P 1'
+_symmetry_Int_Tables_number 1
+loop_
+_space_group_symop_operation_xyz
+'x,y,z'
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_occupancy
+C1 C 0.1994637405 0.2939935845 0.0000000000 1
+H1 H 0.0651838121 0.2050588187 0.0000000000 1
+H2 H 0.1834042969 0.5138040413 0.0000000000 1
+C2 C 0.3005362595 0.2060064155 0.5000000000 1
+H3 H 0.3165957031 0.9861959587 0.5000000000 1
+H4 H 0.4348161879 0.2949411813 0.5000000000 1
+C3 C 0.8005362595 0.7939935845 0.8333333333 1
+H5 H 0.8165957031 0.0138040413 0.8333333333 1
+H6 H 0.9348161879 0.7050588187 0.8333333333 1
+C4 C 0.6994637405 0.7060064155 0.3333333333 1
+H7 H 0.5651838121 0.7949411813 0.3333333333 1
+H8 H 0.6834042969 0.4861959587 0.3333333333 1

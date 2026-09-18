@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:masters:schema:energy-model-decision:1.0.0",
+  "title": "MASTERS Energy Model Decision 1.0.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_id", "schema_version", "decision_id", "created_at", "status", "parent_assessment", "selected_fast_model", "selected_fast_model_status", "selected_final_model", "rationale", "unresolved_blocking_conditions", "required_validation_plan", "confirmation_effect"],
+  "properties": {
+    "schema_id": {"const": "urn:masters:schema:energy-model-decision:1.0.0"},
+    "schema_version": {"const": "1.0.0"},
+    "decision_id": {"type": "string", "minLength": 1},
+    "created_at": {"type": "string", "format": "date-time"},
+    "status": {"enum": ["confirmed", "blocked"]},
+    "parent_assessment": {
+      "type": "object", "additionalProperties": false, "required": ["path", "sha256"],
+      "properties": {"path": {"type": "string"}, "sha256": {"type": "string", "pattern": "^[A-Fa-f0-9]{64}$"}}
+    },
+    "selected_fast_model": {"type": "string"},
+    "selected_fast_model_status": {"type": "string"},
+    "selected_final_model": {"const": "qe_pbe_d3"},
+    "rationale": {"type": "string", "minLength": 1},
+    "unresolved_blocking_conditions": {"type": "array", "items": {"type": "string"}},
+    "required_validation_plan": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+    "confirmation_effect": {"type": "string", "minLength": 1}
+  }
+}

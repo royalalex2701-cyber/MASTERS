@@ -1,0 +1,173 @@
+{
+  "record_type": "polycryst_stage_result",
+  "stage": "S2b_full_lengths_relax",
+  "status": "complete",
+  "created_at": "2026-09-16T14:02:34.272043+00:00",
+  "parents": {
+    "confirmed_case": {
+      "path": "D:\\ProgramFiles\\Desktop\\聚合物晶体结构预测\\output\\标准数据模型_v1\\tashiro_1997_pe_case_confirmed.json",
+      "sha256": "74BC9D251B3705B20A209E52751A3122FF3BE1919D30CD8421E4E0CD63217D0A"
+    },
+    "S0_record": {
+      "path": "D:\\ProgramFiles\\Desktop\\聚合物晶体结构预测\\output\\标准数据模型_v1\\tashiro_S0\\S0_reported_record.json",
+      "sha256": "48DF5511F11FC9DA18AF93B9A3A3EB67EF6412451721910582EF25F8CF05D246"
+    },
+    "S1_record": {
+      "path": "D:\\ProgramFiles\\Desktop\\聚合物晶体结构预测\\output\\标准数据模型_v1\\tashiro_S1_fixed_cell\\S1_fixed_cell_record.json",
+      "sha256": "4EB1DE255EAA7E4F61DC7849FC17920056555DE090999F321590B37145B575E6"
+    },
+    "S2a_record": {
+      "path": "D:\\ProgramFiles\\Desktop\\聚合物晶体结构预测\\output\\标准数据模型_v1\\tashiro_S2a_transverse\\S2a_transverse_record.json",
+      "sha256": "FB69078F0B67A74EC4C83CF0D009FCBDB589B57F8449900D588EEC4B1D760C6A"
+    },
+    "S2b_input_manifest": {
+      "path": "D:\\ProgramFiles\\Desktop\\聚合物晶体结构预测\\output\\标准数据模型_v1\\tashiro_S2b_full_lengths\\S2b_input_manifest.json",
+      "sha256": "AD86F168A8D5F0AFCDAE05988A06635A901688442B1037CC14587894EF506282"
+    }
+  },
+  "qe_run": {
+    "output": "D:\\ProgramFiles\\Desktop\\聚合物晶体结构预测\\output\\标准数据模型_v1\\tashiro_S2b_full_lengths\\tashiro_pe_S2b_full_lengths.out",
+    "sha256": "CD9B1CB4B24916C70672E9E170D88D761CC9F74D99A7CFA10EEDD170B89BB4CC",
+    "job_done": true,
+    "bfgs_converged": true,
+    "scf_cycles": 20,
+    "bfgs_steps": 19,
+    "initial_energy_Ry": -83.30159106,
+    "final_energy_Ry": -83.30177257,
+    "final_enthalpy_Ry": -83.3017699581,
+    "energy_change_Ry": -0.00018150999999022588,
+    "energy_change_from_S2a_final_Ry": -0.0001814999999965039,
+    "final_total_force_Ry_per_Bohr": 0.000267,
+    "final_max_atom_force_Ry_per_Bohr": 9.209237644886791e-05,
+    "final_stress_kbar": {
+      "pressure": 0.07,
+      "xx": 0.06,
+      "xy": 0.0,
+      "xz": 0.0,
+      "yx": 0.0,
+      "yy": 0.14,
+      "yz": 0.0,
+      "zx": 0.0,
+      "zy": 0.0,
+      "zz": 0.01
+    },
+    "all_length_stress_pass": true
+  },
+  "structure_validation": {
+    "cell_freedom": "a, b and c lengths; all angles fixed",
+    "final_cell": {
+      "a_angstrom": 7.140632395,
+      "b_angstrom": 4.878856441,
+      "c_angstrom": 2.55777493,
+      "alpha_deg": 90.0,
+      "beta_deg": 90.0,
+      "gamma_deg": 90.0,
+      "crystal_system": "orthorhombic",
+      "source_refs": [],
+      "derived_fields": [
+        "all_cell_parameters_from_S2b_QE_vc_relax"
+      ]
+    },
+    "cell_changes_from_S0": {
+      "a": {
+        "reference_angstrom": 7.432,
+        "S2b_angstrom": 7.140632395,
+        "delta_angstrom": -0.2913676050000005,
+        "delta_percent": -3.9204467841765456
+      },
+      "b": {
+        "reference_angstrom": 4.929,
+        "S2b_angstrom": 4.878856441,
+        "delta_angstrom": -0.05014355900000034,
+        "delta_percent": -1.017317082572533
+      },
+      "c": {
+        "reference_angstrom": 2.545,
+        "S2b_angstrom": 2.55777493,
+        "delta_angstrom": 0.012774929999999962,
+        "delta_percent": 0.5019618860510722
+      }
+    },
+    "cell_changes_from_S2a": {
+      "a": {
+        "reference_angstrom": 7.131022992,
+        "S2b_angstrom": 7.140632395,
+        "delta_angstrom": 0.009609402999999794,
+        "delta_percent": 0.13475490137642154
+      },
+      "b": {
+        "reference_angstrom": 4.911457815,
+        "S2b_angstrom": 4.878856441,
+        "delta_angstrom": -0.032601374000000405,
+        "delta_percent": -0.6637820221204627
+      },
+      "c": {
+        "reference_angstrom": 2.545,
+        "S2b_angstrom": 2.55777493,
+        "delta_angstrom": 0.012774929999999962,
+        "delta_percent": 0.5019618860510722
+      }
+    },
+    "orthogonal_angles_pass": true,
+    "atom_count": 12,
+    "detected_space_group_number": 62,
+    "detected_space_group_symbol": "Pnma",
+    "periodic_bond_status": "pass",
+    "periodic_bond_count": 12,
+    "coordination_numbers": {
+      "site_c__eq_01": 4,
+      "site_c__eq_02": 4,
+      "site_ha__eq_01": 1,
+      "site_hb__eq_01": 1,
+      "site_ha__eq_02": 1,
+      "site_hb__eq_02": 1,
+      "site_c__eq_03": 4,
+      "site_c__eq_04": 4,
+      "site_ha__eq_03": 1,
+      "site_hb__eq_03": 1,
+      "site_ha__eq_04": 1,
+      "site_hb__eq_04": 1
+    },
+    "displacement_from_S2a": {
+      "all_atom_rms_angstrom": 0.013345605391122546,
+      "all_atom_max_angstrom": 0.017479394467935176,
+      "carbon_rms_angstrom": 0.003205445430100184,
+      "carbon_max_angstrom": 0.003205445430100184
+    },
+    "cif": "D:\\ProgramFiles\\Desktop\\聚合物晶体结构预测\\output\\标准数据模型_v1\\tashiro_S2b_full_lengths\\S2b_full_lengths_full_cell_P1.cif"
+  },
+  "diffraction_validation": {
+    "reflection_count": 59,
+    "reported_fcalc_count": 59,
+    "scale_to_fobs": 1.02373523771165,
+    "R1_vs_Fobs_all_rows": 0.12347051104298373,
+    "R1_vs_Fobs_nonoverlap_rows": 0.10591877543408881,
+    "R1_vs_Fobs_overlap_intensity_grouped": 0.11809990788483965,
+    "pearson_Fcalc_vs_Fobs": 0.9874560395447685,
+    "scale_to_reported_Fcalc": 1.024629238648403,
+    "R1_recalculated_vs_reported_Fcalc": 0.036961637477039046,
+    "R1_reported_Fcalc_vs_Fobs": 0.11667190810792932,
+    "d_spacing_mean_absolute_relative_error": 0.017973847690262928,
+    "d_spacing_max_absolute_relative_error": 0.04474267468346207,
+    "thermal_parameter_policy": "为隔离几何变化，沿用 S0 文献 ADP；Fcalc 使用 S2b 晶胞计算的 d。",
+    "S0_R1_vs_Fobs_all_rows": 0.11586644392519603,
+    "S1_R1_vs_Fobs_all_rows": 0.12109223094287323,
+    "S2a_R1_vs_Fobs_all_rows": 0.12347010888455552,
+    "delta_R1_from_S0": 0.007604067117787702,
+    "delta_R1_from_S1": 0.0023782801001104997,
+    "delta_R1_from_S2a": 4.021584282115631e-07,
+    "provisional_warning_threshold_absolute_R1": 0.01,
+    "status": "pass",
+    "details_csv": "D:\\ProgramFiles\\Desktop\\聚合物晶体结构预测\\output\\标准数据模型_v1\\tashiro_S2b_full_lengths\\S2b_Fcalc_59_reflections.csv"
+  },
+  "warnings": [],
+  "advisories": [
+    "至少一个晶胞长度相对实验值改变超过 3%。",
+    "至少一条反射的 d 间距相对实验值偏差超过 3%。"
+  ],
+  "decision": {
+    "workflow_complete_through_S2b": true,
+    "automatic_final_structure_selection": false,
+    "reason": "S2b 是全长度敏感性检查；最终用于性质计算的结构需并列比较 S0/S1/S2a/S2b 的实验一致性与能量。"
+  }
+}

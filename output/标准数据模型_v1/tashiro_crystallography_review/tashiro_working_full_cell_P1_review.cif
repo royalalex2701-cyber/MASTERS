@@ -1,0 +1,33 @@
+data_tashiro_working_full_cell_P1_review
+# REVIEW PREVIEW: source occupancy was not reported; occupancy 1.0 is used for display only. Full-cell atoms are listed explicitly in P1 for visual inspection.
+_audit_creation_method 'polycrystal-data crystallography preparation preview'
+_cell_length_a 7.432
+_cell_length_b 4.929
+_cell_length_c 2.545
+_cell_angle_alpha 90
+_cell_angle_beta 90
+_cell_angle_gamma 90
+_space_group_name_H-M_alt 'P 1'
+loop_
+_space_group_symop_id
+_space_group_symop_operation_xyz
+1 'x,y,z'
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_occupancy
+site_c__eq_01 C 0.4604 0.564 0.25 1
+site_c__eq_02 C 0.5396 0.436 0.75 1
+site_c__eq_03 C 0.9604 0.936 0.25 1
+site_c__eq_04 C 0.0396 0.064 0.75 1
+site_ha__eq_01 H 0.31412 0.53706 0.25 1
+site_ha__eq_02 H 0.68588 0.46294 0.75 1
+site_ha__eq_03 H 0.81412 0.96294 0.25 1
+site_ha__eq_04 H 0.18588 0.03706 0.75 1
+site_hb__eq_01 H 0.48892 0.78196 0.25 1
+site_hb__eq_02 H 0.51108 0.21804 0.75 1
+site_hb__eq_03 H 0.98892 0.71804 0.25 1
+site_hb__eq_04 H 0.01108 0.28196 0.75 1

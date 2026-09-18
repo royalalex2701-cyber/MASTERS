@@ -1,0 +1,80 @@
+{
+  "schema_id": "urn:masters:schema:kpoint-convergence-plan:1.0.0",
+  "schema_version": "1.0.0",
+  "plan_id": "kpoint_plan_60c7593d1e25e6e9",
+  "case_id": "case_record_tashiro_1997_orthorhombic_pe_state_pe_as_measured",
+  "created_at": "2026-09-17T09:08:09.839260+00:00",
+  "source": {
+    "path": "D:\\ProgramFiles\\Desktop\\聚合物晶体结构预测\\output\\标准数据模型_v1\\tashiro_1997_pe_case_confirmed.json",
+    "sha256": "74BC9D251B3705B20A209E52751A3122FF3BE1919D30CD8421E4E0CD63217D0A"
+  },
+  "upf_selection": {
+    "path": "D:\\ProgramFiles\\Desktop\\聚合物晶体结构预测\\output\\gui_upf_selections\\case_record_tashiro_1997_orthorhombic_pe_state_pe_as_measured\\upf_selection_20a1af2c65d8c842.json",
+    "sha256": "78340365190B214E2F0E17047EC0E43C953ED5A14C9DBDEF1E3A12A153BA0AD3"
+  },
+  "cutoff_result": {
+    "path": "D:\\ProgramFiles\\Desktop\\聚合物晶体结构预测\\output\\gui_cutoff_tests\\case_record_tashiro_1997_orthorhombic_pe_state_pe_as_measured\\cutoff_plan_15456d734b26fafc\\cutoff_convergence_result.json",
+    "sha256": "8128CBD83CFDD4C52BF0A767DD7125CF30A614950171181F1909CC870733A34F"
+  },
+  "method": {
+    "engine": "Quantum ESPRESSO pw.x",
+    "calculation": "scf",
+    "functional": "PBE",
+    "dispersion": "Grimme D3",
+    "dispersion_version": 3,
+    "pseudo_dir": "/usr/share/espresso/pseudo",
+    "fixed_ecutwfc_Ry": 70,
+    "fixed_ecutrho_Ry": 570,
+    "structure_fixed": true
+  },
+  "kpoint_series": {
+    "basis": "使用计算准备阶段根据三个倒易矢量长度生成的粗、中、细网格；所有其他设置保持一致。",
+    "points": [
+      {
+        "k_grid": [
+          2,
+          3,
+          5
+        ],
+        "k_offset": [
+          0,
+          0,
+          0
+        ],
+        "path": "D:\\ProgramFiles\\Desktop\\聚合物晶体结构预测\\output\\gui_kpoint_tests\\case_record_tashiro_1997_orthorhombic_pe_state_pe_as_measured\\kpoint_plan_60c7593d1e25e6e9\\inputs\\kgrid_2x3x5.in"
+      },
+      {
+        "k_grid": [
+          3,
+          4,
+          8
+        ],
+        "k_offset": [
+          0,
+          0,
+          0
+        ],
+        "path": "D:\\ProgramFiles\\Desktop\\聚合物晶体结构预测\\output\\gui_kpoint_tests\\case_record_tashiro_1997_orthorhombic_pe_state_pe_as_measured\\kpoint_plan_60c7593d1e25e6e9\\inputs\\kgrid_3x4x8.in"
+      },
+      {
+        "k_grid": [
+          4,
+          6,
+          10
+        ],
+        "k_offset": [
+          0,
+          0,
+          0
+        ],
+        "path": "D:\\ProgramFiles\\Desktop\\聚合物晶体结构预测\\output\\gui_kpoint_tests\\case_record_tashiro_1997_orthorhombic_pe_state_pe_as_measured\\kpoint_plan_60c7593d1e25e6e9\\inputs\\kgrid_4x6x10.in"
+      }
+    ]
+  },
+  "status": "inputs_generated",
+  "selection_rule": "分别比较每原子总能、最大原子力和压力；只在全部指标满足阈值时采用最低稳定网格。",
+  "warnings": [
+    "本阶段只生成输入，不代表 k 点已经收敛。",
+    "最密网格仅作为本批参考；若较疏网格均未通过，必须追加更密网格。"
+  ]
+}

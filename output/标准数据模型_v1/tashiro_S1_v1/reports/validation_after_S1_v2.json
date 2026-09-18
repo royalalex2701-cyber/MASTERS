@@ -1,0 +1,84 @@
+{
+  "validator_version": "polycrystal-data/0.1.0",
+  "checked_at": "2026-09-16T13:15:53.401107Z",
+  "issues": [
+    {
+      "code": "ATOM_OCCUPANCY_UNKNOWN",
+      "severity": "warning",
+      "message_zh": "来源逐原子占有率仍保持未报告；正式建模分支已显式登记满占位假设，未覆盖来源空值。",
+      "field_path": "normalized.source_representation.coordinates.atoms",
+      "evidence": [
+        "site_c",
+        "site_ha",
+        "site_hb"
+      ],
+      "blocks_progress": false,
+      "suggested_action_zh": null,
+      "completion_rule": null,
+      "status": "acknowledged"
+    },
+    {
+      "code": "EXPERIMENT_TEMPERATURE_MISSING",
+      "severity": "warning",
+      "message_zh": "衍射测量温度未报告；允许继续，但最终报告必须注明。",
+      "field_path": "normalized.experiment.temperature_K",
+      "evidence": [],
+      "blocks_progress": false,
+      "suggested_action_zh": null,
+      "completion_rule": null,
+      "status": "open"
+    },
+    {
+      "code": "EXPERIMENT_PRESSURE_MISSING",
+      "severity": "warning",
+      "message_zh": "衍射测量压力未报告；允许继续，但最终报告必须注明。",
+      "field_path": "normalized.experiment.pressure_GPa",
+      "evidence": [],
+      "blocks_progress": false,
+      "suggested_action_zh": null,
+      "completion_rule": null,
+      "status": "open"
+    },
+    {
+      "code": "FIBER_INTENSITY_ORIENTATION_CAUTION",
+      "severity": "warning",
+      "message_zh": "纤维样品的数据可能受取向影响；对可评分强度，强度差异不能单独否定结构。",
+      "field_path": "normalized.experiment.datasets.0",
+      "evidence": [],
+      "blocks_progress": false,
+      "suggested_action_zh": null,
+      "completion_rule": null,
+      "status": "open"
+    },
+    {
+      "code": "FIBER_INTENSITY_ORIENTATION_CAUTION",
+      "severity": "warning",
+      "message_zh": "纤维样品的数据可能受取向影响；对可评分强度，强度差异不能单独否定结构。",
+      "field_path": "normalized.experiment.datasets.1",
+      "evidence": [],
+      "blocks_progress": false,
+      "suggested_action_zh": null,
+      "completion_rule": null,
+      "status": "open"
+    },
+    {
+      "code": "DIFFRACTION_MATCH_WORSENED_AFTER_S1",
+      "severity": "warning",
+      "message_zh": "S1 的能量优化已收敛，但同口径衍射 R1 比 S0 略高；按规范保留结构并报告差异，不自动否定或删除。",
+      "field_path": "results.s1.diffraction_metrics.R1_overlap_intensity_grouped",
+      "evidence": [
+        "S0=0.1121480680",
+        "S1=0.1164421222",
+        "delta=+0.0042940542"
+      ],
+      "blocks_progress": false,
+      "suggested_action_zh": "进入 S2a 后再次计算同一组反射，并结合能量、应力、几何与衍射共同判断。",
+      "completion_rule": null,
+      "status": "acknowledged"
+    }
+  ],
+  "fatal_count": 0,
+  "warning_count": 6,
+  "auto_completion_count": 0,
+  "can_continue": true
+}

@@ -1,0 +1,16 @@
+{
+  "record_type": "polycryst_gui_task_state",
+  "stage": "S2b",
+  "status": "analysis_complete",
+  "updated_at": "2026-09-17T12:02:38.499212+00:00",
+  "manifest_path": "D:\\ProgramFiles\\Desktop\\聚合物晶体结构预测\\output\\gui_workflows\\case_record_tashiro_1997_orthorhombic_pe_state_pe_as_measured\\CA1EFA9C62A5\\06_S2b\\S2b_input_manifest.json",
+  "result": {
+    "stage": "S2b",
+    "status": "complete",
+    "record": "D:\\ProgramFiles\\Desktop\\聚合物晶体结构预测\\output\\gui_workflows\\case_record_tashiro_1997_orthorhombic_pe_state_pe_as_measured\\CA1EFA9C62A5\\06_S2b\\S2b_full_lengths_record.json",
+    "comparison": {
+      "json": "D:\\ProgramFiles\\Desktop\\聚合物晶体结构预测\\output\\gui_stage_comparisons\\case_record_tashiro_1997_orthorhombic_pe_state_pe_as_measured\\EE7D717C695D\\S0_S1_S2a_S2b_comparison.json",
+      "csv": "D:\\ProgramFiles\\Desktop\\聚合物晶体结构预测\\output\\gui_stage_comparisons\\case_record_tashiro_1997_orthorhombic_pe_state_pe_as_measured\\EE7D717C695D\\S0_S1_S2a_S2b_comparison.csv"
+    }
+  }
+}

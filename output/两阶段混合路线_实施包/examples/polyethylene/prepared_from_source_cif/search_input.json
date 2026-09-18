@@ -1,0 +1,40 @@
+{
+  "schema": "pe_geometric_seed_v1",
+  "polymer": "polyethylene",
+  "chemical_repeat": "CH2",
+  "translation_repeat": "C2H4",
+  "chains_per_cell": 2,
+  "cell_angstrom": [
+    7.432,
+    4.929,
+    2.545
+  ],
+  "cell_angles_deg": [
+    90.0,
+    90.0,
+    90.0
+  ],
+  "cell_angle_provenance": "derived_from_reported_orthorhombic_crystal_system; source values are unknown",
+  "space_group_enforced": "P1",
+  "reported_space_group_for_validation": "Pnam",
+  "source_setting_note": "Reported Pnam setting retained; not renamed to Pnma",
+  "source_cif": "D:/ProgramFiles/Desktop/刘国明-聚合物晶体结构解析程序/extractions/1997_tashiro_orthorhombic_polyethylene_source_report_only.cif",
+  "source_sha256": "5DCC1ED739786CFE53A502DA69E66C733E880A7D0111FAF2712B6CDDA70B061D",
+  "assumptions": [
+    "all-trans planar infinite PE chains",
+    "two chains per cell for the teaching benchmark",
+    "fixed reported cell lengths",
+    "90 degree angles derived from orthorhombic crystal-system constraint",
+    "chain centres at fractional xy=(0.25,0.25),(0.75,0.75)",
+    "reference atomic coordinates excluded",
+    "Fcalc excluded",
+    "no automatic Fobs scoring before reflection audit"
+  ],
+  "grid": {
+    "angle_count_each_chain": 6,
+    "axial_shift_count": 6
+  },
+  "bond_CC_angstrom": 1.54,
+  "bond_CH_angstrom": 1.09,
+  "min_interchain_distance_angstrom": 1.6
+}

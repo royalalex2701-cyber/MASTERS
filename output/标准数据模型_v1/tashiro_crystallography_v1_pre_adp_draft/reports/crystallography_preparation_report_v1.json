@@ -1,0 +1,215 @@
+{
+  "status": "needs_review",
+  "automatic_steps_complete": true,
+  "software_versions": {
+    "gemmi": "0.7.5",
+    "spglib": "2.7.0"
+  },
+  "tolerances": {
+    "periodic_dedup_angstrom": 1e-05,
+    "spglib_symprec_angstrom": 0.001
+  },
+  "source_asu_atom_count": 3,
+  "expanded_atom_count": 12,
+  "duplicate_positions_removed": 12,
+  "element_counts": {
+    "C": 4,
+    "H": 8
+  },
+  "empirical_formula": "C4H8",
+  "constitutional_repeats_per_cell": 2.0,
+  "chains_per_cell": 2.0,
+  "full_cell_bonds": [
+    {
+      "bond_id": "bond_001",
+      "atom1_id": "site_c__eq_01",
+      "atom2_id": "site_c__eq_02",
+      "cell_translation": [
+        0,
+        0,
+        -1
+      ],
+      "order": 1.0,
+      "distance_angstrom": 1.537457,
+      "bond_type": "periodic",
+      "origin": "geometry_inferred"
+    },
+    {
+      "bond_id": "bond_002",
+      "atom1_id": "site_c__eq_01",
+      "atom2_id": "site_c__eq_02",
+      "cell_translation": [
+        0,
+        0,
+        0
+      ],
+      "order": 1.0,
+      "distance_angstrom": 1.537457,
+      "bond_type": "intra_cell",
+      "origin": "geometry_inferred"
+    },
+    {
+      "bond_id": "bond_003",
+      "atom1_id": "site_c__eq_01",
+      "atom2_id": "site_ha__eq_01",
+      "cell_translation": [
+        0,
+        0,
+        0
+      ],
+      "order": 1.0,
+      "distance_angstrom": 1.095232,
+      "bond_type": "intra_cell",
+      "origin": "geometry_inferred"
+    },
+    {
+      "bond_id": "bond_004",
+      "atom1_id": "site_c__eq_01",
+      "atom2_id": "site_hb__eq_01",
+      "cell_translation": [
+        0,
+        0,
+        0
+      ],
+      "order": 1.0,
+      "distance_angstrom": 1.095035,
+      "bond_type": "intra_cell",
+      "origin": "geometry_inferred"
+    },
+    {
+      "bond_id": "bond_005",
+      "atom1_id": "site_c__eq_02",
+      "atom2_id": "site_ha__eq_02",
+      "cell_translation": [
+        0,
+        0,
+        0
+      ],
+      "order": 1.0,
+      "distance_angstrom": 1.095232,
+      "bond_type": "intra_cell",
+      "origin": "geometry_inferred"
+    },
+    {
+      "bond_id": "bond_006",
+      "atom1_id": "site_c__eq_02",
+      "atom2_id": "site_hb__eq_02",
+      "cell_translation": [
+        0,
+        0,
+        0
+      ],
+      "order": 1.0,
+      "distance_angstrom": 1.095035,
+      "bond_type": "intra_cell",
+      "origin": "geometry_inferred"
+    },
+    {
+      "bond_id": "bond_007",
+      "atom1_id": "site_c__eq_03",
+      "atom2_id": "site_c__eq_04",
+      "cell_translation": [
+        1,
+        1,
+        -1
+      ],
+      "order": 1.0,
+      "distance_angstrom": 1.537457,
+      "bond_type": "periodic",
+      "origin": "geometry_inferred"
+    },
+    {
+      "bond_id": "bond_008",
+      "atom1_id": "site_c__eq_03",
+      "atom2_id": "site_c__eq_04",
+      "cell_translation": [
+        1,
+        1,
+        0
+      ],
+      "order": 1.0,
+      "distance_angstrom": 1.537457,
+      "bond_type": "periodic",
+      "origin": "geometry_inferred"
+    },
+    {
+      "bond_id": "bond_009",
+      "atom1_id": "site_c__eq_03",
+      "atom2_id": "site_ha__eq_03",
+      "cell_translation": [
+        0,
+        0,
+        0
+      ],
+      "order": 1.0,
+      "distance_angstrom": 1.095232,
+      "bond_type": "intra_cell",
+      "origin": "geometry_inferred"
+    },
+    {
+      "bond_id": "bond_010",
+      "atom1_id": "site_c__eq_03",
+      "atom2_id": "site_hb__eq_03",
+      "cell_translation": [
+        0,
+        0,
+        0
+      ],
+      "order": 1.0,
+      "distance_angstrom": 1.095035,
+      "bond_type": "intra_cell",
+      "origin": "geometry_inferred"
+    },
+    {
+      "bond_id": "bond_011",
+      "atom1_id": "site_c__eq_04",
+      "atom2_id": "site_ha__eq_04",
+      "cell_translation": [
+        0,
+        0,
+        0
+      ],
+      "order": 1.0,
+      "distance_angstrom": 1.095232,
+      "bond_type": "intra_cell",
+      "origin": "geometry_inferred"
+    },
+    {
+      "bond_id": "bond_012",
+      "atom1_id": "site_c__eq_04",
+      "atom2_id": "site_hb__eq_04",
+      "cell_translation": [
+        0,
+        0,
+        0
+      ],
+      "order": 1.0,
+      "distance_angstrom": 1.095035,
+      "bond_type": "intra_cell",
+      "origin": "geometry_inferred"
+    }
+  ],
+  "bond_validation_status": "pass",
+  "spglib_detected_number": 62,
+  "spglib_detected_symbol": "Pnma",
+  "forbidden_observed_reflection_ids": [],
+  "reported_absence_mismatches": [],
+  "checks": {
+    "space_group_lookup": "pass",
+    "asu_expansion": "pass",
+    "periodic_deduplication": "pass",
+    "composition": "pass",
+    "periodic_topology": "pass",
+    "spglib_crosscheck": "pass",
+    "systematic_absences": "pass",
+    "hkl_transformation": "pass"
+  },
+  "messages_zh": [
+    "Gemmi 将 Pnam 识别为空间群 #62，补全 8 个操作。",
+    "3 个 ASU 位点展开为 12 个完整晶胞原子，组成 C4H8。",
+    "完整晶胞对应 2.0 个 C2H4 重复单元和 2.0 条链。",
+    "周期拓扑检测到 12 条键，原子配位数满足聚乙烯价态：{'site_c__eq_01': 4, 'site_c__eq_02': 4, 'site_c__eq_03': 4, 'site_c__eq_04': 4, 'site_ha__eq_01': 1, 'site_ha__eq_02': 1, 'site_ha__eq_03': 1, 'site_ha__eq_04': 1, 'site_hb__eq_01': 1, 'site_hb__eq_02': 1, 'site_hb__eq_03': 1, 'site_hb__eq_04': 1}。",
+    "spglib 独立识别为 Pnma（#62）。",
+    "所有 hkl 已随 Pnam↔Pnma 基变换生成独立反射集合；原始 hkl 保持不变。"
+  ]
+}

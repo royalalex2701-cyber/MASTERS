@@ -1,0 +1,17 @@
+# Syntax and force-field precheck.  It intentionally writes no output files.
+clear
+units metal
+dimension 3
+boundary p p p
+atom_style atomic
+read_data seed_0001_3x5x9.data
+pair_style airebo 3.0 1 1
+pair_coeff * * "D:/LAMMPS/LAMMPS 64-bit 22Jul2025 with GUI/Potentials/CH.airebo" C H
+neighbor 2.0 bin
+neigh_modify every 1 delay 0 check yes
+thermo 20
+thermo_style custom step atoms pe press pxx pyy pzz lx ly lz fmax
+min_style cg
+min_modify dmax 0.05 line quadratic
+minimize 1.0e-8 1.0e-10 2000 20000
+print "PE_AIREBO_PRECHECK_OK"

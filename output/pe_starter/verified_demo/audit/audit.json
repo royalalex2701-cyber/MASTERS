@@ -1,0 +1,19 @@
+{
+  "source_filename": "pe_example_extraction.json",
+  "source_sha256": "22fb23f6ba533e548281b46a19ddf80937e789cad9649d7df9cff3126c9b3074",
+  "reflection_row_count": 59,
+  "Fcalc_imported": false,
+  "reference_coordinates_imported": false,
+  "derived_density_used_as_observation": false,
+  "intensity_scoring_enabled": false,
+  "source_context": {
+    "coordinate_models_present_in_original": true,
+    "coordinates_and_Fcalc_included_here": false,
+    "raw_2d_pixels_available": false,
+    "reflection_table_contains_model_dependent_overlap_processing": true,
+    "row_count_does_not_equal_independent_observations": true,
+    "intensities_approved_for_scoring": false,
+    "derived_density_is_not_an_independent_measurement": true,
+    "original_setting": "Pnam; not transformed to Pnma"
+  }
+}

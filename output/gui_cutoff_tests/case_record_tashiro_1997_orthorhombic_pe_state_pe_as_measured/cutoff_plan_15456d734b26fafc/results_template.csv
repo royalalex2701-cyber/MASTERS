@@ -1,0 +1,5 @@
+ecutwfc_Ry,ecutrho_Ry,total_energy_Ry,total_energy_per_atom_Ry,maximum_force_Ry_per_bohr,pressure_kbar,scf_iterations
+50,410,,,,,
+60,490,,,,,
+70,570,,,,,
+80,650,,,,,

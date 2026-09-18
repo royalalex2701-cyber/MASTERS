@@ -1,0 +1,48 @@
+{
+  "candidates": [
+    {
+      "rank": "1",
+      "candidate": "seed_0070",
+      "final_energy_Ry": "-83.3012309968",
+      "relative_energy_meV_per_cell": "0.0000",
+      "relative_energy_meV_per_atom": "0.0000",
+      "bfgs_steps": "21",
+      "rmsd_to_Tashiro_reference_A": 0.020461800316613987
+    },
+    {
+      "rank": "2",
+      "candidate": "seed_0098",
+      "final_energy_Ry": "-83.3008250107",
+      "relative_energy_meV_per_cell": "5.5237",
+      "relative_energy_meV_per_atom": "0.4603",
+      "bfgs_steps": "8",
+      "rmsd_to_Tashiro_reference_A": 0.8272049881444112
+    },
+    {
+      "rank": "3",
+      "candidate": "seed_0087",
+      "final_energy_Ry": "-83.2989229028",
+      "relative_energy_meV_per_cell": "31.4032",
+      "relative_energy_meV_per_atom": "2.6169",
+      "bfgs_steps": "8",
+      "rmsd_to_Tashiro_reference_A": 0.6310034089106541
+    }
+  ],
+  "pairwise_RMSD_A": [
+    {
+      "structure_1": "qe_relaxed_seed_0070",
+      "structure_2": "qe_relaxed_seed_0087",
+      "symmetry_tolerant_RMSD_A": 0.6295393328819008
+    },
+    {
+      "structure_1": "qe_relaxed_seed_0070",
+      "structure_2": "qe_relaxed_seed_0098",
+      "symmetry_tolerant_RMSD_A": 0.8272136982118066
+    },
+    {
+      "structure_1": "qe_relaxed_seed_0087",
+      "structure_2": "qe_relaxed_seed_0098",
+      "symmetry_tolerant_RMSD_A": 0.6760734060802196
+    }
+  ]
+}

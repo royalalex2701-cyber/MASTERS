@@ -1,0 +1,52 @@
+&CONTROL
+  calculation = 'scf'
+  prefix = 'pe_k_2_3_6'
+  pseudo_dir = '/usr/share/espresso/pseudo'
+  outdir = './tmp/k_2_3_6'
+  tstress = .true.
+  tprnfor = .true.
+  disk_io = 'low'
+/
+&SYSTEM
+  ibrav = 0
+  nat = 12
+  ntyp = 2
+  ecutwfc = 70.0
+  ecutrho = 560.0
+  input_dft = 'PBE'
+  vdw_corr = 'grimme-d3'
+  dftd3_version = 3
+  occupations = 'fixed'
+  nosym = .true.
+/
+&ELECTRONS
+  electron_maxstep = 200
+  conv_thr = 1.0d-8
+  mixing_beta = 0.30
+/
+
+ATOMIC_SPECIES
+C 12.011 C.pbe-n-kjpaw_psl.1.0.0.UPF
+H 1.008  H.pbe-rrkjus_psl.1.0.0.UPF
+
+CELL_PARAMETERS angstrom
+7.43200000 0.00000000 0.00000000
+0.00000000 4.92900000 0.00000000
+0.00000000 0.00000000 2.54500000
+
+ATOMIC_POSITIONS crystal
+C 0.2938872443 0.3088354636 0.9999999971
+H 0.2796420883 0.5286751877 0.0000000006
+H 0.4371636168 0.2620714141 0.0000000006
+C 0.2061127557 0.1911645364 0.5000000000
+H 0.0628361141 0.2379285859 0.5000000000
+H 0.2203579117 0.9713329276 0.5000000000
+C 0.7061127557 0.8088354636 0.5000000000
+H 0.5628363832 0.7620714141 0.5000000000
+H 0.7203579117 0.0286751877 0.5000000000
+C 0.7938872443 0.6911645364 0.0000000000
+H 0.7796420883 0.4713248123 0.0000000000
+H 0.9371636168 0.7379285859 0.0000000000
+
+K_POINTS automatic
+2 3 6 0 0 0

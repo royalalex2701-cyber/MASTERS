@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:masters:schema:search-plan:1.0.0",
+  "title": "MASTERS Candidate Search Plan 1.0.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_id", "schema_version", "plan_id", "case_id", "created_at", "mode", "status",
+    "route", "algorithm", "search_space", "constraints", "evaluation_pipeline", "selection_policy",
+    "limits", "reproducibility", "source_case"
+  ],
+  "properties": {
+    "schema_id": {"const": "urn:masters:schema:search-plan:1.0.0"},
+    "schema_version": {"const": "1.0.0"},
+    "plan_id": {"type": "string", "minLength": 1},
+    "case_id": {"type": "string", "minLength": 1},
+    "created_at": {"type": "string", "format": "date-time"},
+    "mode": {"enum": ["normal", "blind_benchmark"]},
+    "status": {"enum": ["not_required", "configured", "blocked", "needs_review"]},
+    "route": {
+      "type": "object", "additionalProperties": false,
+      "required": ["source_route", "search_class", "reason"],
+      "properties": {
+        "source_route": {"type": "string"},
+        "search_class": {"enum": ["skip", "local_sampling", "constrained_reconstruction", "global_search", "blind_benchmark", "blocked"]},
+        "reason": {"type": "string", "minLength": 1}
+      }
+    },
+    "algorithm": {
+      "type": "object", "additionalProperties": false,
+      "required": ["code", "label", "purpose", "alternatives"],
+      "properties": {
+        "code": {"enum": ["none", "systematic_enumeration", "random_sampling", "evolutionary", "hybrid_evolutionary"]},
+        "label": {"type": "string"},
+        "purpose": {"type": "string"},
+        "alternatives": {"type": "array", "items": {"type": "string"}, "uniqueItems": true}
+      }
+    },
+    "search_space": {
+      "type": "object", "additionalProperties": false,
+      "required": ["cell_policy", "symmetry_policy", "coordinate_policy", "variables"],
+      "properties": {
+        "cell_policy": {"enum": ["fixed_experimental", "restrained_experimental", "variable", "not_applicable"]},
+        "symmetry_policy": {"enum": ["reported_space_group", "candidate_space_groups", "P1", "not_applicable"]},
+        "coordinate_policy": {"enum": ["use_available", "repair_partial", "build_from_repeat_unit", "hidden_for_blind_benchmark", "not_applicable"]},
+        "variables": {"type": "array", "items": {"type": "string"}, "uniqueItems": true}
+      }
+    },
+    "constraints": {
+      "type": "object", "additionalProperties": false,
+      "required": ["polymer_connectivity", "chain_periodicity", "experimental_cell", "space_group", "diffraction_inputs"],
+      "properties": {
+        "polymer_connectivity": {"type": "string"},
+        "chain_periodicity": {"type": "string"},
+        "experimental_cell": {"type": "string"},
+        "space_group": {"type": "string"},
+        "diffraction_inputs": {"type": "array", "items": {"type": "string"}, "uniqueItems": true}
+      }
+    },
+    "evaluation_pipeline": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["stage", "purpose", "tool_options", "required"],
+        "properties": {
+          "stage": {"type": "string"}, "purpose": {"type": "string"},
+          "tool_options": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+          "required": {"type": "boolean"}
+        }
+      }
+    },
+    "selection_policy": {
+      "type": "object", "additionalProperties": false,
+      "required": ["method", "hard_filters", "reported_metrics", "fixed_weight_score"],
+      "properties": {
+        "method": {"const": "hard_filters_then_pareto"},
+        "hard_filters": {"type": "array", "items": {"type": "string"}},
+        "reported_metrics": {"type": "array", "items": {"type": "string"}},
+        "fixed_weight_score": {"const": false}
+      }
+    },
+    "limits": {
+      "type": "object", "additionalProperties": false,
+      "required": ["population_size", "minimum_candidates", "maximum_candidates", "stall_generations", "maximum_wall_hours"],
+      "properties": {
+        "population_size": {"type": "integer", "minimum": 1},
+        "minimum_candidates": {"type": "integer", "minimum": 1},
+        "maximum_candidates": {"type": "integer", "minimum": 1},
+        "stall_generations": {"type": "integer", "minimum": 1},
+        "maximum_wall_hours": {"type": ["number", "null"], "exclusiveMinimum": 0}
+      }
+    },
+    "reproducibility": {
+      "type": "object", "additionalProperties": false,
+      "required": ["random_seed", "checkpoint_required", "candidate_lineage_required"],
+      "properties": {
+        "random_seed": {"type": "integer", "minimum": 0},
+        "checkpoint_required": {"const": true},
+        "candidate_lineage_required": {"const": true}
+      }
+    },
+    "source_case": {
+      "type": "object", "additionalProperties": false,
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": {"type": "string", "minLength": 1},
+        "sha256": {"type": "string", "pattern": "^[A-Fa-f0-9]{64}$"}
+      }
+    }
+  }
+}

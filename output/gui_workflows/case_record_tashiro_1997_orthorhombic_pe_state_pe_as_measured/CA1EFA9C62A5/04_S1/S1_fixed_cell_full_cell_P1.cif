@@ -1,0 +1,34 @@
+data_tashiro_1997_pe_S1_fixed_cell
+# S1: PBE-D3 atomic relaxation with the experimental S0 cell fixed.
+# Full-cell atoms are explicit in P1 for review; detected symmetry is recorded separately.
+_cell_length_a 7.43200000
+_cell_length_b 4.92900000
+_cell_length_c 2.54500000
+_cell_angle_alpha 90.00000000
+_cell_angle_beta 90.00000000
+_cell_angle_gamma 90.00000000
+_space_group_name_H-M_alt 'P 1'
+_space_group_IT_number 1
+loop_
+_space_group_symop_id
+_space_group_symop_operation_xyz
+1 'x,y,z'
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_occupancy
+site_c__eq_01 C 0.4614988675 0.5621093381 0.2499999942 1.000000
+site_c__eq_02 C 0.5385011239 0.4378906723 0.7499999942 1.000000
+site_c__eq_03 C 0.9614988764 0.9378906607 0.2499999975 1.000000
+site_c__eq_04 C 0.0385011334 0.0621093262 0.7499999976 1.000000
+site_ha__eq_01 H 0.3137792231 0.5394180427 0.2499999998 1.000000
+site_ha__eq_02 H 0.6862207672 0.4605819779 0.7500000004 1.000000
+site_ha__eq_03 H 0.8137792332 0.9605819633 0.2500000046 1.000000
+site_ha__eq_04 H 0.1862207772 0.0394180243 0.7500000044 1.000000
+site_hb__eq_01 H 0.4873607061 0.7827555856 0.2499999990 1.000000
+site_hb__eq_02 H 0.5126392844 0.2172444233 0.7499999997 1.000000
+site_hb__eq_03 H 0.9873607134 0.7172444115 0.2500000044 1.000000
+site_hb__eq_04 H 0.0126392941 0.2827555742 0.7500000043 1.000000

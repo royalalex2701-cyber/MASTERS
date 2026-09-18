@@ -1,0 +1,163 @@
+{
+  "schema_id": "urn:masters:schema:kpoint-convergence-result:1.0.0",
+  "schema_version": "1.0.0",
+  "result_id": "kpoint_result_7a869d5275ba4654",
+  "case_id": "case_record_tashiro_1997_orthorhombic_pe_state_pe_as_measured",
+  "created_at": "2026-09-17T09:21:18.118490+00:00",
+  "plan": {
+    "path": "D:\\ProgramFiles\\Desktop\\聚合物晶体结构预测\\output\\gui_kpoint_tests\\case_record_tashiro_1997_orthorhombic_pe_state_pe_as_measured\\kpoint_plan_60c7593d1e25e6e9\\manifest.json",
+    "sha256": "89F67B3F04DBE189CB57E0152DAC1D076FE0444DFB25D1818C4DBDADD1DAC8A7"
+  },
+  "thresholds": {
+    "energy_meV_per_atom": 1.0,
+    "maximum_force_Ry_per_bohr": 0.001,
+    "pressure_kbar": 0.5
+  },
+  "reference": {
+    "k_grid": [
+      4,
+      6,
+      10
+    ],
+    "k_offset": [
+      0,
+      0,
+      0
+    ]
+  },
+  "points": [
+    {
+      "k_grid": [
+        2,
+        3,
+        5
+      ],
+      "k_offset": [
+        0,
+        0,
+        0
+      ],
+      "output": {
+        "path": "D:\\ProgramFiles\\Desktop\\聚合物晶体结构预测\\output\\gui_kpoint_tests\\case_record_tashiro_1997_orthorhombic_pe_state_pe_as_measured\\kpoint_plan_60c7593d1e25e6e9\\outputs\\kgrid_2x3x5.out",
+        "sha256": "55F659527CF7B8D72871F4D2FE51BD9C695293726B6A6B42CBBE9715226D7665"
+      },
+      "total_energy_Ry": -83.29840706,
+      "total_energy_per_atom_Ry": -6.941533921666667,
+      "maximum_force_Ry_per_bohr": 0.038055552995296234,
+      "total_force_Ry_per_bohr": 0.080555,
+      "pressure_kbar": 6.42,
+      "scf_iterations": 12,
+      "electronic_convergence": true,
+      "job_done": true
+    },
+    {
+      "k_grid": [
+        3,
+        4,
+        8
+      ],
+      "k_offset": [
+        0,
+        0,
+        0
+      ],
+      "output": {
+        "path": "D:\\ProgramFiles\\Desktop\\聚合物晶体结构预测\\output\\gui_kpoint_tests\\case_record_tashiro_1997_orthorhombic_pe_state_pe_as_measured\\kpoint_plan_60c7593d1e25e6e9\\outputs\\kgrid_3x4x8.out",
+        "sha256": "EF6BA98679F07C3DC4C5F9DE686693BA259782CC54278F89B1350F7BE534883F"
+      },
+      "total_energy_Ry": -83.29923587,
+      "total_energy_per_atom_Ry": -6.941602989166667,
+      "maximum_force_Ry_per_bohr": 0.03729522524270097,
+      "total_force_Ry_per_bohr": 0.079043,
+      "pressure_kbar": 6.44,
+      "scf_iterations": 12,
+      "electronic_convergence": true,
+      "job_done": true
+    },
+    {
+      "k_grid": [
+        4,
+        6,
+        10
+      ],
+      "k_offset": [
+        0,
+        0,
+        0
+      ],
+      "output": {
+        "path": "D:\\ProgramFiles\\Desktop\\聚合物晶体结构预测\\output\\gui_kpoint_tests\\case_record_tashiro_1997_orthorhombic_pe_state_pe_as_measured\\kpoint_plan_60c7593d1e25e6e9\\outputs\\kgrid_4x6x10.out",
+        "sha256": "FE9F2747B0224C6EB6A75B3B299AE7723609BBE579BBBFE1C517546D2E6D20B8"
+      },
+      "total_energy_Ry": -83.29926018,
+      "total_energy_per_atom_Ry": -6.941605015,
+      "maximum_force_Ry_per_bohr": 0.03726755885789274,
+      "total_force_Ry_per_bohr": 0.078991,
+      "pressure_kbar": 6.44,
+      "scf_iterations": 14,
+      "electronic_convergence": true,
+      "job_done": true
+    }
+  ],
+  "comparisons_to_finest_grid": [
+    {
+      "k_grid": [
+        2,
+        3,
+        5
+      ],
+      "reference_k_grid": [
+        4,
+        6,
+        10
+      ],
+      "delta_energy_meV_per_atom": 0.9672740764224629,
+      "delta_maximum_force_Ry_per_bohr": 0.0007879941374034916,
+      "delta_pressure_kbar": 0.020000000000000462,
+      "checks": {
+        "energy": true,
+        "maximum_force": true,
+        "pressure": true
+      },
+      "pass": true
+    },
+    {
+      "k_grid": [
+        3,
+        4,
+        8
+      ],
+      "reference_k_grid": [
+        4,
+        6,
+        10
+      ],
+      "delta_energy_meV_per_atom": 0.027562866648297667,
+      "delta_maximum_force_Ry_per_bohr": 2.7666384808229527e-05,
+      "delta_pressure_kbar": 0.0,
+      "checks": {
+        "energy": true,
+        "maximum_force": true,
+        "pressure": true
+      },
+      "pass": true
+    }
+  ],
+  "decision": {
+    "status": "converged",
+    "recommended": {
+      "k_grid": [
+        2,
+        3,
+        5
+      ],
+      "k_offset": [
+        0,
+        0,
+        0
+      ],
+      "reason": "该网格及其后的更密非参考网格相对最密参考均满足全部阈值。"
+    }
+  },
+  "warnings": []
+}

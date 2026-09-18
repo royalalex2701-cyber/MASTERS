@@ -1,0 +1,33 @@
+{
+  "schema": "pe_geometric_seed_v1",
+  "polymer": "polyethylene",
+  "chemical_repeat": "CH2",
+  "translation_repeat": "C2H4",
+  "chains_per_cell": 2,
+  "cell_angstrom": [
+    7.432,
+    4.929,
+    2.545
+  ],
+  "cell_angles_deg": [
+    90,
+    90,
+    90
+  ],
+  "space_group_enforced": "P1",
+  "source_setting_note": "Input cell retained. Pnam is not renamed to Pnma.",
+  "assumptions": [
+    "all-trans planar infinite PE chains",
+    "fixed experimental cell",
+    "chain centres at fractional xy=(0.25,0.25),(0.75,0.75)",
+    "no reference atomic coordinates used",
+    "no intensity scoring"
+  ],
+  "grid": {
+    "angle_count_each_chain": 6,
+    "axial_shift_count": 6
+  },
+  "bond_CC_angstrom": 1.54,
+  "bond_CH_angstrom": 1.09,
+  "min_interchain_distance_angstrom": 1.6
+}

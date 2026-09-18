@@ -1,0 +1,1155 @@
+# Batch fixed-cell AIREBO screening of 50 exact-unique PE candidates
+# All candidates have identical composition and identical 3x5x9 cell.
+print "candidate,total_energy_eV,energy_per_unit_cell_eV,pressure_bar,fmax_eV_per_A" file candidate_energies.csv screen no
+
+clear
+units metal
+dimension 3
+boundary p p p
+atom_style atomic
+read_data data/seed_0001.data
+pair_style airebo 3.0 1 1
+pair_coeff * * "D:/LAMMPS/LAMMPS 64-bit 22Jul2025 with GUI/Potentials/CH.airebo" C H
+neighbor 2.0 bin
+neigh_modify every 1 delay 0 check yes
+thermo 100
+thermo_style custom step atoms pe press fmax
+min_style cg
+min_modify dmax 0.05 line quadratic
+minimize 1.0e-8 1.0e-10 2000 20000
+variable total_e equal pe
+variable unit_e equal pe/135.0
+variable final_p equal press
+variable final_f equal fmax
+print "seed_0001,$(v_total_e:%.12f),$(v_unit_e:%.12f),$(v_final_p:%.6f),$(v_final_f:%.9f)" append candidate_energies.csv screen yes
+write_dump all custom relaxed_dumps/seed_0001_relaxed.lammpstrj id type element x y z modify element C H sort id
+print "COMPLETED 1/50 seed_0001"
+
+clear
+units metal
+dimension 3
+boundary p p p
+atom_style atomic
+read_data data/seed_0002.data
+pair_style airebo 3.0 1 1
+pair_coeff * * "D:/LAMMPS/LAMMPS 64-bit 22Jul2025 with GUI/Potentials/CH.airebo" C H
+neighbor 2.0 bin
+neigh_modify every 1 delay 0 check yes
+thermo 100
+thermo_style custom step atoms pe press fmax
+min_style cg
+min_modify dmax 0.05 line quadratic
+minimize 1.0e-8 1.0e-10 2000 20000
+variable total_e equal pe
+variable unit_e equal pe/135.0
+variable final_p equal press
+variable final_f equal fmax
+print "seed_0002,$(v_total_e:%.12f),$(v_unit_e:%.12f),$(v_final_p:%.6f),$(v_final_f:%.9f)" append candidate_energies.csv screen yes
+write_dump all custom relaxed_dumps/seed_0002_relaxed.lammpstrj id type element x y z modify element C H sort id
+print "COMPLETED 2/50 seed_0002"
+
+clear
+units metal
+dimension 3
+boundary p p p
+atom_style atomic
+read_data data/seed_0003.data
+pair_style airebo 3.0 1 1
+pair_coeff * * "D:/LAMMPS/LAMMPS 64-bit 22Jul2025 with GUI/Potentials/CH.airebo" C H
+neighbor 2.0 bin
+neigh_modify every 1 delay 0 check yes
+thermo 100
+thermo_style custom step atoms pe press fmax
+min_style cg
+min_modify dmax 0.05 line quadratic
+minimize 1.0e-8 1.0e-10 2000 20000
+variable total_e equal pe
+variable unit_e equal pe/135.0
+variable final_p equal press
+variable final_f equal fmax
+print "seed_0003,$(v_total_e:%.12f),$(v_unit_e:%.12f),$(v_final_p:%.6f),$(v_final_f:%.9f)" append candidate_energies.csv screen yes
+write_dump all custom relaxed_dumps/seed_0003_relaxed.lammpstrj id type element x y z modify element C H sort id
+print "COMPLETED 3/50 seed_0003"
+
+clear
+units metal
+dimension 3
+boundary p p p
+atom_style atomic
+read_data data/seed_0004.data
+pair_style airebo 3.0 1 1
+pair_coeff * * "D:/LAMMPS/LAMMPS 64-bit 22Jul2025 with GUI/Potentials/CH.airebo" C H
+neighbor 2.0 bin
+neigh_modify every 1 delay 0 check yes
+thermo 100
+thermo_style custom step atoms pe press fmax
+min_style cg
+min_modify dmax 0.05 line quadratic
+minimize 1.0e-8 1.0e-10 2000 20000
+variable total_e equal pe
+variable unit_e equal pe/135.0
+variable final_p equal press
+variable final_f equal fmax
+print "seed_0004,$(v_total_e:%.12f),$(v_unit_e:%.12f),$(v_final_p:%.6f),$(v_final_f:%.9f)" append candidate_energies.csv screen yes
+write_dump all custom relaxed_dumps/seed_0004_relaxed.lammpstrj id type element x y z modify element C H sort id
+print "COMPLETED 4/50 seed_0004"
+
+clear
+units metal
+dimension 3
+boundary p p p
+atom_style atomic
+read_data data/seed_0007.data
+pair_style airebo 3.0 1 1
+pair_coeff * * "D:/LAMMPS/LAMMPS 64-bit 22Jul2025 with GUI/Potentials/CH.airebo" C H
+neighbor 2.0 bin
+neigh_modify every 1 delay 0 check yes
+thermo 100
+thermo_style custom step atoms pe press fmax
+min_style cg
+min_modify dmax 0.05 line quadratic
+minimize 1.0e-8 1.0e-10 2000 20000
+variable total_e equal pe
+variable unit_e equal pe/135.0
+variable final_p equal press
+variable final_f equal fmax
+print "seed_0007,$(v_total_e:%.12f),$(v_unit_e:%.12f),$(v_final_p:%.6f),$(v_final_f:%.9f)" append candidate_energies.csv screen yes
+write_dump all custom relaxed_dumps/seed_0007_relaxed.lammpstrj id type element x y z modify element C H sort id
+print "COMPLETED 5/50 seed_0007"
+
+clear
+units metal
+dimension 3
+boundary p p p
+atom_style atomic
+read_data data/seed_0008.data
+pair_style airebo 3.0 1 1
+pair_coeff * * "D:/LAMMPS/LAMMPS 64-bit 22Jul2025 with GUI/Potentials/CH.airebo" C H
+neighbor 2.0 bin
+neigh_modify every 1 delay 0 check yes
+thermo 100
+thermo_style custom step atoms pe press fmax
+min_style cg
+min_modify dmax 0.05 line quadratic
+minimize 1.0e-8 1.0e-10 2000 20000
+variable total_e equal pe
+variable unit_e equal pe/135.0
+variable final_p equal press
+variable final_f equal fmax
+print "seed_0008,$(v_total_e:%.12f),$(v_unit_e:%.12f),$(v_final_p:%.6f),$(v_final_f:%.9f)" append candidate_energies.csv screen yes
+write_dump all custom relaxed_dumps/seed_0008_relaxed.lammpstrj id type element x y z modify element C H sort id
+print "COMPLETED 6/50 seed_0008"
+
+clear
+units metal
+dimension 3
+boundary p p p
+atom_style atomic
+read_data data/seed_0009.data
+pair_style airebo 3.0 1 1
+pair_coeff * * "D:/LAMMPS/LAMMPS 64-bit 22Jul2025 with GUI/Potentials/CH.airebo" C H
+neighbor 2.0 bin
+neigh_modify every 1 delay 0 check yes
+thermo 100
+thermo_style custom step atoms pe press fmax
+min_style cg
+min_modify dmax 0.05 line quadratic
+minimize 1.0e-8 1.0e-10 2000 20000
+variable total_e equal pe
+variable unit_e equal pe/135.0
+variable final_p equal press
+variable final_f equal fmax
+print "seed_0009,$(v_total_e:%.12f),$(v_unit_e:%.12f),$(v_final_p:%.6f),$(v_final_f:%.9f)" append candidate_energies.csv screen yes
+write_dump all custom relaxed_dumps/seed_0009_relaxed.lammpstrj id type element x y z modify element C H sort id
+print "COMPLETED 7/50 seed_0009"
+
+clear
+units metal
+dimension 3
+boundary p p p
+atom_style atomic
+read_data data/seed_0010.data
+pair_style airebo 3.0 1 1
+pair_coeff * * "D:/LAMMPS/LAMMPS 64-bit 22Jul2025 with GUI/Potentials/CH.airebo" C H
+neighbor 2.0 bin
+neigh_modify every 1 delay 0 check yes
+thermo 100
+thermo_style custom step atoms pe press fmax
+min_style cg
+min_modify dmax 0.05 line quadratic
+minimize 1.0e-8 1.0e-10 2000 20000
+variable total_e equal pe
+variable unit_e equal pe/135.0
+variable final_p equal press
+variable final_f equal fmax
+print "seed_0010,$(v_total_e:%.12f),$(v_unit_e:%.12f),$(v_final_p:%.6f),$(v_final_f:%.9f)" append candidate_energies.csv screen yes
+write_dump all custom relaxed_dumps/seed_0010_relaxed.lammpstrj id type element x y z modify element C H sort id
+print "COMPLETED 8/50 seed_0010"
+
+clear
+units metal
+dimension 3
+boundary p p p
+atom_style atomic
+read_data data/seed_0013.data
+pair_style airebo 3.0 1 1
+pair_coeff * * "D:/LAMMPS/LAMMPS 64-bit 22Jul2025 with GUI/Potentials/CH.airebo" C H
+neighbor 2.0 bin
+neigh_modify every 1 delay 0 check yes
+thermo 100
+thermo_style custom step atoms pe press fmax
+min_style cg
+min_modify dmax 0.05 line quadratic
+minimize 1.0e-8 1.0e-10 2000 20000
+variable total_e equal pe
+variable unit_e equal pe/135.0
+variable final_p equal press
+variable final_f equal fmax
+print "seed_0013,$(v_total_e:%.12f),$(v_unit_e:%.12f),$(v_final_p:%.6f),$(v_final_f:%.9f)" append candidate_energies.csv screen yes
+write_dump all custom relaxed_dumps/seed_0013_relaxed.lammpstrj id type element x y z modify element C H sort id
+print "COMPLETED 9/50 seed_0013"
+
+clear
+units metal
+dimension 3
+boundary p p p
+atom_style atomic
+read_data data/seed_0014.data
+pair_style airebo 3.0 1 1
+pair_coeff * * "D:/LAMMPS/LAMMPS 64-bit 22Jul2025 with GUI/Potentials/CH.airebo" C H
+neighbor 2.0 bin
+neigh_modify every 1 delay 0 check yes
+thermo 100
+thermo_style custom step atoms pe press fmax
+min_style cg
+min_modify dmax 0.05 line quadratic
+minimize 1.0e-8 1.0e-10 2000 20000
+variable total_e equal pe
+variable unit_e equal pe/135.0
+variable final_p equal press
+variable final_f equal fmax
+print "seed_0014,$(v_total_e:%.12f),$(v_unit_e:%.12f),$(v_final_p:%.6f),$(v_final_f:%.9f)" append candidate_energies.csv screen yes
+write_dump all custom relaxed_dumps/seed_0014_relaxed.lammpstrj id type element x y z modify element C H sort id
+print "COMPLETED 10/50 seed_0014"
+
+clear
+units metal
+dimension 3
+boundary p p p
+atom_style atomic
+read_data data/seed_0015.data
+pair_style airebo 3.0 1 1
+pair_coeff * * "D:/LAMMPS/LAMMPS 64-bit 22Jul2025 with GUI/Potentials/CH.airebo" C H
+neighbor 2.0 bin
+neigh_modify every 1 delay 0 check yes
+thermo 100
+thermo_style custom step atoms pe press fmax
+min_style cg
+min_modify dmax 0.05 line quadratic
+minimize 1.0e-8 1.0e-10 2000 20000
+variable total_e equal pe
+variable unit_e equal pe/135.0
+variable final_p equal press
+variable final_f equal fmax
+print "seed_0015,$(v_total_e:%.12f),$(v_unit_e:%.12f),$(v_final_p:%.6f),$(v_final_f:%.9f)" append candidate_energies.csv screen yes
+write_dump all custom relaxed_dumps/seed_0015_relaxed.lammpstrj id type element x y z modify element C H sort id
+print "COMPLETED 11/50 seed_0015"
+
+clear
+units metal
+dimension 3
+boundary p p p
+atom_style atomic
+read_data data/seed_0016.data
+pair_style airebo 3.0 1 1
+pair_coeff * * "D:/LAMMPS/LAMMPS 64-bit 22Jul2025 with GUI/Potentials/CH.airebo" C H
+neighbor 2.0 bin
+neigh_modify every 1 delay 0 check yes
+thermo 100
+thermo_style custom step atoms pe press fmax
+min_style cg
+min_modify dmax 0.05 line quadratic
+minimize 1.0e-8 1.0e-10 2000 20000
+variable total_e equal pe
+variable unit_e equal pe/135.0
+variable final_p equal press
+variable final_f equal fmax
+print "seed_0016,$(v_total_e:%.12f),$(v_unit_e:%.12f),$(v_final_p:%.6f),$(v_final_f:%.9f)" append candidate_energies.csv screen yes
+write_dump all custom relaxed_dumps/seed_0016_relaxed.lammpstrj id type element x y z modify element C H sort id
+print "COMPLETED 12/50 seed_0016"
+
+clear
+units metal
+dimension 3
+boundary p p p
+atom_style atomic
+read_data data/seed_0019.data
+pair_style airebo 3.0 1 1
+pair_coeff * * "D:/LAMMPS/LAMMPS 64-bit 22Jul2025 with GUI/Potentials/CH.airebo" C H
+neighbor 2.0 bin
+neigh_modify every 1 delay 0 check yes
+thermo 100
+thermo_style custom step atoms pe press fmax
+min_style cg
+min_modify dmax 0.05 line quadratic
+minimize 1.0e-8 1.0e-10 2000 20000
+variable total_e equal pe
+variable unit_e equal pe/135.0
+variable final_p equal press
+variable final_f equal fmax
+print "seed_0019,$(v_total_e:%.12f),$(v_unit_e:%.12f),$(v_final_p:%.6f),$(v_final_f:%.9f)" append candidate_energies.csv screen yes
+write_dump all custom relaxed_dumps/seed_0019_relaxed.lammpstrj id type element x y z modify element C H sort id
+print "COMPLETED 13/50 seed_0019"
+
+clear
+units metal
+dimension 3
+boundary p p p
+atom_style atomic
+read_data data/seed_0020.data
+pair_style airebo 3.0 1 1
+pair_coeff * * "D:/LAMMPS/LAMMPS 64-bit 22Jul2025 with GUI/Potentials/CH.airebo" C H
+neighbor 2.0 bin
+neigh_modify every 1 delay 0 check yes
+thermo 100
+thermo_style custom step atoms pe press fmax
+min_style cg
+min_modify dmax 0.05 line quadratic
+minimize 1.0e-8 1.0e-10 2000 20000
+variable total_e equal pe
+variable unit_e equal pe/135.0
+variable final_p equal press
+variable final_f equal fmax
+print "seed_0020,$(v_total_e:%.12f),$(v_unit_e:%.12f),$(v_final_p:%.6f),$(v_final_f:%.9f)" append candidate_energies.csv screen yes
+write_dump all custom relaxed_dumps/seed_0020_relaxed.lammpstrj id type element x y z modify element C H sort id
+print "COMPLETED 14/50 seed_0020"
+
+clear
+units metal
+dimension 3
+boundary p p p
+atom_style atomic
+read_data data/seed_0043.data
+pair_style airebo 3.0 1 1
+pair_coeff * * "D:/LAMMPS/LAMMPS 64-bit 22Jul2025 with GUI/Potentials/CH.airebo" C H
+neighbor 2.0 bin
+neigh_modify every 1 delay 0 check yes
+thermo 100
+thermo_style custom step atoms pe press fmax
+min_style cg
+min_modify dmax 0.05 line quadratic
+minimize 1.0e-8 1.0e-10 2000 20000
+variable total_e equal pe
+variable unit_e equal pe/135.0
+variable final_p equal press
+variable final_f equal fmax
+print "seed_0043,$(v_total_e:%.12f),$(v_unit_e:%.12f),$(v_final_p:%.6f),$(v_final_f:%.9f)" append candidate_energies.csv screen yes
+write_dump all custom relaxed_dumps/seed_0043_relaxed.lammpstrj id type element x y z modify element C H sort id
+print "COMPLETED 15/50 seed_0043"
+
+clear
+units metal
+dimension 3
+boundary p p p
+atom_style atomic
+read_data data/seed_0044.data
+pair_style airebo 3.0 1 1
+pair_coeff * * "D:/LAMMPS/LAMMPS 64-bit 22Jul2025 with GUI/Potentials/CH.airebo" C H
+neighbor 2.0 bin
+neigh_modify every 1 delay 0 check yes
+thermo 100
+thermo_style custom step atoms pe press fmax
+min_style cg
+min_modify dmax 0.05 line quadratic
+minimize 1.0e-8 1.0e-10 2000 20000
+variable total_e equal pe
+variable unit_e equal pe/135.0
+variable final_p equal press
+variable final_f equal fmax
+print "seed_0044,$(v_total_e:%.12f),$(v_unit_e:%.12f),$(v_final_p:%.6f),$(v_final_f:%.9f)" append candidate_energies.csv screen yes
+write_dump all custom relaxed_dumps/seed_0044_relaxed.lammpstrj id type element x y z modify element C H sort id
+print "COMPLETED 16/50 seed_0044"
+
+clear
+units metal
+dimension 3
+boundary p p p
+atom_style atomic
+read_data data/seed_0045.data
+pair_style airebo 3.0 1 1
+pair_coeff * * "D:/LAMMPS/LAMMPS 64-bit 22Jul2025 with GUI/Potentials/CH.airebo" C H
+neighbor 2.0 bin
+neigh_modify every 1 delay 0 check yes
+thermo 100
+thermo_style custom step atoms pe press fmax
+min_style cg
+min_modify dmax 0.05 line quadratic
+minimize 1.0e-8 1.0e-10 2000 20000
+variable total_e equal pe
+variable unit_e equal pe/135.0
+variable final_p equal press
+variable final_f equal fmax
+print "seed_0045,$(v_total_e:%.12f),$(v_unit_e:%.12f),$(v_final_p:%.6f),$(v_final_f:%.9f)" append candidate_energies.csv screen yes
+write_dump all custom relaxed_dumps/seed_0045_relaxed.lammpstrj id type element x y z modify element C H sort id
+print "COMPLETED 17/50 seed_0045"
+
+clear
+units metal
+dimension 3
+boundary p p p
+atom_style atomic
+read_data data/seed_0046.data
+pair_style airebo 3.0 1 1
+pair_coeff * * "D:/LAMMPS/LAMMPS 64-bit 22Jul2025 with GUI/Potentials/CH.airebo" C H
+neighbor 2.0 bin
+neigh_modify every 1 delay 0 check yes
+thermo 100
+thermo_style custom step atoms pe press fmax
+min_style cg
+min_modify dmax 0.05 line quadratic
+minimize 1.0e-8 1.0e-10 2000 20000
+variable total_e equal pe
+variable unit_e equal pe/135.0
+variable final_p equal press
+variable final_f equal fmax
+print "seed_0046,$(v_total_e:%.12f),$(v_unit_e:%.12f),$(v_final_p:%.6f),$(v_final_f:%.9f)" append candidate_energies.csv screen yes
+write_dump all custom relaxed_dumps/seed_0046_relaxed.lammpstrj id type element x y z modify element C H sort id
+print "COMPLETED 18/50 seed_0046"
+
+clear
+units metal
+dimension 3
+boundary p p p
+atom_style atomic
+read_data data/seed_0049.data
+pair_style airebo 3.0 1 1
+pair_coeff * * "D:/LAMMPS/LAMMPS 64-bit 22Jul2025 with GUI/Potentials/CH.airebo" C H
+neighbor 2.0 bin
+neigh_modify every 1 delay 0 check yes
+thermo 100
+thermo_style custom step atoms pe press fmax
+min_style cg
+min_modify dmax 0.05 line quadratic
+minimize 1.0e-8 1.0e-10 2000 20000
+variable total_e equal pe
+variable unit_e equal pe/135.0
+variable final_p equal press
+variable final_f equal fmax
+print "seed_0049,$(v_total_e:%.12f),$(v_unit_e:%.12f),$(v_final_p:%.6f),$(v_final_f:%.9f)" append candidate_energies.csv screen yes
+write_dump all custom relaxed_dumps/seed_0049_relaxed.lammpstrj id type element x y z modify element C H sort id
+print "COMPLETED 19/50 seed_0049"
+
+clear
+units metal
+dimension 3
+boundary p p p
+atom_style atomic
+read_data data/seed_0050.data
+pair_style airebo 3.0 1 1
+pair_coeff * * "D:/LAMMPS/LAMMPS 64-bit 22Jul2025 with GUI/Potentials/CH.airebo" C H
+neighbor 2.0 bin
+neigh_modify every 1 delay 0 check yes
+thermo 100
+thermo_style custom step atoms pe press fmax
+min_style cg
+min_modify dmax 0.05 line quadratic
+minimize 1.0e-8 1.0e-10 2000 20000
+variable total_e equal pe
+variable unit_e equal pe/135.0
+variable final_p equal press
+variable final_f equal fmax
+print "seed_0050,$(v_total_e:%.12f),$(v_unit_e:%.12f),$(v_final_p:%.6f),$(v_final_f:%.9f)" append candidate_energies.csv screen yes
+write_dump all custom relaxed_dumps/seed_0050_relaxed.lammpstrj id type element x y z modify element C H sort id
+print "COMPLETED 20/50 seed_0050"
+
+clear
+units metal
+dimension 3
+boundary p p p
+atom_style atomic
+read_data data/seed_0051.data
+pair_style airebo 3.0 1 1
+pair_coeff * * "D:/LAMMPS/LAMMPS 64-bit 22Jul2025 with GUI/Potentials/CH.airebo" C H
+neighbor 2.0 bin
+neigh_modify every 1 delay 0 check yes
+thermo 100
+thermo_style custom step atoms pe press fmax
+min_style cg
+min_modify dmax 0.05 line quadratic
+minimize 1.0e-8 1.0e-10 2000 20000
+variable total_e equal pe
+variable unit_e equal pe/135.0
+variable final_p equal press
+variable final_f equal fmax
+print "seed_0051,$(v_total_e:%.12f),$(v_unit_e:%.12f),$(v_final_p:%.6f),$(v_final_f:%.9f)" append candidate_energies.csv screen yes
+write_dump all custom relaxed_dumps/seed_0051_relaxed.lammpstrj id type element x y z modify element C H sort id
+print "COMPLETED 21/50 seed_0051"
+
+clear
+units metal
+dimension 3
+boundary p p p
+atom_style atomic
+read_data data/seed_0052.data
+pair_style airebo 3.0 1 1
+pair_coeff * * "D:/LAMMPS/LAMMPS 64-bit 22Jul2025 with GUI/Potentials/CH.airebo" C H
+neighbor 2.0 bin
+neigh_modify every 1 delay 0 check yes
+thermo 100
+thermo_style custom step atoms pe press fmax
+min_style cg
+min_modify dmax 0.05 line quadratic
+minimize 1.0e-8 1.0e-10 2000 20000
+variable total_e equal pe
+variable unit_e equal pe/135.0
+variable final_p equal press
+variable final_f equal fmax
+print "seed_0052,$(v_total_e:%.12f),$(v_unit_e:%.12f),$(v_final_p:%.6f),$(v_final_f:%.9f)" append candidate_energies.csv screen yes
+write_dump all custom relaxed_dumps/seed_0052_relaxed.lammpstrj id type element x y z modify element C H sort id
+print "COMPLETED 22/50 seed_0052"
+
+clear
+units metal
+dimension 3
+boundary p p p
+atom_style atomic
+read_data data/seed_0055.data
+pair_style airebo 3.0 1 1
+pair_coeff * * "D:/LAMMPS/LAMMPS 64-bit 22Jul2025 with GUI/Potentials/CH.airebo" C H
+neighbor 2.0 bin
+neigh_modify every 1 delay 0 check yes
+thermo 100
+thermo_style custom step atoms pe press fmax
+min_style cg
+min_modify dmax 0.05 line quadratic
+minimize 1.0e-8 1.0e-10 2000 20000
+variable total_e equal pe
+variable unit_e equal pe/135.0
+variable final_p equal press
+variable final_f equal fmax
+print "seed_0055,$(v_total_e:%.12f),$(v_unit_e:%.12f),$(v_final_p:%.6f),$(v_final_f:%.9f)" append candidate_energies.csv screen yes
+write_dump all custom relaxed_dumps/seed_0055_relaxed.lammpstrj id type element x y z modify element C H sort id
+print "COMPLETED 23/50 seed_0055"
+
+clear
+units metal
+dimension 3
+boundary p p p
+atom_style atomic
+read_data data/seed_0056.data
+pair_style airebo 3.0 1 1
+pair_coeff * * "D:/LAMMPS/LAMMPS 64-bit 22Jul2025 with GUI/Potentials/CH.airebo" C H
+neighbor 2.0 bin
+neigh_modify every 1 delay 0 check yes
+thermo 100
+thermo_style custom step atoms pe press fmax
+min_style cg
+min_modify dmax 0.05 line quadratic
+minimize 1.0e-8 1.0e-10 2000 20000
+variable total_e equal pe
+variable unit_e equal pe/135.0
+variable final_p equal press
+variable final_f equal fmax
+print "seed_0056,$(v_total_e:%.12f),$(v_unit_e:%.12f),$(v_final_p:%.6f),$(v_final_f:%.9f)" append candidate_energies.csv screen yes
+write_dump all custom relaxed_dumps/seed_0056_relaxed.lammpstrj id type element x y z modify element C H sort id
+print "COMPLETED 24/50 seed_0056"
+
+clear
+units metal
+dimension 3
+boundary p p p
+atom_style atomic
+read_data data/seed_0057.data
+pair_style airebo 3.0 1 1
+pair_coeff * * "D:/LAMMPS/LAMMPS 64-bit 22Jul2025 with GUI/Potentials/CH.airebo" C H
+neighbor 2.0 bin
+neigh_modify every 1 delay 0 check yes
+thermo 100
+thermo_style custom step atoms pe press fmax
+min_style cg
+min_modify dmax 0.05 line quadratic
+minimize 1.0e-8 1.0e-10 2000 20000
+variable total_e equal pe
+variable unit_e equal pe/135.0
+variable final_p equal press
+variable final_f equal fmax
+print "seed_0057,$(v_total_e:%.12f),$(v_unit_e:%.12f),$(v_final_p:%.6f),$(v_final_f:%.9f)" append candidate_energies.csv screen yes
+write_dump all custom relaxed_dumps/seed_0057_relaxed.lammpstrj id type element x y z modify element C H sort id
+print "COMPLETED 25/50 seed_0057"
+
+clear
+units metal
+dimension 3
+boundary p p p
+atom_style atomic
+read_data data/seed_0058.data
+pair_style airebo 3.0 1 1
+pair_coeff * * "D:/LAMMPS/LAMMPS 64-bit 22Jul2025 with GUI/Potentials/CH.airebo" C H
+neighbor 2.0 bin
+neigh_modify every 1 delay 0 check yes
+thermo 100
+thermo_style custom step atoms pe press fmax
+min_style cg
+min_modify dmax 0.05 line quadratic
+minimize 1.0e-8 1.0e-10 2000 20000
+variable total_e equal pe
+variable unit_e equal pe/135.0
+variable final_p equal press
+variable final_f equal fmax
+print "seed_0058,$(v_total_e:%.12f),$(v_unit_e:%.12f),$(v_final_p:%.6f),$(v_final_f:%.9f)" append candidate_energies.csv screen yes
+write_dump all custom relaxed_dumps/seed_0058_relaxed.lammpstrj id type element x y z modify element C H sort id
+print "COMPLETED 26/50 seed_0058"
+
+clear
+units metal
+dimension 3
+boundary p p p
+atom_style atomic
+read_data data/seed_0061.data
+pair_style airebo 3.0 1 1
+pair_coeff * * "D:/LAMMPS/LAMMPS 64-bit 22Jul2025 with GUI/Potentials/CH.airebo" C H
+neighbor 2.0 bin
+neigh_modify every 1 delay 0 check yes
+thermo 100
+thermo_style custom step atoms pe press fmax
+min_style cg
+min_modify dmax 0.05 line quadratic
+minimize 1.0e-8 1.0e-10 2000 20000
+variable total_e equal pe
+variable unit_e equal pe/135.0
+variable final_p equal press
+variable final_f equal fmax
+print "seed_0061,$(v_total_e:%.12f),$(v_unit_e:%.12f),$(v_final_p:%.6f),$(v_final_f:%.9f)" append candidate_energies.csv screen yes
+write_dump all custom relaxed_dumps/seed_0061_relaxed.lammpstrj id type element x y z modify element C H sort id
+print "COMPLETED 27/50 seed_0061"
+
+clear
+units metal
+dimension 3
+boundary p p p
+atom_style atomic
+read_data data/seed_0062.data
+pair_style airebo 3.0 1 1
+pair_coeff * * "D:/LAMMPS/LAMMPS 64-bit 22Jul2025 with GUI/Potentials/CH.airebo" C H
+neighbor 2.0 bin
+neigh_modify every 1 delay 0 check yes
+thermo 100
+thermo_style custom step atoms pe press fmax
+min_style cg
+min_modify dmax 0.05 line quadratic
+minimize 1.0e-8 1.0e-10 2000 20000
+variable total_e equal pe
+variable unit_e equal pe/135.0
+variable final_p equal press
+variable final_f equal fmax
+print "seed_0062,$(v_total_e:%.12f),$(v_unit_e:%.12f),$(v_final_p:%.6f),$(v_final_f:%.9f)" append candidate_energies.csv screen yes
+write_dump all custom relaxed_dumps/seed_0062_relaxed.lammpstrj id type element x y z modify element C H sort id
+print "COMPLETED 28/50 seed_0062"
+
+clear
+units metal
+dimension 3
+boundary p p p
+atom_style atomic
+read_data data/seed_0063.data
+pair_style airebo 3.0 1 1
+pair_coeff * * "D:/LAMMPS/LAMMPS 64-bit 22Jul2025 with GUI/Potentials/CH.airebo" C H
+neighbor 2.0 bin
+neigh_modify every 1 delay 0 check yes
+thermo 100
+thermo_style custom step atoms pe press fmax
+min_style cg
+min_modify dmax 0.05 line quadratic
+minimize 1.0e-8 1.0e-10 2000 20000
+variable total_e equal pe
+variable unit_e equal pe/135.0
+variable final_p equal press
+variable final_f equal fmax
+print "seed_0063,$(v_total_e:%.12f),$(v_unit_e:%.12f),$(v_final_p:%.6f),$(v_final_f:%.9f)" append candidate_energies.csv screen yes
+write_dump all custom relaxed_dumps/seed_0063_relaxed.lammpstrj id type element x y z modify element C H sort id
+print "COMPLETED 29/50 seed_0063"
+
+clear
+units metal
+dimension 3
+boundary p p p
+atom_style atomic
+read_data data/seed_0064.data
+pair_style airebo 3.0 1 1
+pair_coeff * * "D:/LAMMPS/LAMMPS 64-bit 22Jul2025 with GUI/Potentials/CH.airebo" C H
+neighbor 2.0 bin
+neigh_modify every 1 delay 0 check yes
+thermo 100
+thermo_style custom step atoms pe press fmax
+min_style cg
+min_modify dmax 0.05 line quadratic
+minimize 1.0e-8 1.0e-10 2000 20000
+variable total_e equal pe
+variable unit_e equal pe/135.0
+variable final_p equal press
+variable final_f equal fmax
+print "seed_0064,$(v_total_e:%.12f),$(v_unit_e:%.12f),$(v_final_p:%.6f),$(v_final_f:%.9f)" append candidate_energies.csv screen yes
+write_dump all custom relaxed_dumps/seed_0064_relaxed.lammpstrj id type element x y z modify element C H sort id
+print "COMPLETED 30/50 seed_0064"
+
+clear
+units metal
+dimension 3
+boundary p p p
+atom_style atomic
+read_data data/seed_0067.data
+pair_style airebo 3.0 1 1
+pair_coeff * * "D:/LAMMPS/LAMMPS 64-bit 22Jul2025 with GUI/Potentials/CH.airebo" C H
+neighbor 2.0 bin
+neigh_modify every 1 delay 0 check yes
+thermo 100
+thermo_style custom step atoms pe press fmax
+min_style cg
+min_modify dmax 0.05 line quadratic
+minimize 1.0e-8 1.0e-10 2000 20000
+variable total_e equal pe
+variable unit_e equal pe/135.0
+variable final_p equal press
+variable final_f equal fmax
+print "seed_0067,$(v_total_e:%.12f),$(v_unit_e:%.12f),$(v_final_p:%.6f),$(v_final_f:%.9f)" append candidate_energies.csv screen yes
+write_dump all custom relaxed_dumps/seed_0067_relaxed.lammpstrj id type element x y z modify element C H sort id
+print "COMPLETED 31/50 seed_0067"
+
+clear
+units metal
+dimension 3
+boundary p p p
+atom_style atomic
+read_data data/seed_0068.data
+pair_style airebo 3.0 1 1
+pair_coeff * * "D:/LAMMPS/LAMMPS 64-bit 22Jul2025 with GUI/Potentials/CH.airebo" C H
+neighbor 2.0 bin
+neigh_modify every 1 delay 0 check yes
+thermo 100
+thermo_style custom step atoms pe press fmax
+min_style cg
+min_modify dmax 0.05 line quadratic
+minimize 1.0e-8 1.0e-10 2000 20000
+variable total_e equal pe
+variable unit_e equal pe/135.0
+variable final_p equal press
+variable final_f equal fmax
+print "seed_0068,$(v_total_e:%.12f),$(v_unit_e:%.12f),$(v_final_p:%.6f),$(v_final_f:%.9f)" append candidate_energies.csv screen yes
+write_dump all custom relaxed_dumps/seed_0068_relaxed.lammpstrj id type element x y z modify element C H sort id
+print "COMPLETED 32/50 seed_0068"
+
+clear
+units metal
+dimension 3
+boundary p p p
+atom_style atomic
+read_data data/seed_0069.data
+pair_style airebo 3.0 1 1
+pair_coeff * * "D:/LAMMPS/LAMMPS 64-bit 22Jul2025 with GUI/Potentials/CH.airebo" C H
+neighbor 2.0 bin
+neigh_modify every 1 delay 0 check yes
+thermo 100
+thermo_style custom step atoms pe press fmax
+min_style cg
+min_modify dmax 0.05 line quadratic
+minimize 1.0e-8 1.0e-10 2000 20000
+variable total_e equal pe
+variable unit_e equal pe/135.0
+variable final_p equal press
+variable final_f equal fmax
+print "seed_0069,$(v_total_e:%.12f),$(v_unit_e:%.12f),$(v_final_p:%.6f),$(v_final_f:%.9f)" append candidate_energies.csv screen yes
+write_dump all custom relaxed_dumps/seed_0069_relaxed.lammpstrj id type element x y z modify element C H sort id
+print "COMPLETED 33/50 seed_0069"
+
+clear
+units metal
+dimension 3
+boundary p p p
+atom_style atomic
+read_data data/seed_0070.data
+pair_style airebo 3.0 1 1
+pair_coeff * * "D:/LAMMPS/LAMMPS 64-bit 22Jul2025 with GUI/Potentials/CH.airebo" C H
+neighbor 2.0 bin
+neigh_modify every 1 delay 0 check yes
+thermo 100
+thermo_style custom step atoms pe press fmax
+min_style cg
+min_modify dmax 0.05 line quadratic
+minimize 1.0e-8 1.0e-10 2000 20000
+variable total_e equal pe
+variable unit_e equal pe/135.0
+variable final_p equal press
+variable final_f equal fmax
+print "seed_0070,$(v_total_e:%.12f),$(v_unit_e:%.12f),$(v_final_p:%.6f),$(v_final_f:%.9f)" append candidate_energies.csv screen yes
+write_dump all custom relaxed_dumps/seed_0070_relaxed.lammpstrj id type element x y z modify element C H sort id
+print "COMPLETED 34/50 seed_0070"
+
+clear
+units metal
+dimension 3
+boundary p p p
+atom_style atomic
+read_data data/seed_0085.data
+pair_style airebo 3.0 1 1
+pair_coeff * * "D:/LAMMPS/LAMMPS 64-bit 22Jul2025 with GUI/Potentials/CH.airebo" C H
+neighbor 2.0 bin
+neigh_modify every 1 delay 0 check yes
+thermo 100
+thermo_style custom step atoms pe press fmax
+min_style cg
+min_modify dmax 0.05 line quadratic
+minimize 1.0e-8 1.0e-10 2000 20000
+variable total_e equal pe
+variable unit_e equal pe/135.0
+variable final_p equal press
+variable final_f equal fmax
+print "seed_0085,$(v_total_e:%.12f),$(v_unit_e:%.12f),$(v_final_p:%.6f),$(v_final_f:%.9f)" append candidate_energies.csv screen yes
+write_dump all custom relaxed_dumps/seed_0085_relaxed.lammpstrj id type element x y z modify element C H sort id
+print "COMPLETED 35/50 seed_0085"
+
+clear
+units metal
+dimension 3
+boundary p p p
+atom_style atomic
+read_data data/seed_0086.data
+pair_style airebo 3.0 1 1
+pair_coeff * * "D:/LAMMPS/LAMMPS 64-bit 22Jul2025 with GUI/Potentials/CH.airebo" C H
+neighbor 2.0 bin
+neigh_modify every 1 delay 0 check yes
+thermo 100
+thermo_style custom step atoms pe press fmax
+min_style cg
+min_modify dmax 0.05 line quadratic
+minimize 1.0e-8 1.0e-10 2000 20000
+variable total_e equal pe
+variable unit_e equal pe/135.0
+variable final_p equal press
+variable final_f equal fmax
+print "seed_0086,$(v_total_e:%.12f),$(v_unit_e:%.12f),$(v_final_p:%.6f),$(v_final_f:%.9f)" append candidate_energies.csv screen yes
+write_dump all custom relaxed_dumps/seed_0086_relaxed.lammpstrj id type element x y z modify element C H sort id
+print "COMPLETED 36/50 seed_0086"
+
+clear
+units metal
+dimension 3
+boundary p p p
+atom_style atomic
+read_data data/seed_0087.data
+pair_style airebo 3.0 1 1
+pair_coeff * * "D:/LAMMPS/LAMMPS 64-bit 22Jul2025 with GUI/Potentials/CH.airebo" C H
+neighbor 2.0 bin
+neigh_modify every 1 delay 0 check yes
+thermo 100
+thermo_style custom step atoms pe press fmax
+min_style cg
+min_modify dmax 0.05 line quadratic
+minimize 1.0e-8 1.0e-10 2000 20000
+variable total_e equal pe
+variable unit_e equal pe/135.0
+variable final_p equal press
+variable final_f equal fmax
+print "seed_0087,$(v_total_e:%.12f),$(v_unit_e:%.12f),$(v_final_p:%.6f),$(v_final_f:%.9f)" append candidate_energies.csv screen yes
+write_dump all custom relaxed_dumps/seed_0087_relaxed.lammpstrj id type element x y z modify element C H sort id
+print "COMPLETED 37/50 seed_0087"
+
+clear
+units metal
+dimension 3
+boundary p p p
+atom_style atomic
+read_data data/seed_0088.data
+pair_style airebo 3.0 1 1
+pair_coeff * * "D:/LAMMPS/LAMMPS 64-bit 22Jul2025 with GUI/Potentials/CH.airebo" C H
+neighbor 2.0 bin
+neigh_modify every 1 delay 0 check yes
+thermo 100
+thermo_style custom step atoms pe press fmax
+min_style cg
+min_modify dmax 0.05 line quadratic
+minimize 1.0e-8 1.0e-10 2000 20000
+variable total_e equal pe
+variable unit_e equal pe/135.0
+variable final_p equal press
+variable final_f equal fmax
+print "seed_0088,$(v_total_e:%.12f),$(v_unit_e:%.12f),$(v_final_p:%.6f),$(v_final_f:%.9f)" append candidate_energies.csv screen yes
+write_dump all custom relaxed_dumps/seed_0088_relaxed.lammpstrj id type element x y z modify element C H sort id
+print "COMPLETED 38/50 seed_0088"
+
+clear
+units metal
+dimension 3
+boundary p p p
+atom_style atomic
+read_data data/seed_0091.data
+pair_style airebo 3.0 1 1
+pair_coeff * * "D:/LAMMPS/LAMMPS 64-bit 22Jul2025 with GUI/Potentials/CH.airebo" C H
+neighbor 2.0 bin
+neigh_modify every 1 delay 0 check yes
+thermo 100
+thermo_style custom step atoms pe press fmax
+min_style cg
+min_modify dmax 0.05 line quadratic
+minimize 1.0e-8 1.0e-10 2000 20000
+variable total_e equal pe
+variable unit_e equal pe/135.0
+variable final_p equal press
+variable final_f equal fmax
+print "seed_0091,$(v_total_e:%.12f),$(v_unit_e:%.12f),$(v_final_p:%.6f),$(v_final_f:%.9f)" append candidate_energies.csv screen yes
+write_dump all custom relaxed_dumps/seed_0091_relaxed.lammpstrj id type element x y z modify element C H sort id
+print "COMPLETED 39/50 seed_0091"
+
+clear
+units metal
+dimension 3
+boundary p p p
+atom_style atomic
+read_data data/seed_0092.data
+pair_style airebo 3.0 1 1
+pair_coeff * * "D:/LAMMPS/LAMMPS 64-bit 22Jul2025 with GUI/Potentials/CH.airebo" C H
+neighbor 2.0 bin
+neigh_modify every 1 delay 0 check yes
+thermo 100
+thermo_style custom step atoms pe press fmax
+min_style cg
+min_modify dmax 0.05 line quadratic
+minimize 1.0e-8 1.0e-10 2000 20000
+variable total_e equal pe
+variable unit_e equal pe/135.0
+variable final_p equal press
+variable final_f equal fmax
+print "seed_0092,$(v_total_e:%.12f),$(v_unit_e:%.12f),$(v_final_p:%.6f),$(v_final_f:%.9f)" append candidate_energies.csv screen yes
+write_dump all custom relaxed_dumps/seed_0092_relaxed.lammpstrj id type element x y z modify element C H sort id
+print "COMPLETED 40/50 seed_0092"
+
+clear
+units metal
+dimension 3
+boundary p p p
+atom_style atomic
+read_data data/seed_0093.data
+pair_style airebo 3.0 1 1
+pair_coeff * * "D:/LAMMPS/LAMMPS 64-bit 22Jul2025 with GUI/Potentials/CH.airebo" C H
+neighbor 2.0 bin
+neigh_modify every 1 delay 0 check yes
+thermo 100
+thermo_style custom step atoms pe press fmax
+min_style cg
+min_modify dmax 0.05 line quadratic
+minimize 1.0e-8 1.0e-10 2000 20000
+variable total_e equal pe
+variable unit_e equal pe/135.0
+variable final_p equal press
+variable final_f equal fmax
+print "seed_0093,$(v_total_e:%.12f),$(v_unit_e:%.12f),$(v_final_p:%.6f),$(v_final_f:%.9f)" append candidate_energies.csv screen yes
+write_dump all custom relaxed_dumps/seed_0093_relaxed.lammpstrj id type element x y z modify element C H sort id
+print "COMPLETED 41/50 seed_0093"
+
+clear
+units metal
+dimension 3
+boundary p p p
+atom_style atomic
+read_data data/seed_0094.data
+pair_style airebo 3.0 1 1
+pair_coeff * * "D:/LAMMPS/LAMMPS 64-bit 22Jul2025 with GUI/Potentials/CH.airebo" C H
+neighbor 2.0 bin
+neigh_modify every 1 delay 0 check yes
+thermo 100
+thermo_style custom step atoms pe press fmax
+min_style cg
+min_modify dmax 0.05 line quadratic
+minimize 1.0e-8 1.0e-10 2000 20000
+variable total_e equal pe
+variable unit_e equal pe/135.0
+variable final_p equal press
+variable final_f equal fmax
+print "seed_0094,$(v_total_e:%.12f),$(v_unit_e:%.12f),$(v_final_p:%.6f),$(v_final_f:%.9f)" append candidate_energies.csv screen yes
+write_dump all custom relaxed_dumps/seed_0094_relaxed.lammpstrj id type element x y z modify element C H sort id
+print "COMPLETED 42/50 seed_0094"
+
+clear
+units metal
+dimension 3
+boundary p p p
+atom_style atomic
+read_data data/seed_0097.data
+pair_style airebo 3.0 1 1
+pair_coeff * * "D:/LAMMPS/LAMMPS 64-bit 22Jul2025 with GUI/Potentials/CH.airebo" C H
+neighbor 2.0 bin
+neigh_modify every 1 delay 0 check yes
+thermo 100
+thermo_style custom step atoms pe press fmax
+min_style cg
+min_modify dmax 0.05 line quadratic
+minimize 1.0e-8 1.0e-10 2000 20000
+variable total_e equal pe
+variable unit_e equal pe/135.0
+variable final_p equal press
+variable final_f equal fmax
+print "seed_0097,$(v_total_e:%.12f),$(v_unit_e:%.12f),$(v_final_p:%.6f),$(v_final_f:%.9f)" append candidate_energies.csv screen yes
+write_dump all custom relaxed_dumps/seed_0097_relaxed.lammpstrj id type element x y z modify element C H sort id
+print "COMPLETED 43/50 seed_0097"
+
+clear
+units metal
+dimension 3
+boundary p p p
+atom_style atomic
+read_data data/seed_0098.data
+pair_style airebo 3.0 1 1
+pair_coeff * * "D:/LAMMPS/LAMMPS 64-bit 22Jul2025 with GUI/Potentials/CH.airebo" C H
+neighbor 2.0 bin
+neigh_modify every 1 delay 0 check yes
+thermo 100
+thermo_style custom step atoms pe press fmax
+min_style cg
+min_modify dmax 0.05 line quadratic
+minimize 1.0e-8 1.0e-10 2000 20000
+variable total_e equal pe
+variable unit_e equal pe/135.0
+variable final_p equal press
+variable final_f equal fmax
+print "seed_0098,$(v_total_e:%.12f),$(v_unit_e:%.12f),$(v_final_p:%.6f),$(v_final_f:%.9f)" append candidate_energies.csv screen yes
+write_dump all custom relaxed_dumps/seed_0098_relaxed.lammpstrj id type element x y z modify element C H sort id
+print "COMPLETED 44/50 seed_0098"
+
+clear
+units metal
+dimension 3
+boundary p p p
+atom_style atomic
+read_data data/seed_0099.data
+pair_style airebo 3.0 1 1
+pair_coeff * * "D:/LAMMPS/LAMMPS 64-bit 22Jul2025 with GUI/Potentials/CH.airebo" C H
+neighbor 2.0 bin
+neigh_modify every 1 delay 0 check yes
+thermo 100
+thermo_style custom step atoms pe press fmax
+min_style cg
+min_modify dmax 0.05 line quadratic
+minimize 1.0e-8 1.0e-10 2000 20000
+variable total_e equal pe
+variable unit_e equal pe/135.0
+variable final_p equal press
+variable final_f equal fmax
+print "seed_0099,$(v_total_e:%.12f),$(v_unit_e:%.12f),$(v_final_p:%.6f),$(v_final_f:%.9f)" append candidate_energies.csv screen yes
+write_dump all custom relaxed_dumps/seed_0099_relaxed.lammpstrj id type element x y z modify element C H sort id
+print "COMPLETED 45/50 seed_0099"
+
+clear
+units metal
+dimension 3
+boundary p p p
+atom_style atomic
+read_data data/seed_0100.data
+pair_style airebo 3.0 1 1
+pair_coeff * * "D:/LAMMPS/LAMMPS 64-bit 22Jul2025 with GUI/Potentials/CH.airebo" C H
+neighbor 2.0 bin
+neigh_modify every 1 delay 0 check yes
+thermo 100
+thermo_style custom step atoms pe press fmax
+min_style cg
+min_modify dmax 0.05 line quadratic
+minimize 1.0e-8 1.0e-10 2000 20000
+variable total_e equal pe
+variable unit_e equal pe/135.0
+variable final_p equal press
+variable final_f equal fmax
+print "seed_0100,$(v_total_e:%.12f),$(v_unit_e:%.12f),$(v_final_p:%.6f),$(v_final_f:%.9f)" append candidate_energies.csv screen yes
+write_dump all custom relaxed_dumps/seed_0100_relaxed.lammpstrj id type element x y z modify element C H sort id
+print "COMPLETED 46/50 seed_0100"
+
+clear
+units metal
+dimension 3
+boundary p p p
+atom_style atomic
+read_data data/seed_0127.data
+pair_style airebo 3.0 1 1
+pair_coeff * * "D:/LAMMPS/LAMMPS 64-bit 22Jul2025 with GUI/Potentials/CH.airebo" C H
+neighbor 2.0 bin
+neigh_modify every 1 delay 0 check yes
+thermo 100
+thermo_style custom step atoms pe press fmax
+min_style cg
+min_modify dmax 0.05 line quadratic
+minimize 1.0e-8 1.0e-10 2000 20000
+variable total_e equal pe
+variable unit_e equal pe/135.0
+variable final_p equal press
+variable final_f equal fmax
+print "seed_0127,$(v_total_e:%.12f),$(v_unit_e:%.12f),$(v_final_p:%.6f),$(v_final_f:%.9f)" append candidate_energies.csv screen yes
+write_dump all custom relaxed_dumps/seed_0127_relaxed.lammpstrj id type element x y z modify element C H sort id
+print "COMPLETED 47/50 seed_0127"
+
+clear
+units metal
+dimension 3
+boundary p p p
+atom_style atomic
+read_data data/seed_0128.data
+pair_style airebo 3.0 1 1
+pair_coeff * * "D:/LAMMPS/LAMMPS 64-bit 22Jul2025 with GUI/Potentials/CH.airebo" C H
+neighbor 2.0 bin
+neigh_modify every 1 delay 0 check yes
+thermo 100
+thermo_style custom step atoms pe press fmax
+min_style cg
+min_modify dmax 0.05 line quadratic
+minimize 1.0e-8 1.0e-10 2000 20000
+variable total_e equal pe
+variable unit_e equal pe/135.0
+variable final_p equal press
+variable final_f equal fmax
+print "seed_0128,$(v_total_e:%.12f),$(v_unit_e:%.12f),$(v_final_p:%.6f),$(v_final_f:%.9f)" append candidate_energies.csv screen yes
+write_dump all custom relaxed_dumps/seed_0128_relaxed.lammpstrj id type element x y z modify element C H sort id
+print "COMPLETED 48/50 seed_0128"
+
+clear
+units metal
+dimension 3
+boundary p p p
+atom_style atomic
+read_data data/seed_0129.data
+pair_style airebo 3.0 1 1
+pair_coeff * * "D:/LAMMPS/LAMMPS 64-bit 22Jul2025 with GUI/Potentials/CH.airebo" C H
+neighbor 2.0 bin
+neigh_modify every 1 delay 0 check yes
+thermo 100
+thermo_style custom step atoms pe press fmax
+min_style cg
+min_modify dmax 0.05 line quadratic
+minimize 1.0e-8 1.0e-10 2000 20000
+variable total_e equal pe
+variable unit_e equal pe/135.0
+variable final_p equal press
+variable final_f equal fmax
+print "seed_0129,$(v_total_e:%.12f),$(v_unit_e:%.12f),$(v_final_p:%.6f),$(v_final_f:%.9f)" append candidate_energies.csv screen yes
+write_dump all custom relaxed_dumps/seed_0129_relaxed.lammpstrj id type element x y z modify element C H sort id
+print "COMPLETED 49/50 seed_0129"
+
+clear
+units metal
+dimension 3
+boundary p p p
+atom_style atomic
+read_data data/seed_0130.data
+pair_style airebo 3.0 1 1
+pair_coeff * * "D:/LAMMPS/LAMMPS 64-bit 22Jul2025 with GUI/Potentials/CH.airebo" C H
+neighbor 2.0 bin
+neigh_modify every 1 delay 0 check yes
+thermo 100
+thermo_style custom step atoms pe press fmax
+min_style cg
+min_modify dmax 0.05 line quadratic
+minimize 1.0e-8 1.0e-10 2000 20000
+variable total_e equal pe
+variable unit_e equal pe/135.0
+variable final_p equal press
+variable final_f equal fmax
+print "seed_0130,$(v_total_e:%.12f),$(v_unit_e:%.12f),$(v_final_p:%.6f),$(v_final_f:%.9f)" append candidate_energies.csv screen yes
+write_dump all custom relaxed_dumps/seed_0130_relaxed.lammpstrj id type element x y z modify element C H sort id
+print "COMPLETED 50/50 seed_0130"
+
+print "PE_AIREBO_50_CANDIDATE_BATCH_OK"

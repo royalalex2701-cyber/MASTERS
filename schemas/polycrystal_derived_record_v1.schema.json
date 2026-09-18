@@ -1,0 +1,2660 @@
+{
+  "$defs": {
+    "Assumption": {
+      "additionalProperties": false,
+      "properties": {
+        "assumption_id": {
+          "title": "Assumption Id",
+          "type": "string"
+        },
+        "parameter": {
+          "title": "Parameter",
+          "type": "string"
+        },
+        "value": {
+          "title": "Value"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        },
+        "source": {
+          "title": "Source",
+          "type": "string"
+        },
+        "used_as": {
+          "title": "Used As",
+          "type": "string"
+        },
+        "allowed_to_vary": {
+          "title": "Allowed To Vary",
+          "type": "boolean"
+        },
+        "alternatives_sampled": {
+          "items": {},
+          "title": "Alternatives Sampled",
+          "type": "array"
+        },
+        "status": {
+          "default": "proposed",
+          "enum": [
+            "proposed",
+            "accepted",
+            "rejected"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "accepted_by": {
+          "anyOf": [
+            {
+              "enum": [
+                "human",
+                "program_branch"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Accepted By"
+        },
+        "acceptance_note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Acceptance Note"
+        }
+      },
+      "required": [
+        "assumption_id",
+        "parameter",
+        "value",
+        "reason",
+        "source",
+        "used_as",
+        "allowed_to_vary"
+      ],
+      "title": "Assumption",
+      "type": "object"
+    },
+    "AtomSite": {
+      "additionalProperties": false,
+      "properties": {
+        "atom_site_id": {
+          "title": "Atom Site Id",
+          "type": "string"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "element": {
+          "pattern": "^[A-Z][a-z]?$",
+          "title": "Element",
+          "type": "string"
+        },
+        "fractional_xyz": {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Fractional Xyz",
+          "type": "array"
+        },
+        "occupancy": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "maximum": 1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Occupancy"
+        },
+        "adp": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Adp"
+        },
+        "source": {
+          "$ref": "#/$defs/SourceReference"
+        }
+      },
+      "required": [
+        "atom_site_id",
+        "label",
+        "element",
+        "fractional_xyz",
+        "source"
+      ],
+      "title": "AtomSite",
+      "type": "object"
+    },
+    "Availability": {
+      "enum": [
+        "available",
+        "pending",
+        "not_applicable",
+        "failed"
+      ],
+      "title": "Availability",
+      "type": "string"
+    },
+    "BasisTransform": {
+      "additionalProperties": false,
+      "properties": {
+        "transform_id": {
+          "title": "Transform Id",
+          "type": "string"
+        },
+        "parent_representation_id": {
+          "title": "Parent Representation Id",
+          "type": "string"
+        },
+        "basis_matrix": {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "integer"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "integer"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "integer"
+                }
+              ],
+              "type": "array"
+            }
+          ],
+          "title": "Basis Matrix",
+          "type": "array"
+        },
+        "origin_shift_fractional": {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Origin Shift Fractional",
+          "type": "array"
+        },
+        "inverse_basis_matrix": {
+          "anyOf": [
+            {
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "maxItems": 3,
+                  "minItems": 3,
+                  "prefixItems": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ],
+                  "type": "array"
+                },
+                {
+                  "maxItems": 3,
+                  "minItems": 3,
+                  "prefixItems": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ],
+                  "type": "array"
+                },
+                {
+                  "maxItems": 3,
+                  "minItems": 3,
+                  "prefixItems": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ],
+                  "type": "array"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Inverse Basis Matrix"
+        },
+        "transformed_fields": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Transformed Fields",
+          "type": "array"
+        },
+        "method": {
+          "title": "Method",
+          "type": "string"
+        },
+        "software_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Software Version"
+        }
+      },
+      "required": [
+        "transform_id",
+        "parent_representation_id",
+        "basis_matrix",
+        "origin_shift_fractional",
+        "transformed_fields",
+        "method"
+      ],
+      "title": "BasisTransform",
+      "type": "object"
+    },
+    "CellContents": {
+      "additionalProperties": false,
+      "properties": {
+        "z_value": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Z Value"
+        },
+        "z_reference_formula": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Z Reference Formula"
+        },
+        "chains_per_cell": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Chains Per Cell"
+        },
+        "z_reference_units_per_chain_period": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Z Reference Units Per Chain Period"
+        },
+        "constitutional_repeats_per_chain_period": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Constitutional Repeats Per Chain Period"
+        },
+        "status": {
+          "default": "unknown",
+          "enum": [
+            "reported",
+            "derived",
+            "assumed",
+            "unknown"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "sources": {
+          "items": {
+            "$ref": "#/$defs/SourceReference"
+          },
+          "title": "Sources",
+          "type": "array"
+        }
+      },
+      "title": "CellContents",
+      "type": "object"
+    },
+    "CellParameters": {
+      "additionalProperties": false,
+      "properties": {
+        "a_angstrom": {
+          "exclusiveMinimum": 0,
+          "title": "A Angstrom",
+          "type": "number"
+        },
+        "b_angstrom": {
+          "exclusiveMinimum": 0,
+          "title": "B Angstrom",
+          "type": "number"
+        },
+        "c_angstrom": {
+          "exclusiveMinimum": 0,
+          "title": "C Angstrom",
+          "type": "number"
+        },
+        "alpha_deg": {
+          "exclusiveMaximum": 180,
+          "exclusiveMinimum": 0,
+          "title": "Alpha Deg",
+          "type": "number"
+        },
+        "beta_deg": {
+          "exclusiveMaximum": 180,
+          "exclusiveMinimum": 0,
+          "title": "Beta Deg",
+          "type": "number"
+        },
+        "gamma_deg": {
+          "exclusiveMaximum": 180,
+          "exclusiveMinimum": 0,
+          "title": "Gamma Deg",
+          "type": "number"
+        },
+        "crystal_system": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Crystal System"
+        },
+        "volume_angstrom3": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Volume Angstrom3"
+        }
+      },
+      "required": [
+        "a_angstrom",
+        "b_angstrom",
+        "c_angstrom",
+        "alpha_deg",
+        "beta_deg",
+        "gamma_deg"
+      ],
+      "title": "CellParameters",
+      "type": "object"
+    },
+    "ConnectionPort": {
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "enum": [
+            "head",
+            "tail",
+            "other"
+          ],
+          "title": "Label",
+          "type": "string"
+        },
+        "atom_id": {
+          "title": "Atom Id",
+          "type": "string"
+        },
+        "connects_to_port": {
+          "title": "Connects To Port",
+          "type": "string"
+        },
+        "bond_order": {
+          "exclusiveMinimum": 0,
+          "maximum": 3,
+          "title": "Bond Order",
+          "type": "number"
+        }
+      },
+      "required": [
+        "label",
+        "atom_id",
+        "connects_to_port",
+        "bond_order"
+      ],
+      "title": "ConnectionPort",
+      "type": "object"
+    },
+    "CoordinateQuality": {
+      "enum": [
+        "reported",
+        "approximate",
+        "derived",
+        "unknown"
+      ],
+      "title": "CoordinateQuality",
+      "type": "string"
+    },
+    "CoordinateScope": {
+      "enum": [
+        "full_cell",
+        "asymmetric_unit",
+        "partial",
+        "none",
+        "unknown"
+      ],
+      "title": "CoordinateScope",
+      "type": "string"
+    },
+    "CoordinateSet": {
+      "additionalProperties": false,
+      "properties": {
+        "scope": {
+          "$ref": "#/$defs/CoordinateScope"
+        },
+        "quality": {
+          "$ref": "#/$defs/CoordinateQuality"
+        },
+        "coordinate_system": {
+          "default": "fractional",
+          "enum": [
+            "fractional",
+            "cartesian"
+          ],
+          "title": "Coordinate System",
+          "type": "string"
+        },
+        "atoms": {
+          "items": {
+            "$ref": "#/$defs/AtomSite"
+          },
+          "title": "Atoms",
+          "type": "array"
+        },
+        "missing_information": {
+          "default": "unknown",
+          "enum": [
+            "none",
+            "missing_H_only",
+            "missing_heavy_atoms",
+            "noisy_coordinates",
+            "unknown_occupancy",
+            "unknown"
+          ],
+          "title": "Missing Information",
+          "type": "string"
+        }
+      },
+      "required": [
+        "scope",
+        "quality"
+      ],
+      "title": "CoordinateSet",
+      "type": "object"
+    },
+    "CrystalRepresentation": {
+      "additionalProperties": false,
+      "properties": {
+        "representation_id": {
+          "title": "Representation Id",
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/RepresentationKind"
+        },
+        "availability": {
+          "$ref": "#/$defs/Availability"
+        },
+        "cell": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CellParameters"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "space_group": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SpaceGroup"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "coordinates": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CoordinateSet"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "chain_axis": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Chain Axis"
+        },
+        "parent_transform": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BasisTransform"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        }
+      },
+      "required": [
+        "representation_id",
+        "kind",
+        "availability"
+      ],
+      "title": "CrystalRepresentation",
+      "type": "object"
+    },
+    "CrystallographyPreparation": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "complete",
+            "needs_review",
+            "failed"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "automatic_steps_complete": {
+          "title": "Automatic Steps Complete",
+          "type": "boolean"
+        },
+        "software_versions": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Software Versions",
+          "type": "object"
+        },
+        "tolerances": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "title": "Tolerances",
+          "type": "object"
+        },
+        "source_asu_atom_count": {
+          "minimum": 0,
+          "title": "Source Asu Atom Count",
+          "type": "integer"
+        },
+        "expanded_atom_count": {
+          "minimum": 0,
+          "title": "Expanded Atom Count",
+          "type": "integer"
+        },
+        "duplicate_positions_removed": {
+          "minimum": 0,
+          "title": "Duplicate Positions Removed",
+          "type": "integer"
+        },
+        "element_counts": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "title": "Element Counts",
+          "type": "object"
+        },
+        "empirical_formula": {
+          "title": "Empirical Formula",
+          "type": "string"
+        },
+        "constitutional_repeats_per_cell": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Constitutional Repeats Per Cell"
+        },
+        "chains_per_cell": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Chains Per Cell"
+        },
+        "full_cell_bonds": {
+          "items": {
+            "$ref": "#/$defs/PeriodicBond"
+          },
+          "title": "Full Cell Bonds",
+          "type": "array"
+        },
+        "bond_validation_status": {
+          "enum": [
+            "pass",
+            "warning",
+            "fail"
+          ],
+          "title": "Bond Validation Status",
+          "type": "string"
+        },
+        "spglib_detected_number": {
+          "anyOf": [
+            {
+              "maximum": 230,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Spglib Detected Number"
+        },
+        "spglib_detected_symbol": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Spglib Detected Symbol"
+        },
+        "forbidden_observed_reflection_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Forbidden Observed Reflection Ids",
+          "type": "array"
+        },
+        "reported_absence_mismatches": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Reported Absence Mismatches",
+          "type": "array"
+        },
+        "checks": {
+          "additionalProperties": {
+            "enum": [
+              "pass",
+              "warning",
+              "fail",
+              "not_run"
+            ],
+            "type": "string"
+          },
+          "title": "Checks",
+          "type": "object"
+        },
+        "messages_zh": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Messages Zh",
+          "type": "array"
+        }
+      },
+      "required": [
+        "status",
+        "automatic_steps_complete",
+        "software_versions",
+        "tolerances",
+        "source_asu_atom_count",
+        "expanded_atom_count",
+        "duplicate_positions_removed",
+        "element_counts",
+        "empirical_formula",
+        "bond_validation_status",
+        "checks"
+      ],
+      "title": "CrystallographyPreparation",
+      "type": "object"
+    },
+    "DataRole": {
+      "enum": [
+        "experimental_observation",
+        "reported_constraint",
+        "refined_model_parameter",
+        "model_derived_quantity",
+        "program_assumption",
+        "database_completion"
+      ],
+      "title": "DataRole",
+      "type": "string"
+    },
+    "DataUsageItem": {
+      "additionalProperties": false,
+      "properties": {
+        "field": {
+          "title": "Field",
+          "type": "string"
+        },
+        "role": {
+          "$ref": "#/$defs/DataRole"
+        },
+        "used": {
+          "title": "Used",
+          "type": "boolean"
+        },
+        "usage": {
+          "title": "Usage",
+          "type": "string"
+        },
+        "constraint_type": {
+          "enum": [
+            "hard",
+            "soft",
+            "none"
+          ],
+          "title": "Constraint Type",
+          "type": "string"
+        },
+        "source_location": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Location"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reason"
+        }
+      },
+      "required": [
+        "field",
+        "role",
+        "used",
+        "usage",
+        "constraint_type"
+      ],
+      "title": "DataUsageItem",
+      "type": "object"
+    },
+    "DerivationEvent": {
+      "additionalProperties": false,
+      "properties": {
+        "derivation_id": {
+          "title": "Derivation Id",
+          "type": "string"
+        },
+        "event_type": {
+          "title": "Event Type",
+          "type": "string"
+        },
+        "timestamp": {
+          "format": "date-time",
+          "title": "Timestamp",
+          "type": "string"
+        },
+        "input_paths": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Input Paths",
+          "type": "array"
+        },
+        "output_paths": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Output Paths",
+          "type": "array"
+        },
+        "rule_id": {
+          "title": "Rule Id",
+          "type": "string"
+        },
+        "method": {
+          "title": "Method",
+          "type": "string"
+        },
+        "software": {
+          "default": "polycrystal-data/0.1.0",
+          "title": "Software",
+          "type": "string"
+        },
+        "database_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Database Version"
+        },
+        "assumptions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Assumptions",
+          "type": "array"
+        },
+        "automatically_applied": {
+          "title": "Automatically Applied",
+          "type": "boolean"
+        },
+        "human_confirmed": {
+          "default": false,
+          "title": "Human Confirmed",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "derivation_id",
+        "event_type",
+        "input_paths",
+        "output_paths",
+        "rule_id",
+        "method",
+        "automatically_applied"
+      ],
+      "title": "DerivationEvent",
+      "type": "object"
+    },
+    "DiffractionDataset": {
+      "additionalProperties": false,
+      "properties": {
+        "dataset_id": {
+          "title": "Dataset Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "hkl_fobs",
+            "hkl_iobs",
+            "full_profile",
+            "peak_list",
+            "two_dimensional_image"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "role": {
+          "$ref": "#/$defs/DataRole"
+        },
+        "wavelength_angstrom": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Wavelength Angstrom"
+        },
+        "radiation": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Radiation"
+        },
+        "data_file_artifact_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Data File Artifact Id"
+        },
+        "reflections": {
+          "items": {
+            "$ref": "#/$defs/Reflection"
+          },
+          "title": "Reflections",
+          "type": "array"
+        },
+        "hkl_representation_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Hkl Representation Id"
+        },
+        "reflection_sets_by_representation": {
+          "additionalProperties": {
+            "items": {
+              "$ref": "#/$defs/Reflection"
+            },
+            "type": "array"
+          },
+          "title": "Reflection Sets By Representation",
+          "type": "object"
+        },
+        "profile_points": {
+          "items": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "type": "array"
+          },
+          "title": "Profile Points",
+          "type": "array"
+        },
+        "peaks": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Peaks",
+          "type": "array"
+        },
+        "preferred_orientation_corrected": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Preferred Orientation Corrected"
+        },
+        "source": {
+          "$ref": "#/$defs/SourceReference"
+        }
+      },
+      "required": [
+        "dataset_id",
+        "kind",
+        "role",
+        "source"
+      ],
+      "title": "DiffractionDataset",
+      "type": "object"
+    },
+    "Experiment": {
+      "additionalProperties": false,
+      "properties": {
+        "experiment_id": {
+          "title": "Experiment Id",
+          "type": "string"
+        },
+        "sample_form": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sample Form"
+        },
+        "measurement_geometry": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Measurement Geometry"
+        },
+        "temperature_K": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Temperature K"
+        },
+        "pressure_GPa": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pressure Gpa"
+        },
+        "datasets": {
+          "items": {
+            "$ref": "#/$defs/DiffractionDataset"
+          },
+          "title": "Datasets",
+          "type": "array"
+        }
+      },
+      "required": [
+        "experiment_id"
+      ],
+      "title": "Experiment",
+      "type": "object"
+    },
+    "FileArtifact": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact_id": {
+          "title": "Artifact Id",
+          "type": "string"
+        },
+        "role": {
+          "title": "Role",
+          "type": "string"
+        },
+        "original_path": {
+          "title": "Original Path",
+          "type": "string"
+        },
+        "snapshot_path": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Snapshot Path"
+        },
+        "sha256": {
+          "pattern": "^[A-Fa-f0-9]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "size_bytes": {
+          "minimum": 0,
+          "title": "Size Bytes",
+          "type": "integer"
+        },
+        "media_type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Media Type"
+        },
+        "read_only_snapshot": {
+          "default": true,
+          "title": "Read Only Snapshot",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "artifact_id",
+        "role",
+        "original_path",
+        "sha256",
+        "size_bytes"
+      ],
+      "title": "FileArtifact",
+      "type": "object"
+    },
+    "GeometryParameter": {
+      "additionalProperties": false,
+      "properties": {
+        "parameter_id": {
+          "title": "Parameter Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "bond_length",
+            "bond_angle",
+            "torsion",
+            "setting_angle",
+            "adp"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "atom_or_parameter_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Atom Or Parameter Refs",
+          "type": "array"
+        },
+        "value": {
+          "title": "Value",
+          "type": "number"
+        },
+        "unit": {
+          "title": "Unit",
+          "type": "string"
+        },
+        "uncertainty": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Uncertainty"
+        },
+        "refinement_role": {
+          "enum": [
+            "fixed",
+            "restrained",
+            "initial_guess",
+            "refined_final"
+          ],
+          "title": "Refinement Role",
+          "type": "string"
+        },
+        "data_role": {
+          "$ref": "#/$defs/DataRole"
+        },
+        "source": {
+          "$ref": "#/$defs/SourceReference"
+        }
+      },
+      "required": [
+        "parameter_id",
+        "kind",
+        "value",
+        "unit",
+        "refinement_role",
+        "data_role",
+        "source"
+      ],
+      "title": "GeometryParameter",
+      "type": "object"
+    },
+    "NormalizedData": {
+      "additionalProperties": false,
+      "properties": {
+        "polymer": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PolymerDefinition"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "experiment": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Experiment"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "cell_contents": {
+          "$ref": "#/$defs/CellContents"
+        },
+        "geometry_parameters": {
+          "items": {
+            "$ref": "#/$defs/GeometryParameter"
+          },
+          "title": "Geometry Parameters",
+          "type": "array"
+        },
+        "source_representation": {
+          "$ref": "#/$defs/CrystalRepresentation"
+        },
+        "standard_crystallographic_representation": {
+          "$ref": "#/$defs/CrystalRepresentation"
+        },
+        "polymer_working_representation": {
+          "$ref": "#/$defs/CrystalRepresentation"
+        }
+      },
+      "required": [
+        "source_representation",
+        "standard_crystallographic_representation",
+        "polymer_working_representation"
+      ],
+      "title": "NormalizedData",
+      "type": "object"
+    },
+    "PeriodicBond": {
+      "additionalProperties": false,
+      "properties": {
+        "bond_id": {
+          "title": "Bond Id",
+          "type": "string"
+        },
+        "atom1_id": {
+          "title": "Atom1 Id",
+          "type": "string"
+        },
+        "atom2_id": {
+          "title": "Atom2 Id",
+          "type": "string"
+        },
+        "cell_translation": {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "integer"
+            }
+          ],
+          "title": "Cell Translation",
+          "type": "array"
+        },
+        "order": {
+          "exclusiveMinimum": 0,
+          "maximum": 3,
+          "title": "Order",
+          "type": "number"
+        },
+        "distance_angstrom": {
+          "exclusiveMinimum": 0,
+          "title": "Distance Angstrom",
+          "type": "number"
+        },
+        "bond_type": {
+          "enum": [
+            "intra_cell",
+            "periodic"
+          ],
+          "title": "Bond Type",
+          "type": "string"
+        },
+        "origin": {
+          "enum": [
+            "geometry_inferred",
+            "topology_mapped",
+            "reported"
+          ],
+          "title": "Origin",
+          "type": "string"
+        }
+      },
+      "required": [
+        "bond_id",
+        "atom1_id",
+        "atom2_id",
+        "cell_translation",
+        "order",
+        "distance_angstrom",
+        "bond_type",
+        "origin"
+      ],
+      "title": "PeriodicBond",
+      "type": "object"
+    },
+    "PolymerDefinition": {
+      "additionalProperties": false,
+      "properties": {
+        "polymer_id": {
+          "title": "Polymer Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "repeat_unit_graph": {
+          "$ref": "#/$defs/RepeatUnitGraph"
+        },
+        "sequence_rule": {
+          "title": "Sequence Rule",
+          "type": "string"
+        },
+        "regioregularity": {
+          "title": "Regioregularity",
+          "type": "string"
+        },
+        "tacticity": {
+          "title": "Tacticity",
+          "type": "string"
+        },
+        "target_conformation": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Target Conformation"
+        },
+        "key_torsions_deg": {
+          "items": {
+            "type": "number"
+          },
+          "title": "Key Torsions Deg",
+          "type": "array"
+        },
+        "periodicity": {
+          "$ref": "#/$defs/PolymerPeriodicity"
+        },
+        "net_charge_per_translation": {
+          "default": 0,
+          "title": "Net Charge Per Translation",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "polymer_id",
+        "name",
+        "repeat_unit_graph",
+        "sequence_rule",
+        "regioregularity",
+        "tacticity",
+        "periodicity"
+      ],
+      "title": "PolymerDefinition",
+      "type": "object"
+    },
+    "PolymerPeriodicity": {
+      "additionalProperties": false,
+      "properties": {
+        "source_chain_axis": {
+          "title": "Source Chain Axis",
+          "type": "string"
+        },
+        "canonical_chain_axis": {
+          "const": "c",
+          "default": "c",
+          "title": "Canonical Chain Axis",
+          "type": "string"
+        },
+        "translation_angstrom": {
+          "exclusiveMinimum": 0,
+          "title": "Translation Angstrom",
+          "type": "number"
+        },
+        "constitutional_repeats_per_translation": {
+          "exclusiveMinimum": 0,
+          "title": "Constitutional Repeats Per Translation",
+          "type": "number"
+        },
+        "screw_rotation_deg": {
+          "default": 0.0,
+          "title": "Screw Rotation Deg",
+          "type": "number"
+        },
+        "source": {
+          "$ref": "#/$defs/SourceReference"
+        }
+      },
+      "required": [
+        "source_chain_axis",
+        "translation_angstrom",
+        "constitutional_repeats_per_translation",
+        "source"
+      ],
+      "title": "PolymerPeriodicity",
+      "type": "object"
+    },
+    "ProcessingRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "parser_version": {
+          "default": "polycrystal-data/0.1.0",
+          "title": "Parser Version",
+          "type": "string"
+        },
+        "validation": {
+          "$ref": "#/$defs/ValidationReport"
+        },
+        "derivations": {
+          "items": {
+            "$ref": "#/$defs/DerivationEvent"
+          },
+          "title": "Derivations",
+          "type": "array"
+        },
+        "assumptions": {
+          "items": {
+            "$ref": "#/$defs/Assumption"
+          },
+          "title": "Assumptions",
+          "type": "array"
+        },
+        "data_usage_manifest": {
+          "items": {
+            "$ref": "#/$defs/DataUsageItem"
+          },
+          "title": "Data Usage Manifest",
+          "type": "array"
+        },
+        "route_decision": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RouteDecision"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "crystallography": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CrystallographyPreparation"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "title": "ProcessingRecord",
+      "type": "object"
+    },
+    "ProvenancedValue": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "title": "Value"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unit"
+        },
+        "uncertainty": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Uncertainty"
+        },
+        "role": {
+          "$ref": "#/$defs/DataRole"
+        },
+        "used_as": {
+          "title": "Used As",
+          "type": "string"
+        },
+        "sources": {
+          "items": {
+            "$ref": "#/$defs/SourceReference"
+          },
+          "title": "Sources",
+          "type": "array"
+        }
+      },
+      "required": [
+        "value",
+        "role",
+        "used_as"
+      ],
+      "title": "ProvenancedValue",
+      "type": "object"
+    },
+    "RawSourceBundle": {
+      "additionalProperties": false,
+      "properties": {
+        "primary_json": {
+          "$ref": "#/$defs/FileArtifact"
+        },
+        "supplementary_inputs": {
+          "items": {
+            "$ref": "#/$defs/FileArtifact"
+          },
+          "title": "Supplementary Inputs",
+          "type": "array"
+        },
+        "associated_files": {
+          "items": {
+            "$ref": "#/$defs/FileArtifact"
+          },
+          "title": "Associated Files",
+          "type": "array"
+        },
+        "import_note": {
+          "title": "Import Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "primary_json",
+        "import_note"
+      ],
+      "title": "RawSourceBundle",
+      "type": "object"
+    },
+    "Reflection": {
+      "additionalProperties": false,
+      "properties": {
+        "reflection_id": {
+          "title": "Reflection Id",
+          "type": "string"
+        },
+        "h": {
+          "title": "H",
+          "type": "integer"
+        },
+        "k": {
+          "title": "K",
+          "type": "integer"
+        },
+        "l": {
+          "title": "L",
+          "type": "integer"
+        },
+        "d_angstrom": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "D Angstrom"
+        },
+        "f_observed": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "F Observed"
+        },
+        "i_observed": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "I Observed"
+        },
+        "f_calculated_reported": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "F Calculated Reported"
+        },
+        "overlap_group": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Overlap Group"
+        }
+      },
+      "required": [
+        "reflection_id",
+        "h",
+        "k",
+        "l"
+      ],
+      "title": "Reflection",
+      "type": "object"
+    },
+    "RepeatAtom": {
+      "additionalProperties": false,
+      "properties": {
+        "atom_id": {
+          "title": "Atom Id",
+          "type": "string"
+        },
+        "element": {
+          "pattern": "^[A-Z][a-z]?$",
+          "title": "Element",
+          "type": "string"
+        },
+        "formal_charge": {
+          "default": 0,
+          "title": "Formal Charge",
+          "type": "integer"
+        },
+        "aromatic": {
+          "default": false,
+          "title": "Aromatic",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "atom_id",
+        "element"
+      ],
+      "title": "RepeatAtom",
+      "type": "object"
+    },
+    "RepeatBond": {
+      "additionalProperties": false,
+      "properties": {
+        "atom1_id": {
+          "title": "Atom1 Id",
+          "type": "string"
+        },
+        "atom2_id": {
+          "title": "Atom2 Id",
+          "type": "string"
+        },
+        "order": {
+          "exclusiveMinimum": 0,
+          "maximum": 3,
+          "title": "Order",
+          "type": "number"
+        },
+        "aromatic": {
+          "default": false,
+          "title": "Aromatic",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "atom1_id",
+        "atom2_id",
+        "order"
+      ],
+      "title": "RepeatBond",
+      "type": "object"
+    },
+    "RepeatUnitGraph": {
+      "additionalProperties": false,
+      "properties": {
+        "graph_id": {
+          "title": "Graph Id",
+          "type": "string"
+        },
+        "formula": {
+          "title": "Formula",
+          "type": "string"
+        },
+        "atoms": {
+          "items": {
+            "$ref": "#/$defs/RepeatAtom"
+          },
+          "minItems": 1,
+          "title": "Atoms",
+          "type": "array"
+        },
+        "bonds": {
+          "items": {
+            "$ref": "#/$defs/RepeatBond"
+          },
+          "title": "Bonds",
+          "type": "array"
+        },
+        "connection_ports": {
+          "items": {
+            "$ref": "#/$defs/ConnectionPort"
+          },
+          "minItems": 2,
+          "title": "Connection Ports",
+          "type": "array"
+        },
+        "net_charge": {
+          "default": 0,
+          "title": "Net Charge",
+          "type": "integer"
+        },
+        "source": {
+          "$ref": "#/$defs/SourceReference"
+        }
+      },
+      "required": [
+        "graph_id",
+        "formula",
+        "atoms",
+        "connection_ports",
+        "source"
+      ],
+      "title": "RepeatUnitGraph",
+      "type": "object"
+    },
+    "RepresentationKind": {
+      "enum": [
+        "source_representation",
+        "standard_crystallographic_representation",
+        "polymer_working_representation"
+      ],
+      "title": "RepresentationKind",
+      "type": "string"
+    },
+    "ResultsFramework": {
+      "additionalProperties": false,
+      "properties": {
+        "s0": {
+          "$ref": "#/$defs/StructureStageResult"
+        },
+        "s1": {
+          "$ref": "#/$defs/StructureStageResult"
+        },
+        "s2a": {
+          "$ref": "#/$defs/StructureStageResult"
+        },
+        "s2b": {
+          "$ref": "#/$defs/StructureStageResult"
+        }
+      },
+      "required": [
+        "s0",
+        "s1",
+        "s2a",
+        "s2b"
+      ],
+      "title": "ResultsFramework",
+      "type": "object"
+    },
+    "RouteDecision": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "validated_full_structure",
+            "expanded_from_asymmetric_unit",
+            "hydrogen_completion_required",
+            "heavy_atom_reconstruction_required",
+            "local_refinement_ready",
+            "constrained_search_required",
+            "global_search_required",
+            "needs_human_review",
+            "invalid_input",
+            "out_of_v1_scope"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "recommended_route": {
+          "title": "Recommended Route",
+          "type": "string"
+        },
+        "reasons_zh": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Reasons Zh",
+          "type": "array"
+        }
+      },
+      "required": [
+        "status",
+        "recommended_route",
+        "reasons_zh"
+      ],
+      "title": "RouteDecision",
+      "type": "object"
+    },
+    "Severity": {
+      "enum": [
+        "fatal",
+        "warning",
+        "auto_completion"
+      ],
+      "title": "Severity",
+      "type": "string"
+    },
+    "SourceReference": {
+      "additionalProperties": false,
+      "properties": {
+        "source_type": {
+          "title": "Source Type",
+          "type": "string"
+        },
+        "source_location": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Location"
+        },
+        "source_excerpt": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Excerpt"
+        },
+        "claim_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Claim Ids",
+          "type": "array"
+        },
+        "confidence": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Confidence"
+        }
+      },
+      "required": [
+        "source_type"
+      ],
+      "title": "SourceReference",
+      "type": "object"
+    },
+    "SpaceGroup": {
+      "additionalProperties": false,
+      "properties": {
+        "number": {
+          "anyOf": [
+            {
+              "maximum": 230,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Number"
+        },
+        "hm_symbol": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Hm Symbol"
+        },
+        "hall_symbol": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Hall Symbol"
+        },
+        "setting": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Setting"
+        },
+        "origin_choice": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Origin Choice"
+        },
+        "operations": {
+          "items": {
+            "$ref": "#/$defs/SymmetryOperation"
+          },
+          "title": "Operations",
+          "type": "array"
+        },
+        "operation_source": {
+          "default": "missing",
+          "enum": [
+            "provided_unvalidated",
+            "provided_and_validated",
+            "database_completed",
+            "missing"
+          ],
+          "title": "Operation Source",
+          "type": "string"
+        },
+        "systematic_absences": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Systematic Absences",
+          "type": "array"
+        },
+        "sources": {
+          "items": {
+            "$ref": "#/$defs/SourceReference"
+          },
+          "title": "Sources",
+          "type": "array"
+        }
+      },
+      "title": "SpaceGroup",
+      "type": "object"
+    },
+    "StageName": {
+      "enum": [
+        "S0_reported",
+        "S0_generated",
+        "S0_average",
+        "S1_fixed_experimental_cell",
+        "S2a_transverse_relax",
+        "S2b_full_symmetry_relax"
+      ],
+      "title": "StageName",
+      "type": "string"
+    },
+    "StructureStageResult": {
+      "additionalProperties": false,
+      "properties": {
+        "stage": {
+          "$ref": "#/$defs/StageName"
+        },
+        "status": {
+          "default": "not_started",
+          "enum": [
+            "not_started",
+            "ready",
+            "running",
+            "complete",
+            "failed",
+            "not_applicable"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "parent_stage": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/StageName"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "structure_artifact": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FileArtifact"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "output_artifacts": {
+          "items": {
+            "$ref": "#/$defs/FileArtifact"
+          },
+          "title": "Output Artifacts",
+          "type": "array"
+        },
+        "energy": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ProvenancedValue"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "maximum_force_eV_per_angstrom": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Maximum Force Ev Per Angstrom"
+        },
+        "maximum_stress_GPa": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Maximum Stress Gpa"
+        },
+        "diffraction_metrics": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "title": "Diffraction Metrics",
+          "type": "object"
+        },
+        "cell": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CellParameters"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "notes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Notes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "stage"
+      ],
+      "title": "StructureStageResult",
+      "type": "object"
+    },
+    "SymmetryOperation": {
+      "additionalProperties": false,
+      "properties": {
+        "operation_id": {
+          "title": "Operation Id",
+          "type": "string"
+        },
+        "xyz": {
+          "title": "Xyz",
+          "type": "string"
+        },
+        "rotation": {
+          "anyOf": [
+            {
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "maxItems": 3,
+                  "minItems": 3,
+                  "prefixItems": [
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "type": "integer"
+                    }
+                  ],
+                  "type": "array"
+                },
+                {
+                  "maxItems": 3,
+                  "minItems": 3,
+                  "prefixItems": [
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "type": "integer"
+                    }
+                  ],
+                  "type": "array"
+                },
+                {
+                  "maxItems": 3,
+                  "minItems": 3,
+                  "prefixItems": [
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "type": "integer"
+                    }
+                  ],
+                  "type": "array"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rotation"
+        },
+        "translation": {
+          "anyOf": [
+            {
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Translation"
+        }
+      },
+      "required": [
+        "operation_id",
+        "xyz"
+      ],
+      "title": "SymmetryOperation",
+      "type": "object"
+    },
+    "ValidationIssue": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "pattern": "^[A-Z][A-Z0-9_]+$",
+          "title": "Code",
+          "type": "string"
+        },
+        "severity": {
+          "$ref": "#/$defs/Severity"
+        },
+        "message_zh": {
+          "title": "Message Zh",
+          "type": "string"
+        },
+        "field_path": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Field Path"
+        },
+        "evidence": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "blocks_progress": {
+          "default": false,
+          "title": "Blocks Progress",
+          "type": "boolean"
+        },
+        "suggested_action_zh": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Suggested Action Zh"
+        },
+        "completion_rule": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Completion Rule"
+        },
+        "status": {
+          "default": "open",
+          "enum": [
+            "open",
+            "applied",
+            "acknowledged",
+            "resolved"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "severity",
+        "message_zh"
+      ],
+      "title": "ValidationIssue",
+      "type": "object"
+    },
+    "ValidationReport": {
+      "additionalProperties": false,
+      "properties": {
+        "validator_version": {
+          "default": "polycrystal-data/0.1.0",
+          "title": "Validator Version",
+          "type": "string"
+        },
+        "checked_at": {
+          "format": "date-time",
+          "title": "Checked At",
+          "type": "string"
+        },
+        "issues": {
+          "items": {
+            "$ref": "#/$defs/ValidationIssue"
+          },
+          "title": "Issues",
+          "type": "array"
+        },
+        "fatal_count": {
+          "default": 0,
+          "title": "Fatal Count",
+          "type": "integer"
+        },
+        "warning_count": {
+          "default": 0,
+          "title": "Warning Count",
+          "type": "integer"
+        },
+        "auto_completion_count": {
+          "default": 0,
+          "title": "Auto Completion Count",
+          "type": "integer"
+        },
+        "can_continue": {
+          "default": true,
+          "title": "Can Continue",
+          "type": "boolean"
+        }
+      },
+      "title": "ValidationReport",
+      "type": "object"
+    },
+    "WorkflowMode": {
+      "enum": [
+        "literature_assisted_reconstruction",
+        "unknown_structure_solution",
+        "blind_benchmark"
+      ],
+      "title": "WorkflowMode",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "data_model_version": {
+      "default": "polycrystal-derived-json/1.0.0",
+      "title": "Data Model Version",
+      "type": "string"
+    },
+    "record_id": {
+      "title": "Record Id",
+      "type": "string"
+    },
+    "parent_record_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Parent Record Id"
+    },
+    "task_id": {
+      "title": "Task Id",
+      "type": "string"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "workflow_mode": {
+      "$ref": "#/$defs/WorkflowMode",
+      "default": "literature_assisted_reconstruction"
+    },
+    "raw_source": {
+      "$ref": "#/$defs/RawSourceBundle"
+    },
+    "normalized": {
+      "$ref": "#/$defs/NormalizedData"
+    },
+    "processing": {
+      "$ref": "#/$defs/ProcessingRecord"
+    },
+    "results": {
+      "$ref": "#/$defs/ResultsFramework"
+    }
+  },
+  "required": [
+    "record_id",
+    "task_id",
+    "raw_source",
+    "normalized"
+  ],
+  "title": "DerivedRecord",
+  "type": "object"
+}

@@ -1,0 +1,134 @@
+{
+  "schema_id": "urn:masters:schema:compute-setup:1.0.0",
+  "schema_version": "1.0.0",
+  "setup_id": "compute_setup_211dd625b59975d9",
+  "case_id": "case_record_tashiro_1997_orthorhombic_pe_state_pe_as_measured",
+  "created_at": "2026-09-17T06:39:30.991496+00:00",
+  "source": {
+    "path": "D:\\ProgramFiles\\Desktop\\聚合物晶体结构预测\\output\\标准数据模型_v1\\tashiro_1997_pe_case_confirmed.json",
+    "sha256": "74BC9D251B3705B20A209E52751A3122FF3BE1919D30CD8421E4E0CD63217D0A"
+  },
+  "chemical_scope": {
+    "elements": [
+      "C",
+      "H"
+    ],
+    "cell": {
+      "a_angstrom": 7.432,
+      "b_angstrom": 4.929,
+      "c_angstrom": 2.545,
+      "alpha_deg": 90.0,
+      "beta_deg": 90.0,
+      "gamma_deg": 90.0
+    }
+  },
+  "runtime": {
+    "xtb": {
+      "ok": false,
+      "message": "WSL 中没有找到可运行的 xTB。",
+      "version_text": "wsl: 检测到 localhost 代理配置，但未镜像到 WSL。NAT 模式下的 WSL 不支持 localhost 代理。"
+    },
+    "qe": {
+      "ok": true,
+      "message": "Quantum ESPRESSO 运行环境可用。",
+      "version_text": "/usr/bin/pw.x\n/usr/bin/mpirun\n\n     Program PWSCF v.6.7MaX starts on 17Sep2026 at 14:39:29 \n\n     This program is part of the open-source Quantum ESPRESSO suite\n     for quantum simulation of materials; please cite\n         \"P. Giannozzi et al., J. Phys.:Condens. Matter 21 395502 (2009);\nwsl: 检测到 localhost 代理配置，但未镜像到 WSL。NAT 模式下的 WSL 不支持 localhost 代理。"
+    }
+  },
+  "xtb_plan": {
+    "status": "unavailable",
+    "model": "mcGFN-FF/GFN-FF",
+    "first_trial": "fixed_cell_atomic_optimization_with_--nocellopt",
+    "requirements": [
+      "周期连接已核对",
+      "总电荷明确",
+      "与DFT代表子集交叉验证"
+    ]
+  },
+  "qe_calibration": {
+    "status": "ready_for_pseudopotential_selection",
+    "functional": "PBE",
+    "dispersion": "Grimme D3",
+    "pseudopotential_policy": {
+      "preferred_source": "SSSP PBE efficiency for routine calibration; precision subset for cross-check",
+      "selection_rule": "用户确认每个元素的同一PBE库版本；记录文件、类型、来源、许可证与SHA-256",
+      "inventory_only": true,
+      "pseudo_dir": "/usr/share/espresso/pseudo"
+    },
+    "required_elements": [
+      {
+        "element": "C",
+        "status": "single_candidate",
+        "candidates": [
+          {
+            "filename": "C.pbe-n-kjpaw_psl.1.0.0.UPF",
+            "installed_path": "/usr/share/espresso/pseudo/C.pbe-n-kjpaw_psl.1.0.0.UPF",
+            "sha256": "9900D1EFD50B9848E31849F39094B33348486B400EE51E0F3922F716137CF3D7"
+          }
+        ]
+      },
+      {
+        "element": "H",
+        "status": "single_candidate",
+        "candidates": [
+          {
+            "filename": "H.pbe-rrkjus_psl.1.0.0.UPF",
+            "installed_path": "/usr/share/espresso/pseudo/H.pbe-rrkjus_psl.1.0.0.UPF",
+            "sha256": "27F8A7E87851D59A2698237D6AB4578D62950640F4F175781B015A0CE731F962"
+          }
+        ]
+      }
+    ],
+    "cutoff_plan": {
+      "status": "awaiting_selected_UPF_metadata",
+      "rule": "读取所选UPF/SSSP建议值后生成递增截断能组；最终值由本体系总能、力和压力收敛共同决定",
+      "candidate_ecutwfc_Ry": [],
+      "candidate_ecutrho_Ry": []
+    },
+    "kpoint_plan": {
+      "status": "initial_grids_pending_convergence",
+      "basis": "根据晶胞倒易矢量长度生成粗、中、细三组初始网格；不是最终自动答案",
+      "candidates": [
+        {
+          "label": "coarse",
+          "target_spacing_inv_angstrom": 0.5,
+          "grid": [
+            2,
+            3,
+            5
+          ]
+        },
+        {
+          "label": "medium",
+          "target_spacing_inv_angstrom": 0.35,
+          "grid": [
+            3,
+            4,
+            8
+          ]
+        },
+        {
+          "label": "fine",
+          "target_spacing_inv_angstrom": 0.25,
+          "grid": [
+            4,
+            6,
+            10
+          ]
+        }
+      ]
+    },
+    "required_observables": [
+      "total_energy_per_atom",
+      "maximum_force",
+      "stress_or_pressure",
+      "SCF_iterations"
+    ]
+  },
+  "status": "ready_for_calibration",
+  "blocking_conditions": [],
+  "warnings": [
+    "发现UPF文件不等于已经选择赝势；必须核对PBE、库版本、赝势类型和建议截断能。",
+    "k点网格由晶胞几何给出初始候选，必须用实际收敛结果选择。",
+    "xTB固定晶胞试算只用于快速预处理/筛选，不能代替PBE-D3正式结果。"
+  ]
+}

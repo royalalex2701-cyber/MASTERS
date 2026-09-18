@@ -1,0 +1,136 @@
+{
+  "schema_id": "urn:masters:schema:cutoff-convergence-result:1.0.0",
+  "schema_version": "1.0.0",
+  "result_id": "cutoff_result_6a366af1a6ba8916",
+  "case_id": "case_record_tashiro_1997_orthorhombic_pe_state_pe_as_measured",
+  "created_at": "2026-09-17T08:51:58.175748+00:00",
+  "plan": {
+    "path": "D:\\ProgramFiles\\Desktop\\聚合物晶体结构预测\\output\\gui_cutoff_tests\\case_record_tashiro_1997_orthorhombic_pe_state_pe_as_measured\\cutoff_plan_15456d734b26fafc\\manifest.json",
+    "sha256": "E5080EE5AC1F5AF0B46080556528409D786CA20CB32730FA561F962C8FF7F756"
+  },
+  "thresholds": {
+    "energy_meV_per_atom": 1.0,
+    "maximum_force_Ry_per_bohr": 0.001,
+    "pressure_kbar": 0.5
+  },
+  "reference": {
+    "ecutwfc_Ry": 80,
+    "ecutrho_Ry": 650
+  },
+  "points": [
+    {
+      "ecutwfc_Ry": 50,
+      "ecutrho_Ry": 410,
+      "output": {
+        "path": "D:\\ProgramFiles\\Desktop\\聚合物晶体结构预测\\output\\gui_cutoff_tests\\case_record_tashiro_1997_orthorhombic_pe_state_pe_as_measured\\cutoff_plan_15456d734b26fafc\\outputs\\ecutwfc_050_ecutrho_0410.out",
+        "sha256": "42B43F109266A09045CB8B21AA5C87E9456605585AA8AF4EB625A2E29548DED1"
+      },
+      "total_energy_Ry": -83.29635248,
+      "total_energy_per_atom_Ry": -6.941362706666666,
+      "maximum_force_Ry_per_bohr": 0.03824599877631776,
+      "total_force_Ry_per_bohr": 0.080962,
+      "pressure_kbar": 5.62,
+      "scf_iterations": 12,
+      "electronic_convergence": true,
+      "job_done": true
+    },
+    {
+      "ecutwfc_Ry": 60,
+      "ecutrho_Ry": 490,
+      "output": {
+        "path": "D:\\ProgramFiles\\Desktop\\聚合物晶体结构预测\\output\\gui_cutoff_tests\\case_record_tashiro_1997_orthorhombic_pe_state_pe_as_measured\\cutoff_plan_15456d734b26fafc\\outputs\\ecutwfc_060_ecutrho_0490.out",
+        "sha256": "ACEFD022990214330A79DBD64A0414826978408053CE66D82141623551FA60C0"
+      },
+      "total_energy_Ry": -83.2976426,
+      "total_energy_per_atom_Ry": -6.941470216666667,
+      "maximum_force_Ry_per_bohr": 0.03800396965817387,
+      "total_force_Ry_per_bohr": 0.080459,
+      "pressure_kbar": 5.91,
+      "scf_iterations": 13,
+      "electronic_convergence": true,
+      "job_done": true
+    },
+    {
+      "ecutwfc_Ry": 70,
+      "ecutrho_Ry": 570,
+      "output": {
+        "path": "D:\\ProgramFiles\\Desktop\\聚合物晶体结构预测\\output\\gui_cutoff_tests\\case_record_tashiro_1997_orthorhombic_pe_state_pe_as_measured\\cutoff_plan_15456d734b26fafc\\outputs\\ecutwfc_070_ecutrho_0570.out",
+        "sha256": "27835C5332FC2363A8A13B67368A5D189CE23F606327765E8A71E03C4ABA72D6"
+      },
+      "total_energy_Ry": -83.29840706,
+      "total_energy_per_atom_Ry": -6.941533921666667,
+      "maximum_force_Ry_per_bohr": 0.038055552995296234,
+      "total_force_Ry_per_bohr": 0.080555,
+      "pressure_kbar": 6.42,
+      "scf_iterations": 12,
+      "electronic_convergence": true,
+      "job_done": true
+    },
+    {
+      "ecutwfc_Ry": 80,
+      "ecutrho_Ry": 650,
+      "output": {
+        "path": "D:\\ProgramFiles\\Desktop\\聚合物晶体结构预测\\output\\gui_cutoff_tests\\case_record_tashiro_1997_orthorhombic_pe_state_pe_as_measured\\cutoff_plan_15456d734b26fafc\\outputs\\ecutwfc_080_ecutrho_0650.out",
+        "sha256": "0E550A365D59C560A100027E22AB4706BE9807303380674E925092F456A29D87"
+      },
+      "total_energy_Ry": -83.29866541,
+      "total_energy_per_atom_Ry": -6.9415554508333335,
+      "maximum_force_Ry_per_bohr": 0.03812424786857965,
+      "total_force_Ry_per_bohr": 0.080649,
+      "pressure_kbar": 6.71,
+      "scf_iterations": 12,
+      "electronic_convergence": true,
+      "job_done": true
+    }
+  ],
+  "comparisons_to_highest_cutoff": [
+    {
+      "ecutwfc_Ry": 50,
+      "reference_ecutwfc_Ry": 80,
+      "delta_energy_meV_per_atom": 2.622417982920411,
+      "delta_maximum_force_Ry_per_bohr": 0.0001217509077381107,
+      "delta_pressure_kbar": 1.0899999999999999,
+      "checks": {
+        "energy": false,
+        "maximum_force": true,
+        "pressure": false
+      },
+      "pass": false
+    },
+    {
+      "ecutwfc_Ry": 60,
+      "reference_ecutwfc_Ry": 80,
+      "delta_energy_meV_per_atom": 1.159669915263103,
+      "delta_maximum_force_Ry_per_bohr": 0.00012027821040578451,
+      "delta_pressure_kbar": 0.7999999999999998,
+      "checks": {
+        "energy": false,
+        "maximum_force": true,
+        "pressure": false
+      },
+      "pass": false
+    },
+    {
+      "ecutwfc_Ry": 70,
+      "reference_ecutwfc_Ry": 80,
+      "delta_energy_meV_per_atom": 0.29291923485563276,
+      "delta_maximum_force_Ry_per_bohr": 6.869487328341889e-05,
+      "delta_pressure_kbar": 0.29000000000000004,
+      "checks": {
+        "energy": true,
+        "maximum_force": true,
+        "pressure": true
+      },
+      "pass": true
+    }
+  ],
+  "decision": {
+    "status": "converged",
+    "recommended": {
+      "ecutwfc_Ry": 70,
+      "ecutrho_Ry": 570,
+      "reason": "该点及所有更高的非参考测试点相对最高截断能参考均满足全部阈值。"
+    }
+  },
+  "warnings": []
+}

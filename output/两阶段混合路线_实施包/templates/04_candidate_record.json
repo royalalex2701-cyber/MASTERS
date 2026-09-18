@@ -1,0 +1,52 @@
+{
+  "schema": "polymer_candidate_record_v1",
+  "candidate_id": "replace_me",
+  "parent_ids": [],
+  "generation": 0,
+  "structure_files": {
+    "initial": null,
+    "coarse_optimized": null,
+    "final_optimized": null
+  },
+  "topology_checks": {
+    "before_optimization": "not_run",
+    "after_coarse_optimization": "not_run",
+    "after_final_optimization": "not_run",
+    "notes": null
+  },
+  "energy_results": {
+    "coarse_backend": null,
+    "coarse_energy": null,
+    "coarse_unit": null,
+    "final_backend": null,
+    "final_energy": null,
+    "final_unit": null,
+    "energy_per_chemical_repeat": null,
+    "converged": null,
+    "maximum_force_eV_per_angstrom": null
+  },
+  "experiment_results": {
+    "quantity_compared": null,
+    "backend": null,
+    "dissimilarity": null,
+    "fit_residual": null,
+    "cell_deformation_used": null,
+    "notes": null
+  },
+  "selection": {
+    "geometry_pass": null,
+    "energy_pass": null,
+    "experiment_pass": null,
+    "pareto_nondominated": null,
+    "decision": "unreviewed",
+    "reason": null
+  },
+  "provenance": {
+    "software_versions": {},
+    "parameter_files": [],
+    "log_files": [],
+    "created_at": null
+  },
+  "_instructions": "每个候选单独保存一份记录。未运行的值保持 null 或 not_run，不能用0代替失败或缺失。"
+}
+

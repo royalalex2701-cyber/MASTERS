@@ -1,0 +1,51 @@
+{
+  "record_type": "polycryst_stage_input",
+  "stage": "S2a_transverse_relax",
+  "status": "ready_to_run",
+  "created_at": "2026-09-16T13:11:39.869658+00:00",
+  "case": {
+    "path": "D:\\ProgramFiles\\Desktop\\聚合物晶体结构预测\\output\\标准数据模型_v1\\tashiro_1997_pe_case_confirmed.json",
+    "sha256": "74BC9D251B3705B20A209E52751A3122FF3BE1919D30CD8421E4E0CD63217D0A"
+  },
+  "parent_S1": {
+    "path": "D:\\ProgramFiles\\Desktop\\聚合物晶体结构预测\\output\\标准数据模型_v1\\tashiro_S1_fixed_cell\\S1_fixed_cell_record.json",
+    "sha256": "4EB1DE255EAA7E4F61DC7849FC17920056555DE090999F321590B37145B575E6"
+  },
+  "engine": {
+    "name": "Quantum ESPRESSO pw.x",
+    "expected_version": "6.7MaX"
+  },
+  "method": {
+    "calculation": "vc-relax",
+    "cell_dynamics": "BFGS",
+    "ion_dynamics": "BFGS",
+    "cell_dofree": "xy",
+    "fixed_chain_axis": "c",
+    "fixed_c_angstrom": 2.545,
+    "angle_policy": "orthorhombic axes remain orthogonal; no shear freedom",
+    "target_pressure_kbar": 0.0,
+    "pressure_convergence_kbar": 0.5,
+    "exchange_correlation": "PBE",
+    "dispersion": "Grimme D3 version 3",
+    "ecutwfc_Ry": 70.0,
+    "ecutrho_Ry": 560.0,
+    "k_points": [
+      2,
+      3,
+      6
+    ],
+    "scf_conv_thr_Ry": 1e-08,
+    "energy_conv_thr_Ry": 1e-05,
+    "force_conv_thr_Ry_per_Bohr": 0.0001
+  },
+  "cell_dofree_basis": {
+    "source": "Quantum ESPRESSO official INPUT_PW documentation",
+    "url": "https://www.quantum-espresso.org/Doc/INPUT_PW.html#cell_dofree",
+    "interpretation": "xy moves only v1_x and v2_y; v3_z (polymer c period) and shear components remain fixed."
+  },
+  "artifacts": {
+    "qe_input": "D:\\ProgramFiles\\Desktop\\聚合物晶体结构预测\\output\\标准数据模型_v1\\tashiro_S2a_transverse\\tashiro_pe_S2a_transverse.in",
+    "runner": "D:\\ProgramFiles\\Desktop\\聚合物晶体结构预测\\output\\标准数据模型_v1\\tashiro_S2a_transverse\\run_S2a_transverse.sh",
+    "expected_output": "D:\\ProgramFiles\\Desktop\\聚合物晶体结构预测\\output\\标准数据模型_v1\\tashiro_S2a_transverse\\tashiro_pe_S2a_transverse.out"
+  }
+}

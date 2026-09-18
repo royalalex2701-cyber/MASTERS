@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:masters:schema:cutoff-convergence-plan:1.0.0",
+  "title": "MASTERS Cutoff Convergence Plan 1.0.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_id", "schema_version", "plan_id", "case_id", "created_at", "source", "upf_selection", "method", "cutoff_series", "status", "selection_rule", "warnings"],
+  "properties": {
+    "schema_id": {"const": "urn:masters:schema:cutoff-convergence-plan:1.0.0"},
+    "schema_version": {"const": "1.0.0"}, "plan_id": {"type": "string", "minLength": 1},
+    "case_id": {"type": "string", "minLength": 1}, "created_at": {"type": "string", "format": "date-time"},
+    "source": {"$ref": "#/$defs/artifact"}, "upf_selection": {"$ref": "#/$defs/artifact"},
+    "method": {
+      "type": "object", "additionalProperties": false,
+      "required": ["engine", "calculation", "functional", "dispersion", "dispersion_version", "pseudo_dir", "fixed_k_grid", "k_offset", "structure_fixed"],
+      "properties": {
+        "engine": {"const": "Quantum ESPRESSO pw.x"}, "calculation": {"const": "scf"}, "functional": {"type": "string"},
+        "dispersion": {"const": "Grimme D3"}, "dispersion_version": {"type": "integer"}, "pseudo_dir": {"type": "string"},
+        "fixed_k_grid": {"$ref": "#/$defs/grid"}, "k_offset": {"$ref": "#/$defs/offset"}, "structure_fixed": {"const": true}
+      }
+    },
+    "cutoff_series": {
+      "type": "object", "additionalProperties": false,
+      "required": ["basis", "max_recommended_ecutwfc_Ry", "max_recommended_ecutrho_Ry", "rho_to_wfc_ratio", "points"],
+      "properties": {
+        "basis": {"type": "string"}, "max_recommended_ecutwfc_Ry": {"type": "number", "exclusiveMinimum": 0},
+        "max_recommended_ecutrho_Ry": {"type": "number", "exclusiveMinimum": 0}, "rho_to_wfc_ratio": {"type": "number", "minimum": 4},
+        "points": {"type": "array", "minItems": 4, "items": {"$ref": "#/$defs/point"}}
+      }
+    },
+    "status": {"const": "inputs_generated"}, "selection_rule": {"type": "string"},
+    "warnings": {"type": "array", "items": {"type": "string"}}
+  },
+  "$defs": {
+    "artifact": {
+      "type": "object", "additionalProperties": false, "required": ["path", "sha256"],
+      "properties": {"path": {"type": "string", "minLength": 1}, "sha256": {"type": "string", "pattern": "^[A-F0-9]{64}$"}}
+    },
+    "grid": {"type": "array", "prefixItems": [{"type": "integer", "minimum": 1}, {"type": "integer", "minimum": 1}, {"type": "integer", "minimum": 1}], "minItems": 3, "maxItems": 3},
+    "offset": {"type": "array", "prefixItems": [{"enum": [0, 1]}, {"enum": [0, 1]}, {"enum": [0, 1]}], "minItems": 3, "maxItems": 3},
+    "point": {
+      "type": "object", "additionalProperties": false, "required": ["ecutwfc_Ry", "ecutrho_Ry", "path"],
+      "properties": {"ecutwfc_Ry": {"type": "number", "exclusiveMinimum": 0}, "ecutrho_Ry": {"type": "number", "exclusiveMinimum": 0}, "path": {"type": "string", "minLength": 1}}
+    }
+  }
+}

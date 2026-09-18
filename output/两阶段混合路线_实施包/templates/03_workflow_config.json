@@ -1,0 +1,76 @@
+{
+  "schema": "polymer_workflow_config_v1",
+  "project_id": "replace_me",
+  "stage": "stage1_manual_baseline",
+  "interface_preference": "gui_first",
+  "candidate_generation": {
+    "method": "constrained_grid_or_manual",
+    "preserve_polymer_topology": true,
+    "space_groups": [],
+    "chains_per_cell": [],
+    "cell_constraints": {
+      "mode": "fixed_or_bounded",
+      "maximum_length_change_fraction": null,
+      "maximum_angle_change_deg": null
+    },
+    "variables": [
+      "chain_orientation",
+      "chain_translation",
+      "chain_parallel_or_antiparallel"
+    ],
+    "random_seed": null
+  },
+  "geometry_gate": {
+    "check_composition": true,
+    "check_valence": true,
+    "check_periodic_connectivity": true,
+    "check_unwanted_crosslinks": true,
+    "minimum_nonbonded_distance_angstrom": null
+  },
+  "energy": {
+    "coarse_backend": null,
+    "coarse_model": null,
+    "final_backend": null,
+    "final_model": null,
+    "normalize_by": "chemical_repeat_unit",
+    "require_convergence": true
+  },
+  "diffraction_scoring": {
+    "enabled": false,
+    "backend": null,
+    "quantity_compared": null,
+    "reference_file": null,
+    "cell_deformation_allowed": false,
+    "maximum_length_change_fraction": null,
+    "maximum_angle_change_deg": null
+  },
+  "multiobjective": {
+    "method": "keep_separate_then_pareto_review",
+    "weights_to_test": [
+      {
+        "energy": 0.7,
+        "diffraction": 0.3
+      },
+      {
+        "energy": 0.5,
+        "diffraction": 0.5
+      },
+      {
+        "energy": 0.3,
+        "diffraction": 0.7
+      }
+    ]
+  },
+  "deduplication": {
+    "backend": null,
+    "polymer_topology_aware_review": true,
+    "tolerances": null
+  },
+  "stop_conditions": {
+    "maximum_candidates": null,
+    "maximum_generations": null,
+    "no_new_unique_candidates_generations": null
+  },
+  "_instructions": "第一阶段保持 diffraction_scoring.enabled=false，直到实验量定义和数据独立性通过人工审核。阶段二才能选择 evolutionary_multiobjective。"
+}
+

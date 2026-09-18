@@ -1,0 +1,103 @@
+{
+  "status": "exploratory_diagnostic_not_final_refinement",
+  "reasons": [
+    "59 transcribed rows versus 68 reflections reported",
+    "overlap contributions were repartitioned in the source",
+    "reflection uncertainties are unavailable"
+  ],
+  "reference_formula_validation_R1_vs_reported_Fcalc": 0.011094035168631599,
+  "source_reported_Fcalc_R1_vs_Fobs_with_L2_scale": 0.11667190810792932,
+  "ranking_metric": "R1_overlap_intensity_grouped",
+  "ranking": [
+    {
+      "structure": "Tashiro_reference",
+      "cif": "D:\\ProgramFiles\\Desktop\\聚合物晶体结构预测\\output\\两阶段混合路线_实施包\\examples\\polyethylene\\lammps_stage\\02_tashiro_reference_benchmark\\tashiro_reference_full_cell_P1.cif",
+      "atom_count": 12,
+      "scale_to_Fobs": 0.9939164129904636,
+      "R1_all_59_rows": 0.11586612357037816,
+      "R1_nonoverlap_rows": 0.09859197188826271,
+      "R1_overlap_intensity_grouped": 0.11214806798978717,
+      "pearson_F_all_rows": 0.9887427666787754
+    },
+    {
+      "structure": "relaxed_group_001_seed_0070",
+      "cif": "D:\\ProgramFiles\\Desktop\\聚合物晶体结构预测\\output\\两阶段混合路线_实施包\\examples\\polyethylene\\lammps_stage\\05_candidate_analysis\\representative_cifs\\relaxed_group_001_seed_0070.cif",
+      "atom_count": 12,
+      "scale_to_Fobs": 0.9949661591019582,
+      "R1_all_59_rows": 0.13523550509191906,
+      "R1_nonoverlap_rows": 0.12134139413776072,
+      "R1_overlap_intensity_grouped": 0.1277689921068284,
+      "pearson_F_all_rows": 0.984996844775943
+    },
+    {
+      "structure": "relaxed_group_003_seed_0098",
+      "cif": "D:\\ProgramFiles\\Desktop\\聚合物晶体结构预测\\output\\两阶段混合路线_实施包\\examples\\polyethylene\\lammps_stage\\05_candidate_analysis\\representative_cifs\\relaxed_group_003_seed_0098.cif",
+      "atom_count": 12,
+      "scale_to_Fobs": 0.979122589893874,
+      "R1_all_59_rows": 0.3642452223324669,
+      "R1_nonoverlap_rows": 0.3539542073386193,
+      "R1_overlap_intensity_grouped": 0.34793461863377506,
+      "pearson_F_all_rows": 0.8641721134820545
+    },
+    {
+      "structure": "relaxed_group_007_seed_0130",
+      "cif": "D:\\ProgramFiles\\Desktop\\聚合物晶体结构预测\\output\\两阶段混合路线_实施包\\examples\\polyethylene\\lammps_stage\\05_candidate_analysis\\representative_cifs\\relaxed_group_007_seed_0130.cif",
+      "atom_count": 12,
+      "scale_to_Fobs": 0.8756034401902602,
+      "R1_all_59_rows": 0.5919890911602933,
+      "R1_nonoverlap_rows": 0.49063185942465615,
+      "R1_overlap_intensity_grouped": 0.5040669925037317,
+      "pearson_F_all_rows": 0.8329325284631203
+    },
+    {
+      "structure": "relaxed_group_006_seed_0001",
+      "cif": "D:\\ProgramFiles\\Desktop\\聚合物晶体结构预测\\output\\两阶段混合路线_实施包\\examples\\polyethylene\\lammps_stage\\05_candidate_analysis\\representative_cifs\\relaxed_group_006_seed_0001.cif",
+      "atom_count": 12,
+      "scale_to_Fobs": 0.8616340305833964,
+      "R1_all_59_rows": 0.6223185679601062,
+      "R1_nonoverlap_rows": 0.509947847519039,
+      "R1_overlap_intensity_grouped": 0.5108291871253324,
+      "pearson_F_all_rows": 0.7844273604168237
+    },
+    {
+      "structure": "relaxed_group_004_seed_0088",
+      "cif": "D:\\ProgramFiles\\Desktop\\聚合物晶体结构预测\\output\\两阶段混合路线_实施包\\examples\\polyethylene\\lammps_stage\\05_candidate_analysis\\representative_cifs\\relaxed_group_004_seed_0088.cif",
+      "atom_count": 12,
+      "scale_to_Fobs": 0.950952483703164,
+      "R1_all_59_rows": 0.6109117651771896,
+      "R1_nonoverlap_rows": 0.49007037960236677,
+      "R1_overlap_intensity_grouped": 0.5277714866883713,
+      "pearson_F_all_rows": 0.8176731917074459
+    },
+    {
+      "structure": "relaxed_group_002_seed_0087",
+      "cif": "D:\\ProgramFiles\\Desktop\\聚合物晶体结构预测\\output\\两阶段混合路线_实施包\\examples\\polyethylene\\lammps_stage\\05_candidate_analysis\\representative_cifs\\relaxed_group_002_seed_0087.cif",
+      "atom_count": 12,
+      "scale_to_Fobs": 0.9281355345447313,
+      "R1_all_59_rows": 0.6264706023891654,
+      "R1_nonoverlap_rows": 0.5260887520924119,
+      "R1_overlap_intensity_grouped": 0.5398302266587154,
+      "pearson_F_all_rows": 0.8000562937775076
+    },
+    {
+      "structure": "relaxed_group_005_seed_0127",
+      "cif": "D:\\ProgramFiles\\Desktop\\聚合物晶体结构预测\\output\\两阶段混合路线_实施包\\examples\\polyethylene\\lammps_stage\\05_candidate_analysis\\representative_cifs\\relaxed_group_005_seed_0127.cif",
+      "atom_count": 12,
+      "scale_to_Fobs": 0.87808789957064,
+      "R1_all_59_rows": 0.6746467989511795,
+      "R1_nonoverlap_rows": 0.5789493607177358,
+      "R1_overlap_intensity_grouped": 0.5723814335116939,
+      "pearson_F_all_rows": 0.779009045919188
+    },
+    {
+      "structure": "relaxed_group_008_seed_0004",
+      "cif": "D:\\ProgramFiles\\Desktop\\聚合物晶体结构预测\\output\\两阶段混合路线_实施包\\examples\\polyethylene\\lammps_stage\\05_candidate_analysis\\representative_cifs\\relaxed_group_008_seed_0004.cif",
+      "atom_count": 12,
+      "scale_to_Fobs": 0.8671223518113619,
+      "R1_all_59_rows": 0.7045770762523785,
+      "R1_nonoverlap_rows": 0.6159484386546805,
+      "R1_overlap_intensity_grouped": 0.615835912418748,
+      "pearson_F_all_rows": 0.7690726129521815
+    }
+  ]
+}

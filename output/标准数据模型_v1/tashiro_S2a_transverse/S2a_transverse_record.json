@@ -1,0 +1,148 @@
+{
+  "record_type": "polycryst_stage_result",
+  "stage": "S2a_transverse_relax",
+  "status": "complete",
+  "created_at": "2026-09-16T13:35:47.126006+00:00",
+  "parents": {
+    "confirmed_case": {
+      "path": "D:\\ProgramFiles\\Desktop\\聚合物晶体结构预测\\output\\标准数据模型_v1\\tashiro_1997_pe_case_confirmed.json",
+      "sha256": "74BC9D251B3705B20A209E52751A3122FF3BE1919D30CD8421E4E0CD63217D0A"
+    },
+    "S0_record": {
+      "path": "D:\\ProgramFiles\\Desktop\\聚合物晶体结构预测\\output\\标准数据模型_v1\\tashiro_S0\\S0_reported_record.json",
+      "sha256": "48DF5511F11FC9DA18AF93B9A3A3EB67EF6412451721910582EF25F8CF05D246"
+    },
+    "S1_record": {
+      "path": "D:\\ProgramFiles\\Desktop\\聚合物晶体结构预测\\output\\标准数据模型_v1\\tashiro_S1_fixed_cell\\S1_fixed_cell_record.json",
+      "sha256": "4EB1DE255EAA7E4F61DC7849FC17920056555DE090999F321590B37145B575E6"
+    },
+    "S2a_input_manifest": {
+      "path": "D:\\ProgramFiles\\Desktop\\聚合物晶体结构预测\\output\\标准数据模型_v1\\tashiro_S2a_transverse\\S2a_input_manifest.json",
+      "sha256": "89E6497B2D9A7A59514F320B197DF650050BDBADB70D6BCDFD1C4B5AFBFEA502"
+    }
+  },
+  "qe_run": {
+    "output": "D:\\ProgramFiles\\Desktop\\聚合物晶体结构预测\\output\\标准数据模型_v1\\tashiro_S2a_transverse\\tashiro_pe_S2a_transverse.out",
+    "sha256": "10FF70E30016867C80E9FC9A5249F938D5ECE02B47DC719BF01F8A52D390C734",
+    "job_done": true,
+    "bfgs_converged": true,
+    "scf_cycles": 22,
+    "bfgs_steps": 21,
+    "initial_energy_Ry": -83.30123002,
+    "final_energy_Ry": -83.30159107,
+    "final_enthalpy_Ry": -83.3016708381,
+    "energy_change_Ry": -0.0003610499999950889,
+    "energy_change_from_S1_final_Ry": -0.000361051100000509,
+    "final_total_force_Ry_per_Bohr": 0.000314,
+    "final_max_atom_force_Ry_per_Bohr": 9.542206139043528e-05,
+    "final_stress_kbar": {
+      "pressure": 5.4,
+      "xx": 0.17,
+      "xy": 0.0,
+      "xz": 0.0,
+      "yx": 0.0,
+      "yy": -0.22,
+      "yz": 0.0,
+      "zx": 0.0,
+      "zy": 0.0,
+      "zz": 16.25
+    },
+    "controlled_transverse_stress_pass": true,
+    "stress_interpretation": "S2a 只优化 a、b；用 xx/yy 判断收敛。zz 对应被固定的链轴 c，不用它判断本阶段失败。"
+  },
+  "structure_validation": {
+    "cell_freedom": "a and b only; c and all angles fixed",
+    "final_cell": {
+      "a_angstrom": 7.131022992,
+      "b_angstrom": 4.911457815,
+      "c_angstrom": 2.545,
+      "alpha_deg": 90.0,
+      "beta_deg": 90.0,
+      "gamma_deg": 90.0,
+      "crystal_system": "orthorhombic",
+      "source_refs": [],
+      "derived_fields": [
+        "all_cell_parameters_from_S2a_QE_vc_relax"
+      ]
+    },
+    "cell_changes_from_S0": {
+      "a": {
+        "S0_angstrom": 7.432,
+        "S2a_angstrom": 7.131022992,
+        "delta_angstrom": -0.30097700800000027,
+        "delta_percent": -4.049744456404736
+      },
+      "b": {
+        "S0_angstrom": 4.929,
+        "S2a_angstrom": 4.911457815,
+        "delta_angstrom": -0.017542184999999932,
+        "delta_percent": -0.355897443700548
+      },
+      "c": {
+        "S0_angstrom": 2.545,
+        "S2a_angstrom": 2.545,
+        "delta_angstrom": 0.0,
+        "delta_percent": 0.0
+      }
+    },
+    "fixed_c_pass": true,
+    "orthogonal_angles_pass": true,
+    "atom_count": 12,
+    "detected_space_group_number": 62,
+    "detected_space_group_symbol": "Pnma",
+    "periodic_bond_status": "pass",
+    "periodic_bond_count": 12,
+    "coordination_numbers": {
+      "site_c__eq_01": 4,
+      "site_c__eq_02": 4,
+      "site_ha__eq_01": 1,
+      "site_hb__eq_01": 1,
+      "site_ha__eq_02": 1,
+      "site_hb__eq_02": 1,
+      "site_c__eq_03": 4,
+      "site_c__eq_04": 4,
+      "site_ha__eq_03": 1,
+      "site_hb__eq_03": 1,
+      "site_ha__eq_04": 1,
+      "site_hb__eq_04": 1
+    },
+    "displacement_from_S1": {
+      "all_atom_rms_angstrom": 0.033606049657367784,
+      "all_atom_max_angstrom": 0.05604934443607023,
+      "carbon_rms_angstrom": 0.012419453578029973,
+      "carbon_max_angstrom": 0.012419453578030074
+    },
+    "cif": "D:\\ProgramFiles\\Desktop\\聚合物晶体结构预测\\output\\标准数据模型_v1\\tashiro_S2a_transverse\\S2a_transverse_full_cell_P1.cif"
+  },
+  "diffraction_validation": {
+    "reflection_count": 59,
+    "reported_fcalc_count": 59,
+    "scale_to_fobs": 1.022016767975094,
+    "R1_vs_Fobs_all_rows": 0.12347010888455552,
+    "R1_vs_Fobs_nonoverlap_rows": 0.10629564242513896,
+    "R1_vs_Fobs_overlap_intensity_grouped": 0.11860297161357589,
+    "pearson_Fcalc_vs_Fobs": 0.9874371435729706,
+    "scale_to_reported_Fcalc": 1.0230178696232637,
+    "R1_recalculated_vs_reported_Fcalc": 0.03376514668196829,
+    "R1_reported_Fcalc_vs_Fobs": 0.11667190810792932,
+    "d_spacing_mean_absolute_relative_error": 0.01706127746855623,
+    "d_spacing_max_absolute_relative_error": 0.04594041100288999,
+    "thermal_parameter_policy": "为隔离几何变化，沿用 S0 文献 ADP；Fcalc 使用 S2a 晶胞计算的 d。",
+    "S0_R1_vs_Fobs_all_rows": 0.11586644392519603,
+    "S1_R1_vs_Fobs_all_rows": 0.12109223094287323,
+    "delta_R1_from_S0": 0.007603664959359491,
+    "delta_R1_from_S1": 0.002377877941682288,
+    "provisional_warning_threshold_absolute_R1": 0.01,
+    "status": "pass",
+    "details_csv": "D:\\ProgramFiles\\Desktop\\聚合物晶体结构预测\\output\\标准数据模型_v1\\tashiro_S2a_transverse\\S2a_Fcalc_59_reflections.csv"
+  },
+  "warnings": [],
+  "advisories": [
+    "a 轴相对实验晶胞改变超过 3%，应在界面中突出显示并结合峰位偏移审阅。",
+    "至少一条反射的 d 间距相对实验值偏差超过 3%。"
+  ],
+  "decision": {
+    "proceed_to_S2b": true,
+    "rule": "能量/力/受控晶胞收敛，结构与周期拓扑有效，且衍射 R1 相对 S0 增幅不超过 0.01。"
+  }
+}

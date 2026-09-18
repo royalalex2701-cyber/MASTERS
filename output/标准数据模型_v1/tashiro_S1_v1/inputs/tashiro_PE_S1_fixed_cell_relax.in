@@ -1,0 +1,59 @@
+&CONTROL
+  calculation = 'relax'
+  restart_mode = 'from_scratch'
+  prefix = 'tashiro_pe_s1'
+  pseudo_dir = '/usr/share/espresso/pseudo'
+  outdir = './scratch/tashiro_pe_s1'
+  tstress = .true.
+  tprnfor = .true.
+  disk_io = 'low'
+  nstep = 100
+  etot_conv_thr = 1.0e-05
+  forc_conv_thr = 1.0e-04
+/
+&SYSTEM
+  ibrav = 0
+  nat = 12
+  ntyp = 2
+  ecutwfc = 70.0
+  ecutrho = 560.0
+  input_dft = 'PBE'
+  vdw_corr = 'grimme-d3'
+  dftd3_version = 3
+  occupations = 'fixed'
+  nosym = .true.
+/
+&ELECTRONS
+  electron_maxstep = 200
+  conv_thr = 1.0e-08
+  mixing_beta = 0.30
+/
+&IONS
+  ion_dynamics = 'bfgs'
+/
+
+ATOMIC_SPECIES
+C 12.011 C.pbe-n-kjpaw_psl.1.0.0.UPF
+H 1.008  H.pbe-rrkjus_psl.1.0.0.UPF
+
+CELL_PARAMETERS angstrom
+7.4320000000 0.0000000000 0.0000000000
+0.0000000000 4.9290000000 0.0000000000
+0.0000000000 0.0000000000 2.5450000000
+
+ATOMIC_POSITIONS crystal
+C 0.4604000000 0.5640000000 0.2500000000
+C 0.5396000000 0.4360000000 0.7500000000
+C 0.9604000000 0.9360000000 0.2500000000
+C 0.0396000000 0.0640000000 0.7500000000
+H 0.3141200000 0.5370600000 0.2500000000
+H 0.6858800000 0.4629400000 0.7500000000
+H 0.8141200000 0.9629400000 0.2500000000
+H 0.1858800000 0.0370600000 0.7500000000
+H 0.4889200000 0.7819600000 0.2500000000
+H 0.5110800000 0.2180400000 0.7500000000
+H 0.9889200000 0.7180400000 0.2500000000
+H 0.0110800000 0.2819600000 0.7500000000
+
+K_POINTS automatic
+2 3 6 0 0 0

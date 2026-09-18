@@ -1,0 +1,37 @@
+# AIREBO validation against the known PE lattice: atoms and box may relax.
+# Supercell replication is 3 x 5 x 9; printed dimensions are divided back
+# to one crystallographic unit cell for comparison with Tashiro's cell.
+clear
+units metal
+dimension 3
+boundary p p p
+atom_style atomic
+
+read_data seed_0001_airebo_relaxed.data
+
+pair_style airebo 3.0 1 1
+pair_coeff * * "D:/LAMMPS/LAMMPS 64-bit 22Jul2025 with GUI/Potentials/CH.airebo" C H
+
+neighbor 2.0 bin
+neigh_modify every 1 delay 0 check yes
+
+thermo 20
+thermo_style custom step atoms pe press pxx pyy pzz lx ly lz fmax
+
+# In metal units, the target pressure below is 0 bar.
+fix CELL all box/relax aniso 0.0 vmax 0.0005
+min_style cg
+min_modify dmax 0.05 line quadratic
+minimize 1.0e-8 1.0e-10 5000 50000
+unfix CELL
+
+variable final_a equal lx/3.0
+variable final_b equal ly/5.0
+variable final_c equal lz/9.0
+print "FINAL_UNIT_CELL_A=$(v_final_a:%.6f) angstrom"
+print "FINAL_UNIT_CELL_B=$(v_final_b:%.6f) angstrom"
+print "FINAL_UNIT_CELL_C=$(v_final_c:%.6f) angstrom"
+
+write_data seed_0001_airebo_cell_relaxed.data
+write_dump all custom seed_0001_airebo_cell_relaxed.lammpstrj id type element x y z modify element C H sort id
+print "PE_AIREBO_CELL_BENCHMARK_OK"

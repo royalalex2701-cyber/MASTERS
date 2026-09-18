@@ -1,0 +1,27 @@
+[
+  {
+    "assumption_id": "full_occupancy_pending_confirmation",
+    "parameter": "reported ASU atom occupancies",
+    "value": 1.0,
+    "reason": "原始记录未逐原子报告占有率；不确认就不能建立确定原子模型。",
+    "source": "program_assumption",
+    "used_as": "future_structure_preparation_only",
+    "allowed_to_vary": false,
+    "alternatives_sampled": [],
+    "status": "proposed"
+  },
+  {
+    "assumption_id": "candidate_cell_contents_pending_symmetry_check",
+    "parameter": "Z/chains_per_cell",
+    "value": {
+      "Z(CH2)": 4,
+      "chains_per_cell": 2
+    },
+    "reason": "来自来源记录的候选推导，须经 Pnam 展开和周期连接核验。",
+    "source": "upstream_derivation_layer",
+    "used_as": "validation_target",
+    "allowed_to_vary": true,
+    "alternatives_sampled": [],
+    "status": "proposed"
+  }
+]

@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:masters:schema:polymer-definition:1.0.0",
+  "title": "MASTERS Polymer Definition 1.0.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_id",
+    "schema_version",
+    "definition_id",
+    "polymer_name",
+    "aliases",
+    "sequence_rule",
+    "regioregularity",
+    "tacticity",
+    "repeat_graph"
+  ],
+  "properties": {
+    "schema_id": {"const": "urn:masters:schema:polymer-definition:1.0.0"},
+    "schema_version": {"const": "1.0.0"},
+    "definition_id": {"$ref": "#/$defs/id"},
+    "polymer_name": {"type": "string", "minLength": 1},
+    "aliases": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1},
+      "uniqueItems": true
+    },
+    "sequence_rule": {"type": "string", "minLength": 1},
+    "regioregularity": {"type": "string", "minLength": 1},
+    "tacticity": {"type": "string", "minLength": 1},
+    "target_conformation": {"type": ["string", "null"]},
+    "repeat_graph": {"$ref": "#/$defs/repeat_graph"},
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": {"type": "string", "minLength": 1},
+        "citation": {"type": "string"},
+        "note": {"type": "string"}
+      }
+    }
+  },
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"},
+    "integer_vector3": {
+      "type": "array",
+      "prefixItems": [{"type": "integer"}, {"type": "integer"}, {"type": "integer"}],
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "atom": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["atom_id", "element", "formal_charge"],
+      "properties": {
+        "atom_id": {"$ref": "#/$defs/id"},
+        "element": {"type": "string", "pattern": "^[A-Z][a-z]?$"},
+        "formal_charge": {"type": "integer"},
+        "isotope": {"type": "integer", "minimum": 1},
+        "stereochemical_label": {"type": "string"}
+      }
+    },
+    "bond": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["bond_id", "atom_1", "atom_2", "order"],
+      "properties": {
+        "bond_id": {"$ref": "#/$defs/id"},
+        "atom_1": {"$ref": "#/$defs/id"},
+        "atom_2": {"$ref": "#/$defs/id"},
+        "order": {"type": "number", "exclusiveMinimum": 0, "maximum": 3},
+        "aromatic": {"type": "boolean", "default": false}
+      }
+    },
+    "port": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["port_id", "atom_id", "connects_to_port", "bond_order", "cell_translation_working"],
+      "properties": {
+        "port_id": {"$ref": "#/$defs/id"},
+        "atom_id": {"$ref": "#/$defs/id"},
+        "connects_to_port": {"$ref": "#/$defs/id"},
+        "bond_order": {"type": "number", "exclusiveMinimum": 0, "maximum": 3},
+        "cell_translation_working": {"$ref": "#/$defs/integer_vector3"}
+      }
+    },
+    "repeat_graph": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["graph_id", "formula", "atoms", "bonds", "connection_ports", "net_charge", "origin", "review_status"],
+      "properties": {
+        "graph_id": {"$ref": "#/$defs/id"},
+        "formula": {"type": "string", "minLength": 1},
+        "atoms": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/atom"}},
+        "bonds": {"type": "array", "items": {"$ref": "#/$defs/bond"}},
+        "connection_ports": {"type": "array", "minItems": 2, "items": {"$ref": "#/$defs/port"}},
+        "net_charge": {"type": "integer"},
+        "origin": {"type": "string", "enum": ["source_reported", "project_registry", "derived_from_coordinates", "human_supplied"]},
+        "review_status": {"type": "string", "enum": ["unreviewed", "machine_checked", "human_verified", "rejected"]}
+      }
+    }
+  }
+}

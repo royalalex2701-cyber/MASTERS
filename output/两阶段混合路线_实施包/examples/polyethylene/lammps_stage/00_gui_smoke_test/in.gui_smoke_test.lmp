@@ -1,0 +1,28 @@
+# LAMMPS-GUI installation smoke test only.
+# This is a generic reduced-unit Lennard-Jones crystal, not polyethylene.
+
+clear
+units lj
+dimension 3
+boundary p p p
+atom_style atomic
+
+lattice fcc 0.8442
+region simulation_box block 0 3 0 3 0 3
+create_box 1 simulation_box
+create_atoms 1 box
+mass 1 1.0
+
+pair_style lj/cut 2.5
+pair_coeff 1 1 1.0 1.0 2.5
+neighbor 0.3 bin
+neigh_modify every 1 delay 0 check yes
+
+thermo 10
+thermo_style custom step atoms pe press
+min_style cg
+minimize 1.0e-10 1.0e-10 100 1000
+
+write_data smoke_test_final.data
+print "LAMMPS_GUI_SMOKE_TEST_OK"
+

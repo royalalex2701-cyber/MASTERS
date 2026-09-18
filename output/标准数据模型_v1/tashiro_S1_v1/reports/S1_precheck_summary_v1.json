@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "electronic_convergence": true,
+  "job_done": true,
+  "total_energy_Ry": -83.29905057,
+  "total_force_Ry_per_bohr": 0.079648,
+  "scf_iterations": 13,
+  "output_sha256": "FBB7DA2516EB53C8B69A4002B6294F6D04B1B50B96C2B2E6EB8777BCB8E4A957",
+  "output_size_bytes": 21443,
+  "interpretation_zh": "电子自洽和运行环境通过；总力仅用于说明 S0 需要几何优化，不作为 S1 收敛结果。"
+}

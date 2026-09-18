@@ -1,0 +1,60 @@
+{
+  "schema": "polymer_experiment_input_v1",
+  "sample_id": "replace_me",
+  "input_mode": "B_cell_space_group_diffraction_no_coordinates",
+  "conditions": {
+    "temperature_K": null,
+    "pressure_GPa": null,
+    "sample_form": null,
+    "processing_history": null
+  },
+  "unit_cell": {
+    "a_angstrom": null,
+    "b_angstrom": null,
+    "c_angstrom": null,
+    "alpha_deg": null,
+    "beta_deg": null,
+    "gamma_deg": null,
+    "uncertainty": null,
+    "source": null
+  },
+  "space_group": {
+    "reported_symbol": null,
+    "reported_number": null,
+    "setting": null,
+    "confidence": "unknown",
+    "source": null
+  },
+  "diffraction": {
+    "radiation": null,
+    "wavelength_angstrom": null,
+    "data_kind": "choose_one_of_full_profile_peak_list_hkl_Fobs_hkl_Iobs_none",
+    "data_file": null,
+    "intensity_definition": null,
+    "uncertainties_available": false,
+    "background_processed": null,
+    "preferred_orientation_model": null,
+    "multiple_phases_suspected": null,
+    "approved_for_automatic_scoring": false
+  },
+  "other_constraints": {
+    "measured_density_g_cm3": null,
+    "solid_state_nmr": null,
+    "ir_raman": null,
+    "electron_diffraction": null
+  },
+  "coordinates": {
+    "available": false,
+    "role": "none_or_validation_only_or_refinement_start",
+    "file": null,
+    "excluded_from_search": true
+  },
+  "data_audit": {
+    "units_checked": false,
+    "source_checked": false,
+    "independent_observations_checked": false,
+    "model_derived_values_separated": false
+  },
+  "_instructions": "只填写真实获得的数据。模式B没有搜索坐标；若文献提供坐标但用于基准验证，将 role 设为 validation_only 并保持 excluded_from_search=true。"
+}
+

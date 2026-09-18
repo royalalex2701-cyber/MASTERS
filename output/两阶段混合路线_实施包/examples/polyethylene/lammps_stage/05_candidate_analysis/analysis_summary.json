@@ -1,0 +1,291 @@
+{
+  "candidate_count": 50,
+  "all_topology_pass": true,
+  "reference_fixed_cell_energy_eV_per_cell": -51.355152030446,
+  "minimum_candidate_energy_eV_per_cell": -51.355157443216,
+  "candidate_minimum_minus_reference_meV_per_cell": -0.005412770001100853,
+  "near_duplicate_RMSD_threshold_A": 0.05,
+  "relaxed_unique_group_count": 8,
+  "top_10": [
+    {
+      "energy_rank": 1,
+      "candidate": "seed_0070",
+      "energy_per_unit_cell_eV": -51.355157443216,
+      "relative_energy_meV_per_cell": 0.0,
+      "pressure_bar": -2804.792312,
+      "fmax_eV_per_A": 0.000717782,
+      "rmsd_to_fixed_relaxed_Tashiro_A": 0.004777398162529401,
+      "interchain_pairs_inside_REBO_cutoff": 0,
+      "minimum_interchain_distance_A": 2.7152261580398793,
+      "topology_pass": true,
+      "phi1_deg": 30.0,
+      "phi2_deg": 150.0,
+      "shift_c_fraction": 0.5,
+      "relaxed_group": "relaxed_group_001",
+      "relaxed_representative": "seed_0070",
+      "relaxed_group_size": 16
+    },
+    {
+      "energy_rank": 2,
+      "candidate": "seed_0094",
+      "energy_per_unit_cell_eV": -51.355157301934,
+      "relative_energy_meV_per_cell": 0.00014128200120921974,
+      "pressure_bar": -2819.160779,
+      "fmax_eV_per_A": 0.002843613,
+      "rmsd_to_fixed_relaxed_Tashiro_A": 0.004146200943162456,
+      "interchain_pairs_inside_REBO_cutoff": 0,
+      "minimum_interchain_distance_A": 2.7159360563061514,
+      "topology_pass": true,
+      "phi1_deg": 60.0,
+      "phi2_deg": 90.0,
+      "shift_c_fraction": 0.5,
+      "relaxed_group": "relaxed_group_001",
+      "relaxed_representative": "seed_0070",
+      "relaxed_group_size": 16
+    },
+    {
+      "energy_rank": 3,
+      "candidate": "seed_0100",
+      "energy_per_unit_cell_eV": -51.355155422907,
+      "relative_energy_meV_per_cell": 0.00202030899743022,
+      "pressure_bar": -2801.413204,
+      "fmax_eV_per_A": 0.000745512,
+      "rmsd_to_fixed_relaxed_Tashiro_A": 0.0008810770321978484,
+      "interchain_pairs_inside_REBO_cutoff": 0,
+      "minimum_interchain_distance_A": 2.720278765265279,
+      "topology_pass": true,
+      "phi1_deg": 60.0,
+      "phi2_deg": 120.0,
+      "shift_c_fraction": 0.5,
+      "relaxed_group": "relaxed_group_001",
+      "relaxed_representative": "seed_0070",
+      "relaxed_group_size": 16
+    },
+    {
+      "energy_rank": 4,
+      "candidate": "seed_0014",
+      "energy_per_unit_cell_eV": -51.355155075895,
+      "relative_energy_meV_per_cell": 0.00236732100233894,
+      "pressure_bar": -2798.98668,
+      "fmax_eV_per_A": 0.005152656,
+      "rmsd_to_fixed_relaxed_Tashiro_A": 0.0033236553978010573,
+      "interchain_pairs_inside_REBO_cutoff": 0,
+      "minimum_interchain_distance_A": 2.7179120762239526,
+      "topology_pass": true,
+      "phi1_deg": 0.0,
+      "phi2_deg": 60.0,
+      "shift_c_fraction": 0.16666666666666666,
+      "relaxed_group": "relaxed_group_001",
+      "relaxed_representative": "seed_0070",
+      "relaxed_group_size": 16
+    },
+    {
+      "energy_rank": 5,
+      "candidate": "seed_0015",
+      "energy_per_unit_cell_eV": -51.355154696296,
+      "relative_energy_meV_per_cell": 0.002746920003460218,
+      "pressure_bar": -2810.880813,
+      "fmax_eV_per_A": 0.007530471,
+      "rmsd_to_fixed_relaxed_Tashiro_A": 0.0045722219292154715,
+      "interchain_pairs_inside_REBO_cutoff": 0,
+      "minimum_interchain_distance_A": 2.7163978113126217,
+      "topology_pass": true,
+      "phi1_deg": 0.0,
+      "phi2_deg": 60.0,
+      "shift_c_fraction": 0.3333333333333333,
+      "relaxed_group": "relaxed_group_001",
+      "relaxed_representative": "seed_0070",
+      "relaxed_group_size": 16
+    },
+    {
+      "energy_rank": 6,
+      "candidate": "seed_0069",
+      "energy_per_unit_cell_eV": -51.355153989999,
+      "relative_energy_meV_per_cell": 0.003453216997684194,
+      "pressure_bar": -2823.52142,
+      "fmax_eV_per_A": 0.00081299,
+      "rmsd_to_fixed_relaxed_Tashiro_A": 0.005825963185316847,
+      "interchain_pairs_inside_REBO_cutoff": 0,
+      "minimum_interchain_distance_A": 2.715317904261672,
+      "topology_pass": true,
+      "phi1_deg": 30.0,
+      "phi2_deg": 150.0,
+      "shift_c_fraction": 0.3333333333333333,
+      "relaxed_group": "relaxed_group_001",
+      "relaxed_representative": "seed_0070",
+      "relaxed_group_size": 16
+    },
+    {
+      "energy_rank": 7,
+      "candidate": "seed_0062",
+      "energy_per_unit_cell_eV": -51.355153389774,
+      "relative_energy_meV_per_cell": 0.004053441998053131,
+      "pressure_bar": -2802.319142,
+      "fmax_eV_per_A": 0.004876674,
+      "rmsd_to_fixed_relaxed_Tashiro_A": 0.005256370092880929,
+      "interchain_pairs_inside_REBO_cutoff": 0,
+      "minimum_interchain_distance_A": 2.7157382003624724,
+      "topology_pass": true,
+      "phi1_deg": 30.0,
+      "phi2_deg": 120.0,
+      "shift_c_fraction": 0.16666666666666666,
+      "relaxed_group": "relaxed_group_001",
+      "relaxed_representative": "seed_0070",
+      "relaxed_group_size": 16
+    },
+    {
+      "energy_rank": 8,
+      "candidate": "seed_0013",
+      "energy_per_unit_cell_eV": -51.355151956217,
+      "relative_energy_meV_per_cell": 0.005486999000936521,
+      "pressure_bar": -2806.969411,
+      "fmax_eV_per_A": 0.007905302,
+      "rmsd_to_fixed_relaxed_Tashiro_A": 0.004460145387267872,
+      "interchain_pairs_inside_REBO_cutoff": 0,
+      "minimum_interchain_distance_A": 2.7181381640204907,
+      "topology_pass": true,
+      "phi1_deg": 0.0,
+      "phi2_deg": 60.0,
+      "shift_c_fraction": 0.0,
+      "relaxed_group": "relaxed_group_001",
+      "relaxed_representative": "seed_0070",
+      "relaxed_group_size": 16
+    },
+    {
+      "energy_rank": 9,
+      "candidate": "seed_0099",
+      "energy_per_unit_cell_eV": -51.355151521629,
+      "relative_energy_meV_per_cell": 0.005921587003854256,
+      "pressure_bar": -2818.498827,
+      "fmax_eV_per_A": 0.001094898,
+      "rmsd_to_fixed_relaxed_Tashiro_A": 0.007254269159375489,
+      "interchain_pairs_inside_REBO_cutoff": 0,
+      "minimum_interchain_distance_A": 2.7109038620172425,
+      "topology_pass": true,
+      "phi1_deg": 60.0,
+      "phi2_deg": 120.0,
+      "shift_c_fraction": 0.3333333333333333,
+      "relaxed_group": "relaxed_group_001",
+      "relaxed_representative": "seed_0070",
+      "relaxed_group_size": 16
+    },
+    {
+      "energy_rank": 10,
+      "candidate": "seed_0064",
+      "energy_per_unit_cell_eV": -51.355149092429,
+      "relative_energy_meV_per_cell": 0.008350786998789772,
+      "pressure_bar": -2817.973642,
+      "fmax_eV_per_A": 0.000906835,
+      "rmsd_to_fixed_relaxed_Tashiro_A": 0.004981847009767456,
+      "interchain_pairs_inside_REBO_cutoff": 0,
+      "minimum_interchain_distance_A": 2.718748772670987,
+      "topology_pass": true,
+      "phi1_deg": 30.0,
+      "phi2_deg": 120.0,
+      "shift_c_fraction": 0.5,
+      "relaxed_group": "relaxed_group_001",
+      "relaxed_representative": "seed_0070",
+      "relaxed_group_size": 16
+    }
+  ],
+  "groups": [
+    {
+      "group": "relaxed_group_001",
+      "representative": "seed_0070",
+      "members": [
+        "seed_0070",
+        "seed_0094",
+        "seed_0100",
+        "seed_0014",
+        "seed_0015",
+        "seed_0069",
+        "seed_0062",
+        "seed_0013",
+        "seed_0099",
+        "seed_0064",
+        "seed_0058",
+        "seed_0019",
+        "seed_0063",
+        "seed_0020",
+        "seed_0057",
+        "seed_0068"
+      ]
+    },
+    {
+      "group": "relaxed_group_002",
+      "representative": "seed_0087",
+      "members": [
+        "seed_0087",
+        "seed_0043",
+        "seed_0050",
+        "seed_0049",
+        "seed_0051",
+        "seed_0044",
+        "seed_0009",
+        "seed_0086",
+        "seed_0085",
+        "seed_0007",
+        "seed_0056",
+        "seed_0055",
+        "seed_0008",
+        "seed_0045"
+      ]
+    },
+    {
+      "group": "relaxed_group_003",
+      "representative": "seed_0098",
+      "members": [
+        "seed_0098",
+        "seed_0093",
+        "seed_0097",
+        "seed_0092",
+        "seed_0067",
+        "seed_0091",
+        "seed_0061"
+      ]
+    },
+    {
+      "group": "relaxed_group_004",
+      "representative": "seed_0088",
+      "members": [
+        "seed_0088",
+        "seed_0046",
+        "seed_0052",
+        "seed_0016",
+        "seed_0010"
+      ]
+    },
+    {
+      "group": "relaxed_group_005",
+      "representative": "seed_0127",
+      "members": [
+        "seed_0127",
+        "seed_0129",
+        "seed_0128"
+      ]
+    },
+    {
+      "group": "relaxed_group_006",
+      "representative": "seed_0001",
+      "members": [
+        "seed_0001",
+        "seed_0003",
+        "seed_0002"
+      ]
+    },
+    {
+      "group": "relaxed_group_007",
+      "representative": "seed_0130",
+      "members": [
+        "seed_0130"
+      ]
+    },
+    {
+      "group": "relaxed_group_008",
+      "representative": "seed_0004",
+      "members": [
+        "seed_0004"
+      ]
+    }
+  ]
+}

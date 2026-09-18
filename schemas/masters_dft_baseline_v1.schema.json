@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema", "$id": "urn:masters:schema:dft-baseline:1.0.0",
+  "title": "MASTERS DFT Baseline 1.0.0", "type": "object", "additionalProperties": false,
+  "required": ["schema_id", "schema_version", "baseline_id", "case_id", "created_at", "status", "engine", "method", "pseudopotentials", "evidence", "scope", "warnings"],
+  "properties": {
+    "schema_id": {"const": "urn:masters:schema:dft-baseline:1.0.0"}, "schema_version": {"const": "1.0.0"},
+    "baseline_id": {"type": "string"}, "case_id": {"type": "string"}, "created_at": {"type": "string", "format": "date-time"}, "status": {"const": "frozen"},
+    "engine": {"type": "object", "additionalProperties": false, "required": ["name", "version_text"], "properties": {"name": {"const": "Quantum ESPRESSO pw.x"}, "version_text": {"type": "string"}}},
+    "method": {
+      "type": "object", "additionalProperties": false,
+      "required": ["exchange_correlation", "dispersion", "dispersion_version", "pseudo_dir", "ecutwfc_Ry", "ecutrho_Ry", "k_grid", "k_offset", "occupations", "electronic_conv_thr_Ry", "electron_maxstep", "mixing_beta", "ionic_dynamics", "energy_conv_thr_Ry", "force_conv_thr_Ry_per_bohr", "symmetry_handling"],
+      "properties": {
+        "exchange_correlation": {"type": "string"}, "dispersion": {"type": "string"}, "dispersion_version": {"type": "integer"}, "pseudo_dir": {"type": "string"},
+        "ecutwfc_Ry": {"type": "number", "exclusiveMinimum": 0}, "ecutrho_Ry": {"type": "number", "exclusiveMinimum": 0},
+        "k_grid": {"$ref": "#/$defs/grid"}, "k_offset": {"$ref": "#/$defs/offset"}, "occupations": {"type": "string"},
+        "electronic_conv_thr_Ry": {"type": "number", "exclusiveMinimum": 0}, "electron_maxstep": {"type": "integer", "minimum": 1},
+        "mixing_beta": {"type": "number", "exclusiveMinimum": 0, "maximum": 1}, "ionic_dynamics": {"type": "string"},
+        "energy_conv_thr_Ry": {"type": "number", "exclusiveMinimum": 0}, "force_conv_thr_Ry_per_bohr": {"type": "number", "exclusiveMinimum": 0}, "symmetry_handling": {"type": "string"}
+      }
+    },
+    "pseudopotentials": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/pseudo"}},
+    "evidence": {"type": "object", "additionalProperties": false, "required": ["upf_selection", "cutoff_result", "kpoint_result"], "properties": {"upf_selection": {"$ref": "#/$defs/artifact"}, "cutoff_result": {"$ref": "#/$defs/artifact"}, "kpoint_result": {"$ref": "#/$defs/artifact"}}},
+    "scope": {"type": "string"}, "warnings": {"type": "array", "items": {"type": "string"}}
+  },
+  "$defs": {
+    "artifact": {"type": "object", "additionalProperties": false, "required": ["path", "sha256"], "properties": {"path": {"type": "string"}, "sha256": {"type": "string", "pattern": "^[A-F0-9]{64}$"}}},
+    "grid": {"type": "array", "prefixItems": [{"type": "integer", "minimum": 1}, {"type": "integer", "minimum": 1}, {"type": "integer", "minimum": 1}], "minItems": 3, "maxItems": 3},
+    "offset": {"type": "array", "prefixItems": [{"enum": [0,1]}, {"enum": [0,1]}, {"enum": [0,1]}], "minItems": 3, "maxItems": 3},
+    "pseudo": {"type": "object", "additionalProperties": false, "required": ["element", "filename", "installed_path", "sha256", "upf_format_version", "pseudopotential_type", "exchange_correlation", "exchange_correlation_raw", "suggested_ecutwfc_Ry", "suggested_ecutrho_Ry"], "properties": {"element": {"type": "string"}, "filename": {"type": "string"}, "installed_path": {"type": "string"}, "sha256": {"type": "string", "pattern": "^[A-F0-9]{64}$"}, "upf_format_version": {"type": ["string", "null"]}, "pseudopotential_type": {"type": "string"}, "exchange_correlation": {"type": "string"}, "exchange_correlation_raw": {"type": ["string", "null"]}, "suggested_ecutwfc_Ry": {"type": "number"}, "suggested_ecutrho_Ry": {"type": "number"}}}
+  }
+}

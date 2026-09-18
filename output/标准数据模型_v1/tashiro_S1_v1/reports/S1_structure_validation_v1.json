@@ -1,0 +1,24 @@
+{
+  "status": "pass",
+  "cif_sha256": "185C39E1288B26112EE5FC8DF1D381FBCC3BFEC1CB9B7CC011F61CCDFD2F16EF",
+  "spglib_symprec_angstrom": 0.001,
+  "detected_space_group_number": 62,
+  "detected_space_group_symbol": "Pnma",
+  "periodic_bond_status": "pass",
+  "periodic_bond_count": 12,
+  "coordination_numbers": {
+    "C_1": 4,
+    "C_2": 4,
+    "H(A)_1": 1,
+    "H(B)_1": 1,
+    "H(A)_2": 1,
+    "H(B)_2": 1,
+    "C_3": 4,
+    "C_4": 4,
+    "H(A)_3": 1,
+    "H(B)_3": 1,
+    "H(A)_4": 1,
+    "H(B)_4": 1
+  },
+  "acceptance_rule_zh": "应识别为 62 号空间群；4 个 C 均为四配位，8 个 H 均为一配位，周期键共 12 条。"
+}

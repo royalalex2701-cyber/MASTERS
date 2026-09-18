@@ -1,0 +1,83 @@
+{
+  "schema_id": "urn:masters:schema:dft-baseline:1.0.0",
+  "schema_version": "1.0.0",
+  "baseline_id": "dft_baseline_58b30d95173aa6cc",
+  "case_id": "case_record_tashiro_1997_orthorhombic_pe_state_pe_as_measured",
+  "created_at": "2026-09-17T09:33:49.062422+00:00",
+  "status": "frozen",
+  "engine": {
+    "name": "Quantum ESPRESSO pw.x",
+    "version_text": "/usr/bin/pw.x\n/usr/bin/mpirun\n\n     Program PWSCF v.6.7MaX starts on 17Sep2026 at 14:39:29 \n\n     This program is part of the open-source Quantum ESPRESSO suite\n     for quantum simulation of materials; please cite\n         \"P. Giannozzi et al., J. Phys.:Condens. Matter 21 395502 (2009);\nwsl: 检测到 localhost 代理配置，但未镜像到 WSL。NAT 模式下的 WSL 不支持 localhost 代理。"
+  },
+  "method": {
+    "exchange_correlation": "PBE",
+    "dispersion": "Grimme D3",
+    "dispersion_version": 3,
+    "pseudo_dir": "/usr/share/espresso/pseudo",
+    "ecutwfc_Ry": 70,
+    "ecutrho_Ry": 570,
+    "k_grid": [
+      2,
+      3,
+      5
+    ],
+    "k_offset": [
+      0,
+      0,
+      0
+    ],
+    "occupations": "fixed",
+    "electronic_conv_thr_Ry": 1e-08,
+    "electron_maxstep": 200,
+    "mixing_beta": 0.3,
+    "ionic_dynamics": "bfgs",
+    "energy_conv_thr_Ry": 1e-05,
+    "force_conv_thr_Ry_per_bohr": 0.0001,
+    "symmetry_handling": "nosym=true; complete full-cell atoms are explicitly optimized"
+  },
+  "pseudopotentials": [
+    {
+      "element": "C",
+      "filename": "C.pbe-n-kjpaw_psl.1.0.0.UPF",
+      "installed_path": "/usr/share/espresso/pseudo/C.pbe-n-kjpaw_psl.1.0.0.UPF",
+      "sha256": "9900D1EFD50B9848E31849F39094B33348486B400EE51E0F3922F716137CF3D7",
+      "upf_format_version": "2.0.1",
+      "pseudopotential_type": "PAW",
+      "exchange_correlation": "PBE",
+      "exchange_correlation_raw": "SLA  PW   PBX  PBC",
+      "suggested_ecutwfc_Ry": 40.18675879987882,
+      "suggested_ecutrho_Ry": 326.260572947506
+    },
+    {
+      "element": "H",
+      "filename": "H.pbe-rrkjus_psl.1.0.0.UPF",
+      "installed_path": "/usr/share/espresso/pseudo/H.pbe-rrkjus_psl.1.0.0.UPF",
+      "sha256": "27F8A7E87851D59A2698237D6AB4578D62950640F4F175781B015A0CE731F962",
+      "upf_format_version": "2.0.1",
+      "pseudopotential_type": "USPP",
+      "exchange_correlation": "PBE",
+      "exchange_correlation_raw": "PBE",
+      "suggested_ecutwfc_Ry": 45.65575245953494,
+      "suggested_ecutrho_Ry": 220.9107369069167
+    }
+  ],
+  "evidence": {
+    "upf_selection": {
+      "path": "D:\\ProgramFiles\\Desktop\\聚合物晶体结构预测\\output\\gui_upf_selections\\case_record_tashiro_1997_orthorhombic_pe_state_pe_as_measured\\upf_selection_20a1af2c65d8c842.json",
+      "sha256": "78340365190B214E2F0E17047EC0E43C953ED5A14C9DBDEF1E3A12A153BA0AD3"
+    },
+    "cutoff_result": {
+      "path": "D:\\ProgramFiles\\Desktop\\聚合物晶体结构预测\\output\\gui_cutoff_tests\\case_record_tashiro_1997_orthorhombic_pe_state_pe_as_measured\\cutoff_plan_15456d734b26fafc\\cutoff_convergence_result.json",
+      "sha256": "8128CBD83CFDD4C52BF0A767DD7125CF30A614950171181F1909CC870733A34F"
+    },
+    "kpoint_result": {
+      "path": "D:\\ProgramFiles\\Desktop\\聚合物晶体结构预测\\output\\gui_kpoint_tests\\case_record_tashiro_1997_orthorhombic_pe_state_pe_as_measured\\kpoint_plan_60c7593d1e25e6e9\\kpoint_convergence_result.json",
+      "sha256": "E20CBC3F2F9A3CCB7599F2ED9DAAEC76C7954C7DCAF64EDA14DBEE303BB242C0"
+    }
+  },
+  "scope": "当前 case 的 S1/S2 及由同一化学组成、同一 UPF 方案派生的候选结构；跨化学组成必须重新校准。",
+  "warnings": [
+    "该基线冻结计算参数，不冻结结构坐标。",
+    "更换元素组成、UPF、泛函或色散方案后必须重新执行收敛测试。"
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "schema": "polymer_crystal_input_v1",
+  "polymer_id": "replace_me",
+  "polymer_name": "replace_me",
+  "repeat_unit": {
+    "representation_type": "mapped_smiles",
+    "value": "[*:1]REPLACE_WITH_REPEAT_UNIT[*:2]",
+    "connection_points": [
+      {
+        "label": "head",
+        "dummy_atom_map": 1,
+        "connects_to": "tail_of_previous_repeat"
+      },
+      {
+        "label": "tail",
+        "dummy_atom_map": 2,
+        "connects_to": "head_of_next_repeat"
+      }
+    ],
+    "inter_repeat_bond_order": 1,
+    "atoms_removed_during_connection": [],
+    "chemical_repeat_formula": null,
+    "crystallographic_repeat_formula": null,
+    "chemical_repeats_per_chain_period": null
+  },
+  "chain_conformation": {
+    "user_confirmed": false,
+    "name": null,
+    "backbone_description": null,
+    "tacticity": null,
+    "cis_trans_pattern": null,
+    "helical_or_planar": null,
+    "key_torsions_deg": [],
+    "side_chain_conformation": null,
+    "chain_axis": null,
+    "translation_period_angstrom": null
+  },
+  "evidence": [
+    {
+      "claim": "connection_points",
+      "source": null,
+      "location_in_source": null,
+      "status": "unverified"
+    },
+    {
+      "claim": "basic_chain_conformation",
+      "source": null,
+      "location_in_source": null,
+      "status": "unverified"
+    }
+  ],
+  "hard_constraints": {
+    "preserve_inter_repeat_connectivity": true,
+    "allow_bond_breaking": false,
+    "allow_crosslinking": false,
+    "allowed_chain_conformations": []
+  },
+  "manual_checks": {
+    "valence_checked": false,
+    "three_repeat_test_checked": false,
+    "periodic_bond_checked": false,
+    "stereochemistry_checked": false
+  },
+  "_instructions": "复制本文件后填写。未知值用 null；不要删除 evidence 和 manual_checks。第一版只接受用户已经标出的两个连接端。"
+}
+

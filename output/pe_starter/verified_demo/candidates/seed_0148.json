@@ -1,0 +1,255 @@
+{
+  "id": "seed_0148",
+  "phi1_deg": 120.0,
+  "phi2_deg": 0.0,
+  "shift_c_fraction": 0.5,
+  "min_interchain_A": 2.144018,
+  "geometry_pass": true,
+  "energy_eV": null,
+  "experimental_score": null,
+  "status": "unrelaxed",
+  "cell_angstrom": [
+    7.432,
+    4.929,
+    2.545
+  ],
+  "atoms": [
+    {
+      "element": "C",
+      "chain_id": 0,
+      "position_angstrom": [
+        1.641155621758368,
+        1.60783548045019,
+        0.0
+      ]
+    },
+    {
+      "element": "H",
+      "chain_id": 0,
+      "position_angstrom": [
+        0.5577098805774375,
+        1.7271892651279468,
+        0.0
+      ]
+    },
+    {
+      "element": "H",
+      "chain_id": 0,
+      "position_angstrom": [
+        2.0795150827800786,
+        2.605803908273814,
+        0.0
+      ]
+    },
+    {
+      "element": "C",
+      "chain_id": 0,
+      "position_angstrom": [
+        2.074844378241632,
+        0.8566645195498102,
+        1.2725
+      ]
+    },
+    {
+      "element": "H",
+      "chain_id": 0,
+      "position_angstrom": [
+        1.6364849172199216,
+        -0.14130390827381356,
+        1.2725
+      ]
+    },
+    {
+      "element": "H",
+      "chain_id": 0,
+      "position_angstrom": [
+        3.1582901194225625,
+        0.7373107348720537,
+        1.2725
+      ]
+    },
+    {
+      "element": "C",
+      "chain_id": 1,
+      "position_angstrom": [
+        6.007688756483264,
+        3.69675,
+        1.2725
+      ]
+    },
+    {
+      "element": "H",
+      "chain_id": 1,
+      "position_angstrom": [
+        6.652775036642484,
+        4.575364643145868,
+        1.2725
+      ]
+    },
+    {
+      "element": "H",
+      "chain_id": 1,
+      "position_angstrom": [
+        6.652775036642484,
+        2.8181353568541327,
+        1.2725
+      ]
+    },
+    {
+      "element": "C",
+      "chain_id": 1,
+      "position_angstrom": [
+        5.140311243516735,
+        3.69675,
+        2.545
+      ]
+    },
+    {
+      "element": "H",
+      "chain_id": 1,
+      "position_angstrom": [
+        4.495224963357516,
+        4.575364643145868,
+        2.545
+      ]
+    },
+    {
+      "element": "H",
+      "chain_id": 1,
+      "position_angstrom": [
+        4.495224963357516,
+        2.8181353568541327,
+        2.545
+      ]
+    }
+  ],
+  "periodic_bonds": [
+    {
+      "i": 0,
+      "j": 1,
+      "image_j": [
+        0,
+        0,
+        0
+      ],
+      "order": 1
+    },
+    {
+      "i": 0,
+      "j": 2,
+      "image_j": [
+        0,
+        0,
+        0
+      ],
+      "order": 1
+    },
+    {
+      "i": 3,
+      "j": 4,
+      "image_j": [
+        0,
+        0,
+        0
+      ],
+      "order": 1
+    },
+    {
+      "i": 3,
+      "j": 5,
+      "image_j": [
+        0,
+        0,
+        0
+      ],
+      "order": 1
+    },
+    {
+      "i": 0,
+      "j": 3,
+      "image_j": [
+        0,
+        0,
+        0
+      ],
+      "order": 1
+    },
+    {
+      "i": 3,
+      "j": 0,
+      "image_j": [
+        0,
+        0,
+        1
+      ],
+      "order": 1
+    },
+    {
+      "i": 6,
+      "j": 7,
+      "image_j": [
+        0,
+        0,
+        0
+      ],
+      "order": 1
+    },
+    {
+      "i": 6,
+      "j": 8,
+      "image_j": [
+        0,
+        0,
+        0
+      ],
+      "order": 1
+    },
+    {
+      "i": 9,
+      "j": 10,
+      "image_j": [
+        0,
+        0,
+        0
+      ],
+      "order": 1
+    },
+    {
+      "i": 9,
+      "j": 11,
+      "image_j": [
+        0,
+        0,
+        0
+      ],
+      "order": 1
+    },
+    {
+      "i": 6,
+      "j": 9,
+      "image_j": [
+        0,
+        0,
+        0
+      ],
+      "order": 1
+    },
+    {
+      "i": 9,
+      "j": 6,
+      "image_j": [
+        0,
+        0,
+        1
+      ],
+      "order": 1
+    }
+  ],
+  "assumptions": [
+    "all-trans planar infinite PE chains",
+    "fixed experimental cell",
+    "chain centres at fractional xy=(0.25,0.25),(0.75,0.75)",
+    "no reference atomic coordinates used",
+    "no intensity scoring"
+  ]
+}

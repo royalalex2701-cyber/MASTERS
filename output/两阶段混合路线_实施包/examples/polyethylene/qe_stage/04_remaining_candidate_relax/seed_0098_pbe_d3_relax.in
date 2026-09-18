@@ -1,0 +1,59 @@
+&CONTROL
+  calculation = 'relax'
+  restart_mode = 'from_scratch'
+  prefix = 'pe_seed0098_relax'
+  pseudo_dir = '/usr/share/espresso/pseudo'
+  outdir = './tmp/seed0098'
+  tstress = .true.
+  tprnfor = .true.
+  disk_io = 'low'
+  nstep = 100
+  etot_conv_thr = 1.0d-5
+  forc_conv_thr = 1.0d-4
+/
+&SYSTEM
+  ibrav = 0
+  nat = 12
+  ntyp = 2
+  ecutwfc = 70.0
+  ecutrho = 560.0
+  input_dft = 'PBE'
+  vdw_corr = 'grimme-d3'
+  dftd3_version = 3
+  occupations = 'fixed'
+  nosym = .true.
+/
+&ELECTRONS
+  electron_maxstep = 200
+  conv_thr = 1.0d-8
+  mixing_beta = 0.30
+/
+&IONS
+  ion_dynamics = 'bfgs'
+/
+
+ATOMIC_SPECIES
+C 12.011 C.pbe-n-kjpaw_psl.1.0.0.UPF
+H 1.008  H.pbe-rrkjus_psl.1.0.0.UPF
+
+CELL_PARAMETERS angstrom
+7.43200000 0.00000000 0.00000000
+0.00000000 4.92900000 0.00000000
+0.00000000 0.00000000 2.54500000
+
+ATOMIC_POSITIONS crystal
+C 0.2838132400 0.3223412457 0.0824597250
+H 0.2366052207 0.5313329276 0.0824577603
+H 0.4303592573 0.3259849868 0.0824664047
+C 0.2161867600 0.1776589572 0.5824597250
+H 0.0696408773 0.1740142017 0.5824675835
+H 0.2633947793 0.9686751877 0.5824557957
+C 0.7161867600 0.8223412457 0.0842066798
+H 0.5696407427 0.8259849868 0.0842000000
+H 0.7633947793 0.0313329276 0.0842090373
+C 0.7838132400 0.6776587543 0.5842082515
+H 0.7366052207 0.4686670724 0.5842082515
+H 0.9303592573 0.6740150132 0.5842003929
+
+K_POINTS automatic
+2 3 6 0 0 0

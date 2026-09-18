@@ -1,0 +1,903 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:polycryst:schema:case-input:1.0.0",
+  "title": "PolyCryst Computation Case Input",
+  "description": "由不可变文献记录选择、规范化和补全得到的单主相聚合物晶体计算任务输入。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_id",
+    "schema_version",
+    "case_id",
+    "created_at",
+    "generator",
+    "source_record",
+    "selection",
+    "chemistry",
+    "symmetry_resolution",
+    "coordinate_assessment",
+    "crystallography_preparation",
+    "representations",
+    "diffraction_inputs",
+    "occupancy_treatment",
+    "assumption_manifest",
+    "route_decision",
+    "validation_summary"
+  ],
+  "properties": {
+    "$schema": {"type": "string"},
+    "schema_id": {"const": "urn:polycryst:schema:case-input:1.0.0"},
+    "schema_version": {"const": "1.0.0"},
+    "case_id": {"$ref": "#/$defs/id"},
+    "created_at": {"type": "string", "format": "date-time"},
+    "generator": {"$ref": "#/$defs/software"},
+    "source_record": {"$ref": "#/$defs/source_record"},
+    "selection": {"$ref": "#/$defs/selection"},
+    "chemistry": {"$ref": "#/$defs/chemistry"},
+    "symmetry_resolution": {"$ref": "#/$defs/symmetry_resolution"},
+    "coordinate_assessment": {"$ref": "#/$defs/coordinate_assessment"},
+    "crystallography_preparation": {"$ref": "#/$defs/crystallography_preparation"},
+    "representations": {"$ref": "#/$defs/representations"},
+    "diffraction_inputs": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/diffraction_input"}
+    },
+    "occupancy_treatment": {"$ref": "#/$defs/occupancy_treatment"},
+    "assumption_manifest": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/assumption"}
+    },
+    "route_decision": {"$ref": "#/$defs/route_decision"},
+    "validation_summary": {"$ref": "#/$defs/validation_summary"}
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_.:-]*$"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[A-Fa-f0-9]{64}$"
+    },
+    "software": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "version"],
+      "properties": {
+        "name": {"type": "string", "minLength": 1},
+        "version": {"type": "string", "minLength": 1},
+        "algorithm_or_rule": {"type": "string"}
+      }
+    },
+    "source_pointer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["record_path", "json_pointer"],
+      "properties": {
+        "record_path": {"type": "string", "minLength": 1},
+        "json_pointer": {"type": "string", "pattern": "^/"},
+        "claim_ids": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/id"},
+          "uniqueItems": true
+        },
+        "note": {"type": "string"}
+      }
+    },
+    "source_record": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "sha256",
+        "schema_id",
+        "schema_version",
+        "record_id",
+        "revision_global_id",
+        "immutable"
+      ],
+      "properties": {
+        "path": {"type": "string", "minLength": 1},
+        "sha256": {"$ref": "#/$defs/sha256"},
+        "schema_id": {"type": "string", "minLength": 1},
+        "schema_version": {"type": "string", "minLength": 1},
+        "record_id": {"type": "string", "minLength": 1},
+        "revision_global_id": {"type": "string", "minLength": 1},
+        "immutable": {"const": true},
+        "associated_artifacts": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/artifact"}
+        }
+      }
+    },
+    "artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["artifact_id", "role", "availability"],
+      "properties": {
+        "artifact_id": {"$ref": "#/$defs/id"},
+        "role": {"type": "string", "minLength": 1},
+        "availability": {
+          "type": "string",
+          "enum": ["available", "restricted", "described_only", "unavailable", "not_reported"]
+        },
+        "relative_path": {"type": "string", "minLength": 1},
+        "uri": {"type": "string"},
+        "sha256": {"$ref": "#/$defs/sha256"},
+        "media_type": {"type": "string"}
+      }
+    },
+    "selection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "single_main_phase",
+        "phase_state_id",
+        "unit_cell_id",
+        "symmetry_id",
+        "structure_model_id",
+        "experiment_ids",
+        "dataset_ids",
+        "selection_basis"
+      ],
+      "properties": {
+        "single_main_phase": {"const": true},
+        "phase_state_id": {"$ref": "#/$defs/id"},
+        "unit_cell_id": {"$ref": "#/$defs/id"},
+        "symmetry_id": {"$ref": "#/$defs/id"},
+        "structure_model_id": {"$ref": "#/$defs/id"},
+        "experiment_ids": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/id"},
+          "uniqueItems": true
+        },
+        "dataset_ids": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/id"},
+          "uniqueItems": true
+        },
+        "selection_basis": {"type": "string", "minLength": 1},
+        "excluded_phase_state_ids": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/id"},
+          "uniqueItems": true
+        }
+      }
+    },
+    "repeat_atom": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["atom_id", "element", "formal_charge"],
+      "properties": {
+        "atom_id": {"$ref": "#/$defs/id"},
+        "element": {"type": "string", "pattern": "^[A-Z][a-z]?$"},
+        "formal_charge": {"type": "integer"},
+        "isotope": {"type": "integer", "minimum": 1},
+        "stereochemical_label": {"type": "string"}
+      }
+    },
+    "repeat_bond": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["bond_id", "atom_1", "atom_2", "order"],
+      "properties": {
+        "bond_id": {"$ref": "#/$defs/id"},
+        "atom_1": {"$ref": "#/$defs/id"},
+        "atom_2": {"$ref": "#/$defs/id"},
+        "order": {"type": "number", "exclusiveMinimum": 0, "maximum": 3},
+        "aromatic": {"type": "boolean", "default": false}
+      }
+    },
+    "connection_port": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["port_id", "atom_id", "connects_to_port", "bond_order"],
+      "properties": {
+        "port_id": {"$ref": "#/$defs/id"},
+        "atom_id": {"$ref": "#/$defs/id"},
+        "connects_to_port": {"$ref": "#/$defs/id"},
+        "bond_order": {"type": "number", "exclusiveMinimum": 0, "maximum": 3},
+        "cell_translation_working": {"$ref": "#/$defs/integer_vector3"}
+      }
+    },
+    "repeat_graph": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "graph_id",
+        "formula",
+        "atoms",
+        "bonds",
+        "connection_ports",
+        "net_charge",
+        "origin",
+        "source_refs",
+        "review_status"
+      ],
+      "properties": {
+        "graph_id": {"$ref": "#/$defs/id"},
+        "formula": {"type": "string", "minLength": 1},
+        "atoms": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "#/$defs/repeat_atom"}
+        },
+        "bonds": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/repeat_bond"}
+        },
+        "connection_ports": {
+          "type": "array",
+          "minItems": 2,
+          "items": {"$ref": "#/$defs/connection_port"}
+        },
+        "net_charge": {"type": "integer"},
+        "origin": {
+          "type": "string",
+          "enum": ["source_reported", "normalized_source", "project_registry", "derived_from_coordinates", "human_supplied"]
+        },
+        "source_refs": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/source_pointer"}
+        },
+        "review_status": {
+          "type": "string",
+          "enum": ["unreviewed", "machine_checked", "human_verified", "rejected"]
+        }
+      }
+    },
+    "periodicity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_chain_axis",
+        "working_chain_axis",
+        "translation_angstrom",
+        "constitutional_repeats_per_translation",
+        "screw_rotation_deg",
+        "origin",
+        "source_refs"
+      ],
+      "properties": {
+        "source_chain_axis": {"type": "string", "minLength": 1},
+        "working_chain_axis": {"const": "c"},
+        "translation_angstrom": {"type": "number", "exclusiveMinimum": 0},
+        "constitutional_repeats_per_translation": {"type": "number", "exclusiveMinimum": 0},
+        "screw_rotation_deg": {"type": "number"},
+        "origin": {
+          "type": "string",
+          "enum": ["source_reported", "normalized_source", "derived", "assumed"]
+        },
+        "source_refs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "#/$defs/source_pointer"}
+        }
+      }
+    },
+    "chemistry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "polymer_id",
+        "name",
+        "sequence_rule",
+        "regioregularity",
+        "tacticity",
+        "repeat_graph",
+        "periodicity",
+        "topology_validation_status"
+      ],
+      "properties": {
+        "polymer_id": {"$ref": "#/$defs/id"},
+        "name": {"type": "string", "minLength": 1},
+        "sequence_rule": {"type": "string", "minLength": 1},
+        "regioregularity": {"type": "string", "minLength": 1},
+        "tacticity": {"type": "string", "minLength": 1},
+        "target_conformation": {"type": ["string", "null"]},
+        "repeat_graph": {"$ref": "#/$defs/repeat_graph"},
+        "periodicity": {"$ref": "#/$defs/periodicity"},
+        "topology_validation_status": {
+          "type": "string",
+          "enum": ["pending", "valid", "invalid", "needs_human_review"]
+        }
+      }
+    },
+    "symmetry_identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["hm_symbol", "it_number", "hall_symbol", "setting", "origin_choice", "operations"],
+      "properties": {
+        "hm_symbol": {"type": ["string", "null"]},
+        "it_number": {"type": ["integer", "null"], "minimum": 1, "maximum": 230},
+        "hall_symbol": {"type": ["string", "null"]},
+        "setting": {"type": ["string", "null"]},
+        "origin_choice": {"type": ["string", "null"]},
+        "operations": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/symmetry_operation"}
+        }
+      }
+    },
+    "symmetry_operation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["operation_id", "xyz"],
+      "properties": {
+        "operation_id": {"$ref": "#/$defs/id"},
+        "xyz": {"type": "string", "minLength": 1},
+        "rotation": {"$ref": "#/$defs/integer_matrix3"},
+        "translation": {"$ref": "#/$defs/number_vector3"}
+      }
+    },
+    "symmetry_resolution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_identity",
+        "completion_status",
+        "operation_source",
+        "standard_identity",
+        "gemmi_status",
+        "spglib_crosscheck_status",
+        "systematic_absence_status",
+        "source_refs"
+      ],
+      "properties": {
+        "source_identity": {"$ref": "#/$defs/symmetry_identity"},
+        "completion_status": {
+          "type": "string",
+          "enum": ["complete_from_source", "database_completion_required", "completed", "conflict", "unknown"]
+        },
+        "operation_source": {
+          "type": "string",
+          "enum": ["source", "gemmi_database", "other_database", "missing"]
+        },
+        "database_version": {"type": ["string", "null"]},
+        "standard_identity": {
+          "anyOf": [
+            {"$ref": "#/$defs/symmetry_identity"},
+            {"type": "null"}
+          ]
+        },
+        "gemmi_status": {"$ref": "#/$defs/check_status"},
+        "spglib_crosscheck_status": {"$ref": "#/$defs/check_status"},
+        "systematic_absence_status": {"$ref": "#/$defs/check_status"},
+        "source_refs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "#/$defs/source_pointer"}
+        }
+      }
+    },
+    "check_status": {
+      "type": "string",
+      "enum": ["pending", "pass", "warning", "fail", "not_applicable"]
+    },
+    "atom_site": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["atom_site_id", "label", "element", "fractional_xyz", "occupancy", "displacement_parameters", "origin", "source_refs"],
+      "properties": {
+        "atom_site_id": {"$ref": "#/$defs/id"},
+        "label": {"type": "string", "minLength": 1},
+        "element": {"type": "string", "pattern": "^[A-Z][a-z]?$"},
+        "fractional_xyz": {"$ref": "#/$defs/number_vector3"},
+        "occupancy": {"type": ["number", "null"], "exclusiveMinimum": 0, "maximum": 1},
+        "displacement_parameters": {"$ref": "#/$defs/displacement_parameters"},
+        "origin": {
+          "type": "string",
+          "enum": ["source_reported", "symmetry_generated", "hydrogen_reconstructed", "heavy_atom_reconstructed", "optimized"]
+        },
+        "source_refs": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/source_pointer"}
+        }
+      }
+    },
+    "displacement_parameters": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["parameterization", "u_iso_angstrom2", "u_aniso_angstrom2", "component_completeness", "origin"],
+      "properties": {
+        "parameterization": {"type": "string", "enum": ["Uiso", "Uij", "none", "unknown"]},
+        "u_iso_angstrom2": {"type": ["number", "null"], "minimum": 0},
+        "u_aniso_angstrom2": {
+          "anyOf": [
+            {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 3,
+              "items": {
+                "type": "array",
+                "minItems": 3,
+                "maxItems": 3,
+                "items": {"type": ["number", "null"]}
+              }
+            },
+            {"type": "null"}
+          ]
+        },
+        "component_completeness": {"type": "string", "enum": ["complete", "diagonal_only", "partial", "not_reported", "unknown"]},
+        "origin": {"type": "string", "enum": ["source_reported", "derived", "not_reported"]}
+      }
+    },
+    "unit_cell": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["a_angstrom", "b_angstrom", "c_angstrom", "alpha_deg", "beta_deg", "gamma_deg", "crystal_system", "source_refs", "derived_fields"],
+      "properties": {
+        "a_angstrom": {"type": "number", "exclusiveMinimum": 0},
+        "b_angstrom": {"type": "number", "exclusiveMinimum": 0},
+        "c_angstrom": {"type": "number", "exclusiveMinimum": 0},
+        "alpha_deg": {"type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 180},
+        "beta_deg": {"type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 180},
+        "gamma_deg": {"type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 180},
+        "crystal_system": {"type": "string", "minLength": 1},
+        "source_refs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "#/$defs/source_pointer"}
+        },
+        "derived_fields": {
+          "type": "array",
+          "items": {"type": "string"},
+          "uniqueItems": true
+        }
+      }
+    },
+    "basis_transform": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["basis_matrix", "origin_shift_fractional", "inverse_basis_matrix", "transformed_fields", "validation_status"],
+      "properties": {
+        "basis_matrix": {"$ref": "#/$defs/integer_matrix3"},
+        "origin_shift_fractional": {"$ref": "#/$defs/number_vector3"},
+        "inverse_basis_matrix": {"$ref": "#/$defs/number_matrix3"},
+        "transformed_fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": ["cell", "coordinates", "symmetry_operations", "hkl", "adp", "chain_axis", "orientation_tensors"]
+          },
+          "uniqueItems": true
+        },
+        "validation_status": {"$ref": "#/$defs/check_status"}
+      }
+    },
+    "representation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["representation_id", "kind", "status", "cell", "symmetry", "coordinate_scope", "atoms", "chain_axis", "parent_representation_id", "transform_from_parent"],
+      "properties": {
+        "representation_id": {"$ref": "#/$defs/id"},
+        "kind": {
+          "type": "string",
+          "enum": ["source_representation", "standard_crystallographic_representation", "polymer_working_representation"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["available", "pending", "failed", "not_applicable"]
+        },
+        "cell": {
+          "anyOf": [
+            {"$ref": "#/$defs/unit_cell"},
+            {"type": "null"}
+          ]
+        },
+        "symmetry": {
+          "anyOf": [
+            {"$ref": "#/$defs/symmetry_identity"},
+            {"type": "null"}
+          ]
+        },
+        "coordinate_scope": {
+          "type": "string",
+          "enum": ["asymmetric_unit", "full_cell", "supercell", "chain_fragment", "none", "unknown"]
+        },
+        "atoms": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/atom_site"}
+        },
+        "chain_axis": {"type": ["string", "null"]},
+        "parent_representation_id": {
+          "anyOf": [
+            {"$ref": "#/$defs/id"},
+            {"type": "null"}
+          ]
+        },
+        "transform_from_parent": {
+          "anyOf": [
+            {"$ref": "#/$defs/basis_transform"},
+            {"type": "null"}
+          ]
+        }
+      }
+    },
+    "representations": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source", "standard", "working"],
+      "properties": {
+        "source": {"$ref": "#/$defs/representation"},
+        "standard": {"$ref": "#/$defs/representation"},
+        "working": {"$ref": "#/$defs/representation"}
+      }
+    },
+    "coordinate_assessment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_model_completeness",
+        "source_coordinate_scope",
+        "classification",
+        "hydrogen_status",
+        "heavy_atom_status",
+        "occupancy_status",
+        "asu_expansion_required",
+        "repair_required",
+        "classification_basis"
+      ],
+      "properties": {
+        "source_model_completeness": {"type": "string", "minLength": 1},
+        "source_coordinate_scope": {"type": "string", "minLength": 1},
+        "classification": {
+          "type": "string",
+          "enum": ["full_cell", "asymmetric_unit", "non_hydrogen", "partial_heavy_atoms", "none", "fractional_occupancy_average", "unknown"]
+        },
+        "hydrogen_status": {
+          "type": "string",
+          "enum": ["complete", "missing_only_hydrogen", "not_applicable", "unknown"]
+        },
+        "heavy_atom_status": {
+          "type": "string",
+          "enum": ["complete", "incomplete", "unknown"]
+        },
+        "occupancy_status": {
+          "type": "string",
+          "enum": ["all_full", "fractional_present", "unreported", "mixed", "unknown"]
+        },
+        "asu_expansion_required": {"type": "boolean"},
+        "repair_required": {
+          "type": "string",
+          "enum": ["none", "symmetry_expansion", "hydrogen_completion", "heavy_atom_reconstruction", "ordering", "classification_review"]
+        },
+        "classification_basis": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "crystal_bond": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["bond_id", "atom_1", "atom_2", "cell_translation", "order", "distance_angstrom", "bond_type", "origin"],
+      "properties": {
+        "bond_id": {"$ref": "#/$defs/id"},
+        "atom_1": {"$ref": "#/$defs/id"},
+        "atom_2": {"$ref": "#/$defs/id"},
+        "cell_translation": {"$ref": "#/$defs/integer_vector3"},
+        "order": {"type": "number", "exclusiveMinimum": 0, "maximum": 3},
+        "distance_angstrom": {"type": "number", "exclusiveMinimum": 0},
+        "bond_type": {"type": "string", "enum": ["intra_cell", "periodic"]},
+        "origin": {"type": "string", "enum": ["source_reported", "repeat_graph_mapped", "geometry_inferred", "human_supplied"]}
+      }
+    },
+    "crystallography_preparation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "automatic_steps_complete",
+        "software_versions",
+        "source_asu_atom_count",
+        "expanded_atom_count",
+        "duplicate_positions_removed",
+        "element_counts",
+        "empirical_formula",
+        "repeat_units_per_cell",
+        "chains_per_cell",
+        "full_cell_bonds",
+        "bond_validation_status",
+        "spglib_detected_number",
+        "spglib_detected_symbol",
+        "forbidden_observed_reflection_ids",
+        "reported_absence_mismatches",
+        "checks",
+        "messages"
+      ],
+      "properties": {
+        "status": {"type": "string", "enum": ["pending", "complete", "needs_review", "failed"]},
+        "automatic_steps_complete": {"type": "boolean"},
+        "software_versions": {
+          "type": "object",
+          "additionalProperties": {"type": "string"}
+        },
+        "source_asu_atom_count": {"type": ["integer", "null"], "minimum": 0},
+        "expanded_atom_count": {"type": ["integer", "null"], "minimum": 0},
+        "duplicate_positions_removed": {"type": ["integer", "null"], "minimum": 0},
+        "element_counts": {
+          "type": "object",
+          "additionalProperties": {"type": "integer", "minimum": 0}
+        },
+        "empirical_formula": {"type": ["string", "null"]},
+        "repeat_units_per_cell": {"type": ["number", "null"], "exclusiveMinimum": 0},
+        "chains_per_cell": {"type": ["number", "null"], "exclusiveMinimum": 0},
+        "full_cell_bonds": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/crystal_bond"}
+        },
+        "bond_validation_status": {"$ref": "#/$defs/check_status"},
+        "spglib_detected_number": {"type": ["integer", "null"], "minimum": 1, "maximum": 230},
+        "spglib_detected_symbol": {"type": ["string", "null"]},
+        "forbidden_observed_reflection_ids": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/id"},
+          "uniqueItems": true
+        },
+        "reported_absence_mismatches": {
+          "type": "array",
+          "items": {"type": "string"},
+          "uniqueItems": true
+        },
+        "checks": {
+          "type": "object",
+          "additionalProperties": {"$ref": "#/$defs/check_status"}
+        },
+        "messages": {
+          "type": "array",
+          "items": {"type": "string"}
+        }
+      }
+    },
+    "reflection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["datum_id", "h", "k", "l", "d_angstrom", "f_observed", "i_observed", "reported_f_calculated", "overlap_group", "source_refs"],
+      "properties": {
+        "datum_id": {"$ref": "#/$defs/id"},
+        "h": {"type": "integer"},
+        "k": {"type": "integer"},
+        "l": {"type": "integer"},
+        "d_angstrom": {"type": ["number", "null"], "exclusiveMinimum": 0},
+        "f_observed": {"type": ["number", "null"], "minimum": 0},
+        "i_observed": {"type": ["number", "null"], "minimum": 0},
+        "reported_f_calculated": {"type": ["number", "null"], "minimum": 0},
+        "overlap_group": {"type": ["string", "null"]},
+        "source_refs": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/source_pointer"}
+        }
+      }
+    },
+    "profile_point": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["position", "intensity"],
+      "properties": {
+        "position": {"type": "number"},
+        "intensity": {"type": "number"},
+        "weight": {"type": ["number", "null"]}
+      }
+    },
+    "peak": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["peak_id", "two_theta_deg", "d_angstrom", "relative_intensity"],
+      "properties": {
+        "peak_id": {"$ref": "#/$defs/id"},
+        "two_theta_deg": {"type": ["number", "null"]},
+        "d_angstrom": {"type": ["number", "null"], "exclusiveMinimum": 0},
+        "relative_intensity": {"type": "number", "minimum": 0}
+      },
+      "anyOf": [
+        {"properties": {"two_theta_deg": {"type": "number"}}},
+        {"properties": {"d_angstrom": {"type": "number"}}}
+      ]
+    },
+    "diffraction_input": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "input_id",
+        "source_dataset_id",
+        "kind",
+        "usage",
+        "wavelength_angstrom",
+        "radiation",
+        "position_axis",
+        "intensity_semantics",
+        "reflections",
+        "profile_points",
+        "peaks",
+        "artifact_ids",
+        "setting_alignment_status",
+        "source_refs"
+      ],
+      "properties": {
+        "input_id": {"$ref": "#/$defs/id"},
+        "source_dataset_id": {"$ref": "#/$defs/id"},
+        "kind": {
+          "type": "string",
+          "enum": ["hkl_fobs", "hkl_iobs", "full_profile", "peak_list", "two_dimensional_source_only"]
+        },
+        "usage": {
+          "type": "string",
+          "enum": ["compute_and_compare", "source_only", "excluded"]
+        },
+        "wavelength_angstrom": {"type": ["number", "null"], "exclusiveMinimum": 0},
+        "radiation": {"type": ["string", "null"]},
+        "position_axis": {"type": ["string", "null"]},
+        "intensity_semantics": {"type": ["string", "null"]},
+        "reflections": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/reflection"}
+        },
+        "profile_points": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/profile_point"}
+        },
+        "peaks": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/peak"}
+        },
+        "artifact_ids": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/id"},
+          "uniqueItems": true
+        },
+        "setting_alignment_status": {"$ref": "#/$defs/check_status"},
+        "source_refs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "#/$defs/source_pointer"}
+        }
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"kind": {"enum": ["hkl_fobs", "hkl_iobs"]}}},
+          "then": {"properties": {"reflections": {"minItems": 1}}}
+        },
+        {
+          "if": {"properties": {"kind": {"const": "full_profile"}}},
+          "then": {
+            "anyOf": [
+              {"properties": {"profile_points": {"minItems": 1}}},
+              {"properties": {"artifact_ids": {"minItems": 1}}}
+            ]
+          }
+        },
+        {
+          "if": {"properties": {"kind": {"const": "peak_list"}}},
+          "then": {"properties": {"peaks": {"minItems": 1}}}
+        },
+        {
+          "if": {"properties": {"kind": {"const": "two_dimensional_source_only"}}},
+          "then": {"properties": {"usage": {"const": "source_only"}}}
+        }
+      ]
+    },
+    "occupancy_treatment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source_status", "s0_policy", "dft_policy", "ordered_branch_required", "status"],
+      "properties": {
+        "source_status": {
+          "type": "string",
+          "enum": ["all_full", "fractional_present", "unreported", "mixed", "unknown"]
+        },
+        "s0_policy": {"type": "string", "minLength": 1},
+        "dft_policy": {"type": "string", "minLength": 1},
+        "ordered_branch_required": {"type": "boolean"},
+        "status": {
+          "type": "string",
+          "enum": ["ready", "pending_review", "ordering_required", "out_of_scope"]
+        }
+      }
+    },
+    "assumption": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["assumption_id", "subject", "value", "reason", "origin", "used_in", "allowed_to_vary", "alternatives", "status"],
+      "properties": {
+        "assumption_id": {"$ref": "#/$defs/id"},
+        "subject": {"type": "string", "minLength": 1},
+        "value": {},
+        "reason": {"type": "string", "minLength": 1},
+        "origin": {
+          "type": "string",
+          "enum": ["source_reported", "crystallographic_rule", "chemical_rule", "project_registry", "user_decision", "program_default"]
+        },
+        "used_in": {
+          "type": "array",
+          "items": {"type": "string"},
+          "uniqueItems": true
+        },
+        "allowed_to_vary": {"type": "boolean"},
+        "alternatives": {"type": "array"},
+        "status": {
+          "type": "string",
+          "enum": ["proposed", "accepted", "rejected", "not_applicable"]
+        }
+      }
+    },
+    "route_decision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["route", "status", "global_search_required", "blind_search_allowed_as_separate_task", "next_steps", "reasons"],
+      "properties": {
+        "route": {
+          "type": "string",
+          "enum": ["known_full_structure", "known_asymmetric_unit", "hydrogen_completion", "heavy_atom_reconstruction", "constrained_search", "global_search", "fractional_occupancy_ordering", "needs_human_review", "out_of_v1_scope"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["ready_for_s0", "preparation_required", "blocked", "out_of_scope"]
+        },
+        "global_search_required": {"type": "boolean"},
+        "blind_search_allowed_as_separate_task": {"type": "boolean"},
+        "next_steps": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"type": "string", "minLength": 1}
+        },
+        "reasons": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "validation_item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code", "message", "field_path"],
+      "properties": {
+        "code": {"type": "string", "pattern": "^[A-Z][A-Z0-9_]+$"},
+        "message": {"type": "string", "minLength": 1},
+        "field_path": {"type": "string", "minLength": 1}
+      }
+    },
+    "validation_summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema_valid", "status", "fatal_errors", "warnings", "auto_completions", "human_review_items"],
+      "properties": {
+        "schema_valid": {"type": "boolean"},
+        "status": {
+          "type": "string",
+          "enum": ["ready", "preparation_required", "blocked", "out_of_scope"]
+        },
+        "fatal_errors": {"type": "array", "items": {"$ref": "#/$defs/validation_item"}},
+        "warnings": {"type": "array", "items": {"$ref": "#/$defs/validation_item"}},
+        "auto_completions": {"type": "array", "items": {"$ref": "#/$defs/validation_item"}},
+        "human_review_items": {"type": "array", "items": {"$ref": "#/$defs/validation_item"}}
+      }
+    },
+    "integer_vector3": {
+      "type": "array",
+      "prefixItems": [{"type": "integer"}, {"type": "integer"}, {"type": "integer"}],
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "number_vector3": {
+      "type": "array",
+      "prefixItems": [{"type": "number"}, {"type": "number"}, {"type": "number"}],
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "integer_matrix3": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/integer_vector3"},
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "number_matrix3": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/number_vector3"},
+      "minItems": 3,
+      "maxItems": 3
+    }
+  }
+}

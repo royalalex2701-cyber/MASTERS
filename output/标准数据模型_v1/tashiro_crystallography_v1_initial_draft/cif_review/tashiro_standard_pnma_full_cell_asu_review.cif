@@ -1,0 +1,31 @@
+data_tashiro_standard_pnma_full_cell
+# REVIEW PREVIEW ONLY: source occupancies were not reported; 1.0 is used below for display, not written back to JSON.
+_audit_creation_method 'polycrystal-data crystallography review preview'
+_cell_length_a 7.432
+_cell_length_b 2.545
+_cell_length_c 4.929
+_cell_angle_alpha 90
+_cell_angle_beta 90
+_cell_angle_gamma 90
+_space_group_name_H-M_alt 'Pnma'
+loop_
+_space_group_symop_id
+_space_group_symop_operation_xyz
+1 'x,y,z'
+2 '-x+1/2,-y,z+1/2'
+3 'x+1/2,-y+1/2,-z+1/2'
+4 '-x,y+1/2,-z'
+5 '-x,-y,-z'
+6 'x+1/2,y,-z+1/2'
+7 '-x+1/2,y+1/2,z+1/2'
+8 'x,-y+1/2,z'
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_occupancy
+C C 0.5396 0.25 0.564 1
+H(A) H 0.68588 0.25 0.53706 1
+H(B) H 0.51108 0.25 0.78196 1

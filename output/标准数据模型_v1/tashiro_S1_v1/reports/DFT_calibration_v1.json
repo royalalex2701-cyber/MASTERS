@@ -1,0 +1,180 @@
+{
+  "calibration_id": "pe_qe_pbe_d3_calibration_v1",
+  "status": "passed",
+  "representative_system": "正交聚乙烯 C4H8、12 原子实验晶胞",
+  "settings": {
+    "engine": "Quantum ESPRESSO pw.x",
+    "engine_version": "6.7MaX",
+    "exchange_correlation": "PBE",
+    "dispersion_correction": "Grimme D3",
+    "dispersion_version": 3,
+    "ecutwfc_Ry": 70.0,
+    "ecutrho_Ry": 560.0,
+    "k_grid": [
+      2,
+      3,
+      6
+    ],
+    "k_offset": [
+      0,
+      0,
+      0
+    ],
+    "occupations": "fixed",
+    "electronic_conv_thr_Ry": 1e-08,
+    "electron_maxstep": 200,
+    "mixing_beta": 0.3,
+    "ionic_dynamics": "bfgs",
+    "energy_conv_thr_Ry": 1e-05,
+    "force_conv_thr_Ry_per_bohr": 0.0001,
+    "symmetry_handling": "nosym=true；以 P1 全晶胞显式优化全部 12 个原子，晶胞六参数固定"
+  },
+  "pseudopotentials": [
+    {
+      "element": "C",
+      "filename": "C.pbe-n-kjpaw_psl.1.0.0.UPF",
+      "installed_path": "/usr/share/espresso/pseudo/C.pbe-n-kjpaw_psl.1.0.0.UPF",
+      "sha256": "9900d1efd50b9848e31849f39094b33348486b400ee51e0f3922f716137cf3d7",
+      "upf_format_version": "2.0.1",
+      "pseudopotential_type": "PAW",
+      "exchange_correlation": "PBE",
+      "generator": "atomic by A. Dal Corso v.5.1",
+      "generation_date": "2014-10-10",
+      "suggested_ecutwfc_Ry": 40.0,
+      "suggested_ecutrho_Ry": 326.0,
+      "integrity_status": "verified"
+    },
+    {
+      "element": "H",
+      "filename": "H.pbe-rrkjus_psl.1.0.0.UPF",
+      "installed_path": "/usr/share/espresso/pseudo/H.pbe-rrkjus_psl.1.0.0.UPF",
+      "sha256": "27f8a7e87851d59a2698237d6ab4578d62950640f4f175781b015a0ce731f962",
+      "upf_format_version": "2.0.1",
+      "pseudopotential_type": "USPP",
+      "exchange_correlation": "PBE",
+      "generator": "atomic by A. Dal Corso v.5.1",
+      "generation_date": "2014-10-10",
+      "suggested_ecutwfc_Ry": 46.0,
+      "suggested_ecutrho_Ry": 221.0,
+      "integrity_status": "verified"
+    }
+  ],
+  "convergence_studies": [
+    {
+      "study_id": "pe_cutoff_convergence_historical_v1",
+      "variable": "plane_wave_cutoff",
+      "source_artifact": {
+        "artifact_id": "cutoff_results_snapshot",
+        "role": "DFT_calibration_evidence",
+        "original_path": "D:\\ProgramFiles\\Desktop\\聚合物晶体结构预测\\output\\标准数据模型_v1\\tashiro_S1_v1\\provenance\\calibration_evidence\\cutoff_results_snapshot.csv",
+        "snapshot_path": "D:\\ProgramFiles\\Desktop\\聚合物晶体结构预测\\output\\标准数据模型_v1\\tashiro_S1_v1\\provenance\\calibration_evidence\\cutoff_results_snapshot.csv",
+        "sha256": "BEA566AC854A0FD08AFF1A80E49E43432CF833CF5B03B45518E516C84BBCD27A",
+        "size_bytes": 179,
+        "media_type": "text/csv",
+        "read_only_snapshot": true
+      },
+      "points": [
+        {
+          "parameters": {
+            "ecutwfc_Ry": 40.0,
+            "ecutrho_Ry": 360.0
+          },
+          "total_energy_Ry": -83.29051087,
+          "d3_energy_Ry": -0.03802577
+        },
+        {
+          "parameters": {
+            "ecutwfc_Ry": 50.0,
+            "ecutrho_Ry": 400.0
+          },
+          "total_energy_Ry": -83.29481174,
+          "d3_energy_Ry": -0.03802577
+        },
+        {
+          "parameters": {
+            "ecutwfc_Ry": 60.0,
+            "ecutrho_Ry": 480.0
+          },
+          "total_energy_Ry": -83.29606425,
+          "d3_energy_Ry": -0.03802577
+        },
+        {
+          "parameters": {
+            "ecutwfc_Ry": 70.0,
+            "ecutrho_Ry": 560.0
+          },
+          "total_energy_Ry": -83.29684148,
+          "d3_energy_Ry": -0.03802577
+        }
+      ],
+      "selected_parameters": {
+        "ecutwfc_Ry": 70.0,
+        "ecutrho_Ry": 560.0
+      },
+      "selection_reason_zh": "60/480 到 70/560 Ry 的总能变化约 0.000777 Ry/晶胞；70/560 Ry 高于两个赝势建议的最低截断能，并沿用已验证路线。"
+    },
+    {
+      "study_id": "pe_kpoint_convergence_historical_v1",
+      "variable": "k_point_grid",
+      "source_artifact": {
+        "artifact_id": "kpoint_results_snapshot",
+        "role": "DFT_calibration_evidence",
+        "original_path": "D:\\ProgramFiles\\Desktop\\聚合物晶体结构预测\\output\\标准数据模型_v1\\tashiro_S1_v1\\provenance\\calibration_evidence\\kpoint_results_snapshot.csv",
+        "snapshot_path": "D:\\ProgramFiles\\Desktop\\聚合物晶体结构预测\\output\\标准数据模型_v1\\tashiro_S1_v1\\provenance\\calibration_evidence\\kpoint_results_snapshot.csv",
+        "sha256": "1188BA5EE8CBD9A6793358B973611DFC42E229232798759A62AAE6733C25D26A",
+        "size_bytes": 131,
+        "media_type": "text/csv",
+        "read_only_snapshot": true
+      },
+      "points": [
+        {
+          "parameters": {
+            "kx": 1,
+            "ky": 2,
+            "kz": 4
+          },
+          "total_energy_Ry": -83.29159176,
+          "d3_energy_Ry": -0.03802577
+        },
+        {
+          "parameters": {
+            "kx": 2,
+            "ky": 3,
+            "kz": 6
+          },
+          "total_energy_Ry": -83.29684148,
+          "d3_energy_Ry": -0.03802577
+        },
+        {
+          "parameters": {
+            "kx": 3,
+            "ky": 5,
+            "kz": 9
+          },
+          "total_energy_Ry": -83.29708243,
+          "d3_energy_Ry": -0.03802577
+        }
+      ],
+      "selected_parameters": {
+        "kx": 2,
+        "ky": 3,
+        "kz": 6
+      },
+      "selection_reason_zh": "2×3×6 到 3×5×9 的总能变化约 0.000241 Ry/晶胞；采用 2×3×6 作为正式几何优化精度，3×5×9 保留用于高精度静态复核。"
+    }
+  ],
+  "compatibility_checks": {
+    "qe_executable_available": "pass",
+    "pseudopotential_files_readable": "pass",
+    "pseudopotential_hashes_recorded": "pass",
+    "pseudopotential_functional_matches_PBE": "pass",
+    "cutoff_above_pseudopotential_minimum": "pass",
+    "historical_cutoff_convergence_available": "pass",
+    "historical_kpoint_convergence_available": "pass",
+    "current_input_precheck": "not_run"
+  },
+  "notes_zh": [
+    "校准证据来自既有聚乙烯计算，但已复制为独立只读证据快照并重新计算文件哈希。",
+    "seed_0070 只提供精度校准证据；本 S1 的坐标严格来自正式 Tashiro S0，不继承 seed_0070 坐标。"
+  ]
+}

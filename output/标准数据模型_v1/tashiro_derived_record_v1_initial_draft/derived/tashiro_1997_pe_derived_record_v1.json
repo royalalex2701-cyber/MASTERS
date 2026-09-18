@@ -1,0 +1,1441 @@
+{
+  "data_model_version": "polycrystal-derived-json/1.0.0",
+  "record_id": "tashiro_1997_orthorhombic_pe_derived_v1",
+  "task_id": "tashiro_1997_pe_literature_reconstruction",
+  "created_at": "2026-09-16T12:22:23.142781Z",
+  "workflow_mode": "literature_assisted_reconstruction",
+  "raw_source": {
+    "primary_json": {
+      "artifact_id": "raw_tashiro_literature_record",
+      "role": "primary_upstream_json",
+      "original_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+      "snapshot_path": "D:\\ProgramFiles\\Desktop\\聚合物晶体结构预测\\output\\标准数据模型_v1\\tashiro_derived_record_v1\\raw\\1997_tashiro_orthorhombic_polyethylene__sha256_CA1EFA9C62A5.json",
+      "sha256": "CA1EFA9C62A5CFC01F8B927EF4D532C9F6371E0EDD854A1F623E19F3D73A1281",
+      "size_bytes": 344397,
+      "media_type": "application/json",
+      "read_only_snapshot": true
+    },
+    "supplementary_inputs": [
+      {
+        "artifact_id": "raw_polyethylene_definition",
+        "role": "supplementary_polymer_definition",
+        "original_path": "D:\\ProgramFiles\\Desktop\\聚合物晶体结构预测\\output\\两阶段混合路线_实施包\\examples\\polyethylene\\01_polymer_input_PE.json",
+        "snapshot_path": "D:\\ProgramFiles\\Desktop\\聚合物晶体结构预测\\output\\标准数据模型_v1\\tashiro_derived_record_v1\\raw\\01_polymer_input_PE__sha256_D2B42667CDEB.json",
+        "sha256": "D2B42667CDEBE684A11658D271B08E75B33EB3486792612C7D0DAD4E28A8D382",
+        "size_bytes": 2221,
+        "media_type": "application/json",
+        "read_only_snapshot": true
+      }
+    ],
+    "associated_files": [],
+    "import_note": "原始文件仅复制为按哈希命名的只读快照；规范化和补全全部写入本派生记录。"
+  },
+  "normalized": {
+    "polymer": {
+      "polymer_id": "PE_Tashiro_orthorhombic_benchmark",
+      "name": "polyethylene",
+      "repeat_unit_graph": {
+        "graph_id": "pe_C2H4_explicit_v1",
+        "formula": "C2H4",
+        "atoms": [
+          {
+            "atom_id": "C1",
+            "element": "C",
+            "formal_charge": 0,
+            "aromatic": false
+          },
+          {
+            "atom_id": "C2",
+            "element": "C",
+            "formal_charge": 0,
+            "aromatic": false
+          },
+          {
+            "atom_id": "H11",
+            "element": "H",
+            "formal_charge": 0,
+            "aromatic": false
+          },
+          {
+            "atom_id": "H12",
+            "element": "H",
+            "formal_charge": 0,
+            "aromatic": false
+          },
+          {
+            "atom_id": "H21",
+            "element": "H",
+            "formal_charge": 0,
+            "aromatic": false
+          },
+          {
+            "atom_id": "H22",
+            "element": "H",
+            "formal_charge": 0,
+            "aromatic": false
+          }
+        ],
+        "bonds": [
+          {
+            "atom1_id": "C1",
+            "atom2_id": "C2",
+            "order": 1.0,
+            "aromatic": false
+          },
+          {
+            "atom1_id": "C1",
+            "atom2_id": "H11",
+            "order": 1.0,
+            "aromatic": false
+          },
+          {
+            "atom1_id": "C1",
+            "atom2_id": "H12",
+            "order": 1.0,
+            "aromatic": false
+          },
+          {
+            "atom1_id": "C2",
+            "atom2_id": "H21",
+            "order": 1.0,
+            "aromatic": false
+          },
+          {
+            "atom1_id": "C2",
+            "atom2_id": "H22",
+            "order": 1.0,
+            "aromatic": false
+          }
+        ],
+        "connection_ports": [
+          {
+            "label": "head",
+            "atom_id": "C1",
+            "connects_to_port": "tail",
+            "bond_order": 1.0
+          },
+          {
+            "label": "tail",
+            "atom_id": "C2",
+            "connects_to_port": "head",
+            "bond_order": 1.0
+          }
+        ],
+        "net_charge": 0,
+        "source": {
+          "source_type": "legacy_project_json",
+          "source_location": "D:\\ProgramFiles\\Desktop\\聚合物晶体结构预测\\output\\两阶段混合路线_实施包\\examples\\polyethylene\\01_polymer_input_PE.json#/repeat_unit",
+          "source_excerpt": null,
+          "claim_ids": [],
+          "confidence": 1.0
+        }
+      },
+      "sequence_rule": "homopolymer",
+      "regioregularity": "head_to_tail",
+      "tacticity": "not_applicable",
+      "target_conformation": "all_trans_planar_zigzag",
+      "key_torsions_deg": [
+        180.0
+      ],
+      "periodicity": {
+        "source_chain_axis": "c",
+        "canonical_chain_axis": "c",
+        "translation_angstrom": 2.545,
+        "constitutional_repeats_per_translation": 1.0,
+        "screw_rotation_deg": 0.0,
+        "source": {
+          "source_type": "legacy_project_json",
+          "source_location": "D:\\ProgramFiles\\Desktop\\聚合物晶体结构预测\\output\\两阶段混合路线_实施包\\examples\\polyethylene\\01_polymer_input_PE.json#/chain_conformation",
+          "source_excerpt": null,
+          "claim_ids": [],
+          "confidence": 1.0
+        }
+      },
+      "net_charge_per_translation": 0
+    },
+    "experiment": {
+      "experiment_id": "experiment_pe_fiber_xray",
+      "sample_form": "ultradrawn fiber bundle",
+      "measurement_geometry": "fiber diffraction; rotation about draw axis",
+      "temperature_K": null,
+      "pressure_GPa": null,
+      "datasets": [
+        {
+          "dataset_id": "dataset_pe_table_i",
+          "kind": "hkl_fobs",
+          "role": "experimental_observation",
+          "wavelength_angstrom": 0.71073,
+          "radiation": "x_ray",
+          "data_file_artifact_id": null,
+          "reflections": [
+            {
+              "reflection_id": "refl_001",
+              "h": 1,
+              "k": 1,
+              "l": 0,
+              "d_angstrom": 4.1338,
+              "f_observed": 16.5,
+              "i_observed": null,
+              "f_calculated_reported": 16.22,
+              "overlap_group": null
+            },
+            {
+              "reflection_id": "refl_002",
+              "h": 2,
+              "k": 0,
+              "l": 0,
+              "d_angstrom": 3.7372,
+              "f_observed": 15.64,
+              "i_observed": null,
+              "f_calculated_reported": 15.03,
+              "overlap_group": null
+            },
+            {
+              "reflection_id": "refl_003",
+              "h": 2,
+              "k": 1,
+              "l": 0,
+              "d_angstrom": 2.9786,
+              "f_observed": 3.09,
+              "i_observed": null,
+              "f_calculated_reported": 3.18,
+              "overlap_group": null
+            },
+            {
+              "reflection_id": "refl_004",
+              "h": 0,
+              "k": 2,
+              "l": 0,
+              "d_angstrom": 2.4764,
+              "f_observed": 7.45,
+              "i_observed": null,
+              "f_calculated_reported": 8.06,
+              "overlap_group": null
+            },
+            {
+              "reflection_id": "refl_005",
+              "h": 1,
+              "k": 2,
+              "l": 0,
+              "d_angstrom": 2.3457,
+              "f_observed": 2.11,
+              "i_observed": null,
+              "f_calculated_reported": 2.5,
+              "overlap_group": null
+            },
+            {
+              "reflection_id": "refl_006",
+              "h": 3,
+              "k": 1,
+              "l": 0,
+              "d_angstrom": 2.2141,
+              "f_observed": 5.1,
+              "i_observed": null,
+              "f_calculated_reported": 5.01,
+              "overlap_group": null
+            },
+            {
+              "reflection_id": "refl_007",
+              "h": 2,
+              "k": 2,
+              "l": 0,
+              "d_angstrom": 2.0567,
+              "f_observed": 3.71,
+              "i_observed": null,
+              "f_calculated_reported": 3.77,
+              "overlap_group": null
+            },
+            {
+              "reflection_id": "refl_008",
+              "h": 4,
+              "k": 0,
+              "l": 0,
+              "d_angstrom": 1.8559,
+              "f_observed": 4.3,
+              "i_observed": null,
+              "f_calculated_reported": 4.69,
+              "overlap_group": null
+            },
+            {
+              "reflection_id": "refl_009",
+              "h": 4,
+              "k": 1,
+              "l": 0,
+              "d_angstrom": 1.7446,
+              "f_observed": 1.88,
+              "i_observed": null,
+              "f_calculated_reported": 2.13,
+              "overlap_group": "410+320"
+            },
+            {
+              "reflection_id": "refl_010",
+              "h": 3,
+              "k": 2,
+              "l": 0,
+              "d_angstrom": 1.7446,
+              "f_observed": 2.79,
+              "i_observed": null,
+              "f_calculated_reported": 3.16,
+              "overlap_group": "410+320"
+            },
+            {
+              "reflection_id": "refl_011",
+              "h": 1,
+              "k": 3,
+              "l": 0,
+              "d_angstrom": 1.608,
+              "f_observed": 2.36,
+              "i_observed": null,
+              "f_calculated_reported": 2.68,
+              "overlap_group": null
+            },
+            {
+              "reflection_id": "refl_012",
+              "h": 2,
+              "k": 3,
+              "l": 0,
+              "d_angstrom": 1.5034,
+              "f_observed": 1.7,
+              "i_observed": null,
+              "f_calculated_reported": 2.61,
+              "overlap_group": "230+420"
+            },
+            {
+              "reflection_id": "refl_013",
+              "h": 4,
+              "k": 2,
+              "l": 0,
+              "d_angstrom": 1.5034,
+              "f_observed": 0.95,
+              "i_observed": null,
+              "f_calculated_reported": 1.45,
+              "overlap_group": "230+420"
+            },
+            {
+              "reflection_id": "refl_014",
+              "h": 5,
+              "k": 1,
+              "l": 0,
+              "d_angstrom": 1.4202,
+              "f_observed": 1.51,
+              "i_observed": null,
+              "f_calculated_reported": 1.5,
+              "overlap_group": null
+            },
+            {
+              "reflection_id": "refl_015",
+              "h": 3,
+              "k": 3,
+              "l": 0,
+              "d_angstrom": 1.366,
+              "f_observed": 1.04,
+              "i_observed": null,
+              "f_calculated_reported": 1.11,
+              "overlap_group": null
+            },
+            {
+              "reflection_id": "refl_016",
+              "h": 5,
+              "k": 2,
+              "l": 0,
+              "d_angstrom": 1.2698,
+              "f_observed": 1.95,
+              "i_observed": null,
+              "f_calculated_reported": 2.24,
+              "overlap_group": null
+            },
+            {
+              "reflection_id": "refl_017",
+              "h": 0,
+              "k": 4,
+              "l": 0,
+              "d_angstrom": 1.2298,
+              "f_observed": 0.13,
+              "i_observed": null,
+              "f_calculated_reported": 0.11,
+              "overlap_group": "040+430"
+            },
+            {
+              "reflection_id": "refl_018",
+              "h": 4,
+              "k": 3,
+              "l": 0,
+              "d_angstrom": 1.2298,
+              "f_observed": 2.94,
+              "i_observed": null,
+              "f_calculated_reported": 2.49,
+              "overlap_group": "040+430"
+            },
+            {
+              "reflection_id": "refl_019",
+              "h": 6,
+              "k": 1,
+              "l": 0,
+              "d_angstrom": 1.1978,
+              "f_observed": 0.71,
+              "i_observed": null,
+              "f_calculated_reported": 1.17,
+              "overlap_group": null
+            },
+            {
+              "reflection_id": "refl_020",
+              "h": 3,
+              "k": 4,
+              "l": 0,
+              "d_angstrom": 1.1046,
+              "f_observed": 2.01,
+              "i_observed": null,
+              "f_calculated_reported": 1.88,
+              "overlap_group": "340+530+620"
+            },
+            {
+              "reflection_id": "refl_021",
+              "h": 5,
+              "k": 3,
+              "l": 0,
+              "d_angstrom": 1.1046,
+              "f_observed": 0.44,
+              "i_observed": null,
+              "f_calculated_reported": 0.41,
+              "overlap_group": "340+530+620"
+            },
+            {
+              "reflection_id": "refl_022",
+              "h": 6,
+              "k": 2,
+              "l": 0,
+              "d_angstrom": 1.1046,
+              "f_observed": 0.11,
+              "i_observed": null,
+              "f_calculated_reported": 0.11,
+              "overlap_group": "340+530+620"
+            },
+            {
+              "reflection_id": "refl_023",
+              "h": 6,
+              "k": 3,
+              "l": 0,
+              "d_angstrom": 0.9852,
+              "f_observed": 1.59,
+              "i_observed": null,
+              "f_calculated_reported": 1.6,
+              "overlap_group": "630+150+720"
+            },
+            {
+              "reflection_id": "refl_024",
+              "h": 1,
+              "k": 5,
+              "l": 0,
+              "d_angstrom": 0.9852,
+              "f_observed": 0.92,
+              "i_observed": null,
+              "f_calculated_reported": 0.93,
+              "overlap_group": "630+150+720"
+            },
+            {
+              "reflection_id": "refl_025",
+              "h": 7,
+              "k": 2,
+              "l": 0,
+              "d_angstrom": 0.9852,
+              "f_observed": 1.06,
+              "i_observed": null,
+              "f_calculated_reported": 1.07,
+              "overlap_group": "630+150+720"
+            },
+            {
+              "reflection_id": "refl_026",
+              "h": 5,
+              "k": 4,
+              "l": 0,
+              "d_angstrom": 0.9482,
+              "f_observed": 2.07,
+              "i_observed": null,
+              "f_calculated_reported": 1.56,
+              "overlap_group": "540+250"
+            },
+            {
+              "reflection_id": "refl_027",
+              "h": 2,
+              "k": 5,
+              "l": 0,
+              "d_angstrom": 0.9482,
+              "f_observed": 1.17,
+              "i_observed": null,
+              "f_calculated_reported": 0.88,
+              "overlap_group": "540+250"
+            },
+            {
+              "reflection_id": "refl_028",
+              "h": 3,
+              "k": 5,
+              "l": 0,
+              "d_angstrom": 0.9123,
+              "f_observed": 0.56,
+              "i_observed": null,
+              "f_calculated_reported": 0.56,
+              "overlap_group": null
+            },
+            {
+              "reflection_id": "refl_029",
+              "h": 0,
+              "k": 1,
+              "l": 1,
+              "d_angstrom": 2.2653,
+              "f_observed": 5.45,
+              "i_observed": null,
+              "f_calculated_reported": 5.86,
+              "overlap_group": null
+            },
+            {
+              "reflection_id": "refl_030",
+              "h": 1,
+              "k": 1,
+              "l": 1,
+              "d_angstrom": 2.1669,
+              "f_observed": 4.13,
+              "i_observed": null,
+              "f_calculated_reported": 3.39,
+              "overlap_group": null
+            },
+            {
+              "reflection_id": "refl_031",
+              "h": 2,
+              "k": 0,
+              "l": 1,
+              "d_angstrom": 2.103,
+              "f_observed": 5.66,
+              "i_observed": null,
+              "f_calculated_reported": 5.52,
+              "overlap_group": null
+            },
+            {
+              "reflection_id": "refl_032",
+              "h": 2,
+              "k": 1,
+              "l": 1,
+              "d_angstrom": 1.9342,
+              "f_observed": 3.52,
+              "i_observed": null,
+              "f_calculated_reported": 3.68,
+              "overlap_group": null
+            },
+            {
+              "reflection_id": "refl_033",
+              "h": 1,
+              "k": 2,
+              "l": 1,
+              "d_angstrom": 1.723,
+              "f_observed": 4.66,
+              "i_observed": null,
+              "f_calculated_reported": 4.87,
+              "overlap_group": null
+            },
+            {
+              "reflection_id": "refl_034",
+              "h": 3,
+              "k": 1,
+              "l": 1,
+              "d_angstrom": 1.6709,
+              "f_observed": 4.19,
+              "i_observed": null,
+              "f_calculated_reported": 3.77,
+              "overlap_group": null
+            },
+            {
+              "reflection_id": "refl_035",
+              "h": 2,
+              "k": 2,
+              "l": 1,
+              "d_angstrom": 1.5995,
+              "f_observed": 2.16,
+              "i_observed": null,
+              "f_calculated_reported": 2.35,
+              "overlap_group": null
+            },
+            {
+              "reflection_id": "refl_036",
+              "h": 4,
+              "k": 0,
+              "l": 1,
+              "d_angstrom": 1.4694,
+              "f_observed": 3.21,
+              "i_observed": null,
+              "f_calculated_reported": 3.92,
+              "overlap_group": null
+            },
+            {
+              "reflection_id": "refl_037",
+              "h": 4,
+              "k": 1,
+              "l": 1,
+              "d_angstrom": 1.439,
+              "f_observed": 1.02,
+              "i_observed": null,
+              "f_calculated_reported": 1.35,
+              "overlap_group": "411+321"
+            },
+            {
+              "reflection_id": "refl_038",
+              "h": 3,
+              "k": 2,
+              "l": 1,
+              "d_angstrom": 1.439,
+              "f_observed": 1.76,
+              "i_observed": null,
+              "f_calculated_reported": 2.31,
+              "overlap_group": "411+321"
+            },
+            {
+              "reflection_id": "refl_039",
+              "h": 0,
+              "k": 3,
+              "l": 1,
+              "d_angstrom": 1.379,
+              "f_observed": 3.72,
+              "i_observed": null,
+              "f_calculated_reported": 4.53,
+              "overlap_group": null
+            },
+            {
+              "reflection_id": "refl_040",
+              "h": 4,
+              "k": 2,
+              "l": 1,
+              "d_angstrom": 1.2916,
+              "f_observed": 1.76,
+              "i_observed": null,
+              "f_calculated_reported": 1.91,
+              "overlap_group": "421+231"
+            },
+            {
+              "reflection_id": "refl_041",
+              "h": 2,
+              "k": 3,
+              "l": 1,
+              "d_angstrom": 1.2916,
+              "f_observed": 2.87,
+              "i_observed": null,
+              "f_calculated_reported": 3.13,
+              "overlap_group": "421+231"
+            },
+            {
+              "reflection_id": "refl_042",
+              "h": 5,
+              "k": 1,
+              "l": 1,
+              "d_angstrom": 1.2396,
+              "f_observed": 3.22,
+              "i_observed": null,
+              "f_calculated_reported": 2.75,
+              "overlap_group": null
+            },
+            {
+              "reflection_id": "refl_043",
+              "h": 3,
+              "k": 3,
+              "l": 1,
+              "d_angstrom": 1.2066,
+              "f_observed": 0.8,
+              "i_observed": null,
+              "f_calculated_reported": 0.82,
+              "overlap_group": null
+            },
+            {
+              "reflection_id": "refl_044",
+              "h": 1,
+              "k": 4,
+              "l": 1,
+              "d_angstrom": 1.1016,
+              "f_observed": 4.12,
+              "i_observed": null,
+              "f_calculated_reported": 2.99,
+              "overlap_group": null
+            },
+            {
+              "reflection_id": "refl_045",
+              "h": 3,
+              "k": 4,
+              "l": 1,
+              "d_angstrom": 1.0128,
+              "f_observed": 2.15,
+              "i_observed": null,
+              "f_calculated_reported": 1.67,
+              "overlap_group": "341+531+621"
+            },
+            {
+              "reflection_id": "refl_046",
+              "h": 5,
+              "k": 3,
+              "l": 1,
+              "d_angstrom": 1.0128,
+              "f_observed": 0.86,
+              "i_observed": null,
+              "f_calculated_reported": 0.67,
+              "overlap_group": "341+531+621"
+            },
+            {
+              "reflection_id": "refl_047",
+              "h": 6,
+              "k": 2,
+              "l": 1,
+              "d_angstrom": 1.0128,
+              "f_observed": 1.68,
+              "i_observed": null,
+              "f_calculated_reported": 1.3,
+              "overlap_group": "341+531+621"
+            },
+            {
+              "reflection_id": "refl_048",
+              "h": 4,
+              "k": 4,
+              "l": 1,
+              "d_angstrom": 0.959,
+              "f_observed": 1.79,
+              "i_observed": null,
+              "f_calculated_reported": 0.07,
+              "overlap_group": null
+            },
+            {
+              "reflection_id": "refl_049",
+              "h": 2,
+              "k": 1,
+              "l": 2,
+              "d_angstrom": 1.1704,
+              "f_observed": 0.72,
+              "i_observed": null,
+              "f_calculated_reported": 0.7,
+              "overlap_group": null
+            },
+            {
+              "reflection_id": "refl_050",
+              "h": 0,
+              "k": 2,
+              "l": 2,
+              "d_angstrom": 1.1312,
+              "f_observed": 2.41,
+              "i_observed": null,
+              "f_calculated_reported": 2.33,
+              "overlap_group": null
+            },
+            {
+              "reflection_id": "refl_051",
+              "h": 3,
+              "k": 1,
+              "l": 2,
+              "d_angstrom": 1.1018,
+              "f_observed": 2.4,
+              "i_observed": null,
+              "f_calculated_reported": 1.88,
+              "overlap_group": null
+            },
+            {
+              "reflection_id": "refl_052",
+              "h": 2,
+              "k": 2,
+              "l": 2,
+              "d_angstrom": 1.0816,
+              "f_observed": 1.49,
+              "i_observed": null,
+              "f_calculated_reported": 1.65,
+              "overlap_group": null
+            },
+            {
+              "reflection_id": "refl_053",
+              "h": 4,
+              "k": 0,
+              "l": 2,
+              "d_angstrom": 1.0499,
+              "f_observed": 0.99,
+              "i_observed": null,
+              "f_calculated_reported": 1.42,
+              "overlap_group": null
+            },
+            {
+              "reflection_id": "refl_054",
+              "h": 3,
+              "k": 2,
+              "l": 2,
+              "d_angstrom": 1.0282,
+              "f_observed": 1.23,
+              "i_observed": null,
+              "f_calculated_reported": 1.2,
+              "overlap_group": "322+412"
+            },
+            {
+              "reflection_id": "refl_055",
+              "h": 4,
+              "k": 1,
+              "l": 2,
+              "d_angstrom": 1.0282,
+              "f_observed": 0.79,
+              "i_observed": null,
+              "f_calculated_reported": 0.77,
+              "overlap_group": "322+412"
+            },
+            {
+              "reflection_id": "refl_056",
+              "h": 1,
+              "k": 3,
+              "l": 2,
+              "d_angstrom": 0.9981,
+              "f_observed": 0.7,
+              "i_observed": null,
+              "f_calculated_reported": 0.89,
+              "overlap_group": null
+            },
+            {
+              "reflection_id": "refl_057",
+              "h": 2,
+              "k": 3,
+              "l": 2,
+              "d_angstrom": 0.9702,
+              "f_observed": 1.13,
+              "i_observed": null,
+              "f_calculated_reported": 1.0,
+              "overlap_group": "232+422"
+            },
+            {
+              "reflection_id": "refl_058",
+              "h": 4,
+              "k": 2,
+              "l": 2,
+              "d_angstrom": 0.9702,
+              "f_observed": 0.8,
+              "i_observed": null,
+              "f_calculated_reported": 0.71,
+              "overlap_group": "232+422"
+            },
+            {
+              "reflection_id": "refl_059",
+              "h": 5,
+              "k": 2,
+              "l": 2,
+              "d_angstrom": 0.8982,
+              "f_observed": 1.19,
+              "i_observed": null,
+              "f_calculated_reported": 1.01,
+              "overlap_group": null
+            }
+          ],
+          "profile_points": [],
+          "peaks": [],
+          "preferred_orientation_corrected": null,
+          "source": {
+            "source_type": "upstream_standard_json",
+            "source_location": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json#/source_report/datasets/0",
+            "source_excerpt": null,
+            "claim_ids": [],
+            "confidence": null
+          }
+        },
+        {
+          "dataset_id": "dataset_pe_ip_image",
+          "kind": "two_dimensional_image",
+          "role": "experimental_observation",
+          "wavelength_angstrom": 0.71073,
+          "radiation": "x_ray",
+          "data_file_artifact_id": null,
+          "reflections": [],
+          "profile_points": [],
+          "peaks": [],
+          "preferred_orientation_corrected": null,
+          "source": {
+            "source_type": "upstream_standard_json",
+            "source_location": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json#/source_report/datasets/1",
+            "source_excerpt": null,
+            "claim_ids": [],
+            "confidence": null
+          }
+        }
+      ]
+    },
+    "cell_contents": {
+      "z_value": 4.0,
+      "z_reference_formula": "CH2",
+      "chains_per_cell": 2,
+      "z_reference_units_per_chain_period": 2.0,
+      "constitutional_repeats_per_chain_period": 1.0,
+      "status": "assumed",
+      "sources": [
+        {
+          "source_type": "upstream_standard_json",
+          "source_location": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json#/derivation_layer/derivation_events",
+          "source_excerpt": null,
+          "claim_ids": [],
+          "confidence": null
+        }
+      ]
+    },
+    "geometry_parameters": [
+      {
+        "parameter_id": "fixed_ch_length",
+        "kind": "bond_length",
+        "atom_or_parameter_refs": [
+          "C",
+          "H(A)",
+          "H(B)"
+        ],
+        "value": 1.1,
+        "unit": "angstrom",
+        "uncertainty": null,
+        "refinement_role": "fixed",
+        "data_role": "reported_constraint",
+        "source": {
+          "source_type": "upstream_standard_json",
+          "source_location": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json#/source_report/refinements/0/restraints_and_constraints/0",
+          "source_excerpt": null,
+          "claim_ids": [],
+          "confidence": null
+        }
+      },
+      {
+        "parameter_id": "fixed_hch_angle",
+        "kind": "bond_angle",
+        "atom_or_parameter_refs": [
+          "H(A)",
+          "C",
+          "H(B)"
+        ],
+        "value": 108.1,
+        "unit": "degree",
+        "uncertainty": null,
+        "refinement_role": "fixed",
+        "data_role": "reported_constraint",
+        "source": {
+          "source_type": "upstream_standard_json",
+          "source_location": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json#/source_report/refinements/0/restraints_and_constraints/1",
+          "source_excerpt": null,
+          "claim_ids": [],
+          "confidence": null
+        }
+      },
+      {
+        "parameter_id": "hydrogen_uiso",
+        "kind": "adp",
+        "atom_or_parameter_refs": [
+          "H(A)",
+          "H(B)"
+        ],
+        "value": 0.101,
+        "unit": "angstrom^2",
+        "uncertainty": null,
+        "refinement_role": "fixed",
+        "data_role": "reported_constraint",
+        "source": {
+          "source_type": "upstream_standard_json",
+          "source_location": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json#/source_report/refinements/0/restraints_and_constraints/2",
+          "source_excerpt": null,
+          "claim_ids": [],
+          "confidence": null
+        }
+      },
+      {
+        "parameter_id": "refined_bond_C-C",
+        "kind": "bond_length",
+        "atom_or_parameter_refs": [
+          "C-C"
+        ],
+        "value": 1.537,
+        "unit": "angstrom",
+        "uncertainty": 0.008,
+        "refinement_role": "refined_final",
+        "data_role": "refined_model_parameter",
+        "source": {
+          "source_type": "upstream_standard_json",
+          "source_location": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json#/source_report/refinements/0/refined_parameters/parsed_fields/bond_lengths_angstrom/C-C",
+          "source_excerpt": null,
+          "claim_ids": [],
+          "confidence": null
+        }
+      },
+      {
+        "parameter_id": "refined_angle_C-C-C",
+        "kind": "bond_angle",
+        "atom_or_parameter_refs": [
+          "C-C-C"
+        ],
+        "value": 111.7,
+        "unit": "degree",
+        "uncertainty": 0.7,
+        "refinement_role": "refined_final",
+        "data_role": "refined_model_parameter",
+        "source": {
+          "source_type": "upstream_standard_json",
+          "source_location": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json#/source_report/refinements/0/refined_parameters/parsed_fields/bond_angles_degree/C-C-C",
+          "source_excerpt": null,
+          "claim_ids": [],
+          "confidence": null
+        }
+      },
+      {
+        "parameter_id": "refined_angle_C-C-H(A)",
+        "kind": "bond_angle",
+        "atom_or_parameter_refs": [
+          "C-C-H(A)"
+        ],
+        "value": 109.3,
+        "unit": "degree",
+        "uncertainty": 0.6,
+        "refinement_role": "refined_final",
+        "data_role": "refined_model_parameter",
+        "source": {
+          "source_type": "upstream_standard_json",
+          "source_location": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json#/source_report/refinements/0/refined_parameters/parsed_fields/bond_angles_degree/C-C-H(A)",
+          "source_excerpt": null,
+          "claim_ids": [],
+          "confidence": null
+        }
+      },
+      {
+        "parameter_id": "refined_angle_C-C-H(B)",
+        "kind": "bond_angle",
+        "atom_or_parameter_refs": [
+          "C-C-H(B)"
+        ],
+        "value": 109.2,
+        "unit": "degree",
+        "uncertainty": 0.6,
+        "refinement_role": "refined_final",
+        "data_role": "refined_model_parameter",
+        "source": {
+          "source_type": "upstream_standard_json",
+          "source_location": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json#/source_report/refinements/0/refined_parameters/parsed_fields/bond_angles_degree/C-C-H(B)",
+          "source_excerpt": null,
+          "claim_ids": [],
+          "confidence": null
+        }
+      },
+      {
+        "parameter_id": "refined_chain_setting_angle",
+        "kind": "setting_angle",
+        "atom_or_parameter_refs": [
+          "chain_plane",
+          "b_axis"
+        ],
+        "value": 43.0,
+        "unit": "degree",
+        "uncertainty": null,
+        "refinement_role": "refined_final",
+        "data_role": "refined_model_parameter",
+        "source": {
+          "source_type": "upstream_standard_json",
+          "source_location": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json#/source_report/refinements/0/refined_parameters/parsed_fields/chain_setting_angle_degree",
+          "source_excerpt": null,
+          "claim_ids": [],
+          "confidence": null
+        }
+      }
+    ],
+    "source_representation": {
+      "representation_id": "tashiro_source_pnam_asu",
+      "kind": "source_representation",
+      "availability": "available",
+      "cell": {
+        "a_angstrom": 7.432,
+        "b_angstrom": 4.929,
+        "c_angstrom": 2.545,
+        "alpha_deg": 90.0,
+        "beta_deg": 90.0,
+        "gamma_deg": 90.0,
+        "crystal_system": "orthorhombic",
+        "volume_angstrom3": 93.22927476
+      },
+      "space_group": {
+        "number": 62,
+        "hm_symbol": "Pnam",
+        "hall_symbol": null,
+        "setting": "source Pnam setting; origin pending verification",
+        "origin_choice": null,
+        "operations": [],
+        "operation_source": "missing",
+        "systematic_absences": [
+          "0kl: k+l=2n",
+          "h0l: h=2n",
+          "h00: h=2n",
+          "0k0: k=2n",
+          "00l: l=2n"
+        ],
+        "sources": [
+          {
+            "source_type": "upstream_standard_json",
+            "source_location": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json#/source_report/symmetry_assignments/0",
+            "source_excerpt": null,
+            "claim_ids": [],
+            "confidence": null
+          }
+        ]
+      },
+      "coordinates": {
+        "scope": "asymmetric_unit",
+        "quality": "reported",
+        "coordinate_system": "fractional",
+        "atoms": [
+          {
+            "atom_site_id": "site_c",
+            "label": "C",
+            "element": "C",
+            "fractional_xyz": [
+              0.4604,
+              0.564,
+              0.25
+            ],
+            "occupancy": null,
+            "adp": null,
+            "source": {
+              "source_type": "upstream_standard_json",
+              "source_location": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json#/source_report/structure_models/0/atom_sites/0",
+              "source_excerpt": null,
+              "claim_ids": [],
+              "confidence": null
+            }
+          },
+          {
+            "atom_site_id": "site_ha",
+            "label": "H(A)",
+            "element": "H",
+            "fractional_xyz": [
+              0.31412,
+              0.53706,
+              0.25
+            ],
+            "occupancy": null,
+            "adp": null,
+            "source": {
+              "source_type": "upstream_standard_json",
+              "source_location": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json#/source_report/structure_models/0/atom_sites/1",
+              "source_excerpt": null,
+              "claim_ids": [],
+              "confidence": null
+            }
+          },
+          {
+            "atom_site_id": "site_hb",
+            "label": "H(B)",
+            "element": "H",
+            "fractional_xyz": [
+              0.48892,
+              0.78196,
+              0.25
+            ],
+            "occupancy": null,
+            "adp": null,
+            "source": {
+              "source_type": "upstream_standard_json",
+              "source_location": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json#/source_report/structure_models/0/atom_sites/2",
+              "source_excerpt": null,
+              "claim_ids": [],
+              "confidence": null
+            }
+          }
+        ],
+        "missing_information": "unknown_occupancy"
+      },
+      "chain_axis": "c",
+      "parent_transform": null,
+      "note": "保留原文 Pnam setting；三个 90° 角由正交晶系约束补全。"
+    },
+    "standard_crystallographic_representation": {
+      "representation_id": "tashiro_standard_pending",
+      "kind": "standard_crystallographic_representation",
+      "availability": "pending",
+      "cell": null,
+      "space_group": null,
+      "coordinates": null,
+      "chain_axis": null,
+      "parent_transform": null,
+      "note": "必须由后续 Gemmi/spglib 阶段生成，不能只把 Pnam 改名为 Pnma。"
+    },
+    "polymer_working_representation": {
+      "representation_id": "tashiro_working_c_pending",
+      "kind": "polymer_working_representation",
+      "availability": "pending",
+      "cell": null,
+      "space_group": null,
+      "coordinates": null,
+      "chain_axis": "c",
+      "parent_transform": null,
+      "note": "本例原链轴已为 c，但仍需在空间群操作核验后登记恒等或非恒等可逆变换。"
+    }
+  },
+  "processing": {
+    "parser_version": "polycrystal-data/0.1.0",
+    "validation": {
+      "validator_version": "polycrystal-data/0.1.0",
+      "checked_at": "2026-09-16T12:22:23.142781Z",
+      "issues": [
+        {
+          "code": "SYMMETRY_OPERATIONS_DATABASE_COMPLETION_REQUIRED",
+          "severity": "auto_completion",
+          "message_zh": "已有空间群标识，但缺少显式对称操作；可由固定版本的 Gemmi 数据库补全后再验证。",
+          "field_path": "normalized.source_representation.space_group.operations",
+          "evidence": [],
+          "blocks_progress": false,
+          "suggested_action_zh": "运行晶体学核心阶段的 Gemmi 补全，并用 spglib 从完整结构交叉复核。",
+          "completion_rule": "AUTO_COMPLETE_SPACE_GROUP_OPERATIONS_WITH_VERSIONED_GEMMI",
+          "status": "open"
+        },
+        {
+          "code": "ATOM_OCCUPANCY_UNKNOWN",
+          "severity": "warning",
+          "message_zh": "部分原子占有率未报告。程序保留空值，不会自动把它们改成 1.0。",
+          "field_path": "normalized.source_representation.coordinates.atoms",
+          "evidence": [
+            "site_c",
+            "site_ha",
+            "site_hb"
+          ],
+          "blocks_progress": false,
+          "suggested_action_zh": "核查原文/CIF；若采用满占位假设，应由人工确认并写入假设清单。",
+          "completion_rule": null,
+          "status": "open"
+        },
+        {
+          "code": "ASU_EXPANSION_REQUIRED",
+          "severity": "auto_completion",
+          "message_zh": "当前坐标是不对称单元；必须在对称操作核验后展开完整晶胞并做周期去重。",
+          "field_path": "normalized.source_representation.coordinates.scope",
+          "evidence": [],
+          "blocks_progress": false,
+          "suggested_action_zh": null,
+          "completion_rule": "EXPAND_ASU_WITH_VALIDATED_OPERATIONS",
+          "status": "open"
+        },
+        {
+          "code": "EXPERIMENT_TEMPERATURE_MISSING",
+          "severity": "warning",
+          "message_zh": "衍射测量温度未报告；允许继续，但最终报告必须注明。",
+          "field_path": "normalized.experiment.temperature_K",
+          "evidence": [],
+          "blocks_progress": false,
+          "suggested_action_zh": null,
+          "completion_rule": null,
+          "status": "open"
+        },
+        {
+          "code": "EXPERIMENT_PRESSURE_MISSING",
+          "severity": "warning",
+          "message_zh": "衍射测量压力未报告；允许继续，但最终报告必须注明。",
+          "field_path": "normalized.experiment.pressure_GPa",
+          "evidence": [],
+          "blocks_progress": false,
+          "suggested_action_zh": null,
+          "completion_rule": null,
+          "status": "open"
+        },
+        {
+          "code": "FIBER_INTENSITY_ORIENTATION_CAUTION",
+          "severity": "warning",
+          "message_zh": "纤维样品的相对强度可能受取向影响；强度差异不能单独否定结构。",
+          "field_path": "normalized.experiment.datasets.0",
+          "evidence": [],
+          "blocks_progress": false,
+          "suggested_action_zh": null,
+          "completion_rule": null,
+          "status": "open"
+        },
+        {
+          "code": "FIBER_INTENSITY_ORIENTATION_CAUTION",
+          "severity": "warning",
+          "message_zh": "纤维样品的相对强度可能受取向影响；强度差异不能单独否定结构。",
+          "field_path": "normalized.experiment.datasets.1",
+          "evidence": [],
+          "blocks_progress": false,
+          "suggested_action_zh": null,
+          "completion_rule": null,
+          "status": "open"
+        },
+        {
+          "code": "STANDARD_REPRESENTATION_PENDING",
+          "severity": "auto_completion",
+          "message_zh": "国际标准空间群 setting 表示尚未生成。",
+          "field_path": "normalized.standard_crystallographic_representation",
+          "evidence": [],
+          "blocks_progress": false,
+          "suggested_action_zh": null,
+          "completion_rule": "STANDARDIZE_CELL_COORDINATES_SYMMETRY_AND_HKL_TOGETHER",
+          "status": "open"
+        },
+        {
+          "code": "WORKING_REPRESENTATION_PENDING",
+          "severity": "auto_completion",
+          "message_zh": "链轴统一沿 c 的程序工作表示尚未生成。",
+          "field_path": "normalized.polymer_working_representation",
+          "evidence": [],
+          "blocks_progress": false,
+          "suggested_action_zh": null,
+          "completion_rule": "TRANSFORM_CELL_COORDINATES_SYMMETRY_AND_HKL_TO_CHAIN_AXIS_C",
+          "status": "open"
+        }
+      ],
+      "fatal_count": 0,
+      "warning_count": 5,
+      "auto_completion_count": 4,
+      "can_continue": true
+    },
+    "derivations": [
+      {
+        "derivation_id": "derive_orthorhombic_angles",
+        "event_type": "cell_metric_completion",
+        "timestamp": "2026-09-16T12:22:23.142781Z",
+        "input_paths": [
+          "normalized.source_representation.cell.crystal_system"
+        ],
+        "output_paths": [
+          "normalized.source_representation.cell.alpha_deg",
+          "normalized.source_representation.cell.beta_deg",
+          "normalized.source_representation.cell.gamma_deg"
+        ],
+        "rule_id": "CRYSTAL_SYSTEM_ORTHORHOMBIC_ANGLES_V1",
+        "method": "正交晶系严格规定 alpha=beta=gamma=90°。",
+        "software": "polycrystal-data/0.1.0",
+        "database_version": null,
+        "assumptions": [],
+        "automatically_applied": true,
+        "human_confirmed": false
+      },
+      {
+        "derivation_id": "migrate_pe_repeat_graph",
+        "event_type": "legacy_polymer_definition_migration",
+        "timestamp": "2026-09-16T12:22:23.142781Z",
+        "input_paths": [
+          "D:\\ProgramFiles\\Desktop\\聚合物晶体结构预测\\output\\两阶段混合路线_实施包\\examples\\polyethylene\\01_polymer_input_PE.json#/repeat_unit"
+        ],
+        "output_paths": [
+          "normalized.polymer.repeat_unit_graph"
+        ],
+        "rule_id": "MAPPED_SMILES_PE_TO_EXPLICIT_GRAPH_V1",
+        "method": "将已确认的 [*:1]CC[*:2] 与 C2H4 显式化为原子、键和连接端口。",
+        "software": "polycrystal-data/0.1.0",
+        "database_version": null,
+        "assumptions": [],
+        "automatically_applied": true,
+        "human_confirmed": false
+      }
+    ],
+    "assumptions": [
+      {
+        "assumption_id": "full_occupancy_pending_confirmation",
+        "parameter": "reported ASU atom occupancies",
+        "value": 1.0,
+        "reason": "原始记录未逐原子报告占有率；不确认就不能建立确定原子模型。",
+        "source": "program_assumption",
+        "used_as": "future_structure_preparation_only",
+        "allowed_to_vary": false,
+        "alternatives_sampled": [],
+        "status": "proposed"
+      },
+      {
+        "assumption_id": "candidate_cell_contents_pending_symmetry_check",
+        "parameter": "Z/chains_per_cell",
+        "value": {
+          "Z(CH2)": 4,
+          "chains_per_cell": 2
+        },
+        "reason": "来自来源记录的候选推导，须经 Pnam 展开和周期连接核验。",
+        "source": "upstream_derivation_layer",
+        "used_as": "validation_target",
+        "allowed_to_vary": true,
+        "alternatives_sampled": [],
+        "status": "proposed"
+      }
+    ],
+    "data_usage_manifest": [
+      {
+        "field": "cell",
+        "role": "experimental_observation",
+        "used": true,
+        "usage": "S0/S1 experimental cell",
+        "constraint_type": "hard",
+        "source_location": "source_report.unit_cells[0]",
+        "reason": null
+      },
+      {
+        "field": "reported atomic coordinates",
+        "role": "refined_model_parameter",
+        "used": true,
+        "usage": "S0 reported structure",
+        "constraint_type": "none",
+        "source_location": "source_report.structure_models[0]",
+        "reason": null
+      },
+      {
+        "field": "Fobs",
+        "role": "experimental_observation",
+        "used": true,
+        "usage": "diffraction validation",
+        "constraint_type": "none",
+        "source_location": "source_report.datasets[0]",
+        "reason": null
+      },
+      {
+        "field": "reported Fcalc",
+        "role": "model_derived_quantity",
+        "used": true,
+        "usage": "implementation validation only",
+        "constraint_type": "none",
+        "source_location": "source_report.datasets[0]",
+        "reason": "不是第二套独立实验观测。"
+      }
+    ],
+    "route_decision": {
+      "status": "needs_human_review",
+      "recommended_route": "先补全并验证空间群操作、核查占有率，再展开 ASU 建立 S0。",
+      "reasons_zh": [
+        "坐标是不对称单元，尚未展开完整晶胞。",
+        "显式空间群操作尚未补全和双重验证。",
+        "存在未报告的原子占有率。"
+      ]
+    }
+  },
+  "results": {
+    "s0": {
+      "stage": "S0_reported",
+      "status": "not_started",
+      "parent_stage": null,
+      "structure_artifact": null,
+      "energy": null,
+      "maximum_force_eV_per_angstrom": null,
+      "maximum_stress_GPa": null,
+      "diffraction_metrics": {},
+      "cell": null,
+      "notes": []
+    },
+    "s1": {
+      "stage": "S1_fixed_experimental_cell",
+      "status": "not_started",
+      "parent_stage": "S0_reported",
+      "structure_artifact": null,
+      "energy": null,
+      "maximum_force_eV_per_angstrom": null,
+      "maximum_stress_GPa": null,
+      "diffraction_metrics": {},
+      "cell": null,
+      "notes": []
+    },
+    "s2a": {
+      "stage": "S2a_transverse_relax",
+      "status": "not_started",
+      "parent_stage": "S1_fixed_experimental_cell",
+      "structure_artifact": null,
+      "energy": null,
+      "maximum_force_eV_per_angstrom": null,
+      "maximum_stress_GPa": null,
+      "diffraction_metrics": {},
+      "cell": null,
+      "notes": []
+    },
+    "s2b": {
+      "stage": "S2b_full_symmetry_relax",
+      "status": "not_started",
+      "parent_stage": "S2a_transverse_relax",
+      "structure_artifact": null,
+      "energy": null,
+      "maximum_force_eV_per_angstrom": null,
+      "maximum_stress_GPa": null,
+      "diffraction_metrics": {},
+      "cell": null,
+      "notes": []
+    }
+  }
+}

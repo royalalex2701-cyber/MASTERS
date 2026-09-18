@@ -1,0 +1,258 @@
+{
+  "id": "seed_0105",
+  "phi1_deg": 60.0,
+  "phi2_deg": 150.0,
+  "shift_c_fraction": 0.3333333333333333,
+  "min_interchain_A": 2.204863,
+  "geometry_pass": true,
+  "energy_eV": null,
+  "experimental_score": null,
+  "status": "unrelaxed",
+  "cell_angstrom": [
+    7.432,
+    4.929,
+    2.545
+  ],
+  "atoms": [
+    {
+      "element": "C",
+      "chain_id": 0,
+      "position_angstrom": [
+        2.0748443782416324,
+        1.60783548045019,
+        0.0
+      ]
+    },
+    {
+      "element": "H",
+      "chain_id": 0,
+      "position_angstrom": [
+        1.6364849172199216,
+        2.605803908273814,
+        0.0
+      ]
+    },
+    {
+      "element": "H",
+      "chain_id": 0,
+      "position_angstrom": [
+        3.1582901194225625,
+        1.727189265127946,
+        0.0
+      ]
+    },
+    {
+      "element": "C",
+      "chain_id": 0,
+      "position_angstrom": [
+        1.641155621758368,
+        0.8566645195498102,
+        1.2725
+      ]
+    },
+    {
+      "element": "H",
+      "chain_id": 0,
+      "position_angstrom": [
+        0.5577098805774374,
+        0.7373107348720541,
+        1.2725
+      ]
+    },
+    {
+      "element": "H",
+      "chain_id": 0,
+      "position_angstrom": [
+        2.0795150827800786,
+        -0.14130390827381378,
+        1.2725
+      ]
+    },
+    {
+      "element": "C",
+      "chain_id": 1,
+      "position_angstrom": [
+        5.19841451954981,
+        3.9135943782416325,
+        0.8483333333333333
+      ]
+    },
+    {
+      "element": "H",
+      "chain_id": 1,
+      "position_angstrom": [
+        4.200446091726186,
+        3.4752349172199217,
+        0.8483333333333333
+      ]
+    },
+    {
+      "element": "H",
+      "chain_id": 1,
+      "position_angstrom": [
+        5.079060734872054,
+        4.997040119422563,
+        0.8483333333333333
+      ]
+    },
+    {
+      "element": "C",
+      "chain_id": 1,
+      "position_angstrom": [
+        5.94958548045019,
+        3.479905621758368,
+        2.120833333333333
+      ]
+    },
+    {
+      "element": "H",
+      "chain_id": 1,
+      "position_angstrom": [
+        6.068939265127946,
+        2.3964598805774378,
+        2.120833333333333
+      ]
+    },
+    {
+      "element": "H",
+      "chain_id": 1,
+      "position_angstrom": [
+        6.947553908273814,
+        3.9182650827800787,
+        2.120833333333333
+      ]
+    }
+  ],
+  "periodic_bonds": [
+    {
+      "i": 0,
+      "j": 1,
+      "image_j": [
+        0,
+        0,
+        0
+      ],
+      "order": 1
+    },
+    {
+      "i": 0,
+      "j": 2,
+      "image_j": [
+        0,
+        0,
+        0
+      ],
+      "order": 1
+    },
+    {
+      "i": 3,
+      "j": 4,
+      "image_j": [
+        0,
+        0,
+        0
+      ],
+      "order": 1
+    },
+    {
+      "i": 3,
+      "j": 5,
+      "image_j": [
+        0,
+        0,
+        0
+      ],
+      "order": 1
+    },
+    {
+      "i": 0,
+      "j": 3,
+      "image_j": [
+        0,
+        0,
+        0
+      ],
+      "order": 1
+    },
+    {
+      "i": 3,
+      "j": 0,
+      "image_j": [
+        0,
+        0,
+        1
+      ],
+      "order": 1
+    },
+    {
+      "i": 6,
+      "j": 7,
+      "image_j": [
+        0,
+        0,
+        0
+      ],
+      "order": 1
+    },
+    {
+      "i": 6,
+      "j": 8,
+      "image_j": [
+        0,
+        0,
+        0
+      ],
+      "order": 1
+    },
+    {
+      "i": 9,
+      "j": 10,
+      "image_j": [
+        0,
+        0,
+        0
+      ],
+      "order": 1
+    },
+    {
+      "i": 9,
+      "j": 11,
+      "image_j": [
+        0,
+        0,
+        0
+      ],
+      "order": 1
+    },
+    {
+      "i": 6,
+      "j": 9,
+      "image_j": [
+        0,
+        0,
+        0
+      ],
+      "order": 1
+    },
+    {
+      "i": 9,
+      "j": 6,
+      "image_j": [
+        0,
+        0,
+        1
+      ],
+      "order": 1
+    }
+  ],
+  "assumptions": [
+    "all-trans planar infinite PE chains",
+    "two chains per cell for the teaching benchmark",
+    "fixed reported cell lengths",
+    "90 degree angles derived from orthorhombic crystal-system constraint",
+    "chain centres at fractional xy=(0.25,0.25),(0.75,0.75)",
+    "reference atomic coordinates excluded",
+    "Fcalc excluded",
+    "no automatic Fobs scoring before reflection audit"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "purpose": "PE workflow test; not yet a validated production ranking model",
+  "source_seed": "D:\\ProgramFiles\\Desktop\\聚合物晶体结构预测\\output\\两阶段混合路线_实施包\\examples\\polyethylene\\prepared_from_source_cif\\generated_candidates\\seed_0001.json",
+  "source_seed_id": "seed_0001",
+  "replication": [
+    3,
+    5,
+    9
+  ],
+  "unit_cell_angstrom": [
+    7.432,
+    4.929,
+    2.545
+  ],
+  "supercell_angstrom": [
+    22.296,
+    24.645000000000003,
+    22.905
+  ],
+  "unit_cell_atoms": 12,
+  "supercell_atoms": 1620,
+  "potential": "D:\\LAMMPS\\LAMMPS 64-bit 22Jul2025 with GUI\\Potentials\\CH.airebo",
+  "relaxation": "atomic coordinates only; cell fixed",
+  "success_marker": "PE_AIREBO_FIXED_CELL_TEST_OK"
+}

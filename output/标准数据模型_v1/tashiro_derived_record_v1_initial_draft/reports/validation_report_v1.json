@@ -1,0 +1,113 @@
+{
+  "validator_version": "polycrystal-data/0.1.0",
+  "checked_at": "2026-09-16T12:22:23.142781Z",
+  "issues": [
+    {
+      "code": "SYMMETRY_OPERATIONS_DATABASE_COMPLETION_REQUIRED",
+      "severity": "auto_completion",
+      "message_zh": "已有空间群标识，但缺少显式对称操作；可由固定版本的 Gemmi 数据库补全后再验证。",
+      "field_path": "normalized.source_representation.space_group.operations",
+      "evidence": [],
+      "blocks_progress": false,
+      "suggested_action_zh": "运行晶体学核心阶段的 Gemmi 补全，并用 spglib 从完整结构交叉复核。",
+      "completion_rule": "AUTO_COMPLETE_SPACE_GROUP_OPERATIONS_WITH_VERSIONED_GEMMI",
+      "status": "open"
+    },
+    {
+      "code": "ATOM_OCCUPANCY_UNKNOWN",
+      "severity": "warning",
+      "message_zh": "部分原子占有率未报告。程序保留空值，不会自动把它们改成 1.0。",
+      "field_path": "normalized.source_representation.coordinates.atoms",
+      "evidence": [
+        "site_c",
+        "site_ha",
+        "site_hb"
+      ],
+      "blocks_progress": false,
+      "suggested_action_zh": "核查原文/CIF；若采用满占位假设，应由人工确认并写入假设清单。",
+      "completion_rule": null,
+      "status": "open"
+    },
+    {
+      "code": "ASU_EXPANSION_REQUIRED",
+      "severity": "auto_completion",
+      "message_zh": "当前坐标是不对称单元；必须在对称操作核验后展开完整晶胞并做周期去重。",
+      "field_path": "normalized.source_representation.coordinates.scope",
+      "evidence": [],
+      "blocks_progress": false,
+      "suggested_action_zh": null,
+      "completion_rule": "EXPAND_ASU_WITH_VALIDATED_OPERATIONS",
+      "status": "open"
+    },
+    {
+      "code": "EXPERIMENT_TEMPERATURE_MISSING",
+      "severity": "warning",
+      "message_zh": "衍射测量温度未报告；允许继续，但最终报告必须注明。",
+      "field_path": "normalized.experiment.temperature_K",
+      "evidence": [],
+      "blocks_progress": false,
+      "suggested_action_zh": null,
+      "completion_rule": null,
+      "status": "open"
+    },
+    {
+      "code": "EXPERIMENT_PRESSURE_MISSING",
+      "severity": "warning",
+      "message_zh": "衍射测量压力未报告；允许继续，但最终报告必须注明。",
+      "field_path": "normalized.experiment.pressure_GPa",
+      "evidence": [],
+      "blocks_progress": false,
+      "suggested_action_zh": null,
+      "completion_rule": null,
+      "status": "open"
+    },
+    {
+      "code": "FIBER_INTENSITY_ORIENTATION_CAUTION",
+      "severity": "warning",
+      "message_zh": "纤维样品的相对强度可能受取向影响；强度差异不能单独否定结构。",
+      "field_path": "normalized.experiment.datasets.0",
+      "evidence": [],
+      "blocks_progress": false,
+      "suggested_action_zh": null,
+      "completion_rule": null,
+      "status": "open"
+    },
+    {
+      "code": "FIBER_INTENSITY_ORIENTATION_CAUTION",
+      "severity": "warning",
+      "message_zh": "纤维样品的相对强度可能受取向影响；强度差异不能单独否定结构。",
+      "field_path": "normalized.experiment.datasets.1",
+      "evidence": [],
+      "blocks_progress": false,
+      "suggested_action_zh": null,
+      "completion_rule": null,
+      "status": "open"
+    },
+    {
+      "code": "STANDARD_REPRESENTATION_PENDING",
+      "severity": "auto_completion",
+      "message_zh": "国际标准空间群 setting 表示尚未生成。",
+      "field_path": "normalized.standard_crystallographic_representation",
+      "evidence": [],
+      "blocks_progress": false,
+      "suggested_action_zh": null,
+      "completion_rule": "STANDARDIZE_CELL_COORDINATES_SYMMETRY_AND_HKL_TOGETHER",
+      "status": "open"
+    },
+    {
+      "code": "WORKING_REPRESENTATION_PENDING",
+      "severity": "auto_completion",
+      "message_zh": "链轴统一沿 c 的程序工作表示尚未生成。",
+      "field_path": "normalized.polymer_working_representation",
+      "evidence": [],
+      "blocks_progress": false,
+      "suggested_action_zh": null,
+      "completion_rule": "TRANSFORM_CELL_COORDINATES_SYMMETRY_AND_HKL_TO_CHAIN_AXIS_C",
+      "status": "open"
+    }
+  ],
+  "fatal_count": 0,
+  "warning_count": 5,
+  "auto_completion_count": 4,
+  "can_continue": true
+}

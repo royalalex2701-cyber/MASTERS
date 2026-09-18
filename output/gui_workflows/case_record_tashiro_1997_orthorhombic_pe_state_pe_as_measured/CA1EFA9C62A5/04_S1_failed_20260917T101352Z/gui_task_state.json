@@ -1,0 +1,8 @@
+{
+  "record_type": "polycryst_gui_task_state",
+  "stage": "S1",
+  "status": "failed",
+  "updated_at": "2026-09-17T10:13:52.683034+00:00",
+  "manifest_path": "D:\\ProgramFiles\\Desktop\\聚合物晶体结构预测\\output\\gui_workflows\\case_record_tashiro_1997_orthorhombic_pe_state_pe_as_measured\\CA1EFA9C62A5\\04_S1\\S1_input_manifest.json",
+  "returncode": 1
+}

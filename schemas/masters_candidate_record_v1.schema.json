@@ -1,0 +1,148 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:masters:schema:candidate-record:1.0.0",
+  "title": "MASTERS Candidate Record 1.0.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_id", "schema_version", "candidate_id", "case_id", "plan_id", "created_at", "lineage", "structure", "geometry_checks", "fingerprint", "metrics", "selection"],
+  "properties": {
+    "schema_id": {"const": "urn:masters:schema:candidate-record:1.0.0"},
+    "schema_version": {"const": "1.0.0"},
+    "candidate_id": {"type": "string", "minLength": 1},
+    "case_id": {"type": "string", "minLength": 1},
+    "plan_id": {"type": "string", "minLength": 1},
+    "created_at": {"type": "string", "format": "date-time"},
+    "lineage": {
+      "type": "object", "additionalProperties": false,
+      "required": ["generation_method", "parent_candidate_ids", "generation_index"],
+      "properties": {
+        "generation_method": {"type": "string", "minLength": 1},
+        "parent_candidate_ids": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+        "generation_index": {"type": ["integer", "null"], "minimum": 0}
+      }
+    },
+    "structure": {
+      "type": "object", "additionalProperties": false,
+      "required": ["source_path", "snapshot_path", "sha256", "format", "cell", "atom_count", "composition"],
+      "properties": {
+        "source_path": {"type": "string", "minLength": 1},
+        "snapshot_path": {"type": "string", "minLength": 1},
+        "sha256": {"type": "string", "pattern": "^[A-Fa-f0-9]{64}$"},
+        "format": {"const": "cif"},
+        "cell": {
+          "type": "object", "additionalProperties": false,
+          "required": ["a", "b", "c", "alpha", "beta", "gamma", "volume"],
+          "properties": {
+            "a": {"type": "number", "exclusiveMinimum": 0}, "b": {"type": "number", "exclusiveMinimum": 0}, "c": {"type": "number", "exclusiveMinimum": 0},
+            "alpha": {"type": "number", "exclusiveMinimum": 0}, "beta": {"type": "number", "exclusiveMinimum": 0}, "gamma": {"type": "number", "exclusiveMinimum": 0},
+            "volume": {"type": "number", "exclusiveMinimum": 0}
+          }
+        },
+        "atom_count": {"type": "integer", "minimum": 1},
+        "composition": {"type": "object", "additionalProperties": {"type": "integer", "minimum": 1}}
+      }
+    },
+    "geometry_checks": {
+      "type": "object", "additionalProperties": false,
+      "required": ["status", "severe_overlap_count", "minimum_distance_angstrom", "repeat_stoichiometry_status", "periodic_topology_status", "messages"],
+      "properties": {
+        "status": {"enum": ["pass", "warning", "fail"]},
+        "severe_overlap_count": {"type": "integer", "minimum": 0},
+        "minimum_distance_angstrom": {"type": "number", "minimum": 0},
+        "repeat_stoichiometry_status": {"enum": ["pass", "fail", "not_checked"]},
+        "periodic_topology_status": {"enum": ["pass", "fail", "pending"]},
+        "messages": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "fingerprint": {
+      "type": "object", "additionalProperties": false,
+      "required": ["method", "version", "digest", "cell_vector", "pair_distance_count", "pair_distance_keys", "pair_distance_vector"],
+      "properties": {
+        "method": {"const": "composition_cell_pair_distance"},
+        "version": {"const": "1.0.0"},
+        "digest": {"type": "string", "pattern": "^[A-Fa-f0-9]{64}$"},
+        "cell_vector": {"type": "array", "items": {"type": "number"}, "minItems": 7, "maxItems": 7},
+        "pair_distance_count": {"type": "integer", "minimum": 0},
+        "pair_distance_keys": {"type": "array", "items": {"type": "string"}},
+        "pair_distance_vector": {"type": "array", "items": {"type": "number", "minimum": 0}},
+        "coordinate_digest_translation": {"type": "string", "pattern": "^[A-Fa-f0-9]{64}$"},
+        "coordinate_digest_orthorhombic_sign": {"type": ["string", "null"], "pattern": "^[A-Fa-f0-9]{64}$"},
+        "coordinate_tolerance_fractional": {"type": "number", "exclusiveMinimum": 0}
+      }
+    },
+    "metrics": {
+      "type": "object", "additionalProperties": false,
+      "required": ["energy_per_repeat_ev", "diffraction_mismatch", "density_g_cm3"],
+      "properties": {
+        "energy_per_repeat_ev": {"type": ["number", "null"]},
+        "diffraction_mismatch": {"type": ["number", "null"], "minimum": 0},
+        "density_g_cm3": {"type": ["number", "null"], "exclusiveMinimum": 0}
+      }
+    },
+    "evaluations": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["evaluation_id", "kind", "model", "status", "input_structure_sha256", "task_manifest_path", "task_manifest_sha256", "energy_total_ev", "energy_per_repeat_ev", "repeat_units_supercell", "pressure_bar", "final_fmax_ev_per_angstrom", "relaxed_dump_path", "relaxed_dump_sha256", "relaxed_cif_path", "relaxed_cif_sha256"],
+        "properties": {
+          "evaluation_id": {"type": "string", "minLength": 1},
+          "kind": {"const": "fast_energy_fixed_cell_relax"},
+          "model": {"type": "string", "minLength": 1},
+          "status": {"const": "complete"},
+          "input_structure_sha256": {"type": "string", "pattern": "^[A-Fa-f0-9]{64}$"},
+          "task_manifest_path": {"type": "string", "minLength": 1},
+          "task_manifest_sha256": {"type": "string", "pattern": "^[A-Fa-f0-9]{64}$"},
+          "energy_total_ev": {"type": "number"},
+          "energy_per_repeat_ev": {"type": "number"},
+          "repeat_units_supercell": {"type": "integer", "minimum": 1},
+          "pressure_bar": {"type": "number"},
+          "final_fmax_ev_per_angstrom": {"type": "number", "minimum": 0},
+          "relaxed_dump_path": {"type": "string", "minLength": 1},
+          "relaxed_dump_sha256": {"type": "string", "pattern": "^[A-Fa-f0-9]{64}$"},
+          "relaxed_cif_path": {"type": "string", "minLength": 1},
+          "relaxed_cif_sha256": {"type": "string", "pattern": "^[A-Fa-f0-9]{64}$"}
+        }
+      }
+    },
+    "diffraction_evaluations": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["evaluation_id", "kind", "status", "dataset_id", "input_kind", "input_structure_path", "input_structure_sha256", "scattering_model", "thermal_policy", "reflection_count", "scale_to_observed", "r1_all_rows", "r1_nonoverlap_rows", "r1_overlap_grouped", "pearson", "selected_mismatch_name", "selected_mismatch", "details_path", "details_sha256", "limitations"],
+        "properties": {
+          "evaluation_id": {"type": "string", "minLength": 1},
+          "kind": {"const": "experimental_diffraction_comparison"},
+          "status": {"const": "complete"},
+          "dataset_id": {"type": "string", "minLength": 1},
+          "input_kind": {"enum": ["hkl_fobs", "hkl_iobs"]},
+          "input_structure_path": {"type": "string", "minLength": 1},
+          "input_structure_sha256": {"type": "string", "pattern": "^[A-Fa-f0-9]{64}$"},
+          "scattering_model": {"type": "string", "minLength": 1},
+          "thermal_policy": {"type": "string", "minLength": 1},
+          "reflection_count": {"type": "integer", "minimum": 1},
+          "scale_to_observed": {"type": "number"},
+          "r1_all_rows": {"type": "number", "minimum": 0},
+          "r1_nonoverlap_rows": {"type": "number", "minimum": 0},
+          "r1_overlap_grouped": {"type": "number", "minimum": 0},
+          "pearson": {"type": "number", "minimum": -1, "maximum": 1},
+          "selected_mismatch_name": {"type": "string", "minLength": 1},
+          "selected_mismatch": {"type": "number", "minimum": 0},
+          "details_path": {"type": "string", "minLength": 1},
+          "details_sha256": {"type": "string", "pattern": "^[A-Fa-f0-9]{64}$"},
+          "limitations": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "selection": {
+      "type": "object", "additionalProperties": false,
+      "required": ["duplicate_group_id", "is_representative", "pareto_status", "retention_status", "reasons"],
+      "properties": {
+        "duplicate_group_id": {"type": ["string", "null"]},
+        "is_representative": {"type": ["boolean", "null"]},
+        "pareto_status": {"enum": ["pending", "pareto", "dominated", "unranked"]},
+        "retention_status": {"enum": ["registered", "rejected_hard_filter", "retained_for_s0_s1_s2", "duplicate"]},
+        "reasons": {"type": "array", "items": {"type": "string"}}
+      }
+    }
+  }
+}

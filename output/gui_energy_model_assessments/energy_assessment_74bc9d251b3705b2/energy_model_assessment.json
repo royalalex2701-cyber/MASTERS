@@ -1,0 +1,144 @@
+{
+  "schema_id": "urn:masters:schema:energy-model-assessment:1.0.0",
+  "schema_version": "1.0.0",
+  "assessment_id": "energy_assessment_74bc9d251b3705b2",
+  "created_at": "2026-09-17T06:27:17.814299+00:00",
+  "registry_version": "masters-organic-energy-tools/1.0.0",
+  "source": {
+    "path": "D:\\ProgramFiles\\Desktop\\聚合物晶体结构预测\\output\\标准数据模型_v1\\tashiro_1997_pe_case_confirmed.json",
+    "sha256": "74BC9D251B3705B20A209E52751A3122FF3BE1919D30CD8421E4E0CD63217D0A"
+  },
+  "chemical_profile": {
+    "formula": "C2H4",
+    "elements": [
+      "C",
+      "H"
+    ],
+    "net_charge_per_repeat": 0,
+    "aromatic_bonds_present": false,
+    "multiple_bonds_present": false,
+    "conjugation_sensitive": false,
+    "hydrocarbon_only": true,
+    "common_organic_elements_only": true,
+    "elements_outside_common_organic_scope": [],
+    "topology_review_status": "unreviewed",
+    "connection_port_count": 2
+  },
+  "tools": [
+    {
+      "code": "lammps_airebo",
+      "label": "LAMMPS + AIREBO",
+      "role": "fast_prescreen",
+      "status": "recommended",
+      "reason": "重复单元只含C/H且净电荷为0；AIREBO具有C/H参数，可用于烃类候选的快速固定晶胞松弛。",
+      "requirements": [
+        "仅C/H元素",
+        "净电荷为0",
+        "周期连接已核对",
+        "LAMMPS MANYBODY包和CH.airebo文件"
+      ],
+      "warnings": [
+        "属于经验反应力场；必须用小批量DFT结果验证候选能量排序。"
+      ],
+      "official_sources": [
+        "https://docs.lammps.org/stable/pair_airebo.html"
+      ]
+    },
+    {
+      "code": "xtb_mcgfnff",
+      "label": "xTB + mcGFN-FF/GFN-FF",
+      "role": "fast_prescreen",
+      "status": "alternative",
+      "reason": "GFN-FF支持周期边界和三维晶胞优化；mcGFN-FF面向分子晶体，可作为一般有机聚合物候选的低成本模型。",
+      "requirements": [
+        "安装支持周期GFN-FF的xtb",
+        "明确总电荷",
+        "周期连接/拓扑正确",
+        "先固定晶胞测试收敛"
+      ],
+      "warnings": [
+        "周期GFN-FF势能面可能粗糙并出现收敛困难。",
+        "芳香、共轭、强氢键或卤键体系必须用DFT抽样校验结构和相对能量。"
+      ],
+      "official_sources": [
+        "https://xtb-docs.readthedocs.io/en/latest/gfnff.html"
+      ]
+    },
+    {
+      "code": "openff_interchange",
+      "label": "OpenFF Sage + Interchange",
+      "role": "parameterized_force_field",
+      "status": "manual_parameterization_required",
+      "reason": "可为有机分子分配键、角、二面角、范德华和静电参数，但任意无限合成聚合物不能仅凭名称自动参数化。",
+      "requirements": [
+        "显式键级、形式电荷和立体化学",
+        "为周期聚合连接建立可复核映射",
+        "确认每个参数均成功匹配"
+      ],
+      "warnings": [
+        "OpenFF文档中的直接聚合物读取主要针对标准蛋白；合成聚合物需要显式模板和额外验证。"
+      ],
+      "official_sources": [
+        "https://docs.openforcefield.org/projects/toolkit/en/0.15.2/api/generated/openff.toolkit.topology.Topology.html",
+        "https://docs.openforcefield.org/projects/interchange/en/stable/using/collections.html"
+      ]
+    },
+    {
+      "code": "custom_classical_force_field",
+      "label": "GAFF2 / PCFF / COMPASS 等已参数化力场",
+      "role": "parameterized_force_field",
+      "status": "manual_parameterization_required",
+      "reason": "只有在课题组已有完整参数、原子类型和电荷来源时才可作为候选筛选工具。",
+      "requirements": [
+        "完整原子类型",
+        "键角与二面角参数",
+        "原子电荷",
+        "周期聚合键",
+        "许可证与版本记录"
+      ],
+      "warnings": [
+        "不同力场的绝对能量不能混排；缺参数时不得用相似原子类型静默代替。"
+      ],
+      "official_sources": []
+    },
+    {
+      "code": "qe_pbe_d3",
+      "label": "Quantum ESPRESSO + PBE-D3",
+      "role": "final_dft",
+      "status": "required_after_calibration",
+      "reason": "作为所有保留候选的S1/S2正式能量与力模型；色散修正用于描述聚合物链间非共价作用。",
+      "requirements": [
+        "每种元素的同一泛函赝势及SHA-256",
+        "截断能收敛测试",
+        "k点收敛测试",
+        "SCF预检",
+        "同一批候选使用完全一致的DFT设置"
+      ],
+      "warnings": [
+        "聚乙烯70/560 Ry和2×3×6参数不能自动套用到含新元素或明显不同晶胞的聚合物。",
+        "带电重复单元需先定义电中性晶胞、对离子或补偿方案。"
+      ],
+      "official_sources": [
+        "https://www.quantum-espresso.org/Doc/INPUT_PW.html"
+      ]
+    }
+  ],
+  "recommendation": {
+    "preferred_fast_model": "lammps_airebo",
+    "required_final_model": "qe_pbe_d3",
+    "selection_method": "rule_based_applicability; no fixed weighted score",
+    "reason": "重复单元只含C/H且净电荷为0；AIREBO具有C/H参数，可用于烃类候选的快速固定晶胞松弛。"
+  },
+  "blocking_conditions": [
+    "重复单元定义尚未human_verified/accepted；正式计算前需要人工核对连接位点和周期键。"
+  ],
+  "validation_plan": [
+    "从候选中选择低能、好衍射和不同结构族的代表子集。",
+    "用同一PBE-D3设置计算代表子集的单点能或S1结果。",
+    "比较快速模型与DFT的能量排序、结构保持情况和异常键变化。",
+    "若排序或结构明显不一致，快速模型只能用于几何预处理，不能用于淘汰候选。"
+  ],
+  "warnings": [
+    "未检测到芳香/多重键，但仍需验证快速模型是否保持正确晶体堆积与能量排序。"
+  ]
+}

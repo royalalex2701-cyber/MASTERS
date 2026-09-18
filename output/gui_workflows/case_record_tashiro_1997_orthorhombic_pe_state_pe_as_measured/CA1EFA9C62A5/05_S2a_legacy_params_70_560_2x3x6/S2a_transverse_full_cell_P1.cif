@@ -1,0 +1,34 @@
+data_tashiro_1997_pe_S2a_transverse_relax
+# S2a: PBE-D3 vc-relax of a and b; polymer chain period c fixed.
+# Full-cell atoms are explicit in P1; detected symmetry is recorded in the JSON report.
+_cell_length_a 7.13377286
+_cell_length_b 4.91046841
+_cell_length_c 2.54500000
+_cell_angle_alpha 90.00000000
+_cell_angle_beta 90.00000000
+_cell_angle_gamma 90.00000000
+_space_group_name_H-M_alt 'P 1'
+_space_group_IT_number 1
+loop_
+_space_group_symop_id
+_space_group_symop_operation_xyz
+1 'x,y,z'
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_occupancy
+site_c__eq_01 C 0.4597484366 0.5621108184 0.2499999942 1.000000
+site_c__eq_02 C 0.5402515548 0.4378891920 0.7499999942 1.000000
+site_c__eq_03 C 0.9597484455 0.9378891804 0.2499999975 1.000000
+site_c__eq_04 C 0.0402515643 0.0621108065 0.7499999976 1.000000
+site_ha__eq_01 H 0.3059884094 0.5385879966 0.2499999998 1.000000
+site_ha__eq_02 H 0.6940115809 0.4614120240 0.7500000004 1.000000
+site_ha__eq_03 H 0.8059884195 0.9614120094 0.2500000046 1.000000
+site_ha__eq_04 H 0.1940115909 0.0385879782 0.7500000044 1.000000
+site_hb__eq_01 H 0.4861673700 0.7836688851 0.2499999990 1.000000
+site_hb__eq_02 H 0.5138326205 0.2163311238 0.7499999997 1.000000
+site_hb__eq_03 H 0.9861673773 0.7163311120 0.2500000044 1.000000
+site_hb__eq_04 H 0.0138326302 0.2836688737 0.7500000043 1.000000

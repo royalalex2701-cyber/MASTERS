@@ -1,0 +1,173 @@
+{
+  "record_type": "polycryst_stage_result",
+  "stage": "S2b_full_lengths_relax",
+  "status": "complete",
+  "created_at": "2026-09-17T12:02:38.460696+00:00",
+  "parents": {
+    "confirmed_case": {
+      "path": "D:\\ProgramFiles\\Desktop\\聚合物晶体结构预测\\output\\标准数据模型_v1\\tashiro_1997_pe_case_confirmed.json",
+      "sha256": "74BC9D251B3705B20A209E52751A3122FF3BE1919D30CD8421E4E0CD63217D0A"
+    },
+    "S0_record": {
+      "path": "D:\\ProgramFiles\\Desktop\\聚合物晶体结构预测\\output\\gui_workflows\\case_record_tashiro_1997_orthorhombic_pe_state_pe_as_measured\\CA1EFA9C62A5\\03_S0\\S0_reported_record.json",
+      "sha256": "7FD91CC87DC55DC307762BCE1E4CCDB648CDEEF8C0DE3E97D2F823CD9959FE80"
+    },
+    "S1_record": {
+      "path": "D:\\ProgramFiles\\Desktop\\聚合物晶体结构预测\\output\\gui_workflows\\case_record_tashiro_1997_orthorhombic_pe_state_pe_as_measured\\CA1EFA9C62A5\\04_S1\\S1_fixed_cell_record.json",
+      "sha256": "BBFC9B58D40E8D14A91B89C6A8130A7A8BAC04A3778DA7BD470D76DC4A653190"
+    },
+    "S2a_record": {
+      "path": "D:\\ProgramFiles\\Desktop\\聚合物晶体结构预测\\output\\gui_workflows\\case_record_tashiro_1997_orthorhombic_pe_state_pe_as_measured\\CA1EFA9C62A5\\05_S2a\\S2a_transverse_record.json",
+      "sha256": "00B2AAD0D5F3A32F1BC827FC9C81234D06E73E0EDC16BAE58267BF7B7CA41FDF"
+    },
+    "S2b_input_manifest": {
+      "path": "D:\\ProgramFiles\\Desktop\\聚合物晶体结构预测\\output\\gui_workflows\\case_record_tashiro_1997_orthorhombic_pe_state_pe_as_measured\\CA1EFA9C62A5\\06_S2b\\S2b_input_manifest.json",
+      "sha256": "9E0F0ACEFACE8CB90724897DF8A4B2A4FE4E0F9721F362CC5C555156E4419962"
+    }
+  },
+  "qe_run": {
+    "output": "D:\\ProgramFiles\\Desktop\\聚合物晶体结构预测\\output\\gui_workflows\\case_record_tashiro_1997_orthorhombic_pe_state_pe_as_measured\\CA1EFA9C62A5\\06_S2b\\masters_S2b_full_lengths.out",
+    "sha256": "F8B01F920BD70FBD72EB7BF9D28BEBEA77CEC542B6A1A2FE241530D463AF5BDB",
+    "job_done": true,
+    "bfgs_converged": true,
+    "scf_cycles": 19,
+    "bfgs_steps": 18,
+    "initial_energy_Ry": -83.30099337,
+    "final_energy_Ry": -83.30117945,
+    "final_enthalpy_Ry": -83.3011783481,
+    "energy_change_Ry": -0.00018608000000597258,
+    "energy_change_from_S2a_final_Ry": -0.00018608000000597258,
+    "final_total_force_Ry_per_Bohr": 0.000258,
+    "final_max_atom_force_Ry_per_Bohr": 8.951693303504091e-05,
+    "final_stress_kbar": {
+      "pressure": 0.11,
+      "xx": 0.07,
+      "xy": -0.0,
+      "xz": 0.0,
+      "yx": -0.0,
+      "yy": 0.26,
+      "yz": 0.0,
+      "zx": 0.0,
+      "zy": 0.0,
+      "zz": -0.0
+    },
+    "all_length_stress_pass": true
+  },
+  "structure_validation": {
+    "cell_freedom": "a, b and c lengths; all angles fixed",
+    "final_cell": {
+      "a_angstrom": 7.137538891,
+      "b_angstrom": 4.87757368,
+      "c_angstrom": 2.558041917,
+      "alpha_deg": 90.0,
+      "beta_deg": 90.0,
+      "gamma_deg": 90.0,
+      "crystal_system": "orthorhombic",
+      "source_refs": [],
+      "derived_fields": [
+        "all_cell_parameters_from_S2b_QE_vc_relax"
+      ]
+    },
+    "cell_changes_from_S0": {
+      "a": {
+        "reference_angstrom": 7.432,
+        "S2b_angstrom": 7.137538891,
+        "delta_angstrom": -0.2944611090000002,
+        "delta_percent": -3.9620708961248696
+      },
+      "b": {
+        "reference_angstrom": 4.929,
+        "S2b_angstrom": 4.87757368,
+        "delta_angstrom": -0.051426320000000025,
+        "delta_percent": -1.0433418543315032
+      },
+      "c": {
+        "reference_angstrom": 2.545,
+        "S2b_angstrom": 2.558041917,
+        "delta_angstrom": 0.013041917000000236,
+        "delta_percent": 0.512452534381147
+      }
+    },
+    "cell_changes_from_S2a": {
+      "a": {
+        "reference_angstrom": 7.134115077,
+        "S2b_angstrom": 7.137538891,
+        "delta_angstrom": 0.003423814000000469,
+        "delta_percent": 0.04799213305428651
+      },
+      "b": {
+        "reference_angstrom": 4.910983717,
+        "S2b_angstrom": 4.87757368,
+        "delta_angstrom": -0.03341003699999945,
+        "delta_percent": -0.6803125183320491
+      },
+      "c": {
+        "reference_angstrom": 2.545,
+        "S2b_angstrom": 2.558041917,
+        "delta_angstrom": 0.013041917000000236,
+        "delta_percent": 0.512452534381147
+      }
+    },
+    "orthogonal_angles_pass": true,
+    "atom_count": 12,
+    "detected_space_group_number": 62,
+    "detected_space_group_symbol": "Pnma",
+    "periodic_bond_status": "pass",
+    "periodic_bond_count": 12,
+    "coordination_numbers": {
+      "site_c__eq_01": 4,
+      "site_c__eq_02": 4,
+      "site_ha__eq_01": 1,
+      "site_hb__eq_01": 1,
+      "site_ha__eq_02": 1,
+      "site_hb__eq_02": 1,
+      "site_c__eq_03": 4,
+      "site_c__eq_04": 4,
+      "site_ha__eq_03": 1,
+      "site_hb__eq_03": 1,
+      "site_ha__eq_04": 1,
+      "site_hb__eq_04": 1
+    },
+    "displacement_from_S2a": {
+      "all_atom_rms_angstrom": 0.013749016497565497,
+      "all_atom_max_angstrom": 0.0178833681929115,
+      "carbon_rms_angstrom": 0.003412156695379823,
+      "carbon_max_angstrom": 0.003415122282577167
+    },
+    "cif": "D:\\ProgramFiles\\Desktop\\聚合物晶体结构预测\\output\\gui_workflows\\case_record_tashiro_1997_orthorhombic_pe_state_pe_as_measured\\CA1EFA9C62A5\\06_S2b\\S2b_full_lengths_full_cell_P1.cif"
+  },
+  "diffraction_validation": {
+    "reflection_count": 59,
+    "reported_fcalc_count": 59,
+    "scale_to_fobs": 1.0240990761748687,
+    "R1_vs_Fobs_all_rows": 0.12355175927361459,
+    "R1_vs_Fobs_nonoverlap_rows": 0.10597342423185935,
+    "R1_vs_Fobs_overlap_intensity_grouped": 0.11815733120574493,
+    "pearson_Fcalc_vs_Fobs": 0.9874448335968047,
+    "scale_to_reported_Fcalc": 1.0249906124051902,
+    "R1_recalculated_vs_reported_Fcalc": 0.037295278172254545,
+    "R1_reported_Fcalc_vs_Fobs": 0.11667190810792932,
+    "d_spacing_mean_absolute_relative_error": 0.01820837797395515,
+    "d_spacing_max_absolute_relative_error": 0.045132308352893016,
+    "thermal_parameter_policy": "为隔离几何变化，沿用 S0 文献 ADP；Fcalc 使用 S2b 晶胞计算的 d。",
+    "S0_R1_vs_Fobs_all_rows": 0.11586644392519603,
+    "S1_R1_vs_Fobs_all_rows": 0.12118264919000674,
+    "S2a_R1_vs_Fobs_all_rows": 0.12342819844178245,
+    "delta_R1_from_S0": 0.007685315348418556,
+    "delta_R1_from_S1": 0.0023691100836078505,
+    "delta_R1_from_S2a": 0.00012356083183213962,
+    "provisional_warning_threshold_absolute_R1": 0.01,
+    "status": "pass",
+    "details_csv": "D:\\ProgramFiles\\Desktop\\聚合物晶体结构预测\\output\\gui_workflows\\case_record_tashiro_1997_orthorhombic_pe_state_pe_as_measured\\CA1EFA9C62A5\\06_S2b\\S2b_Fcalc_59_reflections.csv"
+  },
+  "warnings": [],
+  "advisories": [
+    "至少一个晶胞长度相对实验值改变超过 3%。",
+    "至少一条反射的 d 间距相对实验值偏差超过 3%。"
+  ],
+  "decision": {
+    "workflow_complete_through_S2b": true,
+    "automatic_final_structure_selection": false,
+    "reason": "S2b 是全长度敏感性检查；最终用于性质计算的结构需并列比较 S0/S1/S2a/S2b 的实验一致性与能量。"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "status": "S0_complete_with_explicit_program_branch_assumptions",
+  "row_count": 59,
+  "limitations": [
+    "论文报告 68 个观测反射，当前只转录 59 行。",
+    "来源对重叠反射做过迭代强度分配。",
+    "反射不确定度未报告。",
+    "来源逐原子占有率未报告；本 S0 分支显式采用 1.0。"
+  ],
+  "scale_to_Fobs": 0.9939164129904643,
+  "R1_all_59_rows": 0.11586612357037816,
+  "R1_nonoverlap_rows": 0.0985919718882627,
+  "R1_overlap_intensity_grouped": 0.11214806798978712,
+  "pearson_F_all_rows": 0.9887427666787757,
+  "implementation_validation_R1_vs_reported_Fcalc": 0.011094035168631682,
+  "source_reported_Fcalc_R1_vs_Fobs": 0.11667190810792932,
+  "maximum_abs_d_difference_angstrom": 0.031240307789871746,
+  "method": {
+    "scattering_factors": "Cromer-Mann neutral atom coefficients for C and H",
+    "thermal_factors": "reported diagonal carbon Uij and hydrogen Uiso in source Pnam axes",
+    "overlap_metric": "sum F^2 within each reported overlap group, then compare square roots"
+  }
+}

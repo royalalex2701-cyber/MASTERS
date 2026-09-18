@@ -1,0 +1,86 @@
+{
+  "schema": "polymer_workflow_config_v1",
+  "project_id": "PE_Tashiro_stage1_manual_baseline",
+  "stage": "stage1_manual_baseline",
+  "interface_preference": "gui_first",
+  "candidate_generation": {
+    "method": "constrained_grid_existing_pe_starter",
+    "candidate_directory": "../../../pe_starter/verified_demo/candidates",
+    "preserve_polymer_topology": true,
+    "reported_space_group_for_validation": "Pnam",
+    "generation_space_group": "P1",
+    "chains_per_cell": [
+      2
+    ],
+    "cell_constraints": {
+      "mode": "fixed_experimental_cell_first",
+      "cell_angstrom": [
+        7.432,
+        4.929,
+        2.545
+      ],
+      "angles_deg": [
+        90.0,
+        90.0,
+        90.0
+      ]
+    },
+    "variables": [
+      "chain_1_rotation_about_c",
+      "chain_2_rotation_about_c",
+      "chain_2_translation_along_c"
+    ],
+    "grid_counts": [
+      6,
+      6,
+      6
+    ],
+    "total_geometric_starting_points": 216
+  },
+  "geometry_gate": {
+    "check_composition": true,
+    "check_valence": true,
+    "check_periodic_connectivity": true,
+    "check_unwanted_crosslinks": true,
+    "minimum_interchain_distance_angstrom": 1.6,
+    "minimum_distance_role": "loose_initial_overlap_filter_only"
+  },
+  "energy": {
+    "coarse_backend_options": [
+      "Materials_Studio_Forcite_after_forcefield_validation",
+      "LAMMPS_after_topology_and_forcefield_validation"
+    ],
+    "final_backend_options": [
+      "Quantum_ESPRESSO",
+      "VASP_if_licensed"
+    ],
+    "selected_backend": null,
+    "selected_model": null,
+    "normalize_by": "C2H4_crystallographic_repeat",
+    "require_convergence": true
+  },
+  "diffraction_scoring": {
+    "enabled": false,
+    "reason_disabled": "Tashiro_hkl_Fobs_independence_and_overlap_processing_require_manual_review",
+    "backend_after_review": "dedicated_structure_factor_adapter",
+    "quantity_compared": "Fcalc_vs_Fobs_after_definition_audit",
+    "reference_file": "02_experiment_Tashiro_隐藏坐标.json"
+  },
+  "multiobjective": {
+    "enabled": false,
+    "activation_condition": "single_candidate_energy_and_diffraction_paths_validated"
+  },
+  "deduplication": {
+    "backend": "to_be_selected",
+    "polymer_topology_aware_review": true,
+    "tolerances": null
+  },
+  "truth_status": {
+    "geometry_candidates_generated": true,
+    "real_forcefield_optimization_run": false,
+    "real_DFT_run": false,
+    "experimental_scoring_run": false,
+    "final_structure_determined": false
+  }
+}
+

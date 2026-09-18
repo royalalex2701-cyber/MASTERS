@@ -1,0 +1,74 @@
+{
+  "schema": "polymer_crystal_input_v1",
+  "polymer_id": "PE_Tashiro_orthorhombic_benchmark",
+  "polymer_name": "polyethylene",
+  "repeat_unit": {
+    "representation_type": "mapped_smiles",
+    "value": "[*:1]CC[*:2]",
+    "connection_points": [
+      {
+        "label": "head",
+        "dummy_atom_map": 1,
+        "connects_to": "tail_of_previous_repeat"
+      },
+      {
+        "label": "tail",
+        "dummy_atom_map": 2,
+        "connects_to": "head_of_next_repeat"
+      }
+    ],
+    "inter_repeat_bond_order": 1,
+    "atoms_removed_during_connection": [
+      "dummy_atom_1",
+      "dummy_atom_2"
+    ],
+    "constitutional_repeat_formula": "C2H4",
+    "minimal_chain_step_formula": "CH2",
+    "crystallographic_repeat_formula": "C2H4",
+    "constitutional_repeats_per_chain_period": 1
+  },
+  "chain_conformation": {
+    "user_confirmed": true,
+    "name": "all_trans_planar_zigzag",
+    "backbone_description": "planar zigzag carbon backbone",
+    "tacticity": "not_applicable",
+    "cis_trans_pattern": "all_trans",
+    "helical_or_planar": "planar",
+    "key_torsions_deg": [
+      180.0
+    ],
+    "side_chain_conformation": "not_applicable",
+    "chain_axis": "c",
+    "translation_period_angstrom": 2.545
+  },
+  "evidence": [
+    {
+      "claim": "connection_points",
+      "source": "polyethylene constitutional structure",
+      "location_in_source": "user/literature review required",
+      "status": "accepted_for_benchmark"
+    },
+    {
+      "claim": "basic_chain_conformation",
+      "source": "Tashiro orthorhombic polyethylene record",
+      "location_in_source": "reference coordinates withheld during search",
+      "status": "accepted_as_explicit_prior"
+    }
+  ],
+  "hard_constraints": {
+    "preserve_inter_repeat_connectivity": true,
+    "allow_bond_breaking": false,
+    "allow_crosslinking": false,
+    "allowed_chain_conformations": [
+      "all_trans_planar_zigzag"
+    ]
+  },
+  "manual_checks": {
+    "valence_checked": true,
+    "three_repeat_test_checked": true,
+    "periodic_bond_checked": true,
+    "stereochemistry_checked": true
+  },
+  "benchmark_note": "链构象是本基准的显式先验；参考晶体原子坐标没有用于确定两条链的相对取向和错位。"
+}
+

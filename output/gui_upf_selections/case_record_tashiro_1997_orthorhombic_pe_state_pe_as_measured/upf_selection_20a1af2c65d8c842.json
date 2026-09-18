@@ -1,0 +1,89 @@
+{
+  "schema_id": "urn:masters:schema:upf-selection:1.0.0",
+  "schema_version": "1.0.0",
+  "selection_id": "upf_selection_20a1af2c65d8c842",
+  "case_id": "case_record_tashiro_1997_orthorhombic_pe_state_pe_as_measured",
+  "created_at": "2026-09-17T08:30:20.436051+00:00",
+  "compute_setup": {
+    "path": "D:\\ProgramFiles\\Desktop\\聚合物晶体结构预测\\output\\gui_compute_setups\\case_record_tashiro_1997_orthorhombic_pe_state_pe_as_measured\\compute_setup_211dd625b59975d9.json",
+    "sha256": "2EC3C5FD4C174FBB116E03C488406332ADC2428BA00D17C43E27BE1754C2C51E"
+  },
+  "functional_consistency": {
+    "status": "pass",
+    "normalized_functionals": [
+      "PBE"
+    ]
+  },
+  "elements": [
+    {
+      "element": "C",
+      "selected_file": {
+        "filename": "C.pbe-n-kjpaw_psl.1.0.0.UPF",
+        "installed_path": "/usr/share/espresso/pseudo/C.pbe-n-kjpaw_psl.1.0.0.UPF",
+        "sha256": "9900D1EFD50B9848E31849F39094B33348486B400EE51E0F3922F716137CF3D7"
+      },
+      "metadata": {
+        "upf_format_version": "2.0.1",
+        "element": "C",
+        "pseudopotential_type": "PAW",
+        "exchange_correlation": "PBE",
+        "exchange_correlation_raw": "SLA  PW   PBX  PBC",
+        "generator": "Generated using \"atomic\" code by A. Dal Corso  v.5.1",
+        "author": "ADC",
+        "generation_date": "10Oct2014",
+        "suggested_ecutwfc_Ry": 40.18675879987882,
+        "suggested_ecutrho_Ry": 326.260572947506
+      },
+      "checks": {
+        "file_read": "pass",
+        "element_matches": "pass",
+        "functional_present": "pass",
+        "type_present": "pass",
+        "suggested_ecutwfc_present": "pass",
+        "suggested_ecutrho_present": "pass"
+      },
+      "status": "ready_for_confirmation",
+      "message": "UPF 元数据完整，等待用户确认。",
+      "user_confirmed": true,
+      "confirmed_at": "2026-09-17T08:30:20.436051+00:00"
+    },
+    {
+      "element": "H",
+      "selected_file": {
+        "filename": "H.pbe-rrkjus_psl.1.0.0.UPF",
+        "installed_path": "/usr/share/espresso/pseudo/H.pbe-rrkjus_psl.1.0.0.UPF",
+        "sha256": "27F8A7E87851D59A2698237D6AB4578D62950640F4F175781B015A0CE731F962"
+      },
+      "metadata": {
+        "upf_format_version": "2.0.1",
+        "element": "H",
+        "pseudopotential_type": "USPP",
+        "exchange_correlation": "PBE",
+        "exchange_correlation_raw": "PBE",
+        "generator": "Generated using \"atomic\" code by A. Dal Corso  v.5.1",
+        "author": "Lorenzo Paulatto",
+        "generation_date": "10Oct2014",
+        "suggested_ecutwfc_Ry": 45.65575245953494,
+        "suggested_ecutrho_Ry": 220.9107369069167
+      },
+      "checks": {
+        "file_read": "pass",
+        "element_matches": "pass",
+        "functional_present": "pass",
+        "type_present": "pass",
+        "suggested_ecutwfc_present": "pass",
+        "suggested_ecutrho_present": "pass"
+      },
+      "status": "ready_for_confirmation",
+      "message": "UPF 元数据完整，等待用户确认。",
+      "user_confirmed": true,
+      "confirmed_at": "2026-09-17T08:30:20.436051+00:00"
+    }
+  ],
+  "status": "confirmed",
+  "blocking_conditions": [],
+  "warnings": [
+    "UPF 中的建议截断能只是收敛测试起点，不是本体系的最终收敛值。",
+    "本记录确认的是具体文件身份和元数据；最终设置仍需根据计算结果选定。"
+  ]
+}

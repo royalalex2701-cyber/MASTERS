@@ -1,0 +1,75 @@
+{
+  "schema_id": "urn:polycryst:schema:s0-record:1.0.0",
+  "schema_version": "1.0.0",
+  "s0_id": "case_record_tashiro_1997_orthorhombic_pe_state_pe_as_measured.S0_reported",
+  "created_at": "2026-09-16T12:48:04.257361+00:00",
+  "stage": "S0_reported",
+  "status": "complete_with_warnings",
+  "parent_case": {
+    "case_id": "case_record_tashiro_1997_orthorhombic_pe_state_pe_as_measured",
+    "path": "D:\\ProgramFiles\\Desktop\\聚合物晶体结构预测\\output\\标准数据模型_v1\\tashiro_1997_pe_case_confirmed.json",
+    "sha256": "74BC9D251B3705B20A209E52751A3122FF3BE1919D30CD8421E4E0CD63217D0A"
+  },
+  "structure": {
+    "source_representation": "working",
+    "coordinate_policy": "文献坐标和实验晶胞保持不变；ASU 仅做对称展开，未做几何优化。",
+    "cell": {
+      "a_angstrom": 7.432,
+      "b_angstrom": 4.929,
+      "c_angstrom": 2.545,
+      "alpha_deg": 90.0,
+      "beta_deg": 90.0,
+      "gamma_deg": 90.0,
+      "crystal_system": "orthorhombic",
+      "source_refs": [
+        {
+          "record_path": "D:\\ProgramFiles\\Desktop\\刘国明-聚合物晶体结构解析程序\\extractions\\1997_tashiro_orthorhombic_polyethylene.json",
+          "json_pointer": "/source_report/unit_cells/0",
+          "claim_ids": [],
+          "note": "角度若未直接报告，则由晶系约束补全。"
+        }
+      ],
+      "derived_fields": [
+        "angle_alpha",
+        "angle_beta",
+        "angle_gamma"
+      ]
+    },
+    "atom_count": 12,
+    "cell_composition": "C4H8",
+    "occupancy": "全部原子经用户确认采用 1.0",
+    "cif_path": "D:\\ProgramFiles\\Desktop\\聚合物晶体结构预测\\output\\标准数据模型_v1\\tashiro_S0\\S0_reported_full_cell_P1.cif"
+  },
+  "scattering_model": {
+    "radiation": "x_ray",
+    "wavelength_angstrom": 0.71073,
+    "atomic_form_factors": "Gemmi IT92 neutral-atom X-ray scattering factors",
+    "thermal_motion": "source-reported Uij for C and Uiso for H",
+    "occupancy_treatment": "user-confirmed full occupancy"
+  },
+  "reflection_validation": {
+    "dataset_id": "dataset_pe_table_i",
+    "reflection_count": 59,
+    "reported_fcalc_count": 59,
+    "scale_to_fobs": 0.9938154032017126,
+    "R1_vs_Fobs_all_rows": 0.11586644392519603,
+    "R1_vs_Fobs_nonoverlap_rows": 0.09868071502065362,
+    "R1_vs_Fobs_overlap_intensity_grouped": 0.11218817146233089,
+    "pearson_Fcalc_vs_Fobs": 0.9887438871370996,
+    "scale_to_reported_Fcalc": 0.9944421269064512,
+    "R1_recalculated_vs_reported_Fcalc": 0.011125028334794469,
+    "R1_reported_Fcalc_vs_Fobs": 0.11667190810792932,
+    "details_csv": "D:\\ProgramFiles\\Desktop\\聚合物晶体结构预测\\output\\标准数据模型_v1\\tashiro_S0\\S0_Fcalc_59_reflections.csv"
+  },
+  "limitations": [
+    "当前标准 JSON 转录了 59 条反射，而原文说明总计使用 68 条反射。",
+    "部分衍射点存在重叠；程序同时给出逐行和按重叠强度合并的诊断指标。",
+    "来源未提供逐反射不确定度，因此当前 R1 为诊断值，不等同于带权精修指标。",
+    "C 原子仅报告并使用 U11、U22、U33；未报告的非对角 Uij 按原文模型不参与计算。"
+  ],
+  "next_step": [
+    "人工查看 S0 CIF，确认两条无限链和晶胞边界连接。",
+    "将 S0 作为不可覆盖基线，建立 S1 固定实验晶胞的 DFT 原子优化输入。",
+    "S1 完成后重新计算相同 59 条 Fcalc 并与本 S0 比较。"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "date": "2026-09-11",
+  "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+  "checks_passed": [
+    "Original and compact JSON yield identical search inputs; 59 rows quarantined.",
+    "No Fcalc, reference atomic sites or observed F enter search input.",
+    "36 parameter combinations checked for C4H8, valence, bond distances and two periodic chains.",
+    "Full 216-start grid executed; no fabricated energy or prediction completion status.",
+    "QE input generation rejects missing actual pseudopotentials.",
+    "QE template serialization checked with synthetic temporary fixtures only; no scientific calculation.",
+    "Existing output directories are protected from overwrite.",
+    "All three Python files pass syntax compilation."
+  ],
+  "scientific_limits": [
+    "QE not installed or executed",
+    "ASE/pymatgen postprocessing not executed",
+    "No real energy values or experimental fitting",
+    "No general CSP validation"
+  ],
+  "geometric_grid": {
+    "total_grid_points": 216,
+    "geometry_pass": 216,
+    "rejected_by_distance": 0,
+    "symmetry_deduplicated": false,
+    "DFT_or_MM_performed": false,
+    "prediction_completed": false,
+    "note": "Distance is a geometric filter, not energy or experimental evidence."
+  }
+}

@@ -1,0 +1,4 @@
+candidate,DFT_energy_rank,relative_energy_meV_per_cell,R1_overlap_grouped,R1_rank,RMSD_to_Tashiro_A,decision
+seed_0070,1,0.0000,0.1152264082,1,0.0204618,selected
+seed_0098,2,5.5237,0.3417998318,2,0.8272050,rejected_by_diffraction
+seed_0087,3,31.4032,0.5280503105,3,0.6310034,rejected_by_energy_and_diffraction

@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:masters:schema:compute-setup:1.0.0",
+  "title": "MASTERS Compute Setup 1.0.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_id", "schema_version", "setup_id", "case_id", "created_at", "source", "chemical_scope", "runtime", "xtb_plan", "qe_calibration", "status", "blocking_conditions", "warnings"],
+  "properties": {
+    "schema_id": {"const": "urn:masters:schema:compute-setup:1.0.0"},
+    "schema_version": {"const": "1.0.0"},
+    "setup_id": {"type": "string", "minLength": 1},
+    "case_id": {"type": "string", "minLength": 1},
+    "created_at": {"type": "string", "format": "date-time"},
+    "source": {"type": "object", "required": ["path", "sha256"], "properties": {"path": {"type": "string"}, "sha256": {"type": "string", "pattern": "^[A-F0-9]{64}$"}}, "additionalProperties": false},
+    "chemical_scope": {"type": "object", "required": ["elements", "cell"], "properties": {"elements": {"type": "array", "items": {"type": "string"}, "minItems": 1, "uniqueItems": true}, "cell": {"type": "object"}}, "additionalProperties": false},
+    "runtime": {"type": "object", "required": ["xtb", "qe"], "properties": {"xtb": {"$ref": "#/$defs/runtime"}, "qe": {"$ref": "#/$defs/runtime"}}, "additionalProperties": false},
+    "xtb_plan": {"type": "object"},
+    "qe_calibration": {"type": "object"},
+    "status": {"enum": ["blocked", "ready_for_calibration"]},
+    "blocking_conditions": {"type": "array", "items": {"type": "string"}},
+    "warnings": {"type": "array", "items": {"type": "string"}}
+  },
+  "$defs": {
+    "runtime": {"type": "object", "additionalProperties": false, "required": ["ok", "message", "version_text"], "properties": {"ok": {"type": "boolean"}, "message": {"type": "string"}, "version_text": {"type": "string"}}}
+  }
+}

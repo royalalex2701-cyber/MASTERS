@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:masters:schema:diffraction-batch:1.0.0",
+  "title": "MASTERS candidate diffraction batch",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_id", "schema_version", "batch_id", "case_id", "created_at", "status", "dataset", "method", "ranking_metric", "results", "pareto_summary", "limitations"],
+  "properties": {
+    "schema_id": {"const": "urn:masters:schema:diffraction-batch:1.0.0"},
+    "schema_version": {"const": "1.0.0"},
+    "batch_id": {"type": "string", "minLength": 1},
+    "case_id": {"type": "string", "minLength": 1},
+    "created_at": {"type": "string", "format": "date-time"},
+    "status": {"const": "complete"},
+    "dataset": {
+      "type": "object", "additionalProperties": false,
+      "required": ["input_id", "source_dataset_id", "kind", "reflection_count", "case_path", "case_sha256"],
+      "properties": {
+        "input_id": {"type": "string", "minLength": 1},
+        "source_dataset_id": {"type": "string", "minLength": 1},
+        "kind": {"enum": ["hkl_fobs", "hkl_iobs"]},
+        "reflection_count": {"type": "integer", "minimum": 1},
+        "case_path": {"type": "string", "minLength": 1},
+        "case_sha256": {"type": "string", "pattern": "^[A-Fa-f0-9]{64}$"}
+      }
+    },
+    "method": {
+      "type": "object", "additionalProperties": false,
+      "required": ["atomic_form_factors", "occupancy", "thermal_motion", "scale_factor", "overlap_treatment", "optimization_coupling"],
+      "properties": {
+        "atomic_form_factors": {"type": "string", "minLength": 1},
+        "occupancy": {"type": "string", "minLength": 1},
+        "thermal_motion": {"type": "string", "minLength": 1},
+        "scale_factor": {"type": "string", "minLength": 1},
+        "overlap_treatment": {"type": "string", "minLength": 1},
+        "optimization_coupling": {"const": "post_optimization_only"}
+      }
+    },
+    "ranking_metric": {"enum": ["R1_vs_Fobs_overlap_intensity_grouped", "R1_vs_Fobs_all_rows"]},
+    "results": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["candidate_id", "record_path", "input_structure_path", "input_structure_sha256", "energy_per_repeat_ev", "diffraction_mismatch", "r1_all_rows", "r1_nonoverlap_rows", "r1_overlap_grouped", "pearson", "details_path", "energy_rank", "diffraction_rank"],
+        "properties": {
+          "candidate_id": {"type": "string", "minLength": 1},
+          "record_path": {"type": "string", "minLength": 1},
+          "input_structure_path": {"type": "string", "minLength": 1},
+          "input_structure_sha256": {"type": "string", "pattern": "^[A-Fa-f0-9]{64}$"},
+          "energy_per_repeat_ev": {"type": "number"},
+          "diffraction_mismatch": {"type": "number", "minimum": 0},
+          "r1_all_rows": {"type": "number", "minimum": 0},
+          "r1_nonoverlap_rows": {"type": "number", "minimum": 0},
+          "r1_overlap_grouped": {"type": "number", "minimum": 0},
+          "pearson": {"type": "number", "minimum": -1, "maximum": 1},
+          "details_path": {"type": "string", "minLength": 1},
+          "energy_rank": {"type": "integer", "minimum": 1},
+          "diffraction_rank": {"type": "integer", "minimum": 1}
+        }
+      }
+    },
+    "pareto_summary": {
+      "type": "object", "additionalProperties": false,
+      "required": ["pareto_ranked", "pareto_retained"],
+      "properties": {
+        "pareto_ranked": {"type": "integer", "minimum": 0},
+        "pareto_retained": {"type": "integer", "minimum": 0}
+      }
+    },
+    "limitations": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}}
+  }
+}
