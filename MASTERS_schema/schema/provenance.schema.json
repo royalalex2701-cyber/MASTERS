@@ -1,0 +1,191 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:polycryst:schema:provenance:1.0.0",
+  "title": "PolyCryst Evidence and Provenance",
+  "description": "Evidence spans, extraction agents, figure digitization metadata and conflict handling.",
+  "x-description-zh": "证据片段、提取者、图像数字化信息和冲突处理。",
+  "$defs": {
+    "source_locator": {
+      "description": "A page, section, table, figure or bounding-box locator for evidence within a source artifact.",
+      "x-description-zh": "证据在来源文件中的页码、章节、表格、图或边界框定位信息。",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "page": {"type": ["integer", "string"]},
+        "section": {"type": "string"},
+        "paragraph": {"type": "string"},
+        "table": {"type": "string"},
+        "figure": {"type": "string"},
+        "row": {"type": "string"},
+        "column": {"type": "string"},
+        "line_range": {"type": "string"},
+        "bounding_box": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["values", "format", "coordinate_unit", "origin"],
+          "properties": {
+            "values": {
+              "type": "array",
+              "minItems": 4,
+              "maxItems": 4,
+              "items": {"type": "number", "minimum": 0}
+            },
+            "format": {"type": "string", "enum": ["x0_y0_x1_y1", "x_y_width_height"]},
+            "coordinate_unit": {"type": "string", "enum": ["pdf_point", "pixel", "normalized_0_1"]},
+            "origin": {"type": "string", "enum": ["top_left", "bottom_left"]},
+            "page_width": {"type": "number", "exclusiveMinimum": 0},
+            "page_height": {"type": "number", "exclusiveMinimum": 0}
+          }
+        }
+      },
+      "minProperties": 1
+    },
+    "extraction_agent": {
+      "description": "A human or automated agent responsible for capturing evidence or extracting data.",
+      "x-description-zh": "负责捕获证据或提取数据的人工或自动化主体。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["agent_id", "agent_type", "name"],
+      "properties": {
+        "agent_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id"},
+        "agent_type": {"type": "string", "enum": ["human", "ocr", "rule_based", "llm", "table_parser", "figure_digitizer", "other"]},
+        "name": {"type": "string", "minLength": 1},
+        "version": {"type": "string"},
+        "configuration_or_prompt_hash": {"type": "string"},
+        "organization": {"type": "string"}
+      }
+    },
+    "evidence_span": {
+      "description": "A traceable source passage, table region, figure region or linked artifact that supports extracted claims.",
+      "x-description-zh": "支持提取主张的可追溯原文段落、表格区域、图像区域或关联文件。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "evidence_span_id",
+        "global_id",
+        "source_artifact_id",
+        "capture_method",
+        "review"
+      ],
+      "properties": {
+        "evidence_span_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id"},
+        "global_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/global_id"},
+        "source_artifact_id": {
+          "$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id",
+          "description": "Artifact containing this evidence, including a primary PDF or an explicitly linked supplement or correction artifact.",
+          "x-description-zh": "承载该证据的文件附件ID，可以是主文献PDF或明确关联的补充材料、勘误artifact。"
+        },
+        "locator": {"$ref": "#/$defs/source_locator"},
+        "verbatim_text": {"type": "string"},
+        "capture_method": {
+          "type": "string",
+          "enum": ["manual", "ocr", "rule_based", "llm", "table_parser", "figure_digitization"]
+        },
+        "extractor_agent_ids": {
+          "$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id_array"
+        },
+        "review": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/review"},
+        "ambiguity_note": {"type": "string"},
+        "artifact_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id"}
+      },
+      "anyOf": [
+        {"required": ["locator"]},
+        {"required": ["verbatim_text"]},
+        {"required": ["artifact_id"]}
+      ]
+    },
+    "figure_digitization": {
+      "description": "Provenance, calibration and review metadata for numerical data digitized from a source figure.",
+      "x-description-zh": "从来源图中数字化数值数据时使用的溯源、标定与审核元数据。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "digitization_id",
+        "global_id",
+        "evidence_span_id",
+        "method",
+        "axis_calibration",
+        "review"
+      ],
+      "properties": {
+        "digitization_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id"},
+        "global_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/global_id"},
+        "evidence_span_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id"},
+        "method": {"type": "string"},
+        "software": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/software"},
+        "axis_calibration": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["axis", "unit", "calibration_points"],
+            "properties": {
+              "axis": {"type": "string"},
+              "unit": {"type": "string"},
+              "calibration_points": {
+                "type": "array",
+                "minItems": 2,
+                "items": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {"type": "number"}
+                }
+              }
+            }
+          }
+        },
+        "output_artifact_ids": {
+          "$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id_array"
+        },
+        "review": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/review"},
+        "notes": {"type": "string"}
+      }
+    },
+    "conflict_selection": {
+      "description": "An explained preferred-claim selection within a conflict set, recorded without deleting competing claims.",
+      "x-description-zh": "冲突集合中带理由的优选主张选择，同时保留所有相互竞争的主张。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["selection_status", "preferred_claim_id", "rationale", "review"],
+      "properties": {
+        "selection_status": {"type": "string", "enum": ["machine_suggested", "human_confirmed"]},
+        "preferred_claim_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id"},
+        "rationale": {"type": "string", "minLength": 1},
+        "review": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/review"}
+      }
+    },
+    "conflict_set": {
+      "description": "A preserved group of mutually inconsistent source claims, with optional explanation and preferred selection.",
+      "x-description-zh": "被完整保留的一组相互不一致的来源主张，可附解释与优选选择。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["conflict_id", "global_id", "conflict_type", "claim_ids", "status"],
+      "properties": {
+        "conflict_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id"},
+        "global_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/global_id"},
+        "conflict_type": {"type": "string", "enum": ["different_values", "different_units", "different_assignments", "text_table_mismatch", "main_supplement_mismatch", "other"]},
+        "claim_ids": {
+          "type": "array",
+          "minItems": 2,
+          "uniqueItems": true,
+          "items": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id"}
+        },
+        "status": {"type": "string", "enum": ["unresolved", "explained", "selection_available"]},
+        "description": {"type": "string"},
+        "selection": {"$ref": "#/$defs/conflict_selection"}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"status": {"const": "selection_available"}}, "required": ["status"]},
+          "then": {"required": ["selection"]}
+        },
+        {
+          "if": {"required": ["selection"]},
+          "then": {"properties": {"status": {"const": "selection_available"}}}
+        }
+      ]
+    }
+  }
+}

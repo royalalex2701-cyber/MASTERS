@@ -1,0 +1,276 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:polycryst:profile:release:minimum-scope-c:1.0.0",
+  "profile_id": "urn:polycryst:profile:release:minimum-scope-c:1.0.0",
+  "profile_version": "1.0.0",
+  "target_schema_id": "urn:polycryst:schema:literature-record:1.0.0",
+  "semantic_rule_set_id": "urn:polycryst:rules:semantic-validation:1.0.0",
+  "assessment_type": "minimum_scope_c",
+  "title": "Minimum content profile C: reported unit cell or explicit successful indexing",
+  "title_zh": "最低内容门槛C：文献报告晶胞或明确的成功指标化结果",
+  "description": "Evaluates whether an already-selected document reports at least one usable unit cell or an explicit successful indexing result. It is a content assessment, not a document-type admission policy.",
+  "x-description-zh": "评估已经进入提取流程的文献是否至少报告一个可用晶胞，或明确报告一次成功指标化结果。本配置只评估内容，不决定文献类型是否允许入库。",
+  "scope_policy": {
+    "selects_document_types": false,
+    "rejects_theoretical_or_secondary_sources": false,
+    "primary_document_content_may_count": true,
+    "supplement_to_associated_resource_content_may_count": true,
+    "correction_to_associated_resource_content_may_count": true,
+    "normalization_may_support_interpretation": true,
+    "derived_only_content_may_count": false,
+    "description": "Source selection happens before extraction. This profile inspects only the content and provenance represented in the record.",
+    "description_zh": "来源筛选发生在提取之前。本配置只检查记录中的内容和来源谱系。"
+  },
+  "status_values": {
+    "met": {
+      "description": "The content requirement is satisfied and all gate-critical claims have completed required review.",
+      "description_zh": "内容要求满足，且所有门槛关键主张已完成必要审核。"
+    },
+    "conditionally_met": {
+      "description": "Potential qualifying content exists, but it is candidate-only, incompletely reconstructible, conflicting, digitized without completed review, or otherwise pending critical review.",
+      "description_zh": "存在可能满足门槛的内容，但仅为候选、不能完整重建、存在冲突、数字化值未完成审核，或其他关键审核尚未完成。"
+    },
+    "not_met": {
+      "description": "No accepted or explicitly successful qualifying cell/indexing result is represented.",
+      "description_zh": "记录中不存在作者接受或明确成功的合格晶胞/指标化结果。"
+    },
+    "not_evaluated": {
+      "description": "Required record sections or validator capabilities are unavailable.",
+      "description_zh": "缺少评估所需记录部分，或验证器不具备相应能力。"
+    }
+  },
+  "qualifying_source_provenance": {
+    "claim_evidence_id_field": "evidence_span_ids",
+    "evidence_collection_pointer": "/source_report/evidence_spans",
+    "evidence_artifact_id_field": "source_artifact_id",
+    "artifact_collection_pointers": [
+      "/primary_document/source_artifact",
+      "/associated_resources/*/artifact",
+      "/source_report/artifacts"
+    ],
+    "required_artifact_origin_value": "source_provided",
+    "source_report_artifact_owner_field": "source_document_or_resource_id",
+    "source_report_artifact_owner_id_pointers": [
+      "/primary_document/document_id",
+      "/associated_resources/*/resource_id"
+    ],
+    "document_anchors": [
+      {
+        "document_pointer": "/primary_document",
+        "artifact_pointer": "/primary_document/source_artifact",
+        "required_artifact_role": "primary_document"
+      },
+      {
+        "document_pointer": "/associated_resources/*",
+        "required_relation_value": "supplement_to",
+        "artifact_pointer": "/associated_resources/*/artifact",
+        "required_artifact_role": "supplementary_document"
+      },
+      {
+        "document_pointer": "/associated_resources/*",
+        "required_relation_value": "correction_to",
+        "artifact_pointer": "/associated_resources/*/artifact",
+        "required_artifact_role": "correction_document"
+      }
+    ],
+    "description": "Qualifying claims must resolve through evidence_span.source_artifact_id to a source-provided artifact anywhere in the complete primary-document-plus-linked-supplement-or-correction package.",
+    "description_zh": "合格主张必须经evidence_span.source_artifact_id解析到完整主文献及其明确关联补充材料或勘误包中任一位置的source_provided artifact。"
+  },
+  "qualifying_path_evaluation_policy": {
+    "evaluate_core_path_when": "schema_core_executable is absent or true",
+    "evaluate_extension_path_when": "schema_core_executable=false and the declared versioned extension contract is installed",
+    "otherwise": "skip_path_as_not_evaluated",
+    "description_zh": "未声明schema_core_executable或其为true时按核心字段执行；为false的路径只有安装声明的版本化扩展后才执行，否则跳过并记为not_evaluated。"
+  },
+  "qualifying_paths": [
+    {
+      "path_id": "accepted_reconstructible_unit_cell",
+      "title": "Accepted source-reported unit cell",
+      "title_zh": "作者接受的来源报告晶胞",
+      "all": [
+        {"predicate": "entity_exists", "entity_collection": "/source_report/unit_cells"},
+        {"predicate": "author_disposition_in", "values": ["accepted", "preferred"]},
+        {"predicate": "source_claim_evidence_traces_to_qualifying_source_artifact"},
+        {"predicate": "lattice_metric_reconstructible_for_reported_dimensionality"},
+        {"predicate": "no_blocking_finding", "rule_ids": ["PCX-ID-002", "PCX-SRC-001", "PCX-SRC-003", "PCX-EVD-001", "PCX-EVD-002", "PCX-CELL-001", "PCX-CELL-002", "PCX-CELL-003"]}
+      ]
+    },
+    {
+      "path_id": "explicit_successful_indexing",
+      "title": "Explicit successful indexing with selected lattice",
+      "title_zh": "明确成功且具有选定晶格的指标化",
+      "all": [
+        {"predicate": "entity_exists", "entity_collection": "/source_report/indexing_results"},
+        {"predicate": "field_equals", "field": "status", "value": "accepted_solution"},
+        {"predicate": "selected_indexing_candidate_resolves"},
+        {"predicate": "selected_candidate_references_reconstructible_lattice"},
+        {"predicate": "status_has_source_claim_evidence"},
+        {"predicate": "source_claim_evidence_traces_to_qualifying_source_artifact"},
+        {"predicate": "no_blocking_finding", "rule_ids": ["PCX-ID-002", "PCX-ID-005", "PCX-SRC-004", "PCX-EVD-001", "PCX-EVD-002", "PCX-CELL-001", "PCX-CELL-002", "PCX-CELL-003"]}
+      ]
+    },
+    {
+      "path_id": "explicit_two_dimensional_indexing",
+      "title": "Explicit successful two-dimensional lattice indexing",
+      "title_zh": "明确成功的二维晶格指标化",
+      "schema_core_executable": false,
+      "requires_namespaced_extension": true,
+      "reason_code": "indexing_dimensionality_not_represented_in_core_schema_v1",
+      "known_related_source_field": "/source_report/polymer_crystal_features/*/two_dimensional_lattice",
+      "required_extension_contract": [
+        "explicit indexing dimensionality",
+        "selected two-dimensional lattice parameters",
+        "accepted source status and basis claim IDs",
+        "evidence lineage through source_artifact_id"
+      ],
+      "notes": "This path is intentionally not evaluated from core fields: two_dimensional_lattice alone does not prove successful indexing. A versioned extension can enable it. When enabled, it may meet scope C but does not imply ordinary three-dimensional polymer CSP readiness.",
+      "notes_zh": "核心字段暂不执行此路径：仅有two_dimensional_lattice不能证明指标化成功。只有版本化扩展补齐所需字段后才能启用；启用并满足条件时可达到门槛C，但不代表普通三维polymer CSP可用。"
+    }
+  ],
+  "conditional_conditions": [
+    {
+      "condition_id": "candidate_or_unresolved_cell_only",
+      "predicate": "only_unit_cells_with_author_disposition",
+      "values": ["candidate", "not_stated", "unresolved"],
+      "message": "Only candidate or unresolved cells are available.",
+      "message_zh": "仅存在候选或未决晶胞。"
+    },
+    {
+      "condition_id": "candidate_indexing_only",
+      "predicate": "only_indexing_statuses",
+      "values": ["candidates_only", "ambiguous"],
+      "message": "Indexing candidates are reported but the source did not select a successful solution.",
+      "message_zh": "文献报告了指标化候选，但作者未选定成功解。"
+    },
+    {
+      "condition_id": "partial_metric",
+      "predicate": "qualifying_cell_not_reconstructible_without_unsupported_assumption",
+      "message": "The reported cell is partial and cannot be reconstructed without an unsupported assumption.",
+      "message_zh": "报告晶胞不完整，若不加入无来源假设则无法重建。"
+    },
+    {
+      "condition_id": "unresolved_conflict",
+      "predicate": "qualifying_input_has_unresolved_conflict",
+      "related_rule_ids": ["PCX-CNF-005", "PCX-CELL-008"],
+      "message": "Qualifying cell or indexing content is internally conflicting.",
+      "message_zh": "用于满足门槛的晶胞或指标化内容存在未解决冲突。"
+    },
+    {
+      "condition_id": "critical_review_pending",
+      "predicate": "gate_critical_claim_review_pending",
+      "message": "The content appears to qualify but critical extraction review is incomplete.",
+      "message_zh": "内容看似满足门槛，但关键提取审核尚未完成。"
+    },
+    {
+      "condition_id": "figure_digitization_pending_review",
+      "predicate": "qualifying_value_digitized_and_not_human_verified",
+      "related_rule_ids": ["PCX-EVD-005"],
+      "message": "A qualifying value was digitized from a figure and has not completed human review.",
+      "message_zh": "用于满足门槛的数值来自图像数字化，且尚未完成人工复核。"
+    }
+  ],
+  "non_qualifying_content": [
+    {
+      "code": "peak_positions_only",
+      "description": "Peak positions or d spacings without a selected lattice or explicit successful indexing do not meet profile C.",
+      "description_zh": "只有峰位或d间距，而没有选定晶格或明确成功指标化，不满足门槛C。"
+    },
+    {
+      "code": "crystal_system_only",
+      "description": "A crystal-system statement alone does not meet profile C.",
+      "description_zh": "只有晶系结论不满足门槛C。"
+    },
+    {
+      "code": "fiber_repeat_only",
+      "description": "A fiber repeat alone does not meet profile C unless it is part of an explicit successful indexed lattice.",
+      "description_zh": "只有纤维周期不满足门槛C，除非它属于明确成功的指标化晶格。"
+    },
+    {
+      "code": "phase_name_only",
+      "description": "A polymorph or phase label alone does not meet profile C.",
+      "description_zh": "只有晶型或物相名称不满足门槛C。"
+    },
+    {
+      "code": "derived_cell_only",
+      "description": "A unit cell created only in derivation_layer does not meet profile C.",
+      "description_zh": "仅在 derivation_layer 中生成的晶胞不满足门槛C。",
+      "related_rule_ids": ["PCX-SRC-003", "PCX-DER-003"]
+    },
+    {
+      "code": "rejected_or_failed_only",
+      "description": "Only rejected cells or failed indexing attempts do not meet profile C, although they remain valuable ML/process records.",
+      "description_zh": "只有被否定晶胞或失败指标化不满足门槛C，但仍应保留用于机器学习或过程研究。"
+    }
+  ],
+  "gate_critical_fields": [
+    {"path_pattern": "/source_report/unit_cells/*/author_disposition"},
+    {"path_pattern": "/source_report/unit_cells/*/status_basis_claim_ids"},
+    {
+      "path_patterns_any": [
+        "/source_report/unit_cells/*/length_a",
+        "/source_report/unit_cells/*/length_b",
+        "/source_report/unit_cells/*/length_c",
+        "/source_report/unit_cells/*/angle_alpha",
+        "/source_report/unit_cells/*/angle_beta",
+        "/source_report/unit_cells/*/angle_gamma"
+      ],
+      "semantics": "independent metric parameters required by the reported dimensionality and crystal system"
+    },
+    {
+      "path_pattern": "/source_report/unit_cells/*/crystal_system",
+      "conditional_when": "reported_completeness=metric_reconstructable_from_reported_symmetry"
+    },
+    {"path_pattern": "/source_report/unit_cells/*/phase_state_id"},
+    {"path_pattern": "/source_report/indexing_results/*/status"},
+    {"path_pattern": "/source_report/indexing_results/*/selected_candidate_id"},
+    {"path_pattern": "/source_report/indexing_results/*/status_basis_claim_ids"},
+    {"path_pattern": "/source_report/indexing_results/*/phase_state_id"},
+    {"path_pattern": "/source_report/indexing_results/*/candidates/*/unit_cell_id"},
+    {"path_pattern": "/source_report/evidence_spans/*/source_artifact_id"},
+    {"path_pattern": "/source_report/evidence_spans/*/review"}
+  ],
+  "required_semantic_rules": [
+    "PCX-ID-001",
+    "PCX-ID-002",
+    "PCX-ID-005",
+    "PCX-SRC-001",
+    "PCX-SRC-003",
+    "PCX-SRC-004",
+    "PCX-EVD-001",
+    "PCX-EVD-002",
+    "PCX-EVD-003",
+    "PCX-PHS-001",
+    "PCX-CELL-001",
+    "PCX-CELL-002",
+    "PCX-CELL-003",
+    "PCX-CELL-006"
+  ],
+  "decision_order": [
+    "not_evaluated_if_required_sections_or_validator_capability_missing",
+    "met_if_any_enabled_qualifying_path_passes_and_no_conditional_condition_applies",
+    "conditionally_met_if_potential_qualifying_content_exists_and_any_conditional_condition_applies",
+    "not_met_otherwise"
+  ],
+  "assessment_output": {
+    "assessment_type": "minimum_scope_c",
+    "required_fields": [
+      "assessment_id",
+      "global_id",
+      "profile_id",
+      "profile_version",
+      "status",
+      "basis",
+      "target_refs",
+      "available_inputs",
+      "missing_items",
+      "ambiguous_items",
+      "conflicting_items",
+      "review_required_items",
+      "blocking_rule_ids",
+      "warning_rule_ids",
+      "evaluated_at",
+      "validator_version"
+    ],
+    "forbid_overall_score": true
+  }
+}

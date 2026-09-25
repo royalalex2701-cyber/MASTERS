@@ -1,0 +1,265 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:polycryst:schema:processes:1.0.0",
+  "title": "PolyCryst Source-Reported Analysis Processes",
+  "description": "Structure solution, refinement and computation processes explicitly reported by the source authors.",
+  "x-description-zh": "来源作者明确报告的结构解析、精修和计算过程。项目后来运行的计算不得放在本模块。",
+  "$defs": {
+    "author_disposition": {
+      "description": "How the source authors treated a candidate or result, without asserting project-level truth.",
+      "x-description-zh": "来源作者对候选或结果的取舍方式，不等同于项目层面的真值判断。",
+      "type": "string",
+      "enum": ["accepted", "preferred", "candidate", "rejected", "unresolved", "failed", "not_stated"]
+    },
+    "candidate_model_result": {
+      "description": "One structural model candidate evaluated in a source-reported solution process, with its reported rank, scores and author disposition.",
+      "x-description-zh": "来源报告结构解析过程中评估的一个结构模型候选，记录其排名、指标及作者取舍。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["candidate_id", "model_id", "author_disposition", "status_basis_claim_ids"],
+      "properties": {
+        "candidate_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id"},
+        "model_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id"},
+        "author_disposition": {"$ref": "#/$defs/author_disposition"},
+        "rank": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_integer"},
+        "objective_value": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_numeric"},
+        "energy": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_quantity"},
+        "diffraction_agreement": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_group"},
+        "selection_or_rejection_reason": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_group"},
+        "status_basis_claim_ids": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id_array"}
+      }
+    },
+    "objective_term": {
+      "description": "One source-defined term in an objective function used for structure solution or model evaluation.",
+      "x-description-zh": "来源所定义的结构解析或模型评价目标函数中的一个组成项。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["term_name", "reported_definition"],
+      "properties": {
+        "term_name": {"type": "string", "minLength": 1},
+        "reported_definition": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_group"},
+        "weight": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_number"},
+        "unit": {"type": "string"}
+      }
+    },
+    "structure_solution": {
+      "description": "A source-reported structure-solution process and outcome, preserving methods, inputs, candidates and the authors' selected model when any.",
+      "x-description-zh": "来源报告的结构解析过程与结果，保留方法、输入、候选及作者选中的模型（如有）。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["solution_id", "global_id", "phase_state_id", "status", "reported_method", "status_basis_claim_ids"],
+      "properties": {
+        "solution_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id"},
+        "global_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/global_id"},
+        "phase_state_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id"},
+        "status": {"type": "string", "enum": ["reported_success", "candidates_only", "ambiguous", "reported_failure"]},
+        "reported_method": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_group"},
+        "primary_method": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_text", "x-cif-map": "_atom_sites_solution_primary"},
+        "secondary_method": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_text", "x-cif-map": "_atom_sites_solution_secondary"},
+        "input_dataset_ids": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id_array"},
+        "input_model_ids": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id_array"},
+        "search_variables": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_group"},
+        "objective_terms": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "#/$defs/objective_term"}
+        },
+        "software": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/software"}
+        },
+        "independent_run_count": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_integer"},
+        "candidates": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "#/$defs/candidate_model_result"}
+        },
+        "selected_model_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id"},
+        "status_basis_claim_ids": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id_array"},
+        "author_conclusion": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_group"}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"status": {"const": "reported_success"}}, "required": ["status"]},
+          "then": {"required": ["selected_model_id"]}
+        },
+        {
+          "if": {"properties": {"status": {"const": "candidates_only"}}, "required": ["status"]},
+          "then": {"required": ["candidates"]}
+        }
+      ]
+    },
+    "restraint_or_constraint": {
+      "description": "One restraint, constraint, fixed parameter or penalty explicitly reported as part of a refinement.",
+      "x-description-zh": "精修过程中来源明确报告的一项限制、约束、固定参数或惩罚项。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["item_id", "kind", "target", "reported_definition"],
+      "properties": {
+        "item_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id"},
+        "kind": {"type": "string", "enum": ["restraint", "constraint", "fixed_parameter", "soft_penalty", "other"]},
+        "target": {"type": "string", "enum": ["bond_length", "bond_angle", "torsion", "planarity", "occupancy", "adp", "coordinate", "unit_cell", "symmetry", "chain_geometry", "profile", "other"]},
+        "atom_or_parameter_refs": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+        "reported_definition": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_group"},
+        "target_value": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_numeric"},
+        "weight_or_sigma": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_numeric"}
+      }
+    },
+    "weighting_scheme": {
+      "description": "The weighting scheme and details explicitly reported for a refinement.",
+      "x-description-zh": "精修中来源明确报告的权重方案及其细节。",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "code": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_text", "x-cif-map": "_refine_ls_weighting_scheme"},
+        "details": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_group", "x-cif-map": "_refine_ls_weighting_details"}
+      },
+      "minProperties": 1
+    },
+    "fit_statistics": {
+      "description": "Source-reported agreement and goodness-of-fit statistics for a solution, refinement or model comparison.",
+      "x-description-zh": "来源报告的解析、精修或模型比较拟合一致性与优度统计量。",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "r_p": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_fraction", "x-cif-map": "_pd_proc_ls_prof_R_factor"},
+        "r_wp": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_fraction", "x-cif-map": "_pd_proc_ls_prof_wR_factor"},
+        "r_exp": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_fraction", "x-cif-map": "_pd_proc_ls_prof_wR_expected"},
+        "r_bragg": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_fraction"},
+        "r_factor": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_fraction"},
+        "weighted_r_factor": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_fraction"},
+        "r_f_squared": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_fraction"},
+        "goodness_of_fit": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_number"},
+        "chi_squared": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_number"},
+        "custom_statistics": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "value"],
+            "properties": {
+              "name": {"type": "string", "minLength": 1},
+              "reported_definition": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_group"},
+              "value": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_numeric"}
+            }
+          }
+        }
+      },
+      "minProperties": 1
+    },
+    "phase_refinement_result": {
+      "description": "Results reported for one phase within a joint multi-phase refinement.",
+      "x-description-zh": "联合多相精修中针对一个物相状态报告的结果。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["phase_result_id", "global_id", "phase_state_id"],
+      "properties": {
+        "phase_result_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id"},
+        "global_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/global_id"},
+        "phase_state_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id"},
+        "output_model_ids": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id_array"},
+        "reported_phase_fraction": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_fraction"},
+        "fit_statistics": {"$ref": "#/$defs/fit_statistics"},
+        "notes": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_group"}
+      },
+      "anyOf": [
+        {"required": ["output_model_ids"]},
+        {"required": ["reported_phase_fraction"]},
+        {"required": ["fit_statistics"]},
+        {"required": ["notes"]}
+      ]
+    },
+    "refinement": {
+      "description": "A source-reported refinement process and outcome, preserving its type, inputs, outputs, parameter treatment, fit and status basis.",
+      "x-description-zh": "来源报告的精修过程与结果，保留类型、输入、输出、参数处理、拟合情况及状态依据。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["refinement_id", "global_id", "phase_state_ids", "status", "refinement_type", "reported_method", "status_basis_claim_ids"],
+      "properties": {
+        "refinement_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id"},
+        "global_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/global_id"},
+        "phase_state_ids": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id_array"},
+        "primary_phase_state_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id"},
+        "status": {"type": "string", "enum": ["reported_success", "reported_partial", "reported_failure", "method_only", "ambiguous_in_source"]},
+        "refinement_type": {"type": "string", "enum": ["rietveld", "whole_pattern", "pawley", "le_bail", "single_crystal_least_squares", "fiber_least_squares", "coordinate_refinement", "energy_minimization", "combined", "other"]},
+        "reported_method": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_group"},
+        "target_function": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_group"},
+        "input_dataset_ids": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id_array"},
+        "input_model_ids": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id_array"},
+        "output_model_ids": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id_array"},
+        "phase_specific_results": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "#/$defs/phase_refinement_result"}
+        },
+        "structure_factor_basis": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_text", "x-cif-map": "_refine_ls_structure_factor_coef"},
+        "weighting_scheme": {"$ref": "#/$defs/weighting_scheme"},
+        "profile_function": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_group", "x-cif-map": "_pd_proc_ls_profile_function"},
+        "background_model": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_group", "x-cif-map": "_pd_proc_ls_background_function"},
+        "preferred_orientation_model": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_group", "x-cif-map": "_pd_proc_ls_pref_orient_corr"},
+        "restraints_and_constraints": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "#/$defs/restraint_or_constraint"}
+        },
+        "refined_parameters": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_group"},
+        "parameter_correlations": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_group"},
+        "refinement_sequence": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_group"},
+        "observation_count": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_integer"},
+        "refined_parameter_count": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_integer", "x-cif-map": "_refine_ls_number_parameters"},
+        "restraint_count": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_integer", "x-cif-map": "_refine_ls_number_restraints"},
+        "constraint_count": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_integer", "x-cif-map": "_refine_ls_number_constraints"},
+        "hydrogen_treatment": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_text", "x-cif-map": "_refine_ls_hydrogen_treatment"},
+        "fit_statistics": {"$ref": "#/$defs/fit_statistics"},
+        "software": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/software"}
+        },
+        "convergence_or_failure_description": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_group"},
+        "status_basis_claim_ids": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id_array"},
+        "artifact_ids": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id_array"}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"status": {"const": "reported_failure"}}, "required": ["status"]},
+          "then": {"required": ["convergence_or_failure_description"]}
+        }
+      ]
+    },
+    "source_reported_computation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["computation_id", "global_id", "purpose", "reported_method", "author_disposition", "status_basis_claim_ids"],
+      "properties": {
+        "computation_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id"},
+        "global_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/global_id"},
+        "phase_state_ids": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id_array"},
+        "polymer_ids": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id_array"},
+        "purpose": {"type": "string", "enum": ["energy_evaluation", "geometry_optimization", "diffraction_simulation", "density_calculation", "conformation_search", "model_comparison", "other"]},
+        "reported_method": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_group"},
+        "software": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/software"}
+        },
+        "input_model_ids": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id_array"},
+        "output_model_ids": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id_array"},
+        "reported_results": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_group"},
+        "author_disposition": {"$ref": "#/$defs/author_disposition"},
+        "status_basis_claim_ids": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id_array"},
+        "artifact_ids": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id_array"}
+      },
+      "anyOf": [
+        {"required": ["phase_state_ids"]},
+        {"required": ["polymer_ids"]},
+        {"required": ["input_model_ids"]},
+        {"required": ["output_model_ids"]}
+      ],
+      "description": "Only a computation reported by the source authors. Curator-run computations belong in the derivation layer.",
+      "x-description-zh": "仅表示来源作者报告的计算；整理者后来运行的计算必须放入派生层。"
+    }
+  }
+}

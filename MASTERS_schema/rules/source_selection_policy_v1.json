@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:polycryst:policy:source-selection:1.0.0",
+  "title": "PolyCryst source selection policy",
+  "version": "1.0.0",
+  "applies_before_schema_extraction": true,
+  "is_core_schema_constraint": false,
+  "description": "Project corpus policy supplied by the user. It controls which sources enter extraction but does not alter what the core record schema can faithfully describe.",
+  "description_zh": "用户确定的语料来源策略。它在提取前决定哪些来源进入项目，但不限制核心Schema忠实描述边界案例的能力。",
+  "policy_taxonomy_contract": {
+    "source_type_is_core_schema_enum": false,
+    "description": "source_type values below are corpus-policy categories. When a selected source is represented in a record, use the explicit mappings to core schema fields.",
+    "description_zh": "下列source_type是语料筛选策略类别，不是核心Schema枚举；来源进入记录后必须按这里的映射写入真实Schema字段。",
+    "core_schema_mappings": [
+      {
+        "policy_source_type": "peer_reviewed_journal_article",
+        "schema_field": "/primary_document/document_type",
+        "schema_value": "journal_article"
+      },
+      {
+        "policy_source_type": "supplementary_material",
+        "schema_field": "/associated_resources/*/relation",
+        "schema_value": "supplement_to",
+        "artifact_role_value": "supplementary_document"
+      },
+      {
+        "policy_source_type": "correction_or_erratum",
+        "schema_field": "/associated_resources/*/relation",
+        "schema_value": "correction_to",
+        "artifact_role_value": "correction_document"
+      },
+      {
+        "policy_source_type": "thesis_or_dissertation",
+        "schema_field": "/primary_document/document_type",
+        "schema_value": "thesis"
+      },
+      {
+        "policy_source_type": "database_record",
+        "schema_field": "/primary_document/document_type",
+        "schema_value": "database_record"
+      }
+    ]
+  },
+  "included_primary_sources": [
+    {
+      "source_type": "peer_reviewed_journal_article",
+      "conditions": ["reports experimental polymer crystallographic information"],
+      "reason_zh": "作为本项目的主要实验文献来源。"
+    }
+  ],
+  "included_associated_resources": [
+    {
+      "source_type": "supplementary_material",
+      "relation_required": "supplement_to",
+      "standalone_primary_source": false,
+      "reason_zh": "补充材料通常含表格、坐标或实验细节，但必须作为主文献的关联资源。"
+    },
+    {
+      "source_type": "correction_or_erratum",
+      "relation_required": "correction_to",
+      "standalone_primary_source": false,
+      "reason_zh": "用于保留作者正式修正后的信息及其与主文献的关系；在本项目记录粒度下不另作主记录。"
+    }
+  ],
+  "excluded_sources": [
+    {
+      "source_type": "theoretical_csp_only_article",
+      "reason_zh": "本轮语料库聚焦实验文献；纯理论CSP论文不进入。"
+    },
+    {
+      "source_type": "thesis_or_dissertation",
+      "reason_zh": "用户决定不纳入学位论文，以保持来源类型和审核标准一致。"
+    },
+    {
+      "source_type": "database_record",
+      "reason_zh": "数据库记录属于二次汇编来源，不能替代原始文献证据。"
+    },
+    {
+      "source_type": "standalone_cif_file",
+      "reason_zh": "用户决定CIF文件不作为入库来源；CIF只用于字段互操作映射。"
+    }
+  ],
+  "important_note_zh": "即使某个边界来源因审计、迁移或例外流程被暂存，核心Schema仍可描述它；是否正式入库由本策略和发布流程判断，而不是靠JSON Schema删除或歪曲内容。"
+}

@@ -1,0 +1,280 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:polycryst:schema:experiments:1.0.0",
+  "title": "PolyCryst Experiments and Datasets",
+  "description": "Source-reported diffraction experiments, structure-supporting observations, datasets, reflections, profiles and indexing results.",
+  "x-description-zh": "来源文献报告的衍射实验、结构辅助观察、数据集、反射、轮廓和指标化结果。",
+  "$defs": {
+    "detector": {
+      "description": "Source-reported detector identity and measurement geometry details for a diffraction experiment.",
+      "x-description-zh": "衍射实验中来源报告的探测器身份及测量几何细节。",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "description": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_text"},
+        "make_model": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_text"},
+        "pixel_size": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_quantity"},
+        "sample_detector_distance": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_quantity"},
+        "beam_center": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_vector"},
+        "tilt_description": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_group"}
+      },
+      "minProperties": 1
+    },
+    "diffraction_experiment": {
+      "description": "One source-reported diffraction measurement, linked to the measured samples and phase states and preserving its probe, geometry and conditions.",
+      "x-description-zh": "来源报告的一次衍射测量，关联被测样品与物相状态，并保留探针、几何和实验条件。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["experiment_id", "global_id", "sample_ids", "experiment_type", "probe"],
+      "properties": {
+        "experiment_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id"},
+        "global_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/global_id"},
+        "sample_ids": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id_array"},
+        "phase_state_ids": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id_array"},
+        "experiment_type": {
+          "type": "string",
+          "enum": ["powder_diffraction", "fiber_diffraction", "single_crystal_diffraction", "waxd", "giwaxs", "saxs", "electron_diffraction", "two_dimensional_diffraction", "other_diffraction"]
+        },
+        "probe": {
+          "type": "string",
+          "enum": ["x_ray", "neutron", "electron", "other"]
+        },
+        "probe_source": {
+          "type": "string",
+          "enum": ["laboratory", "synchrotron", "reactor", "spallation", "electron_microscope", "other", "not_reported"]
+        },
+        "facility": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_text"},
+        "beamline": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_text"},
+        "radiation_type": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_text"},
+        "wavelength": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_quantity", "x-cif-map": "_diffrn_radiation_wavelength"},
+        "energy": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_quantity"},
+        "instrument": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_group"},
+        "source_description": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_text"},
+        "measurement_device": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_text"},
+        "measurement_method": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_text"},
+        "scan_description": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_group"},
+        "geometry": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_group"},
+        "detector": {"$ref": "#/$defs/detector"},
+        "calibration": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_group"},
+        "sample_mounting": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_group"},
+        "sample_orientation": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_group"},
+        "conditions": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/conditions"},
+        "exposure_time": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_quantity"},
+        "data_processing": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_group"},
+        "software": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/software"}
+        },
+        "notes": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_group"}
+      }
+    },
+    "supporting_observation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["observation_id", "global_id", "sample_ids", "method_family", "structural_relevance"],
+      "properties": {
+        "observation_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id"},
+        "global_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/global_id"},
+        "sample_ids": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id_array"},
+        "phase_state_ids": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id_array"},
+        "method_family": {
+          "type": "string",
+          "enum": ["solid_state_nmr", "infrared", "raman", "density", "saxs", "thermal_analysis", "microscopy", "spectroscopy_other", "other"]
+        },
+        "experiment_description": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_group"},
+        "conditions": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/conditions"},
+        "structural_relevance": {
+          "type": "string",
+          "enum": ["phase_identification", "chain_conformation", "packing_constraint", "phase_transition", "orientation", "crystallinity", "density_constraint", "other"]
+        },
+        "reported_observation": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_group"},
+        "author_interpretation": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_group"},
+        "dataset_ids": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id_array"}
+      },
+      "description": "A lightweight record of non-diffraction evidence used by the authors to support a structural conclusion.",
+      "x-description-zh": "作者用来支持结构结论的非衍射证据，仅记录与结构相关的部分。"
+    },
+    "reflection": {
+      "description": "One source-reported diffraction datum identified by indices or reciprocal-space position and optionally carrying measured or calculated intensities.",
+      "x-description-zh": "来源报告的一条衍射数据，以晶面指数或倒易空间位置标识，并可含实测或计算强度。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["datum_id"],
+      "properties": {
+        "datum_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id"},
+        "index_h": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_integer", "x-cif-map": "_refln_index_h"},
+        "index_k": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_integer", "x-cif-map": "_refln_index_k"},
+        "index_l": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_integer", "x-cif-map": "_refln_index_l"},
+        "d_spacing": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_quantity", "x-cif-map": "_refln_d_spacing"},
+        "two_theta": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_quantity"},
+        "q_value": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_quantity"},
+        "intensity_measured": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_numeric", "x-cif-map": "_refln_intensity_meas"},
+        "intensity_calculated": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_numeric", "x-cif-map": "_refln_intensity_calc"},
+        "f_measured": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_numeric", "x-cif-map": "_refln_F_meas"},
+        "f_calculated": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_numeric", "x-cif-map": "_refln_F_calc"},
+        "f_squared_measured": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_numeric", "x-cif-map": "_refln_F_squared_meas"},
+        "f_squared_calculated": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_numeric", "x-cif-map": "_refln_F_squared_calc"},
+        "observed_status": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_text"},
+        "overlap_group": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_text"},
+        "exclusion_reason": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_text"},
+        "evidence_span_ids": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id_array"}
+      },
+      "anyOf": [
+        {"required": ["index_h", "index_k", "index_l"]},
+        {"required": ["d_spacing"]},
+        {"required": ["two_theta"]},
+        {"required": ["q_value"]}
+      ]
+    },
+    "profile_point": {
+      "description": "One source-reported point in a one-dimensional diffraction profile, including observed and optional calculated, background and weight values.",
+      "x-description-zh": "一维衍射轮廓中的一个来源报告数据点，含观测值及可选计算值、背景和权重。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["datum_id", "position", "observed"],
+      "properties": {
+        "datum_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id"},
+        "position": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_quantity"},
+        "observed": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_numeric"},
+        "calculated": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_numeric"},
+        "background": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_numeric"},
+        "weight": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_number"},
+        "evidence_span_ids": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id_array"}
+      }
+    },
+    "dataset": {
+      "description": "A diffraction or coordinate dataset reported by the source, with its origin, processing level, availability and inline or linked data.",
+      "x-description-zh": "来源报告的衍射或坐标数据集，记录来源方式、处理层级、可用状态及内嵌或关联数据。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["dataset_id", "global_id", "dataset_type", "source_origin", "availability"],
+      "properties": {
+        "dataset_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id"},
+        "global_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/global_id"},
+        "experiment_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id"},
+        "phase_state_ids": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id_array"},
+        "dataset_type": {
+          "type": "string",
+          "enum": ["peak_list", "reflection_table", "structure_factor_table", "indexed_reflections", "one_dimensional_profile", "two_dimensional_pattern", "coordinate_table", "other_reported_table"]
+        },
+        "source_origin": {
+          "type": "string",
+          "enum": ["source_machine_readable", "direct_text", "table_transcription", "ocr_table", "digitized_from_figure"]
+        },
+        "processing_level": {
+          "type": "string",
+          "enum": ["raw", "corrected", "reduced", "integrated", "background_subtracted", "calculated", "mixed", "unknown"]
+        },
+        "availability": {
+          "type": "string",
+          "enum": ["inline", "artifact", "described_only", "unavailable", "not_reported"]
+        },
+        "artifact_ids": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id_array"},
+        "provenance_sidecar_artifact_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id"},
+        "digitization_ids": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id_array"},
+        "reflections": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "#/$defs/reflection"}
+        },
+        "profile_points": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "#/$defs/profile_point"}
+        },
+        "position_axis": {
+          "type": "string",
+          "enum": ["two_theta", "d_spacing", "q", "time_of_flight", "reciprocal_coordinate", "other"]
+        },
+        "intensity_semantics": {
+          "type": "string",
+          "enum": ["counts_total", "intensity_total", "intensity_net", "structure_factor", "squared_structure_factor", "arbitrary_units", "other"]
+        },
+        "resolution_min_d": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_quantity"},
+        "completeness": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_fraction"},
+        "redundancy": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_number"},
+        "mean_i_over_sigma": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_number"},
+        "r_int": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_fraction"},
+        "data_reduction_description": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_group"},
+        "excluded_regions": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_group"},
+        "missing": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/missing_value"},
+        "notes": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_group"}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"availability": {"const": "inline"}}, "required": ["availability"]},
+          "then": {"anyOf": [{"required": ["reflections"]}, {"required": ["profile_points"]}]}
+        },
+        {
+          "if": {"properties": {"availability": {"const": "artifact"}}, "required": ["availability"]},
+          "then": {"required": ["artifact_ids"]}
+        },
+        {
+          "if": {"properties": {"availability": {"enum": ["unavailable", "not_reported"]}}, "required": ["availability"]},
+          "then": {"required": ["missing"]}
+        },
+        {
+          "if": {"properties": {"dataset_type": {"const": "one_dimensional_profile"}}, "required": ["dataset_type"]},
+          "then": {"required": ["position_axis", "intensity_semantics"]}
+        },
+        {
+          "if": {"properties": {"source_origin": {"const": "digitized_from_figure"}}, "required": ["source_origin"]},
+          "then": {"required": ["digitization_ids"]}
+        }
+      ]
+    },
+    "indexing_candidate": {
+      "description": "One unit-cell candidate considered in a source-reported indexing result, including the authors' disposition and supporting claim basis.",
+      "x-description-zh": "来源报告指标化结果中考虑的一套候选晶胞，包含作者取舍及其主张依据。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["candidate_id", "unit_cell_id", "author_disposition", "status_basis_claim_ids"],
+      "properties": {
+        "candidate_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id"},
+        "unit_cell_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id"},
+        "symmetry_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id"},
+        "author_disposition": {"type": "string", "enum": ["accepted", "preferred", "candidate", "rejected", "unresolved", "not_stated"]},
+        "rank": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_integer"},
+        "figure_of_merit": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_group"},
+        "selection_or_rejection_reason": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_group"},
+        "status_basis_claim_ids": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id_array"}
+      }
+    },
+    "indexing_result": {
+      "description": "A source-reported indexing outcome for one phase state, preserving accepted, candidate, ambiguous or failed results.",
+      "x-description-zh": "某一物相状态的来源报告指标化结果，保留已接受、候选、歧义或失败结论。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["indexing_id", "global_id", "phase_state_id", "status", "status_basis_claim_ids"],
+      "properties": {
+        "indexing_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id"},
+        "global_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/global_id"},
+        "phase_state_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id"},
+        "dataset_ids": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id_array"},
+        "status": {"type": "string", "enum": ["accepted_solution", "candidates_only", "ambiguous", "failed"]},
+        "method": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_group"},
+        "software": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/software"},
+        "candidates": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "#/$defs/indexing_candidate"}
+        },
+        "selected_candidate_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id"},
+        "status_basis_claim_ids": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id_array"},
+        "unindexed_peaks": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_group"},
+        "author_conclusion": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_group"}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"status": {"const": "accepted_solution"}}, "required": ["status"]},
+          "then": {"required": ["candidates", "selected_candidate_id"]}
+        },
+        {
+          "if": {"properties": {"status": {"enum": ["candidates_only", "ambiguous"]}}, "required": ["status"]},
+          "then": {"required": ["candidates"]}
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,288 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:polycryst:schema:normalization:1.0.0",
+  "title": "PolyCryst Normalization, Derivation and Relationships",
+  "description": "Project-created normalizations, scientific derivations, canonical entity links and graph relationships, kept separate from source reports.",
+  "x-description-zh": "项目生成的规范化、科学推导、规范实体关联和图关系；这些内容与原文报告严格分层。",
+  "$defs": {
+    "value_origin": {
+      "description": "Classification of a project-created value as normalized, scientifically derived or supplied from a project reference.",
+      "x-description-zh": "将项目生成值区分为规范化值、科学推导值或项目参考值。",
+      "type": "string",
+      "enum": ["normalized", "derived", "project_reference"]
+    },
+    "input_reference": {
+      "description": "A reference to a claim, entity, operation, artifact or external registry entity used as an input.",
+      "x-description-zh": "指向作为输入使用的主张、实体、操作、文件附件或外部注册实体。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["reference_type"],
+      "properties": {
+        "reference_type": {
+          "type": "string",
+          "enum": ["claim", "entity", "normalization", "derivation", "artifact", "external_registry_entity"]
+        },
+        "local_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id"},
+        "global_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/global_id"},
+        "field": {"type": "string", "minLength": 1}
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {"reference_type": {"const": "external_registry_entity"}},
+            "required": ["reference_type"]
+          },
+          "then": {"required": ["global_id"]},
+          "else": {"required": ["local_id"]}
+        }
+      ]
+    },
+    "output_value": {
+      "description": "A project-created predicate-value output linked to its subject and explicitly marked as not reported by the source.",
+      "x-description-zh": "关联到目标实体的项目生成“谓词—值”输出，并明确标记为非来源报告。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["output_id", "subject_ref", "predicate", "value", "value_origin", "not_reported_by_source"],
+      "properties": {
+        "output_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id"},
+        "subject_ref": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/entity_ref"},
+        "predicate": {"type": "string", "minLength": 1},
+        "value": {},
+        "unit": {"type": "string"},
+        "value_origin": {"$ref": "#/$defs/value_origin"},
+        "not_reported_by_source": {"const": true},
+        "note": {"type": "string"}
+      }
+    },
+    "canonical_entity_link": {
+      "description": "A reviewed mapping from a source entity to a versioned canonical registry entity, kept outside the source-report layer.",
+      "x-description-zh": "从来源实体到带版本规范注册实体的经审核映射，独立于原文报告层保存。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["link_id", "global_id", "source_entity_ref", "canonical_entity_global_id", "canonical_entity_type", "mapping_strength", "registry", "review", "not_reported_by_source"],
+      "properties": {
+        "link_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id"},
+        "global_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/global_id"},
+        "source_entity_ref": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/entity_ref"},
+        "canonical_entity_global_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/global_id"},
+        "canonical_entity_type": {"type": "string", "enum": ["polymer", "polymer_family", "polymorph", "chemical_component", "other"]},
+        "canonical_label": {"type": "string"},
+        "mapping_strength": {"type": "string", "enum": ["exact_match", "close_match", "family_only", "possible_match", "unresolved"]},
+        "registry": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["name", "version"],
+          "properties": {
+            "name": {"type": "string", "minLength": 1},
+            "version": {"type": "string", "minLength": 1},
+            "uri": {"type": "string", "format": "uri"}
+          }
+        },
+        "input_claim_ids": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id_array"},
+        "mapping_method": {"type": "string", "minLength": 1},
+        "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+        "review": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/review"},
+        "not_reported_by_source": {"const": true},
+        "note": {"type": "string"}
+      }
+    },
+    "project_reference_chemical_model": {
+      "description": "A versioned project-supplied polymer chemical representation used only as reference data and never attributed to the source.",
+      "x-description-zh": "项目提供并带版本的聚合物化学表示，仅作参考数据使用，绝不归因于来源文献。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["reference_model_id", "global_id", "source_polymer_id", "canonical_entity_link_id", "canonical_polymer_global_id", "eligibility_scope", "eligibility_basis", "representation_type", "representation", "registry", "project_reference_only", "not_reported_by_source", "review"],
+      "properties": {
+        "reference_model_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id"},
+        "global_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/global_id"},
+        "source_polymer_id": {
+          "$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id",
+          "description": "The source polymer entity for which this project reference is being supplied.",
+          "x-description-zh": "本项目参考模型所服务的来源聚合物实体ID。"
+        },
+        "canonical_entity_link_id": {
+          "$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id",
+          "description": "The human-reviewed canonical entity link that establishes the unambiguous identity used by this reference model.",
+          "x-description-zh": "为该参考模型建立无歧义身份依据、且已经人工审核的规范实体链接ID。"
+        },
+        "canonical_polymer_global_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/global_id"},
+        "eligibility_scope": {
+          "const": "unambiguous_common_homopolymer",
+          "description": "Project policy scope under which a missing source repeat-unit model may be supplemented by a reference model.",
+          "x-description-zh": "允许用项目参考模型补充来源未报告重复单元时所适用的项目策略范围。"
+        },
+        "eligibility_basis": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Human-readable reason the source identity is a common homopolymer and unambiguous for this registry version.",
+          "x-description-zh": "说明为何该来源身份在当前规范库版本下属于常见均聚物且没有歧义。"
+        },
+        "representation_type": {"type": "string", "enum": ["PSMILES", "BigSMILES", "SMILES_with_connection_atoms", "connection_table", "graph", "other"]},
+        "representation": {"type": "string", "minLength": 1},
+        "connection_atom_labels": {"type": "array", "minItems": 2, "items": {"type": "string", "minLength": 1}},
+        "stereochemical_scope": {"type": "string"},
+        "registry": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["name", "version"],
+          "properties": {
+            "name": {"type": "string", "minLength": 1},
+            "version": {"type": "string", "minLength": 1},
+            "uri": {"type": "string", "format": "uri"}
+          }
+        },
+        "project_reference_only": {"const": true},
+        "not_reported_by_source": {"const": true},
+        "review": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/review"}
+      }
+    },
+    "transformation": {
+      "description": "An explicit mathematical or procedural transformation used by a normalization or derivation, including reversibility metadata.",
+      "x-description-zh": "规范化或推导所用的明确数学或程序变换，并记录其可逆性信息。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["transformation_type", "description", "reversibility"],
+      "properties": {
+        "transformation_type": {"type": "string", "enum": ["basis_change", "origin_shift", "coordinate_transform", "unit_conversion", "supercell", "subcell", "other"]},
+        "description": {"type": "string", "minLength": 1},
+        "matrix": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": {"type": "number"}
+          }
+        },
+        "translation": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"type": "number"}},
+        "equation_or_rule": {"type": "string"},
+        "reversibility": {"type": "string", "enum": ["reversible", "reversible_with_metadata", "noninvertible", "unknown"]},
+        "inverse_description": {"type": "string"}
+      }
+    },
+    "normalization_event": {
+      "description": "A reproducible project normalization operation with explicit inputs, versioned rule, outputs and review metadata.",
+      "x-description-zh": "可复现的项目规范化操作，明确记录输入、带版本规则、输出及审核信息。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["normalization_id", "global_id", "operation_class", "inputs", "rule_id", "rule_version", "outputs", "review", "not_reported_by_source"],
+      "properties": {
+        "normalization_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id"},
+        "global_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/global_id"},
+        "operation_class": {"type": "string", "enum": ["lexical_normalization", "unit_conversion", "symbol_normalization", "identifier_normalization", "entity_resolution", "setting_standardization", "coordinate_standardization", "other"]},
+        "inputs": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/input_reference"}},
+        "rule_id": {"type": "string", "minLength": 1},
+        "rule_version": {"type": "string", "minLength": 1},
+        "method_description": {"type": "string"},
+        "software": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/software"},
+        "transformation": {"$ref": "#/$defs/transformation"},
+        "outputs": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/output_value"}},
+        "review": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/review"},
+        "performed_at": {"type": "string", "format": "date-time"},
+        "not_reported_by_source": {"const": true}
+      }
+    },
+    "propagated_uncertainty": {
+      "description": "The status and result of uncertainty propagation for a project derivation, including a reason when it was not performed or possible.",
+      "x-description-zh": "项目推导中不确定度传播的状态与结果；未计算或无法计算时记录原因。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status"],
+      "properties": {
+        "status": {"type": "string", "enum": ["calculated", "not_calculated", "not_possible", "not_applicable"]},
+        "value": {"type": "number", "minimum": 0},
+        "unit": {"type": "string"},
+        "method": {"type": "string"},
+        "input_uncertainty_refs": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+        "reason": {"type": "string"}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"status": {"const": "calculated"}}, "required": ["status"]},
+          "then": {"required": ["value", "method"]}
+        },
+        {
+          "if": {"properties": {"status": {"enum": ["not_calculated", "not_possible"]}}, "required": ["status"]},
+          "then": {"required": ["reason"]}
+        }
+      ]
+    },
+    "derivation_event": {
+      "description": "A reproducible project scientific derivation with explicit inputs, assumptions, method, outputs, uncertainty handling and review.",
+      "x-description-zh": "可复现的项目科学推导，明确记录输入、假设、方法、输出、不确定度处理及审核。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["derivation_id", "global_id", "derivation_type", "inputs", "method", "outputs", "uncertainty_propagation", "review", "not_reported_by_source"],
+      "properties": {
+        "derivation_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id"},
+        "global_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/global_id"},
+        "derivation_type": {"type": "string", "enum": ["unit_cell_volume", "implied_cell_angles", "density_calculation", "space_group_identification", "setting_transformation", "coordinate_transformation", "hydrogen_reconstruction", "diffraction_simulation", "energy_evaluation", "periodic_chain_model", "other"]},
+        "inputs": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/input_reference"}},
+        "assumptions": {"type": "array", "items": {"type": "string", "minLength": 1}},
+        "method": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["name", "version"],
+          "properties": {
+            "name": {"type": "string", "minLength": 1},
+            "version": {"type": "string", "minLength": 1},
+            "equation_or_algorithm": {"type": "string"},
+            "software": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/software"}
+          }
+        },
+        "transformation": {"$ref": "#/$defs/transformation"},
+        "outputs": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/output_value"}},
+        "uncertainty_propagation": {"$ref": "#/$defs/propagated_uncertainty"},
+        "review": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/review"},
+        "performed_at": {"type": "string", "format": "date-time"},
+        "not_reported_by_source": {"const": true}
+      }
+    },
+    "relationship": {
+      "description": "A reviewed graph relationship between two referenced entities, with an explicit source, structural, normalized or derived layer.",
+      "x-description-zh": "两个被引用实体之间的经审核图关系，并明确其来源、记录结构、规范化或推导层级。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["relationship_id", "global_id", "subject_ref", "predicate", "object_ref", "relationship_layer", "review"],
+      "properties": {
+        "relationship_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id"},
+        "global_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/global_id"},
+        "subject_ref": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/entity_ref"},
+        "predicate": {"type": "string", "minLength": 1},
+        "object_ref": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/entity_ref"},
+        "relationship_layer": {"type": "string", "enum": ["source_reported", "record_structural", "normalized", "derived"]},
+        "mapping_strength": {"type": "string", "enum": ["exact_match", "close_match", "broader_match", "possible_match", "unresolved"]},
+        "basis_claim_ids": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id_array"},
+        "normalization_ids": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id_array"},
+        "derivation_ids": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id_array"},
+        "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+        "review": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/review"}
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {"relationship_layer": {"const": "source_reported"}},
+            "required": ["relationship_layer"]
+          },
+          "then": {"required": ["basis_claim_ids"]}
+        },
+        {
+          "if": {
+            "properties": {"relationship_layer": {"const": "normalized"}},
+            "required": ["relationship_layer"]
+          },
+          "then": {"required": ["normalization_ids"]}
+        },
+        {
+          "if": {
+            "properties": {"relationship_layer": {"const": "derived"}},
+            "required": ["relationship_layer"]
+          },
+          "then": {"required": ["derivation_ids"]}
+        }
+      ]
+    }
+  }
+}

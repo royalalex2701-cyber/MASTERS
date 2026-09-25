@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:polycryst:schema:documents:1.0.0",
+  "title": "PolyCryst Documents",
+  "description": "Primary literature document and explicitly linked supplementary or correction resources. Corpus eligibility is intentionally outside this schema.",
+  "x-description-zh": "主文献及其明确关联的补充材料或勘误资源；文献是否进入语料库由Schema之前的筛选策略决定。",
+  "$defs": {
+    "person": {
+      "description": "A person named in document metadata, represented by a display name and optional structured name and ORCID.",
+      "x-description-zh": "文献元数据中出现的人员，以显示姓名表示，并可附结构化姓名与ORCID。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["display_name"],
+      "properties": {
+        "display_name": {"type": "string", "minLength": 1},
+        "given_names": {"type": "string"},
+        "family_name": {"type": "string"},
+        "orcid": {"type": "string", "pattern": "^0000-[0-9]{4}-[0-9]{4}-[0-9]{3}[0-9X]$"}
+      }
+    },
+    "primary_document": {
+      "description": "The principal literature document represented by the record, with bibliographic metadata and an optional source artifact.",
+      "x-description-zh": "本记录所代表的主文献，保存其书目信息及可选的来源文件附件。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["document_id", "global_id", "title", "document_type"],
+      "properties": {
+        "document_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id"},
+        "global_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/global_id"},
+        "document_type": {
+          "type": "string",
+          "enum": ["journal_article", "conference_article", "thesis", "report", "correction", "database_record", "dataset_record", "other"]
+        },
+        "title": {"type": "string", "minLength": 1},
+        "authors": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "#/$defs/person"}
+        },
+        "year": {"type": "integer", "minimum": 1800, "maximum": 2200},
+        "journal": {"type": "string"},
+        "publisher": {"type": "string"},
+        "volume": {"type": "string"},
+        "issue": {"type": "string"},
+        "page_first": {"type": "string"},
+        "page_last": {"type": "string"},
+        "article_number": {"type": "string"},
+        "reported_pages_text": {
+          "type": "string",
+          "description": "The page range exactly as written in the bibliographic source when it cannot be cleanly split.",
+          "x-description-zh": "无法可靠拆分时，按书目信息原样保留的页码字符串。"
+        },
+        "doi": {"type": "string", "pattern": "^10\\.[0-9]{4,9}/\\S+$"},
+        "uri": {"type": "string", "format": "uri"},
+        "language": {"type": "string"},
+        "citation_text": {"type": "string"},
+        "source_artifact": {
+          "allOf": [
+            {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/artifact"},
+            {
+              "properties": {
+                "origin": {"const": "source_provided"},
+                "role": {"const": "primary_document"}
+              }
+            }
+          ]
+        }
+      }
+    },
+    "associated_resource": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["resource_id", "global_id", "relation", "title", "artifact"],
+      "properties": {
+        "resource_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id"},
+        "global_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/global_id"},
+        "relation": {
+          "type": "string",
+          "enum": ["supplement_to", "correction_to"]
+        },
+        "title": {
+          "oneOf": [
+            {"type": "string", "minLength": 1},
+            {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/missing_value"}
+          ],
+          "description": "The resource title when available, or an explicit missing state for an untitled supplementary file.",
+          "x-description-zh": "关联资源有正式题名时保存题名；补充文件无正式题名时保存明确缺失状态，不能杜撰标题。"
+        },
+        "description": {"type": "string"},
+        "authors": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "#/$defs/person"}
+        },
+        "year": {"type": "integer", "minimum": 1800, "maximum": 2200},
+        "doi": {"type": "string", "pattern": "^10\\.[0-9]{4,9}/\\S+$"},
+        "uri": {"type": "string", "format": "uri"},
+        "citation_text": {"type": "string"},
+        "artifact": {
+          "allOf": [
+            {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/artifact"},
+            {"properties": {"origin": {"const": "source_provided"}}}
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"relation": {"const": "supplement_to"}}, "required": ["relation"]},
+          "then": {"properties": {"artifact": {"properties": {"role": {"const": "supplementary_document"}}}}}
+        },
+        {
+          "if": {"properties": {"relation": {"const": "correction_to"}}, "required": ["relation"]},
+          "then": {"properties": {"artifact": {"properties": {"role": {"const": "correction_document"}}}}}
+        }
+      ],
+      "description": "Supplement or correction linked to the primary article, never an unlabelled independent source.",
+      "x-description-zh": "与主文献明确关联的补充材料或勘误，不能作为无关系的独立来源混入。"
+    }
+  }
+}

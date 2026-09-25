@@ -1,0 +1,321 @@
+{
+  "record_metadata": {
+    "schema_version": "1.0.0",
+    "schema_id": "urn:polycryst:schema:literature-record:1.0.0",
+    "record_id": "record_minimum_cell",
+    "global_id": "urn:polycryst:record:example:minimum-cell",
+    "revision": {
+      "revision_number": 1,
+      "revision_global_id": "urn:polycryst:record-revision:example:minimum-cell:1",
+      "status": "human_reviewed",
+      "created_at": "2026-09-02T00:00:00Z",
+      "created_by": "example-curator",
+      "change_summary": "Minimum-scope example containing a source-reported unit cell."
+    },
+    "language_policy": {
+      "keys": "english_snake_case",
+      "schema_descriptions": "english_with_x_description_zh",
+      "source_text_language": "en"
+    }
+  },
+  "primary_document": {
+    "document_id": "doc_primary",
+    "global_id": "urn:polycryst:document:example:minimum-cell",
+    "document_type": "journal_article",
+    "title": "Example polymer unit-cell report",
+    "authors": [{"display_name": "A. Example"}],
+    "year": 1977,
+    "journal": "Example Journal",
+    "source_artifact": {
+      "artifact_id": "artifact_primary_pdf",
+      "global_id": "urn:polycryst:artifact:example:minimum-cell:pdf",
+      "origin": "source_provided",
+      "role": "primary_document",
+      "availability": "available",
+      "uri": "https://example.org/article.pdf",
+      "media_type": "application/pdf"
+    }
+  },
+  "associated_resources": [],
+  "source_report": {
+    "artifacts": [],
+    "extraction_agents": [
+      {
+        "agent_id": "agent_human_01",
+        "agent_type": "human",
+        "name": "Example curator"
+      }
+    ],
+    "evidence_spans": [
+      {
+        "evidence_span_id": "evidence_cell_table",
+        "global_id": "urn:polycryst:evidence:example:minimum-cell:table1",
+        "source_artifact_id": "artifact_primary_pdf",
+        "locator": {"page": 3, "table": "Table 1"},
+        "verbatim_text": "The pattern was successfully indexed as Form I: a = 7.40 A, b = 4.93 A, c = 2.54 A; alpha = beta = gamma = 90 degrees",
+        "capture_method": "manual",
+        "extractor_agent_ids": ["agent_human_01"],
+        "review": {
+          "risk_level": "high",
+          "status": "human_verified",
+          "extraction_confidence": 1.0,
+          "reviewer": "Example curator",
+          "reviewed_at": "2026-09-02T00:00:00Z"
+        }
+      },
+      {
+        "evidence_span_id": "evidence_identity",
+        "global_id": "urn:polycryst:evidence:example:minimum-cell:identity",
+        "source_artifact_id": "artifact_primary_pdf",
+        "locator": {"page": 1, "section": "Abstract"},
+        "verbatim_text": "Polymer X was examined as an oriented fiber.",
+        "capture_method": "manual",
+        "extractor_agent_ids": ["agent_human_01"],
+        "review": {
+          "risk_level": "medium",
+          "status": "human_verified",
+          "extraction_confidence": 1.0,
+          "reviewer": "Example curator",
+          "reviewed_at": "2026-09-02T00:00:00Z"
+        }
+      }
+    ],
+    "coverage": {
+      "polymer_identity": {"source_availability": "reported", "extraction_progress": "reviewed_complete"},
+      "samples": {"source_availability": "reported", "extraction_progress": "reviewed_complete"},
+      "phases": {"source_availability": "reported", "extraction_progress": "reviewed_complete"},
+      "diffraction": {"source_availability": "not_reported", "extraction_progress": "reviewed_complete"},
+      "indexing": {"source_availability": "reported", "extraction_progress": "reviewed_complete", "evidence_span_ids": ["evidence_cell_table"]},
+      "unit_cell": {"source_availability": "reported", "extraction_progress": "reviewed_complete", "evidence_span_ids": ["evidence_cell_table"]},
+      "symmetry": {"source_availability": "not_reported", "extraction_progress": "reviewed_complete"},
+      "polymer_chain": {"source_availability": "not_reported", "extraction_progress": "reviewed_complete"},
+      "structure_models": {"source_availability": "not_reported", "extraction_progress": "reviewed_complete"},
+      "structure_solution": {"source_availability": "not_reported", "extraction_progress": "reviewed_complete"},
+      "refinement": {"source_availability": "not_reported", "extraction_progress": "reviewed_complete"},
+      "source_computation": {"source_availability": "not_reported", "extraction_progress": "reviewed_complete"},
+      "supporting_evidence": {"source_availability": "not_reported", "extraction_progress": "reviewed_complete"}
+    },
+    "polymer_entities": [
+      {
+        "polymer_id": "polymer_x",
+        "global_id": "urn:polycryst:source-polymer:example:polymer-x",
+        "reported_names": [
+          {
+            "claim": {
+              "claim_id": "claim_polymer_name",
+              "global_id": "urn:polycryst:claim:example:polymer-name",
+              "status": "active",
+              "evidence_span_ids": ["evidence_identity"],
+              "review": {"risk_level": "medium", "status": "human_verified", "extraction_confidence": 1.0}
+            },
+            "value": "Polymer X",
+            "reported_text": "Polymer X"
+          }
+        ]
+      }
+    ],
+    "samples": [
+      {
+        "sample_id": "sample_fiber",
+        "global_id": "urn:polycryst:sample:example:fiber",
+        "polymer_ids": ["polymer_x"],
+        "sample_form": {
+          "claim": {
+            "claim_id": "claim_sample_form",
+            "global_id": "urn:polycryst:claim:example:sample-form",
+            "status": "active",
+            "evidence_span_ids": ["evidence_identity"],
+            "review": {"risk_level": "medium", "status": "human_verified", "extraction_confidence": 1.0}
+          },
+          "value": "oriented fiber",
+          "reported_text": "oriented fiber"
+        }
+      }
+    ],
+    "phases": [
+      {
+        "phase_id": "phase_form_i",
+        "global_id": "urn:polycryst:source-phase:example:form-i",
+        "polymer_ids": ["polymer_x"],
+        "sample_ids": ["sample_fiber"],
+        "reported_label": {
+          "claim": {
+            "claim_id": "claim_phase_label",
+            "global_id": "urn:polycryst:claim:example:phase-label",
+            "status": "active",
+            "evidence_span_ids": ["evidence_cell_table"],
+            "review": {"risk_level": "medium", "status": "human_verified", "extraction_confidence": 1.0}
+          },
+          "value": "Form I",
+          "reported_text": "Form I"
+        },
+        "phase_claim_level": "indexed",
+        "claim_level_basis_claim_ids": ["claim_cell_a"]
+      }
+    ],
+    "phase_states": [
+      {
+        "phase_state_id": "state_form_i_reported",
+        "global_id": "urn:polycryst:phase-state:example:form-i-reported",
+        "phase_id": "phase_form_i",
+        "sample_ids": ["sample_fiber"]
+      }
+    ],
+    "diffraction_experiments": [],
+    "supporting_observations": [],
+    "datasets": [],
+    "indexing_results": [
+      {
+        "indexing_id": "indexing_form_i",
+        "global_id": "urn:polycryst:indexing:example:form-i",
+        "phase_state_id": "state_form_i_reported",
+        "status": "accepted_solution",
+        "candidates": [
+          {
+            "candidate_id": "indexing_candidate_form_i",
+            "unit_cell_id": "cell_form_i",
+            "author_disposition": "accepted",
+            "status_basis_claim_ids": ["claim_cell_a", "claim_cell_b", "claim_cell_c"]
+          }
+        ],
+        "selected_candidate_id": "indexing_candidate_form_i",
+        "status_basis_claim_ids": ["claim_cell_a", "claim_cell_b", "claim_cell_c"]
+      }
+    ],
+    "unit_cells": [
+      {
+        "unit_cell_id": "cell_form_i",
+        "global_id": "urn:polycryst:unit-cell:example:form-i",
+        "phase_state_id": "state_form_i_reported",
+        "reported_completeness": "all_six_explicitly_reported",
+        "author_disposition": "accepted",
+        "status_basis_claim_ids": ["claim_cell_a", "claim_cell_b", "claim_cell_c"],
+        "length_a": {
+          "claim": {
+            "claim_id": "claim_cell_a",
+            "global_id": "urn:polycryst:claim:example:cell-a",
+            "status": "active",
+            "evidence_span_ids": ["evidence_cell_table"],
+            "review": {"risk_level": "critical", "status": "human_verified", "extraction_confidence": 1.0}
+          },
+          "value": 7.40,
+          "unit": "angstrom",
+          "reported_text": "a = 7.40 A"
+        },
+        "length_b": {
+          "claim": {
+            "claim_id": "claim_cell_b",
+            "global_id": "urn:polycryst:claim:example:cell-b",
+            "status": "active",
+            "evidence_span_ids": ["evidence_cell_table"],
+            "review": {"risk_level": "critical", "status": "human_verified", "extraction_confidence": 1.0}
+          },
+          "value": 4.93,
+          "unit": "angstrom",
+          "reported_text": "b = 4.93 A"
+        },
+        "length_c": {
+          "claim": {
+            "claim_id": "claim_cell_c",
+            "global_id": "urn:polycryst:claim:example:cell-c",
+            "status": "active",
+            "evidence_span_ids": ["evidence_cell_table"],
+            "review": {"risk_level": "critical", "status": "human_verified", "extraction_confidence": 1.0}
+          },
+          "value": 2.54,
+          "unit": "angstrom",
+          "reported_text": "c = 2.54 A"
+        },
+        "angle_alpha": {
+          "claim": {
+            "claim_id": "claim_cell_alpha",
+            "global_id": "urn:polycryst:claim:example:cell-alpha",
+            "status": "active",
+            "evidence_span_ids": ["evidence_cell_table"],
+            "review": {"risk_level": "critical", "status": "human_verified", "extraction_confidence": 1.0}
+          },
+          "value": 90,
+          "unit": "degree",
+          "reported_text": "alpha = 90 degrees"
+        },
+        "angle_beta": {
+          "claim": {
+            "claim_id": "claim_cell_beta",
+            "global_id": "urn:polycryst:claim:example:cell-beta",
+            "status": "active",
+            "evidence_span_ids": ["evidence_cell_table"],
+            "review": {"risk_level": "critical", "status": "human_verified", "extraction_confidence": 1.0}
+          },
+          "value": 90,
+          "unit": "degree",
+          "reported_text": "beta = 90 degrees"
+        },
+        "angle_gamma": {
+          "claim": {
+            "claim_id": "claim_cell_gamma",
+            "global_id": "urn:polycryst:claim:example:cell-gamma",
+            "status": "active",
+            "evidence_span_ids": ["evidence_cell_table"],
+            "review": {"risk_level": "critical", "status": "human_verified", "extraction_confidence": 1.0}
+          },
+          "value": 90,
+          "unit": "degree",
+          "reported_text": "gamma = 90 degrees"
+        }
+      }
+    ],
+    "symmetry_assignments": [],
+    "polymer_crystal_features": [],
+    "density_observations": [],
+    "morphology_observations": [],
+    "structure_models": [],
+    "structure_solutions": [],
+    "refinements": [],
+    "source_reported_computations": [],
+    "figure_digitizations": [],
+    "advanced_extensions": []
+  },
+  "normalization_layer": {
+    "canonical_entity_links": [],
+    "project_reference_chemical_models": [],
+    "normalization_events": []
+  },
+  "derivation_layer": {
+    "derivation_events": [
+      {
+        "derivation_id": "derivation_cell_volume",
+        "global_id": "urn:polycryst:derivation:example:minimum-cell:volume",
+        "derivation_type": "unit_cell_volume",
+        "inputs": [
+          {"reference_type": "claim", "local_id": "claim_cell_a"},
+          {"reference_type": "claim", "local_id": "claim_cell_b"},
+          {"reference_type": "claim", "local_id": "claim_cell_c"},
+          {"reference_type": "claim", "local_id": "claim_cell_alpha"},
+          {"reference_type": "claim", "local_id": "claim_cell_beta"},
+          {"reference_type": "claim", "local_id": "claim_cell_gamma"}
+        ],
+        "assumptions": [],
+        "method": {"name": "general unit-cell volume equation", "version": "1.0.0", "equation_or_algorithm": "V = abc sqrt(1 + 2 cos(alpha)cos(beta)cos(gamma) - cos^2(alpha) - cos^2(beta) - cos^2(gamma))"},
+        "outputs": [
+          {
+            "output_id": "output_derived_volume",
+            "subject_ref": {"entity_type": "unit_cell", "local_id": "cell_form_i", "global_id": "urn:polycryst:unit-cell:example:form-i"},
+            "predicate": "unit_cell_volume",
+            "value": 92.7,
+            "unit": "angstrom^3",
+            "value_origin": "derived",
+            "not_reported_by_source": true,
+            "note": "Calculated by the project; the source did not report this volume."
+          }
+        ],
+        "uncertainty_propagation": {"status": "not_possible", "reason": "The source did not report uncertainties for the cell parameters."},
+        "review": {"risk_level": "high", "status": "human_verified", "extraction_confidence": 1.0, "reviewer": "Example curator", "reviewed_at": "2026-09-02T00:00:00Z"},
+        "performed_at": "2026-09-02T00:00:00Z",
+        "not_reported_by_source": true
+      }
+    ]
+  },
+  "conflict_sets": [],
+  "relationships": [],
+  "review_events": []
+}

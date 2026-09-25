@@ -1,0 +1,185 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:polycryst:schema:validation:1.0.0",
+  "title": "PolyCryst Review, Validation and Readiness",
+  "description": "Risk-based review events, semantic findings and reproducible multi-dimensional readiness assessments.",
+  "x-description-zh": "风险分级审核、语义检查结果和可复算的多维可用性评价。",
+  "$defs": {
+    "review_target": {
+      "description": "A typed record entity or field addressed by a risk-based review event.",
+      "x-description-zh": "风险分级审核事件所针对的带类型记录实体或字段。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["target_type", "local_id"],
+      "properties": {
+        "target_type": {
+          "type": "string",
+          "enum": [
+            "document",
+            "artifact",
+            "claim",
+            "evidence_span",
+            "polymer_entity",
+            "sample",
+            "phase",
+            "phase_state",
+            "crystal_component",
+            "diffraction_experiment",
+            "supporting_observation",
+            "dataset",
+            "indexing_result",
+            "unit_cell",
+            "symmetry_assignment",
+            "polymer_crystal_features",
+            "density_observation",
+            "morphology_observation",
+            "structure_model",
+            "atom_site",
+            "bond",
+            "periodic_bond",
+            "structure_solution",
+            "indexing_candidate",
+            "phase_refinement_result",
+            "refinement",
+            "source_reported_computation",
+            "figure_digitization",
+            "advanced_structure_extension",
+            "canonical_entity_link",
+            "project_reference_chemical_model",
+            "normalization",
+            "derivation",
+            "conflict_set",
+            "conflict_selection",
+            "candidate_label",
+            "relationship",
+            "validation_assessment",
+            "other"
+          ]
+        },
+        "local_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id"},
+        "field": {"type": "string"}
+      }
+    },
+    "review_event": {
+      "description": "A dated reviewer decision for one or more risk-classified targets, with rationale and policy metadata.",
+      "x-description-zh": "对一个或多个风险分类目标作出的带日期审核决定，并记录理由与策略信息。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["review_event_id", "global_id", "risk_category", "risk_level", "targets", "decision", "reviewer", "reviewed_at"],
+      "properties": {
+        "review_event_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id"},
+        "global_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/global_id"},
+        "risk_category": {
+          "type": "string",
+          "enum": ["critical_crystallographic_field", "low_confidence_ocr", "digitized_figure", "nonstandard_setting", "coordinate_transformation", "entity_resolution", "conflict_preference", "candidate_label", "periodic_connectivity", "large_dataset_transcription", "other"]
+        },
+        "risk_level": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/risk_level"},
+        "targets": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/review_target"}},
+        "decision": {"type": "string", "enum": ["verified", "verified_source_conflict", "needs_correction", "rejected", "unresolved"]},
+        "rationale": {"type": "string"},
+        "reviewer": {"type": "string", "minLength": 1},
+        "reviewed_at": {"type": "string", "format": "date-time"},
+        "policy_id": {"type": "string"},
+        "policy_version": {"type": "string"}
+      }
+    },
+    "semantic_finding": {
+      "description": "The reproducible result of one semantic validation rule, including severity, affected locations and remediation context.",
+      "x-description-zh": "一条语义验证规则的可复算结果，包括严重程度、受影响位置及修正提示。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["finding_id", "rule_id", "rule_set_version", "result", "severity", "status", "message"],
+      "properties": {
+        "finding_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id"},
+        "rule_id": {"type": "string", "pattern": "^PCX-[A-Z]+-[0-9]{3}$"},
+        "rule_set_version": {"type": "string", "minLength": 1},
+        "result": {"type": "string", "enum": ["pass", "fail", "not_applicable", "not_evaluated"]},
+        "severity": {"type": "string", "enum": ["fatal", "error", "review_required", "warning", "info"]},
+        "status": {"type": "string", "enum": ["open", "acknowledged", "resolved", "accepted_source_conflict", "not_applicable"]},
+        "entity_refs": {"type": "array", "minItems": 1, "items": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/entity_ref"}},
+        "json_pointers": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^/"}},
+        "related_claim_ids": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id_array"},
+        "related_evidence_span_ids": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id_array"},
+        "blocks_dimensions": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/assessment_type"}
+        },
+        "message": {"type": "string", "minLength": 1},
+        "message_zh": {"type": "string"},
+        "remediation_note": {"type": "string"}
+      }
+    },
+    "assessment_type": {
+      "description": "A distinct validation, corpus-scope or downstream-readiness dimension assessed without collapsing dimensions into one score.",
+      "x-description-zh": "独立的验证、语料范围或下游可用性评价维度，不压缩为单一总分。",
+      "type": "string",
+      "enum": ["source_fidelity", "evidence_coverage", "risk_review", "minimum_scope_c", "crystallographic_consistency", "refinement_reproducibility", "csp_source_input_complete", "csp_energy_search_ready", "csp_diffraction_guided_ready", "ml_eligibility", "kg_linkability"]
+    },
+    "readiness_item": {
+      "description": "One available, missing, ambiguous, conflicting or review-required input item in a readiness assessment.",
+      "x-description-zh": "可用性评价中的一项已具备、缺失、歧义、冲突或待审核输入。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code", "message"],
+      "properties": {
+        "code": {"type": "string", "minLength": 1},
+        "message": {"type": "string", "minLength": 1},
+        "expected_at": {"type": "string"},
+        "entity_refs": {"type": "array", "minItems": 1, "items": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/entity_ref"}},
+        "input_origin": {"type": "string", "enum": ["source_reported", "normalized", "derived", "project_reference", "missing", "conflicting"]},
+        "related_rule_ids": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^PCX-[A-Z]+-[0-9]{3}$"}}
+      }
+    },
+    "assessment": {
+      "description": "A reproducible evaluation of one validation or readiness dimension, listing its basis, inputs, blockers and warnings.",
+      "x-description-zh": "对单一验证或可用性维度的可复算评价，列出依据、输入、阻断项与警告。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["assessment_id", "global_id", "assessment_type", "profile_id", "profile_version", "status", "basis", "evaluated_at", "validator_version"],
+      "properties": {
+        "assessment_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id"},
+        "global_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/global_id"},
+        "assessment_type": {"$ref": "#/$defs/assessment_type"},
+        "profile_id": {"type": "string", "minLength": 1},
+        "profile_version": {"type": "string", "minLength": 1},
+        "target_refs": {"type": "array", "minItems": 1, "items": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/entity_ref"}},
+        "status": {"type": "string", "enum": ["ready", "conditionally_ready", "not_ready", "not_applicable", "not_evaluated", "met", "conditionally_met", "not_met"]},
+        "basis": {"type": "string", "enum": ["source_report_only", "source_plus_normalized", "source_plus_derived", "project_reference_used", "mixed", "not_applicable"]},
+        "available_inputs": {"type": "array", "items": {"$ref": "#/$defs/readiness_item"}},
+        "missing_items": {"type": "array", "items": {"$ref": "#/$defs/readiness_item"}},
+        "ambiguous_items": {"type": "array", "items": {"$ref": "#/$defs/readiness_item"}},
+        "conflicting_items": {"type": "array", "items": {"$ref": "#/$defs/readiness_item"}},
+        "review_required_items": {"type": "array", "items": {"$ref": "#/$defs/readiness_item"}},
+        "blocking_rule_ids": {"type": "array", "uniqueItems": true, "items": {"type": "string", "pattern": "^PCX-[A-Z]+-[0-9]{3}$"}},
+        "warning_rule_ids": {"type": "array", "uniqueItems": true, "items": {"type": "string", "pattern": "^PCX-[A-Z]+-[0-9]{3}$"}},
+        "metrics": {"type": "object", "additionalProperties": {"type": ["number", "integer", "string", "boolean", "null"]}},
+        "evaluated_at": {"type": "string", "format": "date-time"},
+        "validator_version": {"type": "string", "minLength": 1}
+      }
+    },
+    "validation_report": {
+      "description": "A versioned report that combines JSON Schema validity, semantic findings and multi-dimensional assessments.",
+      "x-description-zh": "汇总JSON Schema有效性、语义检查结果及多维评价的带版本报告。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["report_id", "global_id", "schema_valid", "schema_id", "semantic_rule_set_id", "semantic_rule_set_version", "generated_at", "validator_version", "findings", "assessments"],
+      "properties": {
+        "report_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id"},
+        "global_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/global_id"},
+        "schema_valid": {"type": "boolean"},
+        "schema_id": {"type": "string", "format": "uri"},
+        "semantic_rule_set_id": {"type": "string", "format": "uri"},
+        "semantic_rule_set_version": {"type": "string", "minLength": 1},
+        "generated_at": {"type": "string", "format": "date-time"},
+        "validator_version": {"type": "string", "minLength": 1},
+        "findings": {"type": "array", "items": {"$ref": "#/$defs/semantic_finding"}},
+        "assessments": {"type": "array", "items": {"$ref": "#/$defs/assessment"}},
+        "open_fatal_count": {"type": "integer", "minimum": 0},
+        "open_error_count": {"type": "integer", "minimum": 0},
+        "notes": {"type": "string"}
+      }
+    }
+  }
+}

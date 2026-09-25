@@ -1,0 +1,366 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:polycryst:profile:risk-review:1.0.0",
+  "profile_id": "urn:polycryst:profile:risk-review:1.0.0",
+  "profile_version": "1.0.0",
+  "target_schema_id": "urn:polycryst:schema:literature-record:1.0.0",
+  "semantic_rule_set_id": "urn:polycryst:rules:semantic-validation:1.0.0",
+  "assessment_type": "risk_review",
+  "title": "Risk-based extraction review profile",
+  "title_zh": "基于风险的提取审核配置",
+  "description": "Assigns review risk from field criticality, extraction method, uncertainty, transformation and downstream use. Critical scientific fields and high-risk operations require human verification.",
+  "x-description-zh": "根据字段重要性、提取方法、不确定性、变换和下游用途确定审核风险。关键科学字段和高风险操作必须人工复核。",
+  "risk_levels": {
+    "low": {
+      "minimum_release_review_status": "machine_checked",
+      "description": "Non-critical, directly transcribed metadata with strong evidence and no ambiguity.",
+      "description_zh": "非关键、证据清楚、无歧义的直接转录元数据。"
+    },
+    "medium": {
+      "minimum_release_review_status": "machine_checked",
+      "human_review_recommended": true,
+      "description": "Narrative or structured content with moderate extraction complexity but no critical downstream role.",
+      "description_zh": "提取复杂度中等，但不直接决定关键下游用途的叙述或结构化内容。"
+    },
+    "high": {
+      "minimum_release_review_status": "human_verified",
+      "description": "Content can materially change crystallographic interpretation or downstream labels.",
+      "description_zh": "可能显著改变晶体学解释或下游标签的内容。"
+    },
+    "critical": {
+      "minimum_release_review_status": "human_verified",
+      "description": "Content controls inclusion, CSP input, model geometry, conflict resolution or supervised labels.",
+      "description_zh": "直接控制收录门槛、CSP输入、模型几何、冲突解决或监督学习标签的内容。"
+    }
+  },
+  "review_status_semantics": {
+    "unreviewed": {
+      "description": "No completed automated or human review.",
+      "description_zh": "尚未完成自动或人工审核。"
+    },
+    "machine_checked": {
+      "description": "Automated checks passed; this does not satisfy high or critical human-review requirements.",
+      "description_zh": "已通过自动检查；不能满足高风险或关键风险的人工审核要求。"
+    },
+    "human_verified": {
+      "description": "A human verified transcription, context and status against the cited evidence.",
+      "description_zh": "人工已对照证据核实转录内容、上下文和状态。"
+    },
+    "rejected": {
+      "description": "The extracted claim was rejected as an extraction result, not scientifically rejected by the source.",
+      "description_zh": "该提取主张被判为提取错误，不表示作者在科学上否定该结果。"
+    },
+    "conflicted": {
+      "description": "Human review confirmed that the source itself contains unresolved conflicting content.",
+      "description_zh": "人工确认原文本身存在尚未解决的冲突内容。"
+    }
+  },
+  "policy_parameters": {
+    "critical_numeric_ocr_or_llm_confidence_threshold": 0.98,
+    "noncritical_numeric_ocr_or_llm_confidence_threshold": 0.95,
+    "narrative_ocr_or_llm_confidence_threshold": 0.9,
+    "thresholds_are_configurable": true,
+    "configuration_must_be_versioned": true,
+    "description": "Thresholds trigger review; they never represent scientific uncertainty and never override critical-field human review.",
+    "description_zh": "阈值只用于触发审核，绝不表示科学不确定度，也不能替代关键字段的人工复核。"
+  },
+  "critical_field_patterns": [
+    "/source_report/unit_cells/*/length_a",
+    "/source_report/unit_cells/*/length_b",
+    "/source_report/unit_cells/*/length_c",
+    "/source_report/unit_cells/*/angle_alpha",
+    "/source_report/unit_cells/*/angle_beta",
+    "/source_report/unit_cells/*/angle_gamma",
+    "/source_report/unit_cells/*/crystal_system",
+    "/source_report/unit_cells/*/author_disposition",
+    "/source_report/symmetry_assignments/*",
+    "/source_report/polymer_crystal_features/*/chain_axis",
+    "/source_report/polymer_crystal_features/*/chain_axis_vector",
+    "/source_report/polymer_crystal_features/*/fiber_repeat",
+    "/source_report/polymer_crystal_features/*/repeat_units_per_fiber_repeat",
+    "/source_report/polymer_crystal_features/*/chains_per_unit_cell",
+    "/source_report/polymer_crystal_features/*/periodic_bonds",
+    "/source_report/structure_models/*/atom_sites/*/coordinates/*",
+    "/source_report/structure_models/*/atom_sites/*/occupancy",
+    "/source_report/structure_models/*/atom_sites/*/adp/*",
+    "/source_report/structure_models/*/source_chemical_representation_ids",
+    "/source_report/structure_models/*/bonds/*",
+    "/source_report/structure_models/*/periodic_bonds/*",
+    "/source_report/datasets/*/reflections/*",
+    "/source_report/indexing_results/*/status",
+    "/source_report/indexing_results/*/selected_candidate_id",
+    "/source_report/indexing_results/*/candidates/*/author_disposition",
+    "/source_report/structure_solutions/*/status",
+    "/source_report/structure_solutions/*/selected_model_id",
+    "/source_report/structure_solutions/*/candidates/*/author_disposition",
+    "/source_report/refinements/*/status",
+    "/source_report/refinements/*/fit_statistics/*",
+    "/source_report/source_reported_computations/*/author_disposition",
+    "/conflict_sets/*/selection",
+    "/normalization_layer/canonical_entity_links/*",
+    "/normalization_layer/project_reference_chemical_models/*",
+    "/normalization_layer/normalization_events/*/transformation",
+    "/derivation_layer/derivation_events/*/transformation",
+    "/derivation_layer/derivation_events/*/outputs"
+  ],
+  "risk_triggers": [
+    {
+      "trigger_id": "PCX-RISK-001",
+      "title": "Critical crystallographic field",
+      "title_zh": "关键晶体学字段",
+      "when": {"operator": "json_pointer_matches_any", "patterns_ref": "critical_field_patterns"},
+      "assign_risk": "critical",
+      "required_review_status": "human_verified",
+      "blocks_dimensions_until_reviewed": ["risk_review", "minimum_scope_c", "refinement_reproducibility", "csp_source_input_complete", "csp_energy_search_ready", "csp_diffraction_guided_ready", "ml_eligibility"]
+    },
+    {
+      "trigger_id": "PCX-RISK-002",
+      "title": "Value digitized from a figure",
+      "title_zh": "来自图像数字化的数值",
+      "when": {
+        "operator": "any",
+        "conditions": [
+          {"operator": "field_value_equals", "field_pattern": "/source_report/evidence_spans/*/capture_method", "value": "figure_digitization"},
+          {"operator": "field_value_equals", "field_pattern": "/source_report/extraction_agents/*/agent_type", "value": "figure_digitizer"},
+          {"operator": "field_value_equals", "field_pattern": "/source_report/datasets/*/source_origin", "value": "digitized_from_figure"},
+          {"operator": "field_value_equals", "field_pattern": "/source_report/structure_models/*/capture_origin", "value": "digitized_from_figure"}
+        ]
+      },
+      "assign_risk": "critical",
+      "required_review_status": "human_verified",
+      "related_rule_ids": ["PCX-EVD-005"],
+      "blocks_dimensions_until_reviewed": ["risk_review", "minimum_scope_c", "refinement_reproducibility", "csp_source_input_complete", "csp_diffraction_guided_ready", "ml_eligibility"]
+    },
+    {
+      "trigger_id": "PCX-RISK-003",
+      "title": "Non-standard setting or coordinate transformation",
+      "title_zh": "非标准setting或坐标变换",
+      "when": {
+        "operator": "any",
+        "conditions": [
+          {
+            "operator": "field_value_in",
+            "field_pattern": "/normalization_layer/normalization_events/*/operation_class",
+            "values": ["setting_standardization", "coordinate_standardization"]
+          },
+          {
+            "operator": "field_value_in",
+            "field_pattern": "/derivation_layer/derivation_events/*/derivation_type",
+            "values": ["setting_transformation", "coordinate_transformation"]
+          },
+          {
+            "operator": "field_value_in",
+            "field_patterns": [
+              "/normalization_layer/normalization_events/*/transformation/transformation_type",
+              "/derivation_layer/derivation_events/*/transformation/transformation_type"
+            ],
+            "values": ["basis_change", "origin_shift", "coordinate_transform", "supercell", "subcell"]
+          }
+        ]
+      },
+      "assign_risk": "critical",
+      "required_review_status": "human_verified",
+      "related_rule_ids": ["PCX-DER-005", "PCX-CELL-007", "PCX-SYM-003"],
+      "blocks_dimensions_until_reviewed": ["risk_review", "crystallographic_consistency", "refinement_reproducibility", "csp_energy_search_ready", "csp_diffraction_guided_ready", "ml_eligibility"]
+    },
+    {
+      "trigger_id": "PCX-RISK-004",
+      "title": "Conflict preference selection",
+      "title_zh": "冲突推荐值选择",
+      "when": {"operator": "entity_type_equals", "value": "conflict_selection"},
+      "assign_risk": "critical",
+      "required_review_status": "human_verified",
+      "related_rule_ids": ["PCX-CNF-002", "PCX-CNF-003", "PCX-CNF-004"],
+      "blocks_dimensions_until_reviewed": ["risk_review", "csp_source_input_complete", "csp_energy_search_ready", "ml_eligibility", "kg_linkability"]
+    },
+    {
+      "trigger_id": "PCX-RISK-005",
+      "title": "Canonical polymer or reference repeat-unit mapping",
+      "title_zh": "规范聚合物或参考重复单元映射",
+      "when": {"operator": "entity_path_matches", "patterns": ["/normalization_layer/canonical_entity_links/*", "/normalization_layer/project_reference_chemical_models/*"]},
+      "assign_risk": "critical",
+      "required_review_status": "human_verified",
+      "related_rule_ids": ["PCX-NORM-004", "PCX-NORM-005"],
+      "blocks_dimensions_until_reviewed": ["risk_review", "csp_source_input_complete", "csp_energy_search_ready", "ml_eligibility", "kg_linkability"]
+    },
+    {
+      "trigger_id": "PCX-RISK-006",
+      "title": "Derived value used by a downstream readiness decision",
+      "title_zh": "派生值用于下游可用性判断",
+      "when": {"operator": "derived_output_consumed_by_assessment", "assessment_types": ["csp_energy_search_ready", "csp_diffraction_guided_ready", "ml_eligibility", "kg_linkability"]},
+      "assign_risk": "high",
+      "required_review_status": "human_verified",
+      "related_rule_ids": ["PCX-DER-001", "PCX-DER-002", "PCX-DER-004"],
+      "blocks_dimensions_until_reviewed": ["risk_review", "csp_energy_search_ready", "csp_diffraction_guided_ready", "ml_eligibility"]
+    },
+    {
+      "trigger_id": "PCX-RISK-007",
+      "title": "Supervised ML label or candidate disposition",
+      "title_zh": "监督学习标签或候选状态",
+      "when": {
+        "operator": "json_pointer_matches_any",
+        "patterns": [
+          "/source_report/unit_cells/*/author_disposition",
+          "/source_report/symmetry_assignments/*/assignment_status",
+          "/source_report/indexing_results/*/status",
+          "/source_report/indexing_results/*/candidates/*/author_disposition",
+          "/source_report/structure_models/*/author_disposition",
+          "/source_report/structure_solutions/*/status",
+          "/source_report/structure_solutions/*/candidates/*/author_disposition",
+          "/source_report/refinements/*/status",
+          "/source_report/source_reported_computations/*/author_disposition"
+        ]
+      },
+      "assign_risk": "critical",
+      "required_review_status": "human_verified",
+      "related_rule_ids": ["PCX-SRC-004", "PCX-SRC-006"],
+      "blocks_dimensions_until_reviewed": ["risk_review", "refinement_reproducibility", "ml_eligibility"]
+    },
+    {
+      "trigger_id": "PCX-RISK-008",
+      "title": "Low-confidence OCR or LLM extraction",
+      "title_zh": "低置信度OCR或LLM提取",
+      "when": {
+        "operator": "extraction_confidence_below_policy_threshold",
+        "methods": ["ocr", "llm", "table_parser"],
+        "threshold_selector": "by_field_criticality_and_data_type"
+      },
+      "assign_risk": "high",
+      "required_review_status": "human_verified",
+      "blocks_dimensions_until_reviewed": ["risk_review", "evidence_coverage", "minimum_scope_c", "refinement_reproducibility", "csp_source_input_complete", "ml_eligibility"]
+    },
+    {
+      "trigger_id": "PCX-RISK-009",
+      "title": "Historical or ambiguous ADP convention",
+      "title_zh": "历史或歧义ADP约定",
+      "when": {"operator": "adp_convention_missing_or_ambiguous"},
+      "assign_risk": "high",
+      "required_review_status": "human_verified",
+      "related_rule_ids": ["PCX-ADP-002", "PCX-ADP-007"],
+      "blocks_dimensions_until_reviewed": ["risk_review", "crystallographic_consistency", "refinement_reproducibility", "ml_eligibility"]
+    },
+    {
+      "trigger_id": "PCX-RISK-010",
+      "title": "Unresolved source conflict",
+      "title_zh": "未解决来源冲突",
+      "when": {"operator": "conflict_set_has_no_human_confirmed_resolution"},
+      "assign_risk": "high",
+      "required_review_status": "conflicted",
+      "description": "Human review may confirm that the source conflict is real without selecting a winner.",
+      "description_zh": "人工可以确认原文确实存在冲突，而不必强制选择唯一值。",
+      "related_rule_ids": ["PCX-CNF-001", "PCX-CNF-005"],
+      "blocks_dimensions_until_reviewed": ["risk_review", "refinement_reproducibility", "csp_source_input_complete", "ml_eligibility"]
+    },
+    {
+      "trigger_id": "PCX-RISK-011",
+      "title": "Critical field marked not yet extracted",
+      "title_zh": "关键字段标为尚未提取",
+      "when": {"operator": "critical_field_missing_reason_equals", "value": "not_yet_extracted"},
+      "assign_risk": "critical",
+      "required_review_status": "human_verified",
+      "description": "The extraction workflow is incomplete; this is not equivalent to not_reported.",
+      "description_zh": "提取流程尚未完成；这不等于文献未报告。",
+      "related_rule_ids": ["PCX-EVD-007"],
+      "blocks_dimensions_until_reviewed": ["risk_review", "evidence_coverage", "minimum_scope_c", "refinement_reproducibility", "csp_source_input_complete", "ml_eligibility"]
+    },
+    {
+      "trigger_id": "PCX-RISK-012",
+      "title": "Direct non-critical metadata with strong evidence",
+      "title_zh": "证据充分的非关键直接元数据",
+      "when": {
+        "operator": "all",
+        "conditions": [
+          {"operator": "not_critical_field"},
+          {"operator": "direct_source_transcription"},
+          {"operator": "confidence_at_or_above_policy_threshold"},
+          {"operator": "no_ambiguity_or_conflict"}
+        ]
+      },
+      "assign_risk": "low",
+      "required_review_status": "machine_checked",
+      "blocks_dimensions_until_reviewed": ["risk_review"]
+    }
+  ],
+  "risk_escalation_rules": [
+    {
+      "rule": "Take the highest risk assigned by any applicable trigger.",
+      "rule_zh": "一个对象命中多个触发条件时采用最高风险等级。"
+    },
+    {
+      "rule": "A critical field remains critical even when extraction confidence is 1.0.",
+      "rule_zh": "即使提取置信度为1.0，关键字段仍保持关键风险。"
+    },
+    {
+      "rule": "Machine checking never satisfies a high or critical human-review requirement.",
+      "rule_zh": "机器检查不能替代高风险或关键风险所要求的人工审核。"
+    },
+    {
+      "rule": "Extraction confidence never substitutes for scientific uncertainty.",
+      "rule_zh": "提取置信度不能替代科学不确定度。"
+    }
+  ],
+  "assessment_decision": {
+    "ready": {
+      "all": [
+        {"predicate": "no_open_fatal_findings"},
+        {"predicate": "no_open_errors_in_active_relationships_normalizations_or_derivations"},
+        {"predicate": "all_high_and_critical_targets_meet_required_review_status"},
+        {"predicate": "all_low_and_medium_targets_at_least_machine_checked"},
+        {"predicate": "all_source_conflicts_reviewed_or_explicitly_marked_conflicted"}
+      ]
+    },
+    "conditionally_ready": {
+      "all": [
+        {"predicate": "no_open_fatal_findings"},
+        {"predicate": "no_open_errors_in_active_relationships_normalizations_or_derivations"}
+      ],
+      "any": [
+        {"predicate": "only_acknowledged_source_conflicts_remain"},
+        {"predicate": "noncritical_review_items_pending"}
+      ]
+    },
+    "not_ready": {
+      "any": [
+        {"predicate": "open_fatal_finding_exists"},
+        {"predicate": "open_error_in_active_relationship_normalization_or_derivation_exists"},
+        {"predicate": "high_or_critical_review_target_not_human_reviewed"},
+        {"predicate": "critical_not_yet_extracted_item_exists"}
+      ]
+    },
+    "not_evaluated": {
+      "any": [
+        {"predicate": "review_metadata_unavailable"},
+        {"predicate": "risk_engine_capability_unavailable"}
+      ]
+    }
+  },
+  "assessment_output": {
+    "assessment_type": "risk_review",
+    "required_fields": [
+      "assessment_id",
+      "global_id",
+      "profile_id",
+      "profile_version",
+      "status",
+      "basis",
+      "target_refs",
+      "review_required_items",
+      "blocking_rule_ids",
+      "warning_rule_ids",
+      "evaluated_at",
+      "validator_version"
+    ],
+    "metrics": [
+      "critical_targets_total",
+      "critical_targets_human_verified",
+      "high_targets_total",
+      "high_targets_human_verified",
+      "medium_targets_total",
+      "low_targets_total",
+      "open_fatal_count",
+      "open_error_count",
+      "acknowledged_source_conflict_count"
+    ],
+    "forbid_overall_score": true
+  }
+}

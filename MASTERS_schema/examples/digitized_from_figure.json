@@ -1,0 +1,232 @@
+{
+  "record_metadata": {
+    "schema_version": "1.0.0",
+    "schema_id": "urn:polycryst:schema:literature-record:1.0.0",
+    "record_id": "record_digitized_figure",
+    "global_id": "urn:polycryst:record:example:digitized-figure",
+    "revision": {"revision_number": 1, "revision_global_id": "urn:polycryst:record-revision:example:digitized-figure:1", "status": "human_reviewed", "created_at": "2026-09-02T00:00:00Z", "created_by": "example-curator"},
+    "language_policy": {"keys": "english_snake_case", "schema_descriptions": "english_with_x_description_zh", "source_text_language": "en"}
+  },
+  "primary_document": {
+    "document_id": "doc_digitized",
+    "global_id": "urn:polycryst:document:example:digitized",
+    "document_type": "journal_article",
+    "title": "Example diffraction curve available only as a figure",
+    "authors": [{"display_name": "D. Example"}],
+    "source_artifact": {
+      "artifact_id": "artifact_digitized_pdf",
+      "global_id": "urn:polycryst:artifact:example:digitized:pdf",
+      "origin": "source_provided",
+      "role": "primary_document",
+      "availability": "available",
+      "uri": "https://example.org/digitized.pdf",
+      "media_type": "application/pdf"
+    }
+  },
+  "associated_resources": [],
+  "source_report": {
+    "artifacts": [
+      {
+        "artifact_id": "artifact_digitized_csv",
+        "global_id": "urn:polycryst:artifact:example:digitized:csv",
+        "origin": "extractor_generated",
+        "role": "extracted_csv",
+        "availability": "available",
+        "derived_from_artifact_ids": ["artifact_digitized_pdf"],
+        "relative_path": "data/example_digitized_curve.csv",
+        "media_type": "text/csv",
+        "description": "Extractor-generated transcription of points digitized from Figure 3; not author-provided raw data."
+      }
+    ],
+    "extraction_agents": [
+      {"agent_id": "agent_figure_digitizer", "agent_type": "figure_digitizer", "name": "Example digitizer", "version": "1.0"},
+      {"agent_id": "agent_digitization_reviewer", "agent_type": "human", "name": "Example reviewer"}
+    ],
+    "evidence_spans": [
+      {
+        "evidence_span_id": "evidence_curve_figure",
+        "global_id": "urn:polycryst:evidence:example:digitized:figure3",
+        "source_artifact_id": "artifact_digitized_pdf",
+        "locator": {
+          "page": 5,
+          "figure": "Figure 3",
+          "bounding_box": {
+            "values": [72, 180, 520, 510],
+            "format": "x0_y0_x1_y1",
+            "coordinate_unit": "pdf_point",
+            "origin": "bottom_left",
+            "page_width": 612,
+            "page_height": 792
+          }
+        },
+        "verbatim_text": "Figure 3. WAXD intensity of Polymer Z.",
+        "capture_method": "figure_digitization",
+        "extractor_agent_ids": ["agent_figure_digitizer", "agent_digitization_reviewer"],
+        "review": {"risk_level": "critical", "status": "human_verified", "extraction_confidence": 0.97, "reviewer": "Example reviewer", "reviewed_at": "2026-09-02T00:00:00Z"},
+        "artifact_id": "artifact_digitized_csv"
+      },
+      {
+        "evidence_span_id": "evidence_digitized_identity",
+        "global_id": "urn:polycryst:evidence:example:digitized:identity",
+        "source_artifact_id": "artifact_digitized_pdf",
+        "locator": {"page": 1},
+        "verbatim_text": "Polymer Z was measured by WAXD.",
+        "capture_method": "manual",
+        "extractor_agent_ids": ["agent_digitization_reviewer"],
+        "review": {"risk_level": "medium", "status": "human_verified", "extraction_confidence": 1.0}
+      }
+    ],
+    "coverage": {
+      "polymer_identity": {"source_availability": "reported", "extraction_progress": "reviewed_complete"},
+      "samples": {"source_availability": "ambiguous_in_source", "extraction_progress": "reviewed_complete"},
+      "phases": {"source_availability": "reported", "extraction_progress": "reviewed_complete"},
+      "diffraction": {"source_availability": "reported", "extraction_progress": "reviewed_complete", "evidence_span_ids": ["evidence_curve_figure"]},
+      "indexing": {"source_availability": "not_reported", "extraction_progress": "reviewed_complete"},
+      "unit_cell": {"source_availability": "not_reported", "extraction_progress": "reviewed_complete"},
+      "symmetry": {"source_availability": "not_reported", "extraction_progress": "reviewed_complete"},
+      "polymer_chain": {"source_availability": "not_reported", "extraction_progress": "reviewed_complete"},
+      "structure_models": {"source_availability": "not_reported", "extraction_progress": "reviewed_complete"},
+      "structure_solution": {"source_availability": "not_reported", "extraction_progress": "reviewed_complete"},
+      "refinement": {"source_availability": "not_reported", "extraction_progress": "reviewed_complete"},
+      "source_computation": {"source_availability": "not_reported", "extraction_progress": "reviewed_complete"},
+      "supporting_evidence": {"source_availability": "not_reported", "extraction_progress": "reviewed_complete"}
+    },
+    "polymer_entities": [
+      {
+        "polymer_id": "polymer_z",
+        "global_id": "urn:polycryst:source-polymer:example:polymer-z",
+        "reported_names": [
+          {
+            "claim": {"claim_id": "claim_polymer_z", "global_id": "urn:polycryst:claim:example:digitized:polymer-z", "status": "active", "evidence_span_ids": ["evidence_digitized_identity"], "review": {"risk_level": "medium", "status": "human_verified", "extraction_confidence": 1.0}},
+            "value": "Polymer Z", "reported_text": "Polymer Z"
+          }
+        ]
+      }
+    ],
+    "samples": [
+      {
+        "sample_id": "sample_z",
+        "global_id": "urn:polycryst:sample:example:polymer-z",
+        "polymer_ids": ["polymer_z"],
+        "sample_form": {"status": "missing", "reason": "not_reported", "evidence_span_ids": ["evidence_digitized_identity"]}
+      }
+    ],
+    "phases": [
+      {
+        "phase_id": "phase_z_reported",
+        "global_id": "urn:polycryst:source-phase:example:z",
+        "polymer_ids": ["polymer_z"],
+        "sample_ids": ["sample_z"],
+        "reported_label": {
+          "claim": {"claim_id": "claim_phase_z", "global_id": "urn:polycryst:claim:example:digitized:phase-z", "status": "active", "evidence_span_ids": ["evidence_digitized_identity"], "review": {"risk_level": "medium", "status": "human_verified", "extraction_confidence": 1.0}},
+          "value": "reported crystalline phase", "reported_text": "Polymer Z"
+        },
+        "phase_claim_level": "identified",
+        "claim_level_basis_claim_ids": ["claim_phase_z"]
+      }
+    ],
+    "phase_states": [
+      {"phase_state_id": "state_z_reported", "global_id": "urn:polycryst:phase-state:example:z", "phase_id": "phase_z_reported", "sample_ids": ["sample_z"]}
+    ],
+    "diffraction_experiments": [
+      {
+        "experiment_id": "experiment_z_waxd",
+        "global_id": "urn:polycryst:experiment:example:z-waxd",
+        "sample_ids": ["sample_z"],
+        "phase_state_ids": ["state_z_reported"],
+        "experiment_type": "waxd",
+        "probe": "x_ray"
+      }
+    ],
+    "supporting_observations": [],
+    "datasets": [
+      {
+        "dataset_id": "dataset_z_digitized_curve",
+        "global_id": "urn:polycryst:dataset:example:z-digitized",
+        "experiment_id": "experiment_z_waxd",
+        "phase_state_ids": ["state_z_reported"],
+        "dataset_type": "one_dimensional_profile",
+        "source_origin": "digitized_from_figure",
+        "processing_level": "unknown",
+        "availability": "inline",
+        "artifact_ids": ["artifact_digitized_csv"],
+        "digitization_ids": ["digitization_curve_figure3"],
+        "position_axis": "two_theta",
+        "intensity_semantics": "arbitrary_units",
+        "profile_points": [
+          {
+            "datum_id": "point_z_001",
+            "position": {
+              "claim": {"claim_id": "claim_point_001_x", "global_id": "urn:polycryst:claim:example:digitized:p001-x", "status": "active", "evidence_span_ids": ["evidence_curve_figure"], "review": {"risk_level": "critical", "status": "human_verified", "extraction_confidence": 0.97}},
+              "value": 18.0, "unit": "degree", "reported_text": "digitized from Figure 3",
+              "digitization_uncertainty": {"value": 0.05, "unit": "degree", "kind": "absolute", "method": "axis-calibration residual"}
+            },
+            "observed": {
+              "claim": {"claim_id": "claim_point_001_y", "global_id": "urn:polycryst:claim:example:digitized:p001-y", "status": "active", "evidence_span_ids": ["evidence_curve_figure"], "review": {"risk_level": "critical", "status": "human_verified", "extraction_confidence": 0.95}},
+              "value": 42.0, "unit": "arbitrary_unit", "reported_text": "digitized from Figure 3",
+              "digitization_uncertainty": {"value": 0.03, "kind": "relative", "method": "line-width and pixel-resolution estimate"}
+            },
+            "evidence_span_ids": ["evidence_curve_figure"]
+          },
+          {
+            "datum_id": "point_z_002",
+            "position": {
+              "claim": {"claim_id": "claim_point_002_x", "global_id": "urn:polycryst:claim:example:digitized:p002-x", "status": "active", "evidence_span_ids": ["evidence_curve_figure"], "review": {"risk_level": "critical", "status": "human_verified", "extraction_confidence": 0.97}},
+              "value": 19.0, "unit": "degree", "reported_text": "digitized from Figure 3",
+              "digitization_uncertainty": {"value": 0.05, "unit": "degree", "kind": "absolute", "method": "axis-calibration residual"}
+            },
+            "observed": {
+              "claim": {"claim_id": "claim_point_002_y", "global_id": "urn:polycryst:claim:example:digitized:p002-y", "status": "active", "evidence_span_ids": ["evidence_curve_figure"], "review": {"risk_level": "critical", "status": "human_verified", "extraction_confidence": 0.95}},
+              "value": 57.0, "unit": "arbitrary_unit", "reported_text": "digitized from Figure 3",
+              "digitization_uncertainty": {"value": 0.03, "kind": "relative", "method": "line-width and pixel-resolution estimate"}
+            },
+            "evidence_span_ids": ["evidence_curve_figure"]
+          }
+        ]
+      }
+    ],
+    "indexing_results": [],
+    "unit_cells": [],
+    "symmetry_assignments": [],
+    "polymer_crystal_features": [],
+    "density_observations": [],
+    "morphology_observations": [],
+    "structure_models": [],
+    "structure_solutions": [],
+    "refinements": [],
+    "source_reported_computations": [],
+    "figure_digitizations": [
+      {
+        "digitization_id": "digitization_curve_figure3",
+        "global_id": "urn:polycryst:digitization:example:figure3",
+        "evidence_span_id": "evidence_curve_figure",
+        "method": "manual polyline tracing after two-point axis calibration",
+        "axis_calibration": [
+          {"axis": "x", "unit": "degree", "calibration_points": [[92, 10], [488, 40]]},
+          {"axis": "y", "unit": "arbitrary_unit", "calibration_points": [[210, 0], [470, 100]]}
+        ],
+        "output_artifact_ids": ["artifact_digitized_csv"],
+        "review": {"risk_level": "critical", "status": "human_verified", "extraction_confidence": 0.96, "reviewer": "Example reviewer", "reviewed_at": "2026-09-02T00:00:00Z"},
+        "notes": "This is an extractor-generated derivative and is not author-provided raw diffraction data."
+      }
+    ],
+    "advanced_extensions": []
+  },
+  "normalization_layer": {"canonical_entity_links": [], "project_reference_chemical_models": [], "normalization_events": []},
+  "derivation_layer": {"derivation_events": []},
+  "conflict_sets": [],
+  "relationships": [],
+  "review_events": [
+    {
+      "review_event_id": "review_digitization",
+      "global_id": "urn:polycryst:review:example:digitization",
+      "risk_category": "digitized_figure",
+      "risk_level": "critical",
+      "targets": [{"target_type": "dataset", "local_id": "dataset_z_digitized_curve"}],
+      "decision": "verified",
+      "rationale": "Axis calibration, traced points and uncertainty estimates were inspected against Figure 3.",
+      "reviewer": "Example reviewer",
+      "reviewed_at": "2026-09-02T00:00:00Z"
+    }
+  ]
+}

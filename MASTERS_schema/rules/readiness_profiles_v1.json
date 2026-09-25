@@ -1,0 +1,642 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:polycryst:profiles:readiness:1.0.0",
+  "profile_set_id": "urn:polycryst:profiles:readiness:1.0.0",
+  "profile_set_version": "1.0.0",
+  "target_schema_id": "urn:polycryst:schema:literature-record:1.0.0",
+  "semantic_rule_set_id": "urn:polycryst:rules:semantic-validation:1.0.0",
+  "risk_review_profile_id": "urn:polycryst:profile:risk-review:1.0.0",
+  "minimum_scope_profile_id": "urn:polycryst:profile:release:minimum-scope-c:1.0.0",
+  "title": "PolyCryst multidimensional readiness profiles",
+  "title_zh": "PolyCryst 多维可用性配置",
+  "description": "Task-specific readiness assessments for source fidelity, evidence, crystallographic consistency, polymer CSP, machine learning and knowledge graphs. No single aggregate score is permitted.",
+  "x-description-zh": "针对来源忠实性、证据、晶体学一致性、polymer CSP、机器学习和知识图谱的任务级可用性评估。禁止使用单一总分。",
+  "aggregation_policy": {
+    "single_overall_score_allowed": false,
+    "weighted_average_across_dimensions_allowed": false,
+    "one_boolean_for_all_ml_tasks_allowed": false,
+    "one_boolean_for_all_kg_layers_allowed": false,
+    "one_boolean_for_all_csp_modes_allowed": false,
+    "prohibited_field_names": ["overall_score", "global_quality_score", "universal_ready", "total_readiness_score"],
+    "description": "A strong result in one dimension cannot hide a blocker in another dimension.",
+    "description_zh": "一个维度表现良好不能掩盖另一个维度的阻断问题。"
+  },
+  "status_values": ["ready", "conditionally_ready", "not_ready", "not_applicable", "not_evaluated"],
+  "basis_values": ["source_report_only", "source_plus_normalized", "source_plus_derived", "project_reference_used", "mixed", "not_applicable"],
+  "required_assessment_output": [
+    "assessment_id",
+    "global_id",
+    "assessment_type",
+    "profile_id",
+    "profile_version",
+    "target_refs",
+    "status",
+    "basis",
+    "available_inputs",
+    "missing_items",
+    "ambiguous_items",
+    "conflicting_items",
+    "review_required_items",
+    "blocking_rule_ids",
+    "warning_rule_ids",
+    "evaluated_at",
+    "validator_version"
+  ],
+  "shared_decision_semantics": {
+    "ready": "All mandatory conditions for this exact task/profile are met.",
+    "ready_zh": "该具体任务或配置的全部必要条件均已满足。",
+    "conditionally_ready": "The task is possible only with explicit branches, weak labels, reviewed project references or acknowledged limitations.",
+    "conditionally_ready_zh": "只有在显式分支、弱标签、经审核的项目参考结构或已知限制条件下才可使用。",
+    "not_ready": "One or more mandatory inputs are missing, conflicting, unreviewed or invalid.",
+    "not_ready_zh": "一个或多个必要输入缺失、冲突、未审核或无效。",
+    "not_applicable": "The represented scientific object is outside the profile's intended method class.",
+    "not_applicable_zh": "记录所表示的科学对象不属于该配置适用的方法类别。",
+    "not_evaluated": "The record or validator lacks enough information to run the assessment.",
+    "not_evaluated_zh": "记录或验证器缺少运行该评估所需的信息或能力。"
+  },
+  "profiles": [
+    {
+      "profile_id": "urn:polycryst:profile:source-fidelity:1.0.0",
+      "profile_version": "1.0.0",
+      "assessment_type": "source_fidelity",
+      "title": "Source fidelity",
+      "title_zh": "来源忠实性",
+      "mandatory_conditions": [
+        {"predicate": "source_normalization_derivation_layers_are_separate", "rule_ids": ["PCX-SRC-001", "PCX-SRC-003", "PCX-NORM-001", "PCX-NORM-006", "PCX-DER-003"]},
+        {"predicate": "original_wording_units_setting_and_disposition_are_recoverable", "rule_ids": ["PCX-SRC-002", "PCX-SRC-004"]},
+        {"predicate": "missing_source_values_not_silently_completed", "rule_ids": ["PCX-SRC-005", "PCX-EVD-007"]},
+        {"predicate": "conflicting_claims_preserved", "rule_ids": ["PCX-CNF-001", "PCX-CNF-002"]},
+        {"predicate": "uncertainty_classes_separate", "rule_ids": ["PCX-UNC-001", "PCX-UNC-002"]},
+        {"predicate": "atypical_reported_fraction_values_are_preserved_and_scale_aware", "rule_ids": ["PCX-NUM-001"]},
+        {"predicate": "reported_range_order_is_reviewed_without_silent_rewriting", "rule_ids": ["PCX-NUM-002"]},
+        {"predicate": "embedded_validation_assessments_are_current_and_profile_conformant", "rule_ids": ["PCX-VAL-001"]}
+      ],
+      "ready_requires": ["all_mandatory_conditions_pass", "no_open_fatal_or_error_affecting_source_fidelity"],
+      "conditionally_ready_when": ["only_human_acknowledged_source_conflicts_remain"],
+      "forbid_score": true
+    },
+    {
+      "profile_id": "urn:polycryst:profile:evidence-coverage:1.0.0",
+      "profile_version": "1.0.0",
+      "assessment_type": "evidence_coverage",
+      "title": "Evidence coverage by scientific category",
+      "title_zh": "按科学类别评估证据覆盖",
+      "mandatory_conditions": [
+        {"predicate": "all_active_source_claims_have_resolvable_evidence", "rule_ids": ["PCX-EVD-001", "PCX-EVD-002"]},
+        {"predicate": "critical_leaf_fields_have_individually_addressable_claims", "rule_ids": ["PCX-EVD-003"]},
+        {"predicate": "digitized_values_have_required_metadata_and_review", "rule_ids": ["PCX-EVD-005"]},
+        {
+          "predicate": "coverage_keeps_source_availability_and_extraction_progress_independent",
+          "expected_at": "/source_report/coverage",
+          "required_fields_per_category": ["source_availability", "extraction_progress"],
+          "rule_ids": ["PCX-EVD-007"]
+        }
+      ],
+      "category_metrics": [
+        "polymer_identity_supported_over_total",
+        "sample_supported_over_total",
+        "phase_state_supported_over_total",
+        "unit_cell_supported_over_total",
+        "symmetry_supported_over_total",
+        "polymer_chain_supported_over_total",
+        "coordinates_supported_over_total",
+        "adp_supported_over_total",
+        "reflections_supported_over_total",
+        "refinement_supported_over_total"
+      ],
+      "ready_requires": ["critical_crystallographic_leaf_coverage_equals_one", "all_digitized_critical_values_human_verified"],
+      "notes": "Category ratios are reported separately and are never averaged into one score.",
+      "notes_zh": "各类别覆盖率必须分别报告，不得平均成单一总分。",
+      "forbid_score": true
+    },
+    {
+      "profile_id": "urn:polycryst:profile:crystallographic-consistency:1.0.0",
+      "profile_version": "1.0.0",
+      "assessment_type": "crystallographic_consistency",
+      "title": "Crystallographic consistency",
+      "title_zh": "晶体学一致性",
+      "subdimensions": [
+        {"id": "phase_state_context", "rule_ids": ["PCX-PHS-001", "PCX-PHS-002", "PCX-PHS-003", "PCX-PHS-005", "PCX-PHS-006"]},
+        {"id": "cell_metric", "rule_ids": ["PCX-CELL-001", "PCX-CELL-002", "PCX-CELL-003", "PCX-CELL-004", "PCX-CELL-005", "PCX-CELL-007"]},
+        {"id": "space_group", "rule_ids": ["PCX-SYM-001", "PCX-SYM-002", "PCX-SYM-003", "PCX-SYM-004", "PCX-SYM-005"]},
+        {"id": "coordinates_and_sites", "rule_ids": ["PCX-MOD-001", "PCX-MOD-002", "PCX-MOD-003", "PCX-MOD-005", "PCX-MOD-006", "PCX-MOD-008"]},
+        {"id": "chemical_and_polymer_connectivity", "rule_ids": ["PCX-MOD-009", "PCX-MOD-010", "PCX-MOD-011", "PCX-MOD-012"]},
+        {"id": "atomic_displacement", "rule_ids": ["PCX-ADP-001", "PCX-ADP-002", "PCX-ADP-004", "PCX-ADP-005", "PCX-ADP-006", "PCX-ADP-007"]},
+        {"id": "reflection_data", "rule_ids": ["PCX-RFL-001", "PCX-RFL-002", "PCX-RFL-003", "PCX-RFL-004", "PCX-RFL-005", "PCX-RFL-007", "PCX-RFL-009", "PCX-RFL-010"]}
+      ],
+      "ready_requires": ["all_applicable_subdimensions_have_no_open_fatal_or_error", "all_review_required_findings_are_human_reviewed_or_accepted_source_conflicts"],
+      "conditionally_ready_when": ["only_acknowledged_source_inconsistencies_remain", "some_subdimensions_not_applicable"],
+      "forbid_score": true
+    },
+    {
+      "profile_id": "urn:polycryst:profile:refinement-reproducibility:1.0.0",
+      "profile_version": "1.0.0",
+      "assessment_type": "refinement_reproducibility",
+      "title": "Publication-level structure report completeness and refinement reproducibility",
+      "title_zh": "现代出版级结构报告完整性与精修可复现性",
+      "purpose": "Assess, for one source-reported refinement and its linked structure result, whether another crystallographer can identify the material and state, reconstruct the crystallographic model, understand the observations and refinement strategy, and audit the reported fit. The assessment reports omissions; it does not declare an older article scientifically wrong for not following a later reporting convention.",
+      "purpose_zh": "针对一项来源报告的精修及其关联结构结果，检查其他晶体学研究者能否识别材料与物相状态、重建晶体学模型、理解观测数据和精修策略，并审核拟合结果。该评价只列出缺失内容；不能因为旧论文没有采用后来形成的报告规范，就判定论文在科学上错误。",
+      "assessment_unit": {
+        "target": "one_source_reported_refinement_with_its_linked_phase_states_datasets_cells_symmetry_and_models",
+        "target_zh": "一项来源报告的精修，以及它关联的phase_state、数据集、晶胞、对称性和结构模型",
+        "expected_at": "/source_report/refinements/*"
+      },
+      "applicability_policy": {
+        "applies_when": ["a_source_reported_refinement_object_exists", "the_target_represents_a_structure_or_profile_refinement_outcome"],
+        "not_applicable_when": ["the_article_reports_only_phase_identification_or_indexing", "the_article_reports_only_structure_solution_or_CSP_candidates_without_refinement", "the_target_is_a_database_or_project_generated_record_outside_source_report"],
+        "method_classes": {
+          "single_crystal": ["single_crystal_least_squares"],
+          "powder_or_fiber_profile": ["rietveld", "whole_pattern", "pawley", "le_bail", "fiber_least_squares"],
+          "coordinate_or_energy_based": ["coordinate_refinement", "energy_minimization"],
+          "combined_or_other": ["combined", "other"]
+        },
+        "rule": "Evaluate common items and only the method-specific items applicable to the declared refinement type; an inapplicable single-crystal, powder, fiber or energy-minimization item is not a missing item.",
+        "rule_zh": "先检查共同项目，再只检查与 refinement_type 相符的方法专属项目；不适用的单晶、粉末、纤维或能量最小化字段不能列为缺失。"
+      },
+      "item_state_policy": {
+        "allowed_states": ["available", "source_not_reported", "not_yet_extracted", "source_unavailable", "illegible", "ambiguous_in_source", "conflicting_in_source", "review_required", "not_applicable"],
+        "source_not_reported": "The accessible source was checked and does not report the item; map it to missing_items with an explicit source-not-reported message.",
+        "source_not_reported_zh": "已经检查可访问原文，但原文没有报告该项；写入 missing_items，并明确注明“文献未报告”。",
+        "not_yet_extracted": "The relevant source may contain the item but extraction is incomplete; map it to missing_items with an explicit extraction-pending message.",
+        "not_yet_extracted_zh": "相关原文可能包含该项，但提取工作尚未完成；写入 missing_items，并明确注明“尚未提取”。",
+        "source_unavailable": "The relevant artifact cannot be accessed; do not reinterpret this as source_not_reported.",
+        "source_unavailable_zh": "相关文件无法取得；不能把它改写成“文献未报告”。",
+        "basis_fields": ["/source_report/coverage/*/source_availability", "/source_report/coverage/*/extraction_progress", "embedded_missing.reason"],
+        "rule_ids": ["PCX-EVD-007"]
+      },
+      "check_dimensions": [
+        {
+          "dimension_id": "identity_sample_and_state",
+          "title_zh": "材料、样品与物相状态",
+          "applicability": "common",
+          "items": [
+            {"code": "polymer_identity", "predicate": "linked_polymer_identity_is_recoverable", "expected_at": "/source_report/polymer_entities", "rule_ids": ["PCX-SRC-002", "PCX-SRC-005"]},
+            {"code": "sample_and_phase_state", "predicate": "refinement_resolves_to_sample_phase_and_conditions", "expected_at_any": ["/source_report/samples", "/source_report/phases", "/source_report/phase_states"], "rule_ids": ["PCX-PHS-001", "PCX-PHS-003", "PCX-PHS-006"]},
+            {"code": "composition_and_crystal_content", "predicate": "reported_composition_and_cell_content_are_available_or_explicitly_missing", "expected_at_any": ["/source_report/phase_states/*/crystal_components", "/source_report/phase_states/*/reported_crystal_formula", "/source_report/unit_cells/*/z_value", "/source_report/polymer_crystal_features/*/chains_per_unit_cell"]}
+          ]
+        },
+        {
+          "dimension_id": "experiment_and_observations",
+          "title_zh": "实验与观测数据",
+          "applicability": "common",
+          "items": [
+            {"code": "experiment_identity", "predicate": "probe_instrument_geometry_and_conditions_sufficient_for_interpretation", "expected_at": "/source_report/diffraction_experiments"},
+            {"code": "radiation_context", "predicate": "wavelength_energy_or_equivalent_probe_context_is_reported_when_required", "expected_at": "/source_report/diffraction_experiments/*/wavelength", "rule_ids": ["PCX-RFL-004"]},
+            {"code": "input_dataset", "predicate": "refinement_input_dataset_ids_resolve_to_quantitative_observations", "expected_at_any": ["/source_report/refinements/*/input_dataset_ids", "/source_report/datasets"], "rule_ids": ["PCX-ID-002", "PCX-PHS-006", "PCX-RFL-002"]},
+            {"code": "data_reduction_and_exclusions", "predicate": "processing_excluded_data_and_overlap_treatment_are_reported_or_explicitly_missing", "expected_at_any": ["/source_report/datasets/*/data_reduction_description", "/source_report/datasets/*/excluded_regions"], "rule_ids": ["PCX-RFL-007", "PCX-RFL-008", "PCX-RFL-009"]}
+          ]
+        },
+        {
+          "dimension_id": "cell_and_symmetry",
+          "title_zh": "晶胞与对称性",
+          "applicability": "common",
+          "items": [
+            {"code": "unit_cell", "predicate": "target_phase_has_reconstructible_cell_and_setting", "expected_at": "/source_report/unit_cells", "rule_ids": ["PCX-CELL-001", "PCX-CELL-002", "PCX-CELL-003", "PCX-CELL-004", "PCX-CELL-007"]},
+            {"code": "symmetry", "predicate": "space_group_or_explicit_symmetry_model_and_setting_are_reported", "expected_at": "/source_report/symmetry_assignments", "rule_ids": ["PCX-SYM-001", "PCX-SYM-002", "PCX-SYM-003", "PCX-SYM-005"]},
+            {"code": "dataset_cell_model_alignment", "predicate": "dataset_cell_symmetry_and_model_settings_are_aligned", "rule_ids": ["PCX-RFL-003", "PCX-RFL-010"]}
+          ]
+        },
+        {
+          "dimension_id": "structure_model",
+          "title_zh": "结构模型",
+          "applicability": "required_for_atomic_structure_refinement_and_not_applicable_for_profile_only_cell_refinement",
+          "items": [
+            {"code": "output_model", "predicate": "refinement_output_model_or_phase_specific_output_resolves", "expected_at_any": ["/source_report/refinements/*/output_model_ids", "/source_report/refinements/*/phase_specific_results/*/output_model_ids", "/source_report/structure_models"], "rule_ids": ["PCX-ID-002", "PCX-MOD-001"]},
+            {"code": "atomic_coordinates", "predicate": "reported_coordinate_basis_units_sites_and_components_are_reconstructible", "expected_at": "/source_report/structure_models/*/atom_sites", "rule_ids": ["PCX-MOD-002", "PCX-MOD-003"]},
+            {"code": "occupancy_and_disorder", "predicate": "occupancy_disorder_and_special_position_treatment_are_reported_or_explicitly_missing", "expected_at": "/source_report/structure_models/*/atom_sites", "rule_ids": ["PCX-MOD-005", "PCX-MOD-006"]},
+            {"code": "atomic_displacement", "predicate": "adp_values_parameterization_convention_and_units_are_reported_or_explicitly_missing", "expected_at": "/source_report/structure_models/*/atom_sites/*/adp", "rule_ids": ["PCX-ADP-001", "PCX-ADP-002", "PCX-ADP-004", "PCX-ADP-007"]},
+            {"code": "polymer_periodic_connectivity", "predicate": "ordinary_and_periodic_polymer_chain_connectivity_are_reconstructible_when_claimed", "expected_at_any": ["/source_report/structure_models/*/bonds", "/source_report/structure_models/*/periodic_bonds"], "rule_ids": ["PCX-MOD-009", "PCX-MOD-010", "PCX-MOD-011", "PCX-MOD-012"]}
+          ]
+        },
+        {
+          "dimension_id": "refinement_strategy",
+          "title_zh": "精修策略",
+          "applicability": "common",
+          "items": [
+            {"code": "method_and_objective", "predicate": "refinement_type_reported_method_and_target_function_are_recoverable", "expected_at": "/source_report/refinements/*/reported_method"},
+            {"code": "software", "predicate": "software_name_and_version_are_reported_or_version_is_explicitly_missing", "expected_at": "/source_report/refinements/*/software"},
+            {"code": "parameters_and_sequence", "predicate": "refined_fixed_and_staged_parameters_are_described", "expected_at_any": ["/source_report/refinements/*/refined_parameters", "/source_report/refinements/*/refinement_sequence"]},
+            {"code": "restraints_constraints_and_hydrogen", "predicate": "applicable_restraints_constraints_fixed_parameters_and_hydrogen_treatment_are_described", "expected_at_any": ["/source_report/refinements/*/restraints_and_constraints", "/source_report/refinements/*/hydrogen_treatment"]},
+            {"code": "weighting_and_counts", "predicate": "weighting_observation_count_parameter_count_and_restraint_counts_are_reported_or_explicitly_missing", "expected_at_any": ["/source_report/refinements/*/weighting_scheme", "/source_report/refinements/*/observation_count", "/source_report/refinements/*/refined_parameter_count"]}
+          ]
+        },
+        {
+          "dimension_id": "method_specific_modeling",
+          "title_zh": "方法专属模型",
+          "applicability": "method_specific",
+          "items": [
+            {"code": "powder_fiber_profile_models", "applies_to_method_classes": ["powder_or_fiber_profile", "combined_or_other"], "predicate": "profile_background_preferred_orientation_and_peak_overlap_models_are_reported_when_used", "expected_at_any": ["/source_report/refinements/*/profile_function", "/source_report/refinements/*/background_model", "/source_report/refinements/*/preferred_orientation_model"]},
+            {"code": "multiphase_allocation", "applies_when": "refinement_has_multiple_phase_state_ids", "predicate": "phase_specific_outputs_fractions_or_fit_results_are_attributed_to_each_applicable_phase", "expected_at": "/source_report/refinements/*/phase_specific_results", "rule_ids": ["PCX-PHS-006"]},
+            {"code": "single_crystal_observation_basis", "applies_to_method_classes": ["single_crystal"], "predicate": "structure_factor_basis_weighting_and_observation_selection_are_reported", "expected_at_any": ["/source_report/refinements/*/structure_factor_basis", "/source_report/refinements/*/weighting_scheme"]},
+            {"code": "coordinate_or_energy_objective", "applies_to_method_classes": ["coordinate_or_energy_based", "combined_or_other"], "predicate": "objective_constraints_and_convergence_criterion_are_reported", "expected_at_any": ["/source_report/refinements/*/target_function", "/source_report/refinements/*/convergence_or_failure_description"]}
+          ]
+        },
+        {
+          "dimension_id": "fit_and_validation",
+          "title_zh": "拟合与结果验证",
+          "applicability": "common_but_statistics_are_method_specific",
+          "items": [
+            {"code": "fit_statistics", "predicate": "method_appropriate_fit_statistics_and_their_reported_definitions_are_available", "expected_at": "/source_report/refinements/*/fit_statistics", "rule_ids": ["PCX-NUM-001"]},
+            {"code": "observed_calculated_comparison", "predicate": "reported_observed_calculated_profile_reflection_or_residual_comparison_is_traceable", "expected_at": "/source_report/datasets", "rule_ids": ["PCX-RFL-005", "PCX-RFL-010"]},
+            {"code": "chemical_geometric_validation", "predicate": "composition_connectivity_clashes_and_disorder_are_reviewed_at_the_level_applicable_to_the_reported_model", "rule_ids": ["PCX-MOD-007", "PCX-MOD-008", "PCX-MOD-010", "PCX-MOD-011", "PCX-MOD-012"]},
+            {"code": "uncertainties", "predicate": "reported_scientific_uncertainties_are_preserved_and_absence_is_not_filled_by_extraction_confidence", "rule_ids": ["PCX-UNC-001", "PCX-UNC-002", "PCX-UNC-003", "PCX-UNC-005"]}
+          ]
+        },
+        {
+          "dimension_id": "provenance_artifacts_and_review",
+          "title_zh": "来源、文件与人工审核",
+          "applicability": "common",
+          "items": [
+            {"code": "field_evidence", "predicate": "critical_reported_values_resolve_to_eligible_source_artifacts", "rule_ids": ["PCX-SRC-001", "PCX-EVD-001", "PCX-EVD-002", "PCX-EVD-003"]},
+            {"code": "machine_readable_or_transcribed_data", "predicate": "coordinate_reflection_or_profile_data_are_available_inline_or_in_traceable_artifacts", "expected_at_any": ["/source_report/datasets", "/source_report/artifacts"]},
+            {"code": "digitization_review", "predicate": "digitized_critical_values_are_calibrated_and_human_reviewed", "expected_at": "/source_report/figure_digitizations", "rule_ids": ["PCX-EVD-005"]},
+            {"code": "conflicts_and_risk_review", "predicate": "unresolved_conflicts_and_high_risk_transformations_remain_visible_and_reviewed", "rule_ids": ["PCX-CNF-001", "PCX-CNF-005", "PCX-DER-005"]}
+          ]
+        }
+      ],
+      "decision_policy": {
+        "ready": "All applicable reconstruction-critical items are available, extracted and traceable; method-appropriate refinement strategy and fit information are sufficient for independent audit; no unresolved blocker remains.",
+        "conditionally_ready": "The principal model and refinement are interpretable, but one or more applicable reproducibility items are source-not-reported, ambiguous, conflicting, restricted-access or awaiting documented review; every limitation is listed separately.",
+        "not_ready": "An applicable reconstruction-critical input is absent, inaccessible, not yet extracted, internally unresolved or not traceable, so the reported refinement cannot currently be reconstructed or audited from the record.",
+        "not_evaluated": "The relevant source sections or linked resources have not been examined far enough to distinguish source omission from extraction backlog.",
+        "not_applicable": "No source-reported structure or profile refinement falls within this profile.",
+        "do_not_infer_scientific_invalidity": true,
+        "do_not_require_inapplicable_modern_single_crystal_fields": true
+      },
+      "required_output_behavior": [
+        "emit_one_readiness_item_per_applicable_check_item",
+        "state_source_not_reported_and_not_yet_extracted_in_different_messages",
+        "list_restricted_or_unavailable_artifacts_separately",
+        "preserve_ambiguous_and_conflicting_source_reports_without_auto_resolution",
+        "never_average_dimensions_or_emit_an_overall_numeric_score"
+      ],
+      "forbid_score": true
+    },
+    {
+      "profile_id": "urn:polycryst:profile:csp-source-input-complete:1.0.0",
+      "profile_version": "1.0.0",
+      "assessment_type": "csp_source_input_complete",
+      "title": "Source-reported CSP input completeness",
+      "title_zh": "来源报告CSP输入完整度",
+      "purpose": "Determine whether the source itself reports the principal crystallographic and chain inputs, without counting project reference structures as source-reported facts.",
+      "purpose_zh": "判断文献本身是否报告主要晶体学和链结构输入；项目参考结构不能计作文献报告。",
+      "mandatory_inputs": [
+        {"code": "target_phase_state", "predicate": "one_target_phase_state_selected", "expected_at": "/source_report/phase_states"},
+        {"code": "accepted_reconstructible_cell", "predicate": "accepted_source_cell_is_reconstructible", "expected_at": "/source_report/unit_cells", "rule_ids": ["PCX-CELL-001", "PCX-CELL-002", "PCX-CELL-003"]},
+        {"code": "source_symmetry", "predicate": "accepted_or_explicit_candidate_source_symmetry_present", "expected_at": "/source_report/symmetry_assignments", "rule_ids": ["PCX-SYM-001", "PCX-SYM-003", "PCX-SYM-005"]},
+        {
+          "code": "source_polymer_identity",
+          "predicate": "source_polymer_identity_is_unambiguous_for_chain_model",
+          "expected_at_any": [
+            "/source_report/polymer_entities/*/reported_names",
+            "/source_report/polymer_entities/*/reported_abbreviations"
+          ],
+          "explicit_missing_at": "/source_report/polymer_entities/*/identity_missing",
+          "identity_missing_effect": "not_ready"
+        },
+        {
+          "code": "source_repeat_unit_connectivity",
+          "predicate": "source_reports_machine_readable_repeat_unit_and_periodic_connections",
+          "expected_at": "/source_report/polymer_entities/*/source_chemical_representations",
+          "accepted_representation_type_values": ["connection_table", "SMILES", "PSMILES", "BigSMILES", "MOL2", "molfile"],
+          "periodic_connection_labels_required": true
+        },
+        {"code": "source_stereochemical_context", "predicate": "source_reports_or_marks_not_applicable_all_structure_determining_stereochemistry_composition_charge", "expected_at": "/source_report/polymer_entities"},
+        {"code": "source_chain_axis", "predicate": "source_reports_chain_axis", "expected_at": "/source_report/polymer_crystal_features"},
+        {"code": "source_chain_periodicity", "predicate": "source_reports_fiber_repeat_and_repeat_units_per_repeat", "expected_at": "/source_report/polymer_crystal_features"},
+        {
+          "code": "source_cell_content",
+          "predicate": "source_reports_chains_per_cell_or_z",
+          "expected_at_any": [
+            "/source_report/polymer_crystal_features/*/chains_per_unit_cell",
+            "/source_report/unit_cells/*/z_value"
+          ]
+        }
+      ],
+      "ready_requires": ["all_mandatory_inputs_source_reported", "all_critical_inputs_human_verified", "no_unresolved_conflict_in_mandatory_inputs"],
+      "conditionally_ready_when": ["finite_source_reported_symmetry_or_chain_axis_branches_exist", "one_or_more_mandatory_inputs_are_candidate_or_ambiguous"],
+      "not_ready_when": ["project_reference_required_for_repeat_unit", "derived_value_required_for_mandatory_input", "mandatory_input_missing"],
+      "basis_for_ready": "source_report_only",
+      "forbid_score": true
+    },
+    {
+      "profile_id": "urn:polycryst:profile:csp-energy-search-ready:1.0.0",
+      "profile_version": "1.0.0",
+      "assessment_type": "csp_energy_search_ready",
+      "title": "Energy-based polymer CSP search readiness",
+      "title_zh": "能量型polymer CSP搜索可用性",
+      "purpose": "Determine whether a bounded, auditable periodic polymer crystal search can be launched.",
+      "purpose_zh": "判断能否启动边界明确、可审计的周期聚合物晶体搜索。",
+      "mandatory_inputs": [
+        {"code": "target_phase_state", "predicate": "one_target_phase_state_selected"},
+        {"code": "valid_three_dimensional_cell", "predicate": "complete_valid_three_dimensional_cell_available", "rule_ids": ["PCX-CELL-001", "PCX-CELL-002", "PCX-CELL-003", "PCX-CELL-004"]},
+        {"code": "symmetry_search_space", "predicate": "one_accepted_space_group_or_finite_explicit_candidate_set", "rule_ids": ["PCX-SYM-001", "PCX-SYM-002", "PCX-SYM-003", "PCX-SYM-005"]},
+        {"code": "machine_readable_chemical_model", "predicate": "unambiguous_repeat_unit_atom_bond_model_available"},
+        {"code": "periodic_connection_sites", "predicate": "repeat_unit_periodic_connection_sites_available", "rule_ids": ["PCX-MOD-009", "PCX-MOD-010"]},
+        {"code": "stereochemistry_and_composition", "predicate": "structure_determining_stereochemistry_regioregularity_composition_and_charge_resolved"},
+        {"code": "chain_axis_search_space", "predicate": "one_chain_axis_or_finite_explicit_axis_set"},
+        {"code": "chain_periodicity_search_space", "predicate": "one_chain_periodicity_or_finite_explicit_periodicity_set"},
+        {"code": "cell_content_search_space", "predicate": "chains_per_cell_or_z_or_finite_explicit_range_available"},
+        {"code": "setting_alignment", "predicate": "cell_symmetry_chain_axes_and_any_seed_model_share_setting", "rule_ids": ["PCX-DER-005", "PCX-CELL-007", "PCX-SYM-003"]},
+        {"code": "risk_review_complete", "predicate": "all_mandatory_inputs_meet_risk_review_profile"}
+      ],
+      "allowed_input_origins": ["source_reported", "normalized", "derived", "project_reference"],
+      "origin_rules": [
+        {"origin": "source_reported", "basis": "source_report_only"},
+        {"origin": "normalized", "basis": "source_plus_normalized", "requires_human_review_if_critical": true},
+        {"origin": "derived", "basis": "source_plus_derived", "requires_complete_lineage": true, "requires_human_review": true},
+        {"origin": "project_reference", "basis": "project_reference_used", "requires_human_verified_entity_mapping": true, "must_not_be_reported_as_source_fact": true}
+      ],
+      "ready_requires": ["all_mandatory_inputs_present_and_valid", "each_search_dimension_has_one_value", "no_unresolved_conflict", "risk_review_ready"],
+      "conditionally_ready_when": ["finite_explicit_symmetry_axis_periodicity_or_z_branches_exist", "human_verified_project_reference_used", "acknowledged_nonblocking_source_limitation_exists"],
+      "not_applicable_when": ["only_two_dimensional_lattice_available", "incommensurate_or_superspace_model_requires_specialized_engine", "average_or_severely_disordered_structure_outside_engine_scope"],
+      "explicit_non_requirements": ["atomic_coordinates", "refined_structure_model", "reflection_intensities"],
+      "auto_completion_forbidden": ["chain_axis", "chain_periodicity", "z_or_chains_per_cell", "periodic_connections", "space_group"],
+      "forbid_score": true
+    },
+    {
+      "profile_id": "urn:polycryst:profile:csp-diffraction-guided-ready:1.0.0",
+      "profile_version": "1.0.0",
+      "assessment_type": "csp_diffraction_guided_ready",
+      "title": "Diffraction-guided polymer CSP readiness",
+      "title_zh": "衍射引导polymer CSP可用性",
+      "extends_profile": "urn:polycryst:profile:csp-energy-search-ready:1.0.0",
+      "mandatory_additional_inputs": [
+        {"code": "compatible_diffraction_dataset", "predicate": "dataset_references_target_phase_state", "rule_ids": ["PCX-PHS-006"]},
+        {"code": "comparable_observations", "predicate": "dataset_contains_profile_peak_or_reflection_values_usable_by_declared_objective"},
+        {"code": "diffraction_coordinate_context", "predicate": "wavelength_geometry_and_q_or_angle_conventions_sufficient_for_dataset_type", "rule_ids": ["PCX-RFL-004"]},
+        {"code": "dataset_setting_alignment", "predicate": "dataset_hkl_cell_symmetry_and_model_settings_align", "rule_ids": ["PCX-RFL-003", "PCX-RFL-010"]},
+        {"code": "measurement_provenance", "predicate": "critical_dataset_values_have_evidence_and_review", "rule_ids": ["PCX-EVD-001", "PCX-EVD-003", "PCX-EVD-005"]}
+      ],
+      "ready_requires": ["extended_energy_search_profile_ready", "all_additional_inputs_present", "reflection_or_profile_assignment_not_materially_ambiguous"],
+      "conditionally_ready_when": ["energy_search_profile_conditionally_ready", "multiphase_or_overlap_assignment_explicit_but_unresolved", "digitized_dataset_human_verified_with_known_uncertainty"],
+      "not_ready_when": ["no_quantitative_diffraction_dataset", "dataset_context_or_setting_missing", "critical_diffraction_values_unreviewed"],
+      "forbid_score": true
+    },
+    {
+      "profile_id": "urn:polycryst:profile:ml-eligibility:1.0.0",
+      "profile_version": "1.0.0",
+      "assessment_type": "ml_eligibility",
+      "title": "Task-specific machine-learning eligibility",
+      "title_zh": "任务级机器学习可用性",
+      "description": "Eligibility is evaluated separately for each declared ML task; candidate, negative, unresolved and failed-process records remain distinct.",
+      "description_zh": "每个机器学习任务必须单独评估；候选、负例、未决和过程失败记录保持区分。",
+      "eligibility_tiers": {
+        "eligible_supervised": "Features and target have reviewed labels and complete provenance.",
+        "eligible_supervised_zh": "特征和目标具有已审核标签及完整谱系。",
+        "eligible_weak_label": "A source candidate, conflict or lower-certainty label is retained explicitly.",
+        "eligible_weak_label_zh": "保留了来源候选、冲突或较低确定性的标签。",
+        "eligible_feature_only": "Features are usable but no valid supervised target exists.",
+        "eligible_feature_only_zh": "特征可用，但不存在有效监督目标。",
+        "ineligible": "Mandatory task features, provenance or label integrity are absent.",
+        "ineligible_zh": "缺少任务必要特征、谱系或标签完整性。"
+      },
+      "assessment_status_mapping": {
+        "eligible_supervised": "ready",
+        "eligible_weak_label": "conditionally_ready",
+        "eligible_feature_only": "conditionally_ready",
+        "ineligible": "not_ready"
+      },
+      "label_taxonomy": [
+        {
+          "label": "accepted_by_source_positive",
+          "meaning": "The source accepted or preferred the result; this is not asserted as absolute ground truth.",
+          "meaning_zh": "作者接受或优选该结果；不把它声称为绝对真值。",
+          "requires": ["author_disposition_accepted_or_preferred", "status_claim_evidence", "human_verified"]
+        },
+        {
+          "label": "rejected_by_source_negative",
+          "meaning": "The source explicitly tested and scientifically rejected this candidate in the same phase-state and dataset context.",
+          "meaning_zh": "作者在同一phase_state和数据集上下文中明确测试并科学否定该候选。",
+          "requires": ["author_disposition_rejected", "rejection_reason", "same_candidate_context", "human_verified"]
+        },
+        {
+          "label": "unresolved_candidate",
+          "meaning": "The source reported the candidate but did not select or reject it.",
+          "meaning_zh": "作者报告了该候选，但未选择也未否定。",
+          "must_not_be_used_as": ["negative", "confirmed_positive"]
+        },
+        {
+          "label": "conflicted_candidate",
+          "meaning": "The source contains unresolved contradictory status or values.",
+          "meaning_zh": "原文对该候选的状态或数值存在未解决矛盾。",
+          "must_not_be_used_as": ["strict_supervised_target"]
+        },
+        {
+          "label": "process_failure",
+          "meaning": "An indexing, solution, refinement or computation process failed; this is not proof that a candidate structure is scientifically false.",
+          "meaning_zh": "指标化、解析、精修或计算过程失败；这不能证明某个候选结构在科学上错误。",
+          "must_not_be_used_as": ["rejected_structure_negative"]
+        },
+        {
+          "label": "unlabeled",
+          "meaning": "No source scientific disposition can be assigned.",
+          "meaning_zh": "无法分配来源科学判断标签。"
+        }
+      ],
+      "generic_mandatory_conditions": [
+        {"predicate": "ml_task_declared_with_features_and_target"},
+        {"predicate": "features_and_target_have_source_or_reproducible_derived_lineage", "rule_ids": ["PCX-EVD-001", "PCX-NORM-001", "PCX-DER-001", "PCX-DER-002"]},
+        {"predicate": "target_has_no_unresolved_conflict_for_strict_supervision", "rule_ids": ["PCX-CNF-005"]},
+        {"predicate": "label_status_human_verified"},
+        {"predicate": "missing_reasons_preserved", "rule_ids": ["PCX-EVD-007"]},
+        {"predicate": "document_sample_phase_state_and_model_lineage_split_keys_available"},
+        {"predicate": "coordinate_targets_have_validated_setting_transform_if_normalized", "rule_ids": ["PCX-DER-005", "PCX-CELL-007"]}
+      ],
+      "task_profiles": [
+        {
+          "task_id": "cell_parameter_learning",
+          "features": ["normalized_polymer_identity_or_chemical_model", "phase_state_conditions"],
+          "target": "accepted_valid_unit_cell",
+          "additional_requirements": ["normalized_units", "crystal_system_and_setting_context", "PCX-CELL-001", "PCX-CELL-002", "PCX-CELL-003", "PCX-CELL-004"]
+        },
+        {
+          "task_id": "space_group_classification",
+          "features": ["declared_input_features", "phase_state_context"],
+          "target": "accepted_source_symmetry_assignment",
+          "additional_requirements": ["PCX-SYM-001", "PCX-SYM-002", "PCX-SYM-003", "candidate_only_is_not_positive"]
+        },
+        {
+          "task_id": "csp_candidate_ranking",
+          "features": ["candidate_structure_or_cell", "same_phase_state_context", "same_dataset_or_objective_context"],
+          "target": "source_disposition_or_source_rank",
+          "additional_requirements": ["all_reported_candidates_retained", "accepted_rejected_unresolved_and_failed_distinct", "rejection_reason_for_negative", "process_failure_not_negative"]
+        },
+        {
+          "task_id": "atomic_structure_learning",
+          "features": ["normalized_polymer_chemical_model", "valid_cell", "symmetry_context"],
+          "target": "reviewed_structure_model",
+          "additional_requirements": ["PCX-MOD-001", "PCX-MOD-002", "PCX-MOD-003", "PCX-MOD-005", "PCX-MOD-009", "setting_normalized_with_reversible_transform"]
+        },
+        {
+          "task_id": "diffraction_to_structure",
+          "features": ["quantitative_diffraction_dataset", "experiment_context"],
+          "target": "accepted_reviewed_structure_model",
+          "additional_requirements": ["dataset_and_model_same_phase_state", "PCX-RFL-002", "PCX-RFL-003", "PCX-RFL-004", "PCX-RFL-010", "no_unresolved_target_conflict"]
+        }
+      ],
+      "data_leakage_rules": [
+        "At minimum, all records derived from one primary document global ID share one split group.",
+        "Models and candidates in one lineage share one split group.",
+        "Sample and phase_state near-duplicates are not split across train and test without an explicit benchmark rationale.",
+        "For polymer-family generalization, canonical polymer or family global IDs define additional split groups."
+      ],
+      "data_leakage_rules_zh": [
+        "至少按主文献全局ID分组，同一主文献产生的记录不得跨训练集和测试集。",
+        "同一模型谱系中的模型和候选必须归入同一划分组。",
+        "同一样品和phase_state的近重复记录不得无说明地跨训练集和测试集。",
+        "测试跨聚合物家族泛化时，应以规范聚合物或家族全局ID建立额外划分组。"
+      ],
+      "forbid_score": true
+    },
+    {
+      "profile_id": "urn:polycryst:profile:kg-linkability:1.0.0",
+      "profile_version": "1.0.0",
+      "assessment_type": "kg_linkability",
+      "title": "Layered knowledge-graph linkability",
+      "title_zh": "分层知识图谱可关联性",
+      "description": "Knowledge-graph readiness is assessed at record, cross-document and atomistic-structure layers separately.",
+      "description_zh": "分别评估记录内部图、跨文献图和原子结构图的可关联性。",
+      "layers": [
+        {
+          "layer_id": "record_graph_ready",
+          "title": "Record-internal provenance graph",
+          "title_zh": "记录内部来源图",
+          "mandatory_nodes": [
+            {"node_id": "primary_document", "node_kind": "schema_object", "path": "/primary_document"},
+            {"node_id": "associated_resources", "node_kind": "schema_collection", "path": "/associated_resources", "minimum_cardinality": 0},
+            {
+              "node_id": "source_claims",
+              "node_kind": "virtual_collection",
+              "materialization": {
+                "operator": "recursive_objects_conforming_to_schema_definition",
+                "schema_definition": "urn:polycryst:schema:common:1.0.0#/$defs/claim_meta",
+                "search_root": "/source_report"
+              },
+              "description": "Claim objects are embedded in reported values and groups; there is no /source_report/source_claims array.",
+              "description_zh": "claim对象嵌在各种reported值与reported_group中；Schema不存在/source_report/source_claims数组。"
+            },
+            {"node_id": "evidence_spans", "node_kind": "schema_collection", "path": "/source_report/evidence_spans"},
+            {"node_id": "samples", "node_kind": "schema_collection", "path": "/source_report/samples"},
+            {"node_id": "phases", "node_kind": "schema_collection", "path": "/source_report/phases"},
+            {"node_id": "phase_states", "node_kind": "schema_collection", "path": "/source_report/phase_states"}
+          ],
+          "mandatory_conditions": [
+            {"predicate": "all_addressable_nodes_have_stable_global_ids", "rule_ids": ["PCX-ID-003"]},
+            {"predicate": "all_edges_have_typed_resolvable_endpoints", "rule_ids": ["PCX-ID-002"]},
+            {"predicate": "relationship_layers_have_matching_provenance", "rule_ids": ["PCX-NORM-006"]},
+            {"predicate": "claims_trace_to_document_and_evidence", "rule_ids": ["PCX-EVD-001", "PCX-EVD-002"]},
+            {"predicate": "directed_provenance_edges_acyclic", "rule_ids": ["PCX-ID-004"]},
+            {"predicate": "conflicted_and_superseded_claims_retained", "rule_ids": ["PCX-CNF-001", "PCX-ID-006"]}
+          ]
+        },
+        {
+          "layer_id": "cross_document_link_ready",
+          "title": "Cross-document normalized entity graph",
+          "title_zh": "跨文献规范实体图",
+          "extends_layer": "record_graph_ready",
+          "mandatory_nodes": [
+            {
+              "node_id": "canonical_polymer_entities",
+              "node_kind": "external_virtual",
+              "represented_by_path": "/normalization_layer/canonical_entity_links",
+              "selector": {"field": "canonical_entity_type", "values": ["polymer", "polymer_family"]},
+              "external_id_field": "canonical_entity_global_id"
+            },
+            {
+              "node_id": "canonical_phase_candidates",
+              "node_kind": "external_virtual",
+              "represented_by_path": "/normalization_layer/canonical_entity_links",
+              "selector": {"field": "canonical_entity_type", "values": ["polymorph"]},
+              "external_id_field": "canonical_entity_global_id"
+            },
+            {
+              "node_id": "source_mentions",
+              "node_kind": "virtual_collection",
+              "materialization": {
+                "operator": "canonical_link_source_endpoints",
+                "link_path": "/normalization_layer/canonical_entity_links",
+                "endpoint_field": "source_entity_ref"
+              }
+            },
+            {"node_id": "normalization_events", "node_kind": "schema_collection", "path": "/normalization_layer/normalization_events"}
+          ],
+          "mandatory_conditions": [
+            {"predicate": "source_and_normalized_entities_remain_distinct", "rule_ids": ["PCX-SRC-003", "PCX-NORM-001"]},
+            {"predicate": "entity_links_record_method_confidence_and_review", "rule_ids": ["PCX-NORM-002", "PCX-NORM-004"]},
+            {"predicate": "phase_identity_not_asserted_from_name_or_cell_similarity_alone", "rule_ids": ["PCX-PHS-007"]},
+            {
+              "predicate": "unreviewed_machine_links_use_non_assertive_mapping_strength",
+              "review_status_values": ["unreviewed", "machine_checked"],
+              "allowed_mapping_strength_values": ["possible_match", "unresolved"]
+            },
+            {"predicate": "cross_document_links_are_not_written_back_to_source_report"}
+          ],
+          "mapping_strength_enums": {
+            "canonical_entity_link": {
+              "field_pattern": "/normalization_layer/canonical_entity_links/*/mapping_strength",
+              "allowed_values": ["exact_match", "close_match", "family_only", "possible_match", "unresolved"]
+            },
+            "relationship": {
+              "field_pattern": "/relationships/*/mapping_strength",
+              "allowed_values": ["exact_match", "close_match", "broader_match", "possible_match", "unresolved"]
+            }
+          },
+          "identity_negation_storage": {
+            "field_pattern": "/relationships/*/predicate",
+            "recommended_predicate": "not_same_as",
+            "controlled_enum": false,
+            "description": "not_same_as is a relationship predicate string, not a mapping_strength enum value.",
+            "description_zh": "not_same_as应写入relationship.predicate；它不是mapping_strength枚举值。"
+          }
+        },
+        {
+          "layer_id": "structure_graph_ready",
+          "title": "Atomistic periodic structure graph",
+          "title_zh": "原子级周期结构图",
+          "extends_layer": "record_graph_ready",
+          "mandatory_nodes": [
+            {"node_id": "structure_models", "node_kind": "schema_collection", "path": "/source_report/structure_models"},
+            {"node_id": "atom_sites", "node_kind": "nested_schema_collection", "path_pattern": "/source_report/structure_models/*/atom_sites"}
+          ],
+          "mandatory_conditions": [
+            {"predicate": "structure_model_context_resolves", "rule_ids": ["PCX-MOD-001"]},
+            {"predicate": "atom_nodes_have_unique_ids_and_labels", "rule_ids": ["PCX-MOD-003"]},
+            {"predicate": "chemical_bonds_and_periodic_bonds_are_typed_distinctly", "rule_ids": ["PCX-MOD-011"]},
+            {"predicate": "periodic_bonds_have_integer_lattice_translations", "rule_ids": ["PCX-MOD-009"]},
+            {"predicate": "polymer_chain_graph_is_periodically_continuous_when_claimed", "rule_ids": ["PCX-MOD-010"]},
+            {"predicate": "structure_to_source_chemical_representation_links_resolve_when_present", "rule_ids": ["PCX-MOD-012"]},
+            {"predicate": "model_setting_and_coordinate_context_are_explicit", "rule_ids": ["PCX-MOD-002", "PCX-DER-005"]}
+          ]
+        }
+      ],
+      "status_rollup": {
+        "ready": "The requested exact KG layer is ready; readiness of another layer is not implied.",
+        "ready_zh": "请求的具体KG层已可用；不因此推断其他层也可用。",
+        "conditionally_ready": "Only candidate or human-pending normalized links prevent strict graph use.",
+        "conditionally_ready_zh": "仅因候选关联或待人工审核规范化关联而不能严格使用。",
+        "not_ready": "A mandatory node, global ID, typed edge, provenance anchor or structural relation is missing or invalid.",
+        "not_ready_zh": "必要节点、全局ID、类型化边、来源锚点或结构关系缺失或无效。"
+      },
+      "forbid_score": true
+    }
+  ],
+  "assessment_generation_rules": [
+    {
+      "rule": "Generate one assessment per target phase_state, ML task or requested KG layer rather than one record-wide universal result.",
+      "rule_zh": "应针对每个目标phase_state、机器学习任务或KG层分别生成评估，不生成全记录通用结果。"
+    },
+    {
+      "rule": "Every not_ready or conditionally_ready result lists exact missing, ambiguous, conflicting and review-required items with JSON paths or entity references.",
+      "rule_zh": "每个not_ready或conditionally_ready结果都必须列出精确的缺失、歧义、冲突和待审核项，并给出JSON路径或对象引用。"
+    },
+    {
+      "rule": "Every derived or project-reference input used by an assessment appears in available_inputs with its input_origin.",
+      "rule_zh": "评估使用的每个派生输入或项目参考输入都必须在available_inputs中列出并注明input_origin。"
+    },
+    {
+      "rule": "No readiness assessment may mutate source_report or create a missing scientific input automatically.",
+      "rule_zh": "任何可用性评估都不得修改source_report，也不得自动生成缺失科学输入。"
+    }
+  ]
+}

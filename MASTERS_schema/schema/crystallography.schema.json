@@ -1,0 +1,773 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:polycryst:schema:crystallography:1.0.0",
+  "title": "PolyCryst Source Crystallography",
+  "description": "Source-reported phases, phase states, unit cells, symmetry, polymer-chain crystal features, disorder, density and atomic structure models.",
+  "x-description-zh": "来源文献报告的物相、状态、晶胞、对称性、聚合物链晶体特征、无序、密度和原子结构模型。",
+  "$defs": {
+    "phase_claim_level": {
+      "type": "string",
+      "enum": ["identified", "indexed", "space_group_assigned", "structure_solved", "refined"],
+      "description": "Extractor classification of the highest successful claim made for this phase, not a verbatim author field.",
+      "x-description-zh": "提取系统对该物相最高成功主张的分类，不冒充作者原文字段。"
+    },
+    "crystal_component": {
+      "description": "One source-reported component of the material actually present in a crystalline phase state.",
+      "x-description-zh": "晶相状态中实际存在的一种来源报告组分。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["component_id", "global_id", "component_role"],
+      "properties": {
+        "component_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id"},
+        "global_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/global_id"},
+        "component_role": {"type": "string", "enum": ["polymer_chain", "guest", "solvent", "water", "counterion", "additive", "unknown", "other"]},
+        "polymer_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id"},
+        "reported_name": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_text"},
+        "formula": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_text"},
+        "stoichiometric_coefficient": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_number"},
+        "occupancy": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_fraction"},
+        "formula_mass": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_quantity"},
+        "description": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_group"}
+      },
+      "anyOf": [
+        {"required": ["polymer_id"]},
+        {"required": ["reported_name"]},
+        {"required": ["formula"]},
+        {"required": ["description"]}
+      ]
+    },
+    "source_phase": {
+      "description": "A crystalline phase or polymorph distinguished by the source and linked to its polymers, samples and highest reported structural claim.",
+      "x-description-zh": "来源区分的一个晶相或晶型，关联其聚合物、样品及原文达到的最高结构主张层级。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "phase_id",
+        "global_id",
+        "polymer_ids",
+        "sample_ids",
+        "reported_label",
+        "phase_claim_level",
+        "claim_level_basis_claim_ids"
+      ],
+      "properties": {
+        "phase_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id"},
+        "global_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/global_id"},
+        "polymer_ids": {
+          "$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id_array",
+          "maxItems": 1,
+          "description": "Exactly one polymer identity may be linked to a crystalline phase in this single-homopolymer schema.",
+          "x-description-zh": "在本单一均聚物Schema中，一个晶相只能关联一个聚合物身份。"
+        },
+        "sample_ids": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id_array"},
+        "reported_label": {
+          "oneOf": [
+            {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_text"},
+            {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/missing_value"}
+          ],
+          "description": "The source's phase label, or an explicit missing state when the source discusses an unnamed phase.",
+          "x-description-zh": "作者给出的物相标签；若原文讨论了未命名物相，则明确记录缺失状态，不能杜撰名称。"
+        },
+        "reported_phase_type": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_text"},
+        "reported_description": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_group"},
+        "reported_stability": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_text"},
+        "phase_claim_level": {"$ref": "#/$defs/phase_claim_level"},
+        "claim_level_basis_claim_ids": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id_array"},
+        "related_phase_ids": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id_array"},
+        "notes": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_group"}
+      }
+    },
+    "phase_state": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["phase_state_id", "global_id", "phase_id", "sample_ids"],
+      "properties": {
+        "phase_state_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id"},
+        "global_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/global_id"},
+        "phase_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id"},
+        "sample_ids": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id_array"},
+        "reported_state_label": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_text"},
+        "conditions": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/conditions"},
+        "reported_crystal_formula": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_text"},
+        "reported_formula_mass": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_quantity"},
+        "z_prime": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_number"},
+        "crystal_components": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "#/$defs/crystal_component"}
+        },
+        "reported_phase_fraction": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_fraction"},
+        "notes": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_group"}
+      },
+      "description": "One phase in one or more samples under a defined temperature, pressure, humidity or time state.",
+      "x-description-zh": "某个物相在特定样品和温度、压力、湿度或时间条件下的状态。"
+    },
+    "unit_cell": {
+      "description": "One source-reported unit-cell assignment for a phase state, preserving its metric completeness and the authors' disposition.",
+      "x-description-zh": "某一物相状态的一套来源报告晶胞，保留晶胞参数完整度及作者对该晶胞的取舍。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["unit_cell_id", "global_id", "phase_state_id", "reported_completeness", "author_disposition", "status_basis_claim_ids"],
+      "properties": {
+        "unit_cell_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id"},
+        "global_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/global_id"},
+        "phase_state_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id"},
+        "reported_completeness": {
+          "type": "string",
+          "enum": ["all_six_explicitly_reported", "metric_reconstructable_from_reported_symmetry", "partial", "ambiguous"],
+          "description": "Whether the source explicitly gives all six metrics or gives enough independent metrics plus reported symmetry to reconstruct the cell. Candidate status is stored separately.",
+          "x-description-zh": "区分原文明列六参数与依靠原文所报对称性可重建；候选状态另存，不能混在完整度中。"
+        },
+        "author_disposition": {
+          "type": "string",
+          "enum": ["accepted", "preferred", "candidate", "rejected", "unresolved", "not_stated"],
+          "description": "How the source authors treated this reported cell; this is not a universal truth label.",
+          "x-description-zh": "来源作者如何对待该晶胞；它不是普遍真值标签。"
+        },
+        "status_basis_claim_ids": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id_array"},
+        "reported_determination_context": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_text"},
+        "length_a": {
+          "$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_quantity",
+          "x-cif-map": "_cell_length_a"
+        },
+        "length_b": {
+          "$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_quantity",
+          "x-cif-map": "_cell_length_b"
+        },
+        "length_c": {
+          "$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_quantity",
+          "x-cif-map": "_cell_length_c"
+        },
+        "angle_alpha": {
+          "$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_quantity",
+          "x-cif-map": "_cell_angle_alpha"
+        },
+        "angle_beta": {
+          "$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_quantity",
+          "x-cif-map": "_cell_angle_beta"
+        },
+        "angle_gamma": {
+          "$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_quantity",
+          "x-cif-map": "_cell_angle_gamma"
+        },
+        "volume": {
+          "$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_quantity",
+          "x-cif-map": "_cell_volume"
+        },
+        "crystal_system": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_text"},
+        "bravais_lattice": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_text"},
+        "reported_setting": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_text"},
+        "z_value": {
+          "$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_number",
+          "x-cif-map": "_cell_formula_units_Z"
+        },
+        "notes": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_group"}
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {"reported_completeness": {"const": "all_six_explicitly_reported"}},
+            "required": ["reported_completeness"]
+          },
+          "then": {
+            "required": ["length_a", "length_b", "length_c", "angle_alpha", "angle_beta", "angle_gamma"]
+          }
+        },
+        {
+          "if": {
+            "properties": {"reported_completeness": {"const": "metric_reconstructable_from_reported_symmetry"}},
+            "required": ["reported_completeness"]
+          },
+          "then": {
+            "required": ["crystal_system"]
+          }
+        }
+      ]
+    },
+    "space_group": {
+      "description": "A source-reported space-group description, including identifiers, setting choices or symmetry operations when supplied.",
+      "x-description-zh": "来源报告的空间群描述，包括其标识、设定选择或明确给出的对称操作。",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name_hm": {
+          "$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_text",
+          "x-cif-map": "_space_group_name_H-M_alt"
+        },
+        "it_number": {
+          "$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_integer",
+          "x-cif-map": "_space_group_IT_number"
+        },
+        "name_hall": {
+          "$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_text",
+          "x-cif-map": "_space_group_name_Hall"
+        },
+        "identifier_missing": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/missing_value"},
+        "setting": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_text"},
+        "origin_choice": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_text"},
+        "unique_axis": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_text"},
+        "symmetry_operations_xyz": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_text",
+            "x-cif-map": "_space_group_symop_operation_xyz"
+          }
+        }
+      },
+      "anyOf": [
+        {"required": ["name_hm"]},
+        {"required": ["it_number"]},
+        {"required": ["name_hall"]},
+        {"required": ["symmetry_operations_xyz"]},
+        {"required": ["identifier_missing"]}
+      ]
+    },
+    "symmetry_assignment": {
+      "description": "The source authors' accepted, candidate, ambiguous or failed symmetry assignment for one phase state.",
+      "x-description-zh": "来源作者针对一个物相状态给出的已接受、候选、歧义或失败的对称性指认。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["symmetry_id", "global_id", "phase_state_id", "assignment_status", "status_basis_claim_ids"],
+      "properties": {
+        "symmetry_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id"},
+        "global_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/global_id"},
+        "phase_state_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id"},
+        "assignment_status": {
+          "type": "string",
+          "enum": ["accepted_by_source", "candidate_only", "ambiguous_in_source", "failed_assignment"]
+        },
+        "accepted_space_group": {"$ref": "#/$defs/space_group"},
+        "candidate_space_groups": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "#/$defs/space_group"}
+        },
+        "systematic_absences": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_text"}
+        },
+        "reported_rationale": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_group"},
+        "status_basis_claim_ids": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id_array"}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"assignment_status": {"const": "accepted_by_source"}}, "required": ["assignment_status"]},
+          "then": {"required": ["accepted_space_group"]}
+        },
+        {
+          "if": {"properties": {"assignment_status": {"enum": ["candidate_only", "ambiguous_in_source"]}}, "required": ["assignment_status"]},
+          "then": {"required": ["candidate_space_groups"]}
+        }
+      ]
+    },
+    "intra_cell_bond": {
+      "description": "A source-supported bond between two atom sites in the same represented cell or molecular fragment, kept distinct from a bond that crosses a periodic boundary.",
+      "x-description-zh": "来源支持的普通成键关系，连接同一表示晶胞或分子片段内的两个原子位点，并与跨周期边界的成键分开保存。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["bond_id", "global_id", "atom_1", "atom_2", "claim"],
+      "properties": {
+        "bond_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id"},
+        "global_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/global_id"},
+        "atom_1": {"type": "string", "minLength": 1},
+        "atom_2": {"type": "string", "minLength": 1},
+        "bond_order": {
+          "oneOf": [
+            {"type": "number", "exclusiveMinimum": 0},
+            {"type": "string", "minLength": 1}
+          ]
+        },
+        "claim": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/claim_meta"},
+        "reported_text": {"type": "string"}
+      }
+    },
+    "periodic_bond": {
+      "description": "A source-supported bond that may cross a unit-cell boundary, expressed with the corresponding lattice translation.",
+      "x-description-zh": "来源支持的周期性成键关系，并用晶格平移表示可能跨越的晶胞边界。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["bond_id", "global_id", "atom_1", "atom_2", "cell_translation", "claim"],
+      "properties": {
+        "bond_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id"},
+        "global_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/global_id"},
+        "atom_1": {"type": "string", "minLength": 1},
+        "atom_2": {"type": "string", "minLength": 1},
+        "cell_translation": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {"type": "integer"}
+        },
+        "bond_order": {
+          "oneOf": [
+            {"type": "number", "exclusiveMinimum": 0},
+            {"type": "string", "minLength": 1}
+          ]
+        },
+        "claim": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/claim_meta"},
+        "reported_text": {"type": "string"}
+      }
+    },
+    "disorder_feature": {
+      "description": "One type of disorder explicitly described by the source, including whether the authors modeled it.",
+      "x-description-zh": "来源明确描述的一类无序，并记录作者是否对其进行了建模。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["disorder_id", "global_id", "disorder_type", "description"],
+      "properties": {
+        "disorder_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id"},
+        "global_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/global_id"},
+        "disorder_type": {
+          "type": "string",
+          "enum": ["occupational", "conformational", "orientational", "chain_direction", "rotational", "stacking", "paracrystalline", "vacancy", "average_structure", "other"]
+        },
+        "description": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_group"},
+        "modeled": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_boolean"}
+      }
+    },
+    "polymer_crystal_features": {
+      "description": "Source-reported polymer-specific crystal features such as chain axis, fiber repeat, conformation, packing and disorder.",
+      "x-description-zh": "来源报告的聚合物特有晶体特征，如链轴、纤维周期、构象、堆积与无序。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["feature_set_id", "global_id", "phase_state_id"],
+      "properties": {
+        "feature_set_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id"},
+        "global_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/global_id"},
+        "phase_state_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id"},
+        "chain_axis": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_text"},
+        "chain_axis_vector": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_vector"},
+        "fiber_repeat": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_quantity"},
+        "repeat_units_per_fiber_repeat": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_number"},
+        "chains_per_unit_cell": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_number"},
+        "chain_conformation": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_group"},
+        "helix_notation": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_text"},
+        "chain_direction_relationship": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_text"},
+        "chain_setting_angle": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_quantity"},
+        "axial_chain_shift": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_quantity"},
+        "packing_description": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_group"},
+        "periodic_bonds": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "#/$defs/periodic_bond"}
+        },
+        "disorder": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "#/$defs/disorder_feature"}
+        },
+        "two_dimensional_lattice": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_group"},
+        "diffuse_scattering_description": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_group"}
+      }
+    },
+    "density_observation": {
+      "description": "A source-reported density value for a phase state, classified by how the density was obtained or interpreted.",
+      "x-description-zh": "某一物相状态的来源报告密度，并按其测定或解释方式分类。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["density_id", "global_id", "phase_state_id", "density_type", "value"],
+      "properties": {
+        "density_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id"},
+        "global_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/global_id"},
+        "phase_state_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id"},
+        "density_type": {"type": "string", "enum": ["crystal_reported", "crystal_calculated_by_source", "bulk_measured", "amorphous", "apparent", "other"]},
+        "value": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_quantity"},
+        "method": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_text"},
+        "z_value": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_number"},
+        "structure_model_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id"}
+      }
+    },
+    "morphology_observation": {
+      "description": "Source-reported morphology information relevant to a phase state, including lamellae, folding and orientation.",
+      "x-description-zh": "与物相状态相关的来源报告形貌信息，包括片晶、折叠与取向。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["morphology_id", "global_id", "phase_state_id"],
+      "properties": {
+        "morphology_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id"},
+        "global_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/global_id"},
+        "phase_state_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id"},
+        "lamellar_thickness": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_quantity"},
+        "long_period": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_quantity"},
+        "fold_description": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_group"},
+        "orientation_factor": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_number"},
+        "description": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_group"}
+      }
+    },
+    "coordinate_triplet": {
+      "description": "A source-reported fractional or Cartesian three-coordinate position.",
+      "x-description-zh": "来源报告的分数或笛卡尔三坐标位置。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y", "z"],
+      "properties": {
+        "coordinate_system": {"type": "string", "enum": ["fractional", "cartesian"]},
+        "x": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_number"},
+        "y": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_number"},
+        "z": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_number"},
+        "unit": {"type": "string"}
+      }
+    },
+    "cylindrical_coordinate_triplet": {
+      "description": "A source-reported cylindrical or helical position expressed as radial, azimuthal and axial components.",
+      "x-description-zh": "来源以径向、方位角和轴向分量报告的圆柱或螺旋坐标。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["coordinate_system", "radial", "azimuthal", "axial", "convention_description"],
+      "properties": {
+        "coordinate_system": {"type": "string", "enum": ["cylindrical", "helical"]},
+        "radial": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_numeric"},
+        "azimuthal": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_numeric"},
+        "axial": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_numeric"},
+        "convention_description": {
+          "oneOf": [
+            {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_group"},
+            {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/missing_value"}
+          ]
+        }
+      }
+    },
+    "internal_coordinate_parameter": {
+      "description": "One source-reported internal-coordinate parameter and the atoms to which its convention applies.",
+      "x-description-zh": "一项来源报告的内坐标参数及其所涉及的原子。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["parameter_id", "parameter_type", "value"],
+      "properties": {
+        "parameter_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id"},
+        "parameter_type": {"type": "string", "enum": ["bond_length", "bond_angle", "torsion_angle", "helical_parameter", "other"]},
+        "atom_refs": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id_array"},
+        "value": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_numeric"},
+        "reported_definition": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_group"}
+      }
+    },
+    "internal_coordinate_set": {
+      "description": "A source-reported set of internal coordinates with an explicit or explicitly missing convention.",
+      "x-description-zh": "一组来源报告的内坐标，并明确保存其约定或约定缺失状态。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["coordinate_system", "parameters", "convention_description"],
+      "properties": {
+        "coordinate_system": {"const": "internal"},
+        "parameters": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "#/$defs/internal_coordinate_parameter"}
+        },
+        "convention_description": {
+          "oneOf": [
+            {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_group"},
+            {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/missing_value"}
+          ]
+        }
+      }
+    },
+    "adp_numeric_or_missing": {
+      "oneOf": [
+        {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_numeric"},
+        {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/missing_value"}
+      ],
+      "description": "An ADP component exactly as reported, with a unit only when the source supplies one, or an explicit missing state.",
+      "x-description-zh": "按来源原样记录的ADP分量；只有来源给出单位时才填写单位，也可保存明确缺失状态。"
+    },
+    "adp": {
+      "description": "Atomic displacement parameters as reported by the source, preserving parameterization, completeness, conventions and explicit missing states.",
+      "x-description-zh": "按来源保存的原子位移参数，保留参数化方式、完整度、约定及明确缺失状态。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["parameterization"],
+      "properties": {
+        "parameterization": {"type": "string", "enum": ["Uiso", "Biso", "Uij", "Bij", "beta_ij", "none", "unknown"]},
+        "component_completeness": {
+          "type": "string",
+          "enum": ["all_six_explicitly_reported", "symmetry_or_constraint_reconstructable", "partial", "values_not_reported", "ambiguous"],
+          "description": "Extractor classification of how completely the source reports an anisotropic tensor; it is not an author value.",
+          "x-description-zh": "提取者对来源中各向异性张量完整程度的分类，不冒充作者报告值。"
+        },
+        "isotropic": {"$ref": "#/$defs/adp_numeric_or_missing"},
+        "equivalent_isotropic_parameterization": {"type": "string", "enum": ["Ueq", "Beq", "unknown"]},
+        "equivalent_isotropic": {"$ref": "#/$defs/adp_numeric_or_missing"},
+        "anisotropic_11": {"$ref": "#/$defs/adp_numeric_or_missing"},
+        "anisotropic_22": {"$ref": "#/$defs/adp_numeric_or_missing"},
+        "anisotropic_33": {"$ref": "#/$defs/adp_numeric_or_missing"},
+        "anisotropic_12": {"$ref": "#/$defs/adp_numeric_or_missing"},
+        "anisotropic_13": {"$ref": "#/$defs/adp_numeric_or_missing"},
+        "anisotropic_23": {"$ref": "#/$defs/adp_numeric_or_missing"},
+        "components_missing": {
+          "$ref": "urn:polycryst:schema:common:1.0.0#/$defs/missing_value",
+          "description": "Why numerical anisotropic components are absent as a set. For a partial table, individual absent components may instead use missing_value.",
+          "x-description-zh": "整组各向异性数值缺失的原因；若表格只缺少个别分量，也可在相应分量上使用missing_value。"
+        },
+        "convention_description": {
+          "oneOf": [
+            {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_group"},
+            {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/missing_value"}
+          ],
+          "description": "The source's U, B or beta convention and coordinate basis, when stated."
+        },
+        "constraint_description": {
+          "oneOf": [
+            {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_group"},
+            {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/missing_value"}
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"parameterization": {"enum": ["Uiso", "Biso"]}}, "required": ["parameterization"]},
+          "then": {"required": ["isotropic"]}
+        },
+        {
+          "if": {"properties": {"parameterization": {"enum": ["Uij", "Bij", "beta_ij"]}}, "required": ["parameterization"]},
+          "then": {
+            "required": ["component_completeness"],
+            "anyOf": [
+              {"required": ["anisotropic_11"]},
+              {"required": ["anisotropic_22"]},
+              {"required": ["anisotropic_33"]},
+              {"required": ["anisotropic_12"]},
+              {"required": ["anisotropic_13"]},
+              {"required": ["anisotropic_23"]},
+              {"required": ["components_missing"]}
+            ]
+          }
+        },
+        {
+          "if": {"required": ["equivalent_isotropic"]},
+          "then": {"required": ["equivalent_isotropic_parameterization"]}
+        },
+        {
+          "if": {"required": ["equivalent_isotropic_parameterization"]},
+          "then": {"required": ["equivalent_isotropic"]}
+        },
+        {
+          "if": {"properties": {"component_completeness": {"const": "all_six_explicitly_reported"}}, "required": ["component_completeness"]},
+          "then": {
+            "required": ["anisotropic_11", "anisotropic_22", "anisotropic_33", "anisotropic_12", "anisotropic_13", "anisotropic_23"],
+            "properties": {
+              "anisotropic_11": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_numeric"},
+              "anisotropic_22": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_numeric"},
+              "anisotropic_33": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_numeric"},
+              "anisotropic_12": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_numeric"},
+              "anisotropic_13": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_numeric"},
+              "anisotropic_23": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_numeric"}
+            }
+          }
+        },
+        {
+          "if": {"properties": {"component_completeness": {"const": "symmetry_or_constraint_reconstructable"}}, "required": ["component_completeness"]},
+          "then": {
+            "required": ["constraint_description"],
+            "anyOf": [
+              {"required": ["anisotropic_11"], "properties": {"anisotropic_11": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_numeric"}}},
+              {"required": ["anisotropic_22"], "properties": {"anisotropic_22": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_numeric"}}},
+              {"required": ["anisotropic_33"], "properties": {"anisotropic_33": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_numeric"}}},
+              {"required": ["anisotropic_12"], "properties": {"anisotropic_12": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_numeric"}}},
+              {"required": ["anisotropic_13"], "properties": {"anisotropic_13": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_numeric"}}},
+              {"required": ["anisotropic_23"], "properties": {"anisotropic_23": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_numeric"}}}
+            ]
+          }
+        },
+        {
+          "if": {"properties": {"component_completeness": {"const": "partial"}}, "required": ["component_completeness"]},
+          "then": {
+            "anyOf": [
+              {"required": ["anisotropic_11"], "properties": {"anisotropic_11": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_numeric"}}},
+              {"required": ["anisotropic_22"], "properties": {"anisotropic_22": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_numeric"}}},
+              {"required": ["anisotropic_33"], "properties": {"anisotropic_33": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_numeric"}}},
+              {"required": ["anisotropic_12"], "properties": {"anisotropic_12": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_numeric"}}},
+              {"required": ["anisotropic_13"], "properties": {"anisotropic_13": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_numeric"}}},
+              {"required": ["anisotropic_23"], "properties": {"anisotropic_23": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_numeric"}}}
+            ]
+          }
+        },
+        {
+          "if": {"properties": {"component_completeness": {"const": "values_not_reported"}}, "required": ["component_completeness"]},
+          "then": {
+            "required": ["components_missing"],
+            "not": {
+              "anyOf": [
+                {"required": ["anisotropic_11"], "properties": {"anisotropic_11": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_numeric"}}},
+                {"required": ["anisotropic_22"], "properties": {"anisotropic_22": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_numeric"}}},
+                {"required": ["anisotropic_33"], "properties": {"anisotropic_33": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_numeric"}}},
+                {"required": ["anisotropic_12"], "properties": {"anisotropic_12": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_numeric"}}},
+                {"required": ["anisotropic_13"], "properties": {"anisotropic_13": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_numeric"}}},
+                {"required": ["anisotropic_23"], "properties": {"anisotropic_23": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_numeric"}}}
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "atom_site": {
+      "description": "One source-reported atom, united-atom or pseudoatom site with coordinates and optional occupancy, symmetry and displacement data.",
+      "x-description-zh": "来源报告的一个原子、联合原子或赝原子位点，含坐标及可选占有率、对称性和位移参数。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["atom_site_id", "global_id", "label", "site_representation", "type_symbol", "coordinates"],
+      "properties": {
+        "atom_site_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id"},
+        "global_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/global_id"},
+        "label": {"type": "string", "minLength": 1},
+        "site_representation": {"type": "string", "enum": ["atom", "united_atom", "pseudoatom"]},
+        "type_symbol": {
+          "$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_text",
+          "x-cif-map": "_atom_site_type_symbol"
+        },
+        "site_composition": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_text"},
+        "coordinate_type": {"type": "string", "enum": ["fractional", "cartesian", "cylindrical", "helical", "internal", "unknown"]},
+        "coordinates": {
+          "oneOf": [
+            {"$ref": "#/$defs/coordinate_triplet"},
+            {"$ref": "#/$defs/cylindrical_coordinate_triplet"},
+            {"$ref": "#/$defs/internal_coordinate_set"}
+          ]
+        },
+        "occupancy": {
+          "$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_fraction",
+          "x-cif-map": "_atom_site_occupancy"
+        },
+        "wyckoff_symbol": {
+          "$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_text",
+          "x-cif-map": "_atom_site_Wyckoff_symbol"
+        },
+        "site_multiplicity": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_integer"},
+        "adp": {"$ref": "#/$defs/adp"},
+        "disorder_group": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_text"},
+        "is_symmetry_unique": {"type": "boolean"}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"coordinate_type": {"enum": ["fractional", "cartesian"]}}, "required": ["coordinate_type"]},
+          "then": {"properties": {"coordinates": {"$ref": "#/$defs/coordinate_triplet"}}}
+        },
+        {
+          "if": {"properties": {"coordinate_type": {"const": "cartesian"}}, "required": ["coordinate_type"]},
+          "then": {"properties": {"coordinates": {"allOf": [{"$ref": "#/$defs/coordinate_triplet"}, {"required": ["unit"]}]}}}
+        },
+        {
+          "if": {"properties": {"coordinate_type": {"enum": ["cylindrical", "helical"]}}, "required": ["coordinate_type"]},
+          "then": {"properties": {"coordinates": {"$ref": "#/$defs/cylindrical_coordinate_triplet"}}}
+        },
+        {
+          "if": {"properties": {"coordinate_type": {"const": "internal"}}, "required": ["coordinate_type"]},
+          "then": {"properties": {"coordinates": {"$ref": "#/$defs/internal_coordinate_set"}}}
+        }
+      ]
+    },
+    "structure_model": {
+      "description": "A coordinate-bearing structural model reported by the source, preserving its role, author disposition, capture origin and completeness.",
+      "x-description-zh": "来源报告的含坐标结构模型，保留模型角色、作者取舍、提取来源与完整度。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "model_id",
+        "global_id",
+        "phase_state_id",
+        "model_role",
+        "author_disposition",
+        "capture_origin",
+        "model_completeness",
+        "coordinate_type",
+        "coordinate_scope",
+        "status_basis_claim_ids"
+      ],
+      "properties": {
+        "model_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id"},
+        "global_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/global_id"},
+        "phase_state_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id"},
+        "unit_cell_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id"},
+        "symmetry_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id"},
+        "model_role": {"type": "string", "enum": ["initial", "candidate", "accepted_solution", "refined", "average_structure", "comparison", "other"]},
+        "author_disposition": {"type": "string", "enum": ["accepted", "preferred", "candidate", "rejected", "alternative", "unresolved", "failed", "not_stated"]},
+        "capture_origin": {
+          "type": "string",
+          "enum": ["direct_table_transcription", "source_machine_readable", "direct_prose_transcription", "digitized_from_figure"],
+          "description": "How the source-reported model was captured. Curator reconstruction is a derivation and is not allowed here.",
+          "x-description-zh": "原文模型的提取方式；整理者重建属于派生，不能放在原文模型中。"
+        },
+        "model_completeness": {"type": "string", "enum": ["full", "non_hydrogen", "partial", "fragment", "unknown"]},
+        "coordinate_type": {"type": "string", "enum": ["fractional", "cartesian", "cylindrical", "helical", "internal", "mixed", "unknown"]},
+        "coordinate_scope": {"type": "string", "enum": ["asymmetric_unit", "unit_cell", "supercell", "chain_fragment", "unknown"]},
+        "coordinate_convention": {
+          "oneOf": [
+            {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_group"},
+            {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/missing_value"}
+          ]
+        },
+        "atom_sites": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "#/$defs/atom_site"}
+        },
+        "source_chemical_representation_ids": {
+          "$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id_array",
+          "description": "Source chemical representations whose atom labels or connection tables correspond to this crystallographic model.",
+          "x-description-zh": "与该晶体学模型的原子标签或连接关系相对应的来源化学表示ID。"
+        },
+        "bonds": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "#/$defs/intra_cell_bond"}
+        },
+        "periodic_bonds": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "#/$defs/periodic_bond"}
+        },
+        "hydrogen_treatment": {
+          "oneOf": [
+            {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_text"},
+            {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/missing_value"}
+          ]
+        },
+        "disorder_model_ids": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id_array"},
+        "reported_setting_description": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_group"},
+        "status_basis_claim_ids": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id_array"},
+        "digitization_ids": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id_array"},
+        "artifact_ids": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id_array"}
+      },
+      "anyOf": [
+        {"required": ["atom_sites"]},
+        {"required": ["artifact_ids"]}
+      ],
+      "allOf": [
+        {
+          "if": {"properties": {"capture_origin": {"const": "digitized_from_figure"}}, "required": ["capture_origin"]},
+          "then": {"required": ["digitization_ids"]}
+        },
+        {
+          "if": {"properties": {"coordinate_type": {"enum": ["cylindrical", "helical", "internal", "mixed"]}}, "required": ["coordinate_type"]},
+          "then": {"required": ["coordinate_convention"]}
+        },
+        {
+          "if": {"properties": {"coordinate_type": {"const": "mixed"}}, "required": ["coordinate_type", "atom_sites"]},
+          "then": {
+            "properties": {
+              "atom_sites": {
+                "type": "array",
+                "items": {"allOf": [{"$ref": "#/$defs/atom_site"}, {"required": ["coordinate_type"]}]}
+              }
+            }
+          }
+        }
+      ]
+    },
+    "advanced_structure_extension": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["extension_id", "global_id", "phase_state_id", "extension_type", "description"],
+      "properties": {
+        "extension_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id"},
+        "global_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/global_id"},
+        "phase_state_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id"},
+        "extension_type": {"type": "string", "enum": ["superspace_group", "incommensurate_modulation", "complex_diffuse_scattering", "other"]},
+        "description": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_group"}
+      },
+      "description": "Extension point for rare modulated or superspace cases kept outside the common core.",
+      "x-description-zh": "用于少见超空间群、非公度调制等高级结构的扩展入口。"
+    }
+  }
+}

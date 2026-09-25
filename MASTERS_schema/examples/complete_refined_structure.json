@@ -1,0 +1,539 @@
+{
+  "record_metadata": {
+    "schema_version": "1.0.0",
+    "schema_id": "urn:polycryst:schema:literature-record:1.0.0",
+    "record_id": "record_complete_refined",
+    "global_id": "urn:polycryst:record:example:complete-refined",
+    "revision": {
+      "revision_number": 1,
+      "revision_global_id": "urn:polycryst:record-revision:example:complete-refined:1",
+      "status": "released",
+      "created_at": "2026-09-02T00:00:00Z",
+      "created_by": "example-curator"
+    },
+    "language_policy": {
+      "keys": "english_snake_case",
+      "schema_descriptions": "english_with_x_description_zh",
+      "source_text_language": "en"
+    }
+  },
+  "primary_document": {
+    "document_id": "doc_complete",
+    "global_id": "urn:polycryst:document:example:complete-refined",
+    "document_type": "journal_article",
+    "title": "Example complete polymer crystal refinement",
+    "authors": [{"display_name": "B. Example"}],
+    "year": 2024,
+    "journal": "Example Crystallography",
+    "doi": "10.9999/example.complete",
+    "source_artifact": {
+      "artifact_id": "artifact_complete_pdf",
+      "global_id": "urn:polycryst:artifact:example:complete-refined:pdf",
+      "origin": "source_provided",
+      "role": "primary_document",
+      "availability": "available",
+      "uri": "https://example.org/complete.pdf",
+      "media_type": "application/pdf"
+    }
+  },
+  "associated_resources": [],
+  "source_report": {
+    "artifacts": [
+      {
+        "artifact_id": "artifact_profile_data",
+        "global_id": "urn:polycryst:artifact:example:complete-refined:profile",
+        "origin": "source_provided",
+        "role": "processed_diffraction_data",
+        "availability": "available",
+        "source_document_or_resource_id": "doc_complete",
+        "uri": "https://example.org/profile.xy",
+        "media_type": "text/plain"
+      }
+    ],
+    "extraction_agents": [
+      {"agent_id": "agent_curator", "agent_type": "human", "name": "Example curator"}
+    ],
+    "evidence_spans": [
+      {
+        "evidence_span_id": "evidence_identity_complete",
+        "global_id": "urn:polycryst:evidence:example:complete:identity",
+        "source_artifact_id": "artifact_complete_pdf",
+        "locator": {"page": 1, "section": "Abstract"},
+        "verbatim_text": "Polyethylene form I was refined from fiber X-ray diffraction data.",
+        "capture_method": "manual",
+        "extractor_agent_ids": ["agent_curator"],
+        "review": {"risk_level": "high", "status": "human_verified", "extraction_confidence": 1.0}
+      },
+      {
+        "evidence_span_id": "evidence_cell_complete",
+        "global_id": "urn:polycryst:evidence:example:complete:cell",
+        "source_artifact_id": "artifact_complete_pdf",
+        "locator": {"page": 5, "table": "Table 2"},
+        "verbatim_text": "a=7.42 A, b=4.95 A, c=2.55 A, alpha=beta=gamma=90 degrees; space group Pnma.",
+        "capture_method": "table_parser",
+        "extractor_agent_ids": ["agent_curator"],
+        "review": {"risk_level": "critical", "status": "human_verified", "extraction_confidence": 1.0}
+      },
+      {
+        "evidence_span_id": "evidence_atoms_complete",
+        "global_id": "urn:polycryst:evidence:example:complete:atoms",
+        "source_artifact_id": "artifact_complete_pdf",
+        "locator": {"page": 6, "table": "Table 3"},
+        "verbatim_text": "C1 0.050 0.250 0.100; C2 0.150 0.250 0.600",
+        "capture_method": "table_parser",
+        "extractor_agent_ids": ["agent_curator"],
+        "review": {"risk_level": "critical", "status": "human_verified", "extraction_confidence": 1.0}
+      },
+      {
+        "evidence_span_id": "evidence_refinement_complete",
+        "global_id": "urn:polycryst:evidence:example:complete:refinement",
+        "source_artifact_id": "artifact_complete_pdf",
+        "locator": {"page": 7, "section": "Refinement"},
+        "verbatim_text": "Rietveld refinement converged to Rwp = 8.2% and Rp = 6.1%.",
+        "capture_method": "manual",
+        "extractor_agent_ids": ["agent_curator"],
+        "review": {"risk_level": "critical", "status": "human_verified", "extraction_confidence": 1.0}
+      }
+    ],
+    "coverage": {
+      "polymer_identity": {"source_availability": "reported", "extraction_progress": "reviewed_complete"},
+      "samples": {"source_availability": "reported", "extraction_progress": "reviewed_complete"},
+      "phases": {"source_availability": "reported", "extraction_progress": "reviewed_complete"},
+      "diffraction": {"source_availability": "reported", "extraction_progress": "reviewed_complete"},
+      "indexing": {"source_availability": "not_reported", "extraction_progress": "reviewed_complete"},
+      "unit_cell": {"source_availability": "reported", "extraction_progress": "reviewed_complete", "evidence_span_ids": ["evidence_cell_complete"]},
+      "symmetry": {"source_availability": "reported", "extraction_progress": "reviewed_complete", "evidence_span_ids": ["evidence_cell_complete"]},
+      "polymer_chain": {"source_availability": "reported", "extraction_progress": "reviewed_complete"},
+      "structure_models": {"source_availability": "reported", "extraction_progress": "reviewed_complete", "evidence_span_ids": ["evidence_atoms_complete"]},
+      "structure_solution": {"source_availability": "reported", "extraction_progress": "reviewed_complete", "evidence_span_ids": ["evidence_refinement_complete"]},
+      "refinement": {"source_availability": "reported", "extraction_progress": "reviewed_complete", "evidence_span_ids": ["evidence_refinement_complete"]},
+      "source_computation": {"source_availability": "not_reported", "extraction_progress": "reviewed_complete"},
+      "supporting_evidence": {"source_availability": "not_reported", "extraction_progress": "reviewed_complete"}
+    },
+    "polymer_entities": [
+      {
+        "polymer_id": "polymer_pe_reported",
+        "global_id": "urn:polycryst:source-polymer:example:pe",
+        "reported_names": [
+          {
+            "claim": {
+              "claim_id": "claim_pe_name",
+              "global_id": "urn:polycryst:claim:example:complete:pe-name",
+              "status": "active",
+              "evidence_span_ids": ["evidence_identity_complete"],
+              "review": {"risk_level": "high", "status": "human_verified", "extraction_confidence": 1.0}
+            },
+            "value": "polyethylene",
+            "reported_text": "Polyethylene"
+          }
+        ],
+        "repeat_unit_formula": {
+          "claim": {
+            "claim_id": "claim_pe_formula",
+            "global_id": "urn:polycryst:claim:example:complete:pe-formula",
+            "status": "active",
+            "evidence_span_ids": ["evidence_identity_complete"],
+            "review": {"risk_level": "high", "status": "human_verified", "extraction_confidence": 1.0}
+          },
+          "value": "C2H4",
+          "reported_text": "repeat unit C2H4"
+        },
+        "source_chemical_representations": [
+          {
+            "representation_id": "representation_pe_psmiles",
+            "global_id": "urn:polycryst:chemical-representation:example:pe-psmiles",
+            "representation_type": "PSMILES",
+            "value": "[*]CC[*]",
+            "connection_atom_labels": ["left_star", "right_star"],
+            "claim": {
+              "claim_id": "claim_pe_psmiles",
+              "global_id": "urn:polycryst:claim:example:complete:pe-psmiles",
+              "status": "active",
+              "evidence_span_ids": ["evidence_identity_complete"],
+              "review": {"risk_level": "critical", "status": "human_verified", "extraction_confidence": 1.0}
+            },
+            "note": "Example assumes the source explicitly supplied this periodic representation."
+          }
+        ]
+      }
+    ],
+    "samples": [
+      {
+        "sample_id": "sample_pe_fiber",
+        "global_id": "urn:polycryst:sample:example:pe-fiber",
+        "polymer_ids": ["polymer_pe_reported"],
+        "sample_form": {
+          "claim": {
+            "claim_id": "claim_pe_sample_form",
+            "global_id": "urn:polycryst:claim:example:complete:sample-form",
+            "status": "active",
+            "evidence_span_ids": ["evidence_identity_complete"],
+            "review": {"risk_level": "medium", "status": "human_verified", "extraction_confidence": 1.0}
+          },
+          "value": "oriented fiber",
+          "reported_text": "fiber X-ray diffraction"
+        }
+      }
+    ],
+    "phases": [
+      {
+        "phase_id": "phase_pe_form_i",
+        "global_id": "urn:polycryst:source-phase:example:pe-form-i",
+        "polymer_ids": ["polymer_pe_reported"],
+        "sample_ids": ["sample_pe_fiber"],
+        "reported_label": {
+          "claim": {
+            "claim_id": "claim_pe_phase_label",
+            "global_id": "urn:polycryst:claim:example:complete:phase-label",
+            "status": "active",
+            "evidence_span_ids": ["evidence_identity_complete"],
+            "review": {"risk_level": "high", "status": "human_verified", "extraction_confidence": 1.0}
+          },
+          "value": "form I",
+          "reported_text": "form I"
+        },
+        "phase_claim_level": "refined",
+        "claim_level_basis_claim_ids": ["claim_rwp"]
+      }
+    ],
+    "phase_states": [
+      {
+        "phase_state_id": "state_pe_form_i",
+        "global_id": "urn:polycryst:phase-state:example:pe-form-i",
+        "phase_id": "phase_pe_form_i",
+        "sample_ids": ["sample_pe_fiber"]
+      }
+    ],
+    "diffraction_experiments": [
+      {
+        "experiment_id": "experiment_fiber_xrd",
+        "global_id": "urn:polycryst:experiment:example:fiber-xrd",
+        "sample_ids": ["sample_pe_fiber"],
+        "phase_state_ids": ["state_pe_form_i"],
+        "experiment_type": "fiber_diffraction",
+        "probe": "x_ray"
+      }
+    ],
+    "supporting_observations": [],
+    "datasets": [
+      {
+        "dataset_id": "dataset_fiber_profile",
+        "global_id": "urn:polycryst:dataset:example:fiber-profile",
+        "experiment_id": "experiment_fiber_xrd",
+        "phase_state_ids": ["state_pe_form_i"],
+        "dataset_type": "one_dimensional_profile",
+        "source_origin": "source_machine_readable",
+        "processing_level": "corrected",
+        "availability": "artifact",
+        "artifact_ids": ["artifact_profile_data"],
+        "position_axis": "two_theta",
+        "intensity_semantics": "intensity_total"
+      }
+    ],
+    "indexing_results": [],
+    "unit_cells": [
+      {
+        "unit_cell_id": "cell_pe_form_i",
+        "global_id": "urn:polycryst:unit-cell:example:pe-form-i",
+        "phase_state_id": "state_pe_form_i",
+        "reported_completeness": "all_six_explicitly_reported",
+        "author_disposition": "accepted",
+        "status_basis_claim_ids": ["claim_a_complete", "claim_b_complete", "claim_c_complete"],
+        "length_a": {
+          "claim": {"claim_id": "claim_a_complete", "global_id": "urn:polycryst:claim:example:complete:a", "status": "active", "evidence_span_ids": ["evidence_cell_complete"], "review": {"risk_level": "critical", "status": "human_verified", "extraction_confidence": 1.0}},
+          "value": 7.42, "unit": "angstrom", "reported_text": "a=7.42 A"
+        },
+        "length_b": {
+          "claim": {"claim_id": "claim_b_complete", "global_id": "urn:polycryst:claim:example:complete:b", "status": "active", "evidence_span_ids": ["evidence_cell_complete"], "review": {"risk_level": "critical", "status": "human_verified", "extraction_confidence": 1.0}},
+          "value": 4.95, "unit": "angstrom", "reported_text": "b=4.95 A"
+        },
+        "length_c": {
+          "claim": {"claim_id": "claim_c_complete", "global_id": "urn:polycryst:claim:example:complete:c", "status": "active", "evidence_span_ids": ["evidence_cell_complete"], "review": {"risk_level": "critical", "status": "human_verified", "extraction_confidence": 1.0}},
+          "value": 2.55, "unit": "angstrom", "reported_text": "c=2.55 A"
+        },
+        "angle_alpha": {
+          "claim": {"claim_id": "claim_alpha_complete", "global_id": "urn:polycryst:claim:example:complete:alpha", "status": "active", "evidence_span_ids": ["evidence_cell_complete"], "review": {"risk_level": "critical", "status": "human_verified", "extraction_confidence": 1.0}},
+          "value": 90, "unit": "degree", "reported_text": "alpha=90 degrees"
+        },
+        "angle_beta": {
+          "claim": {"claim_id": "claim_beta_complete", "global_id": "urn:polycryst:claim:example:complete:beta", "status": "active", "evidence_span_ids": ["evidence_cell_complete"], "review": {"risk_level": "critical", "status": "human_verified", "extraction_confidence": 1.0}},
+          "value": 90, "unit": "degree", "reported_text": "beta=90 degrees"
+        },
+        "angle_gamma": {
+          "claim": {"claim_id": "claim_gamma_complete", "global_id": "urn:polycryst:claim:example:complete:gamma", "status": "active", "evidence_span_ids": ["evidence_cell_complete"], "review": {"risk_level": "critical", "status": "human_verified", "extraction_confidence": 1.0}},
+          "value": 90, "unit": "degree", "reported_text": "gamma=90 degrees"
+        }
+      }
+    ],
+    "symmetry_assignments": [
+      {
+        "symmetry_id": "symmetry_pe_pnma",
+        "global_id": "urn:polycryst:symmetry:example:pe-pnma",
+        "phase_state_id": "state_pe_form_i",
+        "assignment_status": "accepted_by_source",
+        "accepted_space_group": {
+          "name_hm": {
+            "claim": {"claim_id": "claim_space_group", "global_id": "urn:polycryst:claim:example:complete:space-group", "status": "active", "evidence_span_ids": ["evidence_cell_complete"], "review": {"risk_level": "critical", "status": "human_verified", "extraction_confidence": 1.0}},
+            "value": "Pnma", "reported_text": "space group Pnma"
+          }
+        },
+        "status_basis_claim_ids": ["claim_space_group"]
+      }
+    ],
+    "polymer_crystal_features": [
+      {
+        "feature_set_id": "features_pe_chain",
+        "global_id": "urn:polycryst:features:example:pe-chain",
+        "phase_state_id": "state_pe_form_i",
+        "chain_axis": {
+          "claim": {"claim_id": "claim_chain_axis", "global_id": "urn:polycryst:claim:example:complete:chain-axis", "status": "active", "evidence_span_ids": ["evidence_cell_complete"], "review": {"risk_level": "critical", "status": "human_verified", "extraction_confidence": 1.0}},
+          "value": "c axis", "reported_text": "chain axis c"
+        },
+        "fiber_repeat": {
+          "claim": {"claim_id": "claim_fiber_repeat", "global_id": "urn:polycryst:claim:example:complete:fiber-repeat", "status": "active", "evidence_span_ids": ["evidence_cell_complete"], "review": {"risk_level": "critical", "status": "human_verified", "extraction_confidence": 1.0}},
+          "value": 2.55, "unit": "angstrom", "reported_text": "fiber repeat 2.55 A"
+        },
+        "chains_per_unit_cell": {
+          "claim": {"claim_id": "claim_chains_per_cell", "global_id": "urn:polycryst:claim:example:complete:chains-per-cell", "status": "active", "evidence_span_ids": ["evidence_cell_complete"], "review": {"risk_level": "critical", "status": "human_verified", "extraction_confidence": 1.0}},
+          "value": 2, "reported_text": "two chains per unit cell"
+        }
+      }
+    ],
+    "density_observations": [],
+    "morphology_observations": [],
+    "structure_models": [
+      {
+        "model_id": "model_pe_refined",
+        "global_id": "urn:polycryst:model:example:pe-refined",
+        "phase_state_id": "state_pe_form_i",
+        "unit_cell_id": "cell_pe_form_i",
+        "symmetry_id": "symmetry_pe_pnma",
+        "model_role": "refined",
+        "author_disposition": "accepted",
+        "capture_origin": "direct_table_transcription",
+        "model_completeness": "non_hydrogen",
+        "coordinate_type": "fractional",
+        "coordinate_scope": "asymmetric_unit",
+        "atom_sites": [
+          {
+            "atom_site_id": "site_c1",
+            "global_id": "urn:polycryst:atom-site:example:complete:c1",
+            "label": "C1",
+            "site_representation": "atom",
+            "type_symbol": {
+              "claim": {"claim_id": "claim_c1_type", "global_id": "urn:polycryst:claim:example:complete:c1-type", "status": "active", "evidence_span_ids": ["evidence_atoms_complete"], "review": {"risk_level": "critical", "status": "human_verified", "extraction_confidence": 1.0}},
+              "value": "C", "reported_text": "C1"
+            },
+            "coordinates": {
+              "x": {"claim": {"claim_id": "claim_c1_x", "global_id": "urn:polycryst:claim:example:complete:c1-x", "status": "active", "evidence_span_ids": ["evidence_atoms_complete"], "review": {"risk_level": "critical", "status": "human_verified", "extraction_confidence": 1.0}}, "value": 0.05, "reported_text": "0.050"},
+              "y": {"claim": {"claim_id": "claim_c1_y", "global_id": "urn:polycryst:claim:example:complete:c1-y", "status": "active", "evidence_span_ids": ["evidence_atoms_complete"], "review": {"risk_level": "critical", "status": "human_verified", "extraction_confidence": 1.0}}, "value": 0.25, "reported_text": "0.250"},
+              "z": {"claim": {"claim_id": "claim_c1_z", "global_id": "urn:polycryst:claim:example:complete:c1-z", "status": "active", "evidence_span_ids": ["evidence_atoms_complete"], "review": {"risk_level": "critical", "status": "human_verified", "extraction_confidence": 1.0}}, "value": 0.10, "reported_text": "0.100"}
+            }
+          },
+          {
+            "atom_site_id": "site_c2",
+            "global_id": "urn:polycryst:atom-site:example:complete:c2",
+            "label": "C2",
+            "site_representation": "atom",
+            "type_symbol": {
+              "claim": {"claim_id": "claim_c2_type", "global_id": "urn:polycryst:claim:example:complete:c2-type", "status": "active", "evidence_span_ids": ["evidence_atoms_complete"], "review": {"risk_level": "critical", "status": "human_verified", "extraction_confidence": 1.0}},
+              "value": "C", "reported_text": "C2"
+            },
+            "coordinates": {
+              "x": {"claim": {"claim_id": "claim_c2_x", "global_id": "urn:polycryst:claim:example:complete:c2-x", "status": "active", "evidence_span_ids": ["evidence_atoms_complete"], "review": {"risk_level": "critical", "status": "human_verified", "extraction_confidence": 1.0}}, "value": 0.15, "reported_text": "0.150"},
+              "y": {"claim": {"claim_id": "claim_c2_y", "global_id": "urn:polycryst:claim:example:complete:c2-y", "status": "active", "evidence_span_ids": ["evidence_atoms_complete"], "review": {"risk_level": "critical", "status": "human_verified", "extraction_confidence": 1.0}}, "value": 0.25, "reported_text": "0.250"},
+              "z": {"claim": {"claim_id": "claim_c2_z", "global_id": "urn:polycryst:claim:example:complete:c2-z", "status": "active", "evidence_span_ids": ["evidence_atoms_complete"], "review": {"risk_level": "critical", "status": "human_verified", "extraction_confidence": 1.0}}, "value": 0.60, "reported_text": "0.600"}
+            }
+          }
+        ],
+        "source_chemical_representation_ids": ["representation_pe_psmiles"],
+        "bonds": [
+          {
+            "bond_id": "bond_c1_c2",
+            "global_id": "urn:polycryst:bond:example:complete:c1-c2",
+            "atom_1": "C1",
+            "atom_2": "C2",
+            "bond_order": 1,
+            "claim": {"claim_id": "claim_bond_c1_c2", "global_id": "urn:polycryst:claim:example:complete:bond-c1-c2", "status": "active", "evidence_span_ids": ["evidence_atoms_complete"], "review": {"risk_level": "critical", "status": "human_verified", "extraction_confidence": 1.0}},
+            "reported_text": "C1-C2"
+          }
+        ],
+        "periodic_bonds": [
+          {
+            "bond_id": "bond_periodic_c2_c1",
+            "global_id": "urn:polycryst:bond:example:complete:periodic-c2-c1",
+            "atom_1": "C2",
+            "atom_2": "C1",
+            "cell_translation": [0, 0, 1],
+            "claim": {"claim_id": "claim_periodic_bond", "global_id": "urn:polycryst:claim:example:complete:periodic-bond", "status": "active", "evidence_span_ids": ["evidence_atoms_complete"], "review": {"risk_level": "critical", "status": "human_verified", "extraction_confidence": 1.0}},
+            "reported_text": "polymer chain continues along c"
+          }
+        ],
+        "hydrogen_treatment": {
+          "status": "missing",
+          "reason": "not_reported",
+          "note": "The source table contains only carbon positions."
+        },
+        "status_basis_claim_ids": ["claim_rwp"]
+      }
+    ],
+    "structure_solutions": [
+      {
+        "solution_id": "solution_pe",
+        "global_id": "urn:polycryst:solution:example:pe",
+        "phase_state_id": "state_pe_form_i",
+        "status": "reported_success",
+        "reported_method": {
+          "claim": {"claim_id": "claim_solution_method", "global_id": "urn:polycryst:claim:example:complete:solution-method", "status": "active", "evidence_span_ids": ["evidence_refinement_complete"], "review": {"risk_level": "high", "status": "human_verified", "extraction_confidence": 1.0}},
+          "reported_text": "The chain model was solved and subsequently refined.",
+          "parsed_fields": {"method": "reported chain-model solution"}
+        },
+        "input_dataset_ids": ["dataset_fiber_profile"],
+        "candidates": [
+          {"candidate_id": "candidate_pe_selected", "model_id": "model_pe_refined", "author_disposition": "accepted", "status_basis_claim_ids": ["claim_solution_method"]}
+        ],
+        "selected_model_id": "model_pe_refined",
+        "status_basis_claim_ids": ["claim_solution_method"]
+      }
+    ],
+    "refinements": [
+      {
+        "refinement_id": "refinement_pe",
+        "global_id": "urn:polycryst:refinement:example:pe",
+        "phase_state_ids": ["state_pe_form_i"],
+        "status": "reported_success",
+        "refinement_type": "rietveld",
+        "reported_method": {
+          "claim": {"claim_id": "claim_refinement_method", "global_id": "urn:polycryst:claim:example:complete:refinement-method", "status": "active", "evidence_span_ids": ["evidence_refinement_complete"], "review": {"risk_level": "high", "status": "human_verified", "extraction_confidence": 1.0}},
+          "reported_text": "Rietveld refinement converged",
+          "parsed_fields": {"method": "Rietveld"}
+        },
+        "input_dataset_ids": ["dataset_fiber_profile"],
+        "input_model_ids": ["model_pe_refined"],
+        "output_model_ids": ["model_pe_refined"],
+        "fit_statistics": {
+          "r_wp": {
+            "claim": {"claim_id": "claim_rwp", "global_id": "urn:polycryst:claim:example:complete:rwp", "status": "active", "evidence_span_ids": ["evidence_refinement_complete"], "review": {"risk_level": "critical", "status": "human_verified", "extraction_confidence": 1.0}},
+            "value": 8.2, "scale": "percent", "reported_text": "Rwp = 8.2%"
+          },
+          "r_p": {
+            "claim": {"claim_id": "claim_rp", "global_id": "urn:polycryst:claim:example:complete:rp", "status": "active", "evidence_span_ids": ["evidence_refinement_complete"], "review": {"risk_level": "critical", "status": "human_verified", "extraction_confidence": 1.0}},
+            "value": 6.1, "scale": "percent", "reported_text": "Rp = 6.1%"
+          }
+        },
+        "status_basis_claim_ids": ["claim_refinement_method", "claim_rwp"]
+      }
+    ],
+    "source_reported_computations": [],
+    "figure_digitizations": [],
+    "advanced_extensions": []
+  },
+  "normalization_layer": {
+    "canonical_entity_links": [],
+    "project_reference_chemical_models": [],
+    "normalization_events": []
+  },
+  "derivation_layer": {"derivation_events": []},
+  "conflict_sets": [],
+  "relationships": [],
+  "review_events": [],
+  "validation_report": {
+    "report_id": "report_complete_release",
+    "global_id": "urn:polycryst:validation-report:example:complete-release",
+    "schema_valid": true,
+    "schema_id": "urn:polycryst:schema:literature-record:1.0.0",
+    "semantic_rule_set_id": "urn:polycryst:rules:semantic-validation:1.0.0",
+    "semantic_rule_set_version": "1.0.0",
+    "generated_at": "2026-09-02T00:00:00Z",
+    "validator_version": "polycryst-validator-example-1.0.0",
+    "findings": [],
+    "assessments": [
+      {
+        "assessment_id": "assessment_complete_fidelity",
+        "global_id": "urn:polycryst:assessment:example:complete-fidelity",
+        "assessment_type": "source_fidelity",
+        "profile_id": "urn:polycryst:profile:source-fidelity:1.0.0",
+        "profile_version": "1.0.0",
+        "target_refs": [
+          {
+            "entity_type": "record",
+            "local_id": "record_complete_refined",
+            "global_id": "urn:polycryst:record:example:complete-refined"
+          }
+        ],
+        "status": "ready",
+        "basis": "source_report_only",
+        "available_inputs": [
+          {
+            "code": "source_layers_separated",
+            "message": "Source-reported content is separated from normalization and derivation layers.",
+            "input_origin": "source_reported",
+            "related_rule_ids": ["PCX-SRC-001", "PCX-SRC-003", "PCX-NORM-001", "PCX-DER-003"]
+          },
+          {
+            "code": "reported_content_recoverable",
+            "message": "The example preserves reported wording, units, settings and author dispositions with claim-level evidence.",
+            "input_origin": "source_reported",
+            "related_rule_ids": ["PCX-SRC-002", "PCX-SRC-004", "PCX-SRC-005"]
+          },
+          {
+            "code": "conflicts_and_uncertainties_preserved",
+            "message": "No unresolved source conflict or uncertainty-class conflation affects this example.",
+            "input_origin": "source_reported",
+            "related_rule_ids": ["PCX-CNF-001", "PCX-CNF-002", "PCX-UNC-001", "PCX-UNC-002"]
+          }
+        ],
+        "missing_items": [],
+        "ambiguous_items": [],
+        "conflicting_items": [],
+        "review_required_items": [],
+        "blocking_rule_ids": [],
+        "warning_rule_ids": [],
+        "evaluated_at": "2026-09-02T00:00:00Z",
+        "validator_version": "polycryst-validator-example-1.0.0"
+      },
+      {
+        "assessment_id": "assessment_complete_scope_c",
+        "global_id": "urn:polycryst:assessment:example:complete-scope-c",
+        "assessment_type": "minimum_scope_c",
+        "profile_id": "urn:polycryst:profile:release:minimum-scope-c:1.0.0",
+        "profile_version": "1.0.0",
+        "target_refs": [
+          {
+            "entity_type": "unit_cell",
+            "local_id": "cell_pe_form_i",
+            "global_id": "urn:polycryst:unit-cell:example:pe-form-i"
+          }
+        ],
+        "status": "met",
+        "basis": "source_report_only",
+        "available_inputs": [
+          {
+            "code": "accepted_reconstructible_unit_cell",
+            "message": "The accepted unit cell for state_pe_form_i satisfies the minimum-scope-C reconstructibility path.",
+            "expected_at": "/source_report/unit_cells/0",
+            "entity_refs": [
+              {
+                "entity_type": "unit_cell",
+                "local_id": "cell_pe_form_i",
+                "global_id": "urn:polycryst:unit-cell:example:pe-form-i"
+              }
+            ],
+            "input_origin": "source_reported",
+            "related_rule_ids": ["PCX-CELL-001", "PCX-CELL-002", "PCX-CELL-003", "PCX-CELL-007"]
+          }
+        ],
+        "missing_items": [],
+        "ambiguous_items": [],
+        "conflicting_items": [],
+        "review_required_items": [],
+        "blocking_rule_ids": [],
+        "warning_rule_ids": [],
+        "evaluated_at": "2026-09-02T00:00:00Z",
+        "validator_version": "polycryst-validator-example-1.0.0"
+      }
+    ],
+    "open_fatal_count": 0,
+    "open_error_count": 0
+  }
+}

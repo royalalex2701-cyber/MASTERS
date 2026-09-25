@@ -1,0 +1,725 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:polycryst:schema:common:1.0.0",
+  "title": "PolyCryst Common Definitions",
+  "description": "Shared identifiers, reported-value wrappers, uncertainties, review metadata, conditions, software and artifacts.",
+  "x-description-zh": "PolyCryst通用定义：标识符、原文报告值、不确定度、审核信息、条件、软件和文件附件。",
+  "$defs": {
+    "local_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9._:-]{1,127}$",
+      "description": "Human-readable identifier unique within one literature record.",
+      "x-description-zh": "在单篇文献记录内唯一、便于人工阅读的局部ID。"
+    },
+    "global_id": {
+      "type": "string",
+      "format": "uri",
+      "description": "Immutable globally stable URI or URN.",
+      "x-description-zh": "不可变的全局稳定URI或URN。"
+    },
+    "local_id_array": {
+      "description": "A non-empty list of distinct identifiers that resolve within the same literature record.",
+      "x-description-zh": "由同一文献记录内可解析且互不重复的局部ID组成的非空列表。",
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/local_id"
+      }
+    },
+    "global_id_array": {
+      "description": "A non-empty list of distinct globally stable URI or URN identifiers.",
+      "x-description-zh": "由互不重复的全局稳定URI或URN标识符组成的非空列表。",
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/global_id"
+      }
+    },
+    "entity_ref": {
+      "description": "A typed reference to an entity in the record, with an optional globally stable identifier.",
+      "x-description-zh": "指向记录内实体的带类型引用，可同时携带全局稳定ID。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["entity_type", "local_id"],
+      "properties": {
+        "entity_type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "local_id": {
+          "$ref": "#/$defs/local_id"
+        },
+        "global_id": {
+          "$ref": "#/$defs/global_id"
+        }
+      }
+    },
+    "missing_reason": {
+      "type": "string",
+      "enum": [
+        "not_reported",
+        "not_applicable",
+        "unavailable",
+        "illegible",
+        "ambiguous_in_source",
+        "conflicting_in_source",
+        "not_yet_extracted",
+        "explicitly_unknown_by_authors"
+      ],
+      "description": "Reason a critical expected value is absent.",
+      "x-description-zh": "关键预期值缺失的原因，区分未报告、不适用、不可读、原文歧义等情况。"
+    },
+    "missing_value": {
+      "description": "An explicit representation of an absent expected value, including its reason and optional evidence.",
+      "x-description-zh": "对预期值缺失的明确表示，同时记录缺失原因及可选证据。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "reason"],
+      "properties": {
+        "status": {
+          "const": "missing"
+        },
+        "reason": {
+          "$ref": "#/$defs/missing_reason"
+        },
+        "note": {
+          "type": "string"
+        },
+        "evidence_span_ids": {
+          "$ref": "#/$defs/local_id_array"
+        }
+      }
+    },
+    "source_availability": {
+      "type": "string",
+      "enum": [
+        "reported",
+        "not_reported",
+        "not_applicable",
+        "unavailable",
+        "illegible",
+        "ambiguous_in_source",
+        "conflicting_in_source",
+        "explicitly_unknown_by_authors"
+      ],
+      "description": "What the source makes available, independent of curator progress.",
+      "x-description-zh": "来源本身提供到什么程度，与整理人员是否完成提取相互独立。"
+    },
+    "extraction_progress": {
+      "type": "string",
+      "enum": ["not_started", "partially_extracted", "extracted", "reviewed_complete"],
+      "description": "Project workflow progress; this must never be interpreted as source availability.",
+      "x-description-zh": "项目提取进度，绝不能被解释成文献是否报告。"
+    },
+    "coverage_status": {
+      "description": "Coverage metadata that records source availability separately from extraction progress.",
+      "x-description-zh": "覆盖情况元数据，将来源可用性与提取进度分别记录。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source_availability", "extraction_progress"],
+      "properties": {
+        "source_availability": {"$ref": "#/$defs/source_availability"},
+        "extraction_progress": {"$ref": "#/$defs/extraction_progress"},
+        "evidence_span_ids": {"$ref": "#/$defs/local_id_array"},
+        "note": {"type": "string"}
+      }
+    },
+    "risk_level": {
+      "description": "Four-level classification of the review risk associated with an extracted item or operation.",
+      "x-description-zh": "对提取条目或操作所涉审核风险进行四级分类。",
+      "type": "string",
+      "enum": ["low", "medium", "high", "critical"]
+    },
+    "review_status": {
+      "description": "Current verification state assigned to an extracted item.",
+      "x-description-zh": "提取条目当前所处的核验状态。",
+      "type": "string",
+      "enum": [
+        "unreviewed",
+        "machine_checked",
+        "human_verified",
+        "rejected",
+        "conflicted"
+      ]
+    },
+    "review": {
+      "description": "Risk, verification status and optional reviewer metadata for an extracted or project-created item.",
+      "x-description-zh": "提取内容或项目生成内容的风险、核验状态及可选审核信息。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["risk_level", "status"],
+      "properties": {
+        "risk_level": {
+          "$ref": "#/$defs/risk_level"
+        },
+        "status": {
+          "$ref": "#/$defs/review_status"
+        },
+        "extraction_confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Confidence that the source was transcribed correctly; never a scientific uncertainty.",
+          "x-description-zh": "对原文是否被正确提取的置信度，不能替代实验标准不确定度。"
+        },
+        "reviewer": {
+          "type": "string"
+        },
+        "reviewed_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "claim_lifecycle_status": {
+      "description": "Lifecycle state of a source-reported claim within the evolving extraction record.",
+      "x-description-zh": "来源主张在持续修订的提取记录中的生命周期状态。",
+      "type": "string",
+      "enum": ["active", "superseded", "rejected", "conflicted"]
+    },
+    "claim_meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "claim_id",
+        "global_id",
+        "status",
+        "evidence_span_ids",
+        "review"
+      ],
+      "properties": {
+        "claim_id": {
+          "$ref": "#/$defs/local_id"
+        },
+        "global_id": {
+          "$ref": "#/$defs/global_id"
+        },
+        "status": {
+          "$ref": "#/$defs/claim_lifecycle_status"
+        },
+        "evidence_span_ids": {
+          "$ref": "#/$defs/local_id_array"
+        },
+        "review": {
+          "$ref": "#/$defs/review"
+        },
+        "replaces_claim_ids": {
+          "$ref": "#/$defs/local_id_array"
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "description": "Provenance and revision metadata embedded in each source-reported claim.",
+      "x-description-zh": "嵌入每条来源主张的证据、审核和修订元数据。"
+    },
+    "scientific_uncertainty": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind"],
+      "properties": {
+        "value": {
+          "type": "number",
+          "minimum": 0
+        },
+        "minus_value": {
+          "type": "number",
+          "minimum": 0
+        },
+        "plus_value": {
+          "type": "number",
+          "minimum": 0
+        },
+        "lower_bound": {
+          "type": "number"
+        },
+        "upper_bound": {
+          "type": "number"
+        },
+        "unit": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string",
+          "enum": ["standard_uncertainty", "standard_deviation", "confidence_interval", "other"]
+        },
+        "confidence_level": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1
+        },
+        "reported_text": {
+          "type": "string"
+        }
+      },
+      "anyOf": [
+        {"required": ["value"]},
+        {"required": ["minus_value", "plus_value"]},
+        {"required": ["lower_bound", "upper_bound"]}
+      ],
+      "description": "Uncertainty explicitly reported by the source authors, represented as a symmetric magnitude, asymmetric minus/plus magnitudes, or interval bounds.",
+      "x-description-zh": "来源作者明确报告的实验或统计不确定度，可表示为对称误差、非对称负/正误差，或置信区间上下界。"
+    },
+    "digitization_uncertainty": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "kind", "method"],
+      "properties": {
+        "value": {
+          "type": "number",
+          "minimum": 0
+        },
+        "unit": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string",
+          "enum": ["absolute", "relative"]
+        },
+        "method": {
+          "type": "string"
+        },
+        "calibration_note": {
+          "type": "string"
+        }
+      },
+      "description": "Uncertainty introduced when a value is digitized from a figure.",
+      "x-description-zh": "从曲线或图像数字化数值时引入的误差。"
+    },
+    "reported_text": {
+      "description": "A source-reported text value paired with its verbatim wording and claim provenance.",
+      "x-description-zh": "来源报告的文本值，同时保留原文字样与主张溯源信息。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["claim", "value", "reported_text"],
+      "properties": {
+        "claim": {
+          "$ref": "#/$defs/claim_meta"
+        },
+        "value": {
+          "type": "string"
+        },
+        "reported_text": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "reported_boolean": {
+      "description": "A source-reported Boolean value paired with its verbatim wording and claim provenance.",
+      "x-description-zh": "来源报告的布尔值，同时保留原文字样与主张溯源信息。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["claim", "value", "reported_text"],
+      "properties": {
+        "claim": {
+          "$ref": "#/$defs/claim_meta"
+        },
+        "value": {
+          "type": "boolean"
+        },
+        "reported_text": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "reported_number": {
+      "description": "A source-reported numeric value without a required unit, with verbatim wording, provenance and optional uncertainties.",
+      "x-description-zh": "来源报告且不强制单位的数值，同时保留原文字样、溯源信息及可选不确定度。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["claim", "value", "reported_text"],
+      "properties": {
+        "claim": {
+          "$ref": "#/$defs/claim_meta"
+        },
+        "value": {
+          "type": "number"
+        },
+        "reported_text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scientific_uncertainty": {
+          "$ref": "#/$defs/scientific_uncertainty"
+        },
+        "digitization_uncertainty": {
+          "$ref": "#/$defs/digitization_uncertainty"
+        }
+      }
+    },
+    "reported_integer": {
+      "description": "A source-reported integer paired with its verbatim wording, provenance and optional uncertainties.",
+      "x-description-zh": "来源报告的整数，同时保留原文字样、溯源信息及可选不确定度。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["claim", "value", "reported_text"],
+      "properties": {
+        "claim": {
+          "$ref": "#/$defs/claim_meta"
+        },
+        "value": {
+          "type": "integer"
+        },
+        "reported_text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scientific_uncertainty": {
+          "$ref": "#/$defs/scientific_uncertainty"
+        },
+        "digitization_uncertainty": {
+          "$ref": "#/$defs/digitization_uncertainty"
+        }
+      }
+    },
+    "reported_numeric": {
+      "oneOf": [
+        {"$ref": "#/$defs/reported_number"},
+        {"$ref": "#/$defs/reported_quantity"}
+      ],
+      "description": "A reported numeric value represented as reported_number when dimensionless or when the source gives no explicit unit, and as reported_quantity when the source states a unit.",
+      "x-description-zh": "无量纲或来源未明确给出单位时使用reported_number；来源明确给出单位时使用reported_quantity，避免为了通过Schema而编造单位。"
+    },
+    "reported_quantity": {
+      "description": "A source-reported numerical quantity with the explicitly stated unit, verbatim wording, provenance and optional uncertainties.",
+      "x-description-zh": "来源报告的带单位数值，保留原文明确给出的单位、原文字样、溯源信息及可选不确定度。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["claim", "value", "unit", "reported_text"],
+      "properties": {
+        "claim": {
+          "$ref": "#/$defs/claim_meta"
+        },
+        "value": {
+          "type": "number"
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Unit transcribed from the source, not silently converted."
+        },
+        "reported_text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scientific_uncertainty": {
+          "$ref": "#/$defs/scientific_uncertainty"
+        },
+        "digitization_uncertainty": {
+          "$ref": "#/$defs/digitization_uncertainty"
+        }
+      }
+    },
+    "reported_fraction": {
+      "description": "A source-reported fraction, percentage or other scaled proportion with provenance and optional uncertainties. Values are not range-clipped here so anomalous values in the source can be preserved and flagged by semantic review.",
+      "x-description-zh": "来源报告的比例、百分数或其他比例值，附带溯源信息及可选不确定度。本通用结构不截断数值范围，以便忠实保留原文中的异常值，再由语义审核发出警告。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["claim", "value", "scale", "reported_text"],
+      "properties": {
+        "claim": {
+          "$ref": "#/$defs/claim_meta"
+        },
+        "value": {
+          "type": "number"
+        },
+        "scale": {
+          "type": "string",
+          "enum": ["fraction", "percent", "other"]
+        },
+        "reported_text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scientific_uncertainty": {
+          "$ref": "#/$defs/scientific_uncertainty"
+        },
+        "digitization_uncertainty": {
+          "$ref": "#/$defs/digitization_uncertainty"
+        }
+      }
+    },
+    "reported_numeric_range": {
+      "description": "A numerical interval explicitly reported by the source. The original text remains authoritative; bounds are structured only when they can be transcribed without interpretation.",
+      "x-description-zh": "来源明确报告的数值范围。原文字样始终是权威依据；只有能够无解释地抄录时才结构化上下界。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["claim", "lower_value", "upper_value", "reported_text"],
+      "properties": {
+        "claim": {"$ref": "#/$defs/claim_meta"},
+        "lower_value": {"type": "number"},
+        "upper_value": {"type": "number"},
+        "unit": {"type": "string", "minLength": 1},
+        "scale": {"type": "string", "enum": ["fraction", "percent", "other"]},
+        "bound_convention": {
+          "type": "string",
+          "enum": ["closed", "open", "left_closed", "right_closed", "approximately_bounded", "not_stated"]
+        },
+        "reported_text": {"type": "string", "minLength": 1},
+        "scientific_uncertainty": {"$ref": "#/$defs/scientific_uncertainty"},
+        "digitization_uncertainty": {"$ref": "#/$defs/digitization_uncertainty"}
+      }
+    },
+    "reported_vector": {
+      "description": "A source-reported numeric vector with optional unit, verbatim wording, provenance and digitization uncertainty.",
+      "x-description-zh": "来源报告的数值向量，可带单位、原文字样、溯源信息及数字化误差。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["claim", "value", "reported_text"],
+      "properties": {
+        "claim": {
+          "$ref": "#/$defs/claim_meta"
+        },
+        "value": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "number"
+          }
+        },
+        "unit": {
+          "type": "string"
+        },
+        "reported_text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "digitization_uncertainty": {
+          "$ref": "#/$defs/digitization_uncertainty"
+        }
+      }
+    },
+    "reported_group": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["claim", "reported_text"],
+      "properties": {
+        "claim": {
+          "$ref": "#/$defs/claim_meta"
+        },
+        "reported_text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "parsed_fields": {
+          "type": "object",
+          "additionalProperties": true
+        }
+      },
+      "description": "Group-level claim for descriptive or jointly reported fields.",
+      "x-description-zh": "用于样品描述、制备过程等共同引用一段证据的组级主张。"
+    },
+    "conditions": {
+      "description": "Environmental, thermodynamic and externally applied conditions explicitly reported by the source, including qualitative wording and numerical ranges.",
+      "x-description-zh": "来源明确报告的环境、热力学及外加条件，可保存定性表述和数值范围。",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "temperature": {
+          "oneOf": [
+            {"$ref": "#/$defs/reported_numeric"},
+            {"$ref": "#/$defs/reported_numeric_range"},
+            {"$ref": "#/$defs/reported_text"},
+            {"$ref": "#/$defs/missing_value"}
+          ]
+        },
+        "pressure": {
+          "oneOf": [
+            {"$ref": "#/$defs/reported_numeric"},
+            {"$ref": "#/$defs/reported_numeric_range"},
+            {"$ref": "#/$defs/reported_text"},
+            {"$ref": "#/$defs/missing_value"}
+          ]
+        },
+        "relative_humidity": {
+          "oneOf": [
+            {"$ref": "#/$defs/reported_fraction"},
+            {"$ref": "#/$defs/reported_numeric_range"},
+            {"$ref": "#/$defs/reported_text"},
+            {"$ref": "#/$defs/missing_value"}
+          ]
+        },
+        "atmosphere": {
+          "$ref": "#/$defs/reported_text"
+        },
+        "time_or_stage": {
+          "$ref": "#/$defs/reported_text"
+        },
+        "strain": {
+          "oneOf": [
+            {"$ref": "#/$defs/reported_fraction"},
+            {"$ref": "#/$defs/reported_numeric"},
+            {"$ref": "#/$defs/reported_numeric_range"},
+            {"$ref": "#/$defs/reported_text"},
+            {"$ref": "#/$defs/missing_value"}
+          ]
+        },
+        "stress": {
+          "oneOf": [
+            {"$ref": "#/$defs/reported_numeric"},
+            {"$ref": "#/$defs/reported_numeric_range"},
+            {"$ref": "#/$defs/reported_text"},
+            {"$ref": "#/$defs/missing_value"}
+          ]
+        },
+        "electric_field": {
+          "oneOf": [
+            {"$ref": "#/$defs/reported_numeric"},
+            {"$ref": "#/$defs/reported_numeric_range"},
+            {"$ref": "#/$defs/reported_text"},
+            {"$ref": "#/$defs/missing_value"}
+          ]
+        },
+        "magnetic_field": {
+          "oneOf": [
+            {"$ref": "#/$defs/reported_numeric"},
+            {"$ref": "#/$defs/reported_numeric_range"},
+            {"$ref": "#/$defs/reported_text"},
+            {"$ref": "#/$defs/missing_value"}
+          ]
+        },
+        "mechanical_loading": {
+          "oneOf": [
+            {"$ref": "#/$defs/reported_group"},
+            {"$ref": "#/$defs/reported_text"},
+            {"$ref": "#/$defs/missing_value"}
+          ]
+        },
+        "notes": {
+          "$ref": "#/$defs/reported_group"
+        }
+      },
+      "minProperties": 1
+    },
+    "software": {
+      "description": "Identity, version and citation metadata for software named in a source or project operation.",
+      "x-description-zh": "来源或项目操作中所用软件的名称、版本及引用信息。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name"],
+      "properties": {
+        "name": {"type": "string", "minLength": 1},
+        "version": {"type": "string"},
+        "uri": {"type": "string", "format": "uri"},
+        "citation": {"type": "string"}
+      }
+    },
+    "artifact": {
+      "description": "A source-provided or extractor-generated file-like resource with role, availability and optional integrity metadata.",
+      "x-description-zh": "来源提供或提取者生成的文件型资源，记录用途、可用状态及可选完整性信息。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["artifact_id", "global_id", "origin", "role", "availability"],
+      "properties": {
+        "artifact_id": {"$ref": "#/$defs/local_id"},
+        "global_id": {"$ref": "#/$defs/global_id"},
+        "origin": {
+          "type": "string",
+          "enum": ["source_provided", "extractor_generated"]
+        },
+        "role": {
+          "type": "string",
+          "enum": [
+            "primary_document",
+            "supplementary_document",
+            "correction_document",
+            "source_table",
+            "source_figure",
+            "raw_diffraction_data",
+            "processed_diffraction_data",
+            "reflection_table",
+            "profile_data",
+            "coordinate_table",
+            "extracted_csv",
+            "extracted_json",
+            "calculation_input",
+            "calculation_output",
+            "other"
+          ]
+        },
+        "availability": {
+          "type": "string",
+          "enum": ["available", "unavailable", "restricted", "not_reported"]
+        },
+        "uri": {"type": "string", "format": "uri-reference"},
+        "relative_path": {"type": "string", "minLength": 1},
+        "media_type": {"type": "string"},
+        "sha256": {"type": "string", "pattern": "^[A-Fa-f0-9]{64}$"},
+        "size_bytes": {"type": "integer", "minimum": 0},
+        "description": {"type": "string"},
+        "source_document_or_resource_id": {
+          "$ref": "#/$defs/local_id",
+          "description": "The primary document_id or associated resource_id that actually supplied this source artifact.",
+          "x-description-zh": "实际提供该来源附件的主文献document_id或关联资源resource_id。"
+        },
+        "derived_from_artifact_ids": {
+          "$ref": "#/$defs/local_id_array",
+          "description": "Source artifact identifiers from which an extractor-generated artifact was produced.",
+          "x-description-zh": "提取者生成文件所直接依据的来源附件ID。"
+        },
+        "missing_reason": {"$ref": "#/$defs/missing_reason"}
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {"availability": {"const": "available"}},
+            "required": ["availability"]
+          },
+          "then": {
+            "anyOf": [
+              {"required": ["uri"]},
+              {"required": ["relative_path"]}
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {"availability": {"enum": ["unavailable", "not_reported"]}},
+            "required": ["availability"]
+          },
+          "then": {"required": ["missing_reason"]}
+        }
+      ]
+    },
+    "record_revision": {
+      "description": "Metadata for one exact revision of a literature extraction record. The revision has its own globally unique immutable identifier, distinct from the logical record identifier shared across revisions.",
+      "x-description-zh": "文献提取记录某一确切修订的元数据。该修订具有自身全局唯一且不可变的标识符，并与跨修订共用的逻辑记录标识符相区分。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["revision_number", "revision_global_id", "status", "created_at", "created_by"],
+      "properties": {
+        "revision_number": {"type": "integer", "minimum": 1},
+        "revision_global_id": {
+          "$ref": "#/$defs/global_id",
+          "description": "Globally unique immutable URI or URN for this exact revision; it must change when a new revision is created.",
+          "x-description-zh": "标识这一确切修订的全局唯一、不可变URI或URN；创建新修订时必须使用新的值。"
+        },
+        "status": {"type": "string", "enum": ["draft", "machine_reviewed", "human_reviewed", "released"]},
+        "created_at": {"type": "string", "format": "date-time"},
+        "created_by": {"type": "string", "minLength": 1},
+        "previous_revision_global_id": {
+          "$ref": "#/$defs/global_id",
+          "description": "The revision_global_id of the immediately preceding immutable revision, not the logical record global_id.",
+          "x-description-zh": "紧邻的上一不可变修订的revision_global_id，而不是逻辑记录的global_id。"
+        },
+        "change_summary": {"type": "string"}
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {"revision_number": {"minimum": 2}},
+            "required": ["revision_number"]
+          },
+          "then": {"required": ["previous_revision_global_id"]}
+        }
+      ]
+    }
+  }
+}

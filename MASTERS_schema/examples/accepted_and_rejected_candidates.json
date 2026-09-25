@@ -1,0 +1,206 @@
+{
+  "record_metadata": {
+    "schema_version": "1.0.0",
+    "schema_id": "urn:polycryst:schema:literature-record:1.0.0",
+    "record_id": "record_candidate_labels",
+    "global_id": "urn:polycryst:record:example:candidate-labels",
+    "revision": {"revision_number": 1, "revision_global_id": "urn:polycryst:record-revision:example:candidate-labels:1", "status": "human_reviewed", "created_at": "2026-09-02T00:00:00Z", "created_by": "example-curator"},
+    "language_policy": {"keys": "english_snake_case", "schema_descriptions": "english_with_x_description_zh", "source_text_language": "en"}
+  },
+  "primary_document": {
+    "document_id": "doc_candidate_labels",
+    "global_id": "urn:polycryst:document:example:candidate-labels",
+    "document_type": "journal_article",
+    "title": "Example article retaining an accepted and a rejected packing model",
+    "authors": [{"display_name": "F. Example"}],
+    "source_artifact": {
+      "artifact_id": "artifact_candidate_pdf",
+      "global_id": "urn:polycryst:artifact:example:candidate-labels:pdf",
+      "origin": "source_provided",
+      "role": "primary_document",
+      "availability": "available",
+      "uri": "https://example.org/candidates.pdf"
+    }
+  },
+  "associated_resources": [],
+  "source_report": {
+    "artifacts": [],
+    "extraction_agents": [{"agent_id": "agent_candidate_curator", "agent_type": "human", "name": "Example curator"}],
+    "evidence_spans": [
+      {
+        "evidence_span_id": "evidence_candidates",
+        "global_id": "urn:polycryst:evidence:example:candidates",
+        "source_artifact_id": "artifact_candidate_pdf",
+        "locator": {"page": 8, "section": "Model comparison", "figure": "Figure 5"},
+        "verbatim_text": "Packing model A was selected; model B was rejected because its calculated diffraction intensities disagreed with experiment.",
+        "capture_method": "manual",
+        "extractor_agent_ids": ["agent_candidate_curator"],
+        "review": {"risk_level": "critical", "status": "human_verified", "extraction_confidence": 1.0}
+      },
+      {
+        "evidence_span_id": "evidence_candidate_identity",
+        "global_id": "urn:polycryst:evidence:example:candidate-identity",
+        "source_artifact_id": "artifact_candidate_pdf",
+        "locator": {"page": 1},
+        "verbatim_text": "Polymer Q form I",
+        "capture_method": "manual",
+        "extractor_agent_ids": ["agent_candidate_curator"],
+        "review": {"risk_level": "medium", "status": "human_verified", "extraction_confidence": 1.0}
+      }
+    ],
+    "coverage": {
+      "polymer_identity": {"source_availability": "reported", "extraction_progress": "reviewed_complete"},
+      "samples": {"source_availability": "ambiguous_in_source", "extraction_progress": "reviewed_complete"},
+      "phases": {"source_availability": "reported", "extraction_progress": "reviewed_complete"},
+      "diffraction": {"source_availability": "reported", "extraction_progress": "reviewed_complete"},
+      "indexing": {"source_availability": "not_reported", "extraction_progress": "reviewed_complete"},
+      "unit_cell": {"source_availability": "not_reported", "extraction_progress": "reviewed_complete"},
+      "symmetry": {"source_availability": "not_reported", "extraction_progress": "reviewed_complete"},
+      "polymer_chain": {"source_availability": "not_reported", "extraction_progress": "reviewed_complete"},
+      "structure_models": {"source_availability": "reported", "extraction_progress": "reviewed_complete", "evidence_span_ids": ["evidence_candidates"]},
+      "structure_solution": {"source_availability": "reported", "extraction_progress": "reviewed_complete", "evidence_span_ids": ["evidence_candidates"]},
+      "refinement": {"source_availability": "not_reported", "extraction_progress": "reviewed_complete"},
+      "source_computation": {"source_availability": "not_reported", "extraction_progress": "reviewed_complete"},
+      "supporting_evidence": {"source_availability": "not_reported", "extraction_progress": "reviewed_complete"}
+    },
+    "polymer_entities": [
+      {
+        "polymer_id": "polymer_q",
+        "global_id": "urn:polycryst:source-polymer:example:q",
+        "reported_names": [
+          {
+            "claim": {"claim_id": "claim_polymer_q", "global_id": "urn:polycryst:claim:example:candidate:polymer-q", "status": "active", "evidence_span_ids": ["evidence_candidate_identity"], "review": {"risk_level": "medium", "status": "human_verified", "extraction_confidence": 1.0}},
+            "value": "Polymer Q", "reported_text": "Polymer Q"
+          }
+        ]
+      }
+    ],
+    "samples": [
+      {
+        "sample_id": "sample_q_unspecified",
+        "global_id": "urn:polycryst:sample:example:q-unspecified",
+        "polymer_ids": ["polymer_q"],
+        "sample_form": {"status": "missing", "reason": "not_reported", "evidence_span_ids": ["evidence_candidate_identity"]}
+      }
+    ],
+    "phases": [
+      {
+        "phase_id": "phase_q_form_i",
+        "global_id": "urn:polycryst:source-phase:example:q-form-i",
+        "polymer_ids": ["polymer_q"],
+        "sample_ids": ["sample_q_unspecified"],
+        "reported_label": {
+          "claim": {"claim_id": "claim_phase_q", "global_id": "urn:polycryst:claim:example:candidate:phase-q", "status": "active", "evidence_span_ids": ["evidence_candidate_identity"], "review": {"risk_level": "medium", "status": "human_verified", "extraction_confidence": 1.0}},
+          "value": "form I", "reported_text": "form I"
+        },
+        "phase_claim_level": "structure_solved",
+        "claim_level_basis_claim_ids": ["claim_model_a_selected"]
+      }
+    ],
+    "phase_states": [
+      {"phase_state_id": "state_q_form_i", "global_id": "urn:polycryst:phase-state:example:q-form-i", "phase_id": "phase_q_form_i", "sample_ids": ["sample_q_unspecified"]}
+    ],
+    "diffraction_experiments": [
+      {"experiment_id": "experiment_q_diffraction", "global_id": "urn:polycryst:experiment:example:q", "sample_ids": ["sample_q_unspecified"], "phase_state_ids": ["state_q_form_i"], "experiment_type": "fiber_diffraction", "probe": "x_ray"}
+    ],
+    "supporting_observations": [],
+    "datasets": [],
+    "indexing_results": [],
+    "unit_cells": [],
+    "symmetry_assignments": [],
+    "polymer_crystal_features": [],
+    "density_observations": [],
+    "morphology_observations": [],
+    "structure_models": [
+      {
+        "model_id": "model_q_a",
+        "global_id": "urn:polycryst:model:example:q-a",
+        "phase_state_id": "state_q_form_i",
+        "model_role": "accepted_solution",
+        "author_disposition": "accepted",
+        "capture_origin": "direct_prose_transcription",
+        "model_completeness": "unknown",
+        "coordinate_type": "unknown",
+        "coordinate_scope": "unknown",
+        "artifact_ids": ["artifact_candidate_pdf"],
+        "status_basis_claim_ids": ["claim_model_a_selected"]
+      },
+      {
+        "model_id": "model_q_b",
+        "global_id": "urn:polycryst:model:example:q-b",
+        "phase_state_id": "state_q_form_i",
+        "model_role": "candidate",
+        "author_disposition": "rejected",
+        "capture_origin": "direct_prose_transcription",
+        "model_completeness": "unknown",
+        "coordinate_type": "unknown",
+        "coordinate_scope": "unknown",
+        "artifact_ids": ["artifact_candidate_pdf"],
+        "status_basis_claim_ids": ["claim_model_b_rejected"]
+      }
+    ],
+    "structure_solutions": [
+      {
+        "solution_id": "solution_q_models",
+        "global_id": "urn:polycryst:solution:example:q-models",
+        "phase_state_id": "state_q_form_i",
+        "status": "reported_success",
+        "reported_method": {
+          "claim": {"claim_id": "claim_q_solution_method", "global_id": "urn:polycryst:claim:example:candidate:method", "status": "active", "evidence_span_ids": ["evidence_candidates"], "review": {"risk_level": "high", "status": "human_verified", "extraction_confidence": 1.0}},
+          "reported_text": "Two packing models were compared against diffraction intensities.",
+          "parsed_fields": {"candidate_count": 2}
+        },
+        "candidates": [
+          {
+            "candidate_id": "candidate_q_a",
+            "model_id": "model_q_a",
+            "author_disposition": "accepted",
+            "selection_or_rejection_reason": {
+              "claim": {"claim_id": "claim_model_a_selected", "global_id": "urn:polycryst:claim:example:candidate:model-a", "status": "active", "evidence_span_ids": ["evidence_candidates"], "review": {"risk_level": "critical", "status": "human_verified", "extraction_confidence": 1.0}},
+              "reported_text": "Packing model A was selected.",
+              "parsed_fields": {"author_disposition": "accepted"}
+            },
+            "status_basis_claim_ids": ["claim_model_a_selected"]
+          },
+          {
+            "candidate_id": "candidate_q_b",
+            "model_id": "model_q_b",
+            "author_disposition": "rejected",
+            "selection_or_rejection_reason": {
+              "claim": {"claim_id": "claim_model_b_rejected", "global_id": "urn:polycryst:claim:example:candidate:model-b", "status": "active", "evidence_span_ids": ["evidence_candidates"], "review": {"risk_level": "critical", "status": "human_verified", "extraction_confidence": 1.0}},
+              "reported_text": "Model B was rejected because its calculated diffraction intensities disagreed with experiment.",
+              "parsed_fields": {"author_disposition": "rejected", "reason": "diffraction disagreement"}
+            },
+            "status_basis_claim_ids": ["claim_model_b_rejected"]
+          }
+        ],
+        "selected_model_id": "model_q_a",
+        "status_basis_claim_ids": ["claim_model_a_selected", "claim_q_solution_method"]
+      }
+    ],
+    "refinements": [],
+    "source_reported_computations": [],
+    "figure_digitizations": [],
+    "advanced_extensions": []
+  },
+  "normalization_layer": {"canonical_entity_links": [], "project_reference_chemical_models": [], "normalization_events": []},
+  "derivation_layer": {"derivation_events": []},
+  "conflict_sets": [],
+  "relationships": [],
+  "review_events": [
+    {
+      "review_event_id": "review_candidate_labels",
+      "global_id": "urn:polycryst:review:example:candidate-labels",
+      "risk_category": "candidate_label",
+      "risk_level": "critical",
+      "targets": [
+        {"target_type": "candidate_label", "local_id": "candidate_q_a"},
+        {"target_type": "candidate_label", "local_id": "candidate_q_b"}
+      ],
+      "decision": "verified",
+      "rationale": "The accepted and rejected labels were transcribed from the authors' explicit comparison, not inferred from convergence alone.",
+      "reviewer": "Example curator",
+      "reviewed_at": "2026-09-02T00:00:00Z"
+    }
+  ]
+}

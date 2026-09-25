@@ -1,0 +1,151 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:polycryst:schema:chemistry:1.0.0",
+  "title": "PolyCryst Source Chemistry and Samples",
+  "description": "Single-organic-homopolymer identities and samples exactly as reported by the source literature.",
+  "x-description-zh": "来源文献明确报告的单一有机均聚物化学身份和样品信息；本模块不接受共聚物或聚合物共混物。",
+  "$defs": {
+    "source_chemical_representation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["representation_id", "global_id", "representation_type", "value", "claim"],
+      "properties": {
+        "representation_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id"},
+        "global_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/global_id"},
+        "representation_type": {
+          "type": "string",
+          "enum": ["structure_figure", "connection_table", "SMILES", "PSMILES", "BigSMILES", "MOL2", "molfile", "verbal_formula", "other"]
+        },
+        "value": {"type": "string", "minLength": 1},
+        "connection_atom_labels": {
+          "type": "array",
+          "minItems": 2,
+          "items": {"type": "string", "minLength": 1}
+        },
+        "claim": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/claim_meta"},
+        "note": {"type": "string"}
+      },
+      "description": "Machine-readable or visual chemical structure only when explicitly present in the source or supplement.",
+      "x-description-zh": "只有正文或补充材料明确给出时，才在原文层保存机器可读或图示化学结构。"
+    },
+    "source_polymer_entity": {
+      "description": "A single-organic-homopolymer identity as described by the source, without silently replacing it by a project-normalized identity.",
+      "x-description-zh": "按来源描述保存的单一有机均聚物身份，不用项目规范化身份暗中替换；共聚组成、共聚比例和共混比例不属于本Schema。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["polymer_id", "global_id"],
+      "properties": {
+        "polymer_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id"},
+        "global_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/global_id"},
+        "reported_names": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_text"}
+        },
+        "reported_abbreviations": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_text"}
+        },
+        "reported_polymer_family": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_text"},
+        "repeat_unit_formula": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_text"},
+        "repeat_unit_molar_mass": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_quantity"},
+        "source_chemical_representations": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "#/$defs/source_chemical_representation"}
+        },
+        "chain_topology": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_text"},
+        "tacticity": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_group"},
+        "regioregularity": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_text"},
+        "stereochemical_description": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_text"},
+        "isotopic_labeling": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_text"},
+        "charge_and_counterions": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_text"},
+        "end_groups": {
+          "type": "array",
+          "items": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_text"}
+        },
+        "identity_missing": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/missing_value"},
+        "notes": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_group"}
+      },
+      "anyOf": [
+        {"required": ["reported_names"]},
+        {"required": ["reported_abbreviations"]},
+        {"required": ["identity_missing"]}
+      ]
+    },
+    "preparation_step": {
+      "description": "One source-reported synthesis, processing or conditioning step in a sample preparation history.",
+      "x-description-zh": "样品制备历史中由来源报告的一步合成、加工或条件处理。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["step_id", "step_type", "description"],
+      "properties": {
+        "step_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id"},
+        "step_type": {
+          "type": "string",
+          "enum": ["synthesis", "casting", "crystallization", "annealing", "cooling", "drawing", "compression", "solvent_treatment", "drying", "other"]
+        },
+        "description": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_group"},
+        "conditions": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/conditions"},
+        "duration": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_quantity"},
+        "rate": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_quantity"}
+      }
+    },
+    "additive": {
+      "description": "An additive reported as part of a sample, with its stated amount and role when available.",
+      "x-description-zh": "来源报告的样品添加物，并在有信息时记录其含量与作用。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name"],
+      "properties": {
+        "name": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_text"},
+        "fraction": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_fraction"},
+        "role": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_text"}
+      }
+    },
+    "source_sample": {
+      "description": "A distinct physical sample described by the source, linked to its polymer identity, form, preparation and reported properties.",
+      "x-description-zh": "来源描述的一个独立实体样品，关联其聚合物身份、形态、制备历史及报告性质。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sample_id", "global_id", "polymer_ids", "sample_form"],
+      "properties": {
+        "sample_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id"},
+        "global_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/global_id"},
+        "polymer_ids": {
+          "$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id_array",
+          "maxItems": 1,
+          "description": "Exactly one polymer identity may be linked to a sample in this single-homopolymer schema.",
+          "x-description-zh": "在本单一均聚物Schema中，一个样品只能关联一个聚合物身份。"
+        },
+        "reported_label": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_text"},
+        "sample_form": {
+          "oneOf": [
+            {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_text"},
+            {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/missing_value"}
+          ]
+        },
+        "number_average_molar_mass": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_quantity"},
+        "weight_average_molar_mass": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_quantity"},
+        "dispersity": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_number"},
+        "branching_description": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_group"},
+        "additives": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "#/$defs/additive"}
+        },
+        "preparation_history": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "#/$defs/preparation_step"}
+        },
+        "draw_ratio": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_number"},
+        "crystallinity": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_fraction"},
+        "bulk_density": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_quantity"},
+        "orientation_description": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_group"},
+        "notes": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/reported_group"}
+      }
+    }
+  }
+}

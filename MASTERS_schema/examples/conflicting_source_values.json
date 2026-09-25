@@ -1,0 +1,189 @@
+{
+  "record_metadata": {
+    "schema_version": "1.0.0",
+    "schema_id": "urn:polycryst:schema:literature-record:1.0.0",
+    "record_id": "record_conflicting_values",
+    "global_id": "urn:polycryst:record:example:conflict",
+    "revision": {"revision_number": 1, "revision_global_id": "urn:polycryst:record-revision:example:conflict:1", "status": "human_reviewed", "created_at": "2026-09-02T00:00:00Z", "created_by": "example-curator"},
+    "language_policy": {"keys": "english_snake_case", "schema_descriptions": "english_with_x_description_zh", "source_text_language": "en"}
+  },
+  "primary_document": {
+    "document_id": "doc_conflict",
+    "global_id": "urn:polycryst:document:example:conflict",
+    "document_type": "journal_article",
+    "title": "Example with different cell values in article and supplement",
+    "authors": [{"display_name": "C. Example"}],
+    "source_artifact": {
+      "artifact_id": "artifact_conflict_main",
+      "global_id": "urn:polycryst:artifact:example:conflict:main",
+      "origin": "source_provided",
+      "role": "primary_document",
+      "availability": "available",
+      "uri": "https://example.org/conflict-main.pdf"
+    }
+  },
+  "associated_resources": [
+    {
+      "resource_id": "resource_conflict_supplement",
+      "global_id": "urn:polycryst:resource:example:conflict:supplement",
+      "relation": "supplement_to",
+      "title": "Supporting information",
+      "artifact": {
+        "artifact_id": "artifact_conflict_supplement",
+        "global_id": "urn:polycryst:artifact:example:conflict:supplement",
+        "origin": "source_provided",
+        "role": "supplementary_document",
+        "availability": "available",
+        "uri": "https://example.org/conflict-supplement.pdf"
+      }
+    }
+  ],
+  "source_report": {
+    "artifacts": [],
+    "extraction_agents": [{"agent_id": "agent_conflict_curator", "agent_type": "human", "name": "Example curator"}],
+    "evidence_spans": [
+      {
+        "evidence_span_id": "evidence_main_cell",
+        "global_id": "urn:polycryst:evidence:example:conflict:main-cell",
+        "source_artifact_id": "artifact_conflict_main",
+        "locator": {"page": 4, "table": "Table 1", "row": "a"},
+        "verbatim_text": "a = 7.40 A",
+        "capture_method": "manual",
+        "extractor_agent_ids": ["agent_conflict_curator"],
+        "review": {"risk_level": "critical", "status": "human_verified", "extraction_confidence": 1.0}
+      },
+      {
+        "evidence_span_id": "evidence_supp_cell",
+        "global_id": "urn:polycryst:evidence:example:conflict:supp-cell",
+        "source_artifact_id": "artifact_conflict_supplement",
+        "locator": {"page": 2, "table": "Table S1", "row": "a"},
+        "verbatim_text": "a = 7.46 A",
+        "capture_method": "manual",
+        "extractor_agent_ids": ["agent_conflict_curator"],
+        "review": {"risk_level": "critical", "status": "human_verified", "extraction_confidence": 1.0}
+      },
+      {
+        "evidence_span_id": "evidence_conflict_identity",
+        "global_id": "urn:polycryst:evidence:example:conflict:identity",
+        "source_artifact_id": "artifact_conflict_main",
+        "locator": {"page": 1},
+        "verbatim_text": "Polymer Y form alpha",
+        "capture_method": "manual",
+        "extractor_agent_ids": ["agent_conflict_curator"],
+        "review": {"risk_level": "medium", "status": "human_verified", "extraction_confidence": 1.0}
+      }
+    ],
+    "coverage": {
+      "polymer_identity": {"source_availability": "reported", "extraction_progress": "reviewed_complete"},
+      "samples": {"source_availability": "ambiguous_in_source", "extraction_progress": "reviewed_complete"},
+      "phases": {"source_availability": "reported", "extraction_progress": "reviewed_complete"},
+      "diffraction": {"source_availability": "not_reported", "extraction_progress": "reviewed_complete"},
+      "indexing": {"source_availability": "not_reported", "extraction_progress": "reviewed_complete"},
+      "unit_cell": {"source_availability": "conflicting_in_source", "extraction_progress": "reviewed_complete", "evidence_span_ids": ["evidence_main_cell", "evidence_supp_cell"]},
+      "symmetry": {"source_availability": "not_reported", "extraction_progress": "reviewed_complete"},
+      "polymer_chain": {"source_availability": "not_reported", "extraction_progress": "reviewed_complete"},
+      "structure_models": {"source_availability": "not_reported", "extraction_progress": "reviewed_complete"},
+      "structure_solution": {"source_availability": "not_reported", "extraction_progress": "reviewed_complete"},
+      "refinement": {"source_availability": "not_reported", "extraction_progress": "reviewed_complete"},
+      "source_computation": {"source_availability": "not_reported", "extraction_progress": "reviewed_complete"},
+      "supporting_evidence": {"source_availability": "not_reported", "extraction_progress": "reviewed_complete"}
+    },
+    "polymer_entities": [
+      {
+        "polymer_id": "polymer_y",
+        "global_id": "urn:polycryst:source-polymer:example:polymer-y",
+        "reported_names": [
+          {
+            "claim": {"claim_id": "claim_polymer_y", "global_id": "urn:polycryst:claim:example:conflict:polymer-y", "status": "active", "evidence_span_ids": ["evidence_conflict_identity"], "review": {"risk_level": "medium", "status": "human_verified", "extraction_confidence": 1.0}},
+            "value": "Polymer Y", "reported_text": "Polymer Y"
+          }
+        ]
+      }
+    ],
+    "samples": [
+      {
+        "sample_id": "sample_y",
+        "global_id": "urn:polycryst:sample:example:polymer-y",
+        "polymer_ids": ["polymer_y"],
+        "sample_form": {"status": "missing", "reason": "not_reported", "evidence_span_ids": ["evidence_conflict_identity"]}
+      }
+    ],
+    "phases": [
+      {
+        "phase_id": "phase_y_alpha",
+        "global_id": "urn:polycryst:source-phase:example:y-alpha",
+        "polymer_ids": ["polymer_y"],
+        "sample_ids": ["sample_y"],
+        "reported_label": {
+          "claim": {"claim_id": "claim_y_phase", "global_id": "urn:polycryst:claim:example:conflict:phase", "status": "active", "evidence_span_ids": ["evidence_conflict_identity"], "review": {"risk_level": "medium", "status": "human_verified", "extraction_confidence": 1.0}},
+          "value": "alpha", "reported_text": "form alpha"
+        },
+        "phase_claim_level": "indexed",
+        "claim_level_basis_claim_ids": ["claim_a_main", "claim_a_supplement"]
+      }
+    ],
+    "phase_states": [
+      {"phase_state_id": "state_y_alpha", "global_id": "urn:polycryst:phase-state:example:y-alpha", "phase_id": "phase_y_alpha", "sample_ids": ["sample_y"]}
+    ],
+    "diffraction_experiments": [],
+    "supporting_observations": [],
+    "datasets": [],
+    "indexing_results": [],
+    "unit_cells": [
+      {
+        "unit_cell_id": "cell_y_main_text",
+        "global_id": "urn:polycryst:unit-cell:example:y-main",
+        "phase_state_id": "state_y_alpha",
+        "reported_completeness": "partial",
+        "author_disposition": "not_stated",
+        "status_basis_claim_ids": ["claim_a_main"],
+        "length_a": {
+          "claim": {"claim_id": "claim_a_main", "global_id": "urn:polycryst:claim:example:conflict:a-main", "status": "active", "evidence_span_ids": ["evidence_main_cell"], "review": {"risk_level": "critical", "status": "conflicted", "extraction_confidence": 1.0}},
+          "value": 7.40, "unit": "angstrom", "reported_text": "a = 7.40 A"
+        }
+      },
+      {
+        "unit_cell_id": "cell_y_supplement",
+        "global_id": "urn:polycryst:unit-cell:example:y-supplement",
+        "phase_state_id": "state_y_alpha",
+        "reported_completeness": "partial",
+        "author_disposition": "not_stated",
+        "status_basis_claim_ids": ["claim_a_supplement"],
+        "length_a": {
+          "claim": {"claim_id": "claim_a_supplement", "global_id": "urn:polycryst:claim:example:conflict:a-supplement", "status": "active", "evidence_span_ids": ["evidence_supp_cell"], "review": {"risk_level": "critical", "status": "conflicted", "extraction_confidence": 1.0}},
+          "value": 7.46, "unit": "angstrom", "reported_text": "a = 7.46 A"
+        }
+      }
+    ],
+    "symmetry_assignments": [],
+    "polymer_crystal_features": [],
+    "density_observations": [],
+    "morphology_observations": [],
+    "structure_models": [],
+    "structure_solutions": [],
+    "refinements": [],
+    "source_reported_computations": [],
+    "figure_digitizations": [],
+    "advanced_extensions": []
+  },
+  "normalization_layer": {"canonical_entity_links": [], "project_reference_chemical_models": [], "normalization_events": []},
+  "derivation_layer": {"derivation_events": []},
+  "conflict_sets": [
+    {
+      "conflict_id": "conflict_cell_a",
+      "global_id": "urn:polycryst:conflict:example:cell-a",
+      "conflict_type": "main_supplement_mismatch",
+      "claim_ids": ["claim_a_main", "claim_a_supplement"],
+      "status": "selection_available",
+      "description": "The article and supplement report different values for the same cell parameter.",
+      "selection": {
+        "selection_status": "human_confirmed",
+        "preferred_claim_id": "claim_a_supplement",
+        "rationale": "The supplement labels its table as the final revised value; both source claims remain unchanged.",
+        "review": {"risk_level": "critical", "status": "human_verified", "extraction_confidence": 1.0, "reviewer": "Example curator", "reviewed_at": "2026-09-02T00:00:00Z"}
+      }
+    }
+  ],
+  "relationships": [],
+  "review_events": []
+}

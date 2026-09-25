@@ -1,0 +1,294 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:polycryst:schema:literature-record:1.0.0",
+  "title": "PolyCryst Literature Extraction Record",
+  "description": "One primary experimental literature article and its explicitly linked supplements or corrections, with source reports strictly separated from project normalizations and derivations.",
+  "x-description-zh": "一篇实验主文献及其明确关联的补充材料或勘误的提取包；原文报告、项目规范化和项目推导严格分层。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "record_metadata",
+    "primary_document",
+    "associated_resources",
+    "source_report",
+    "normalization_layer",
+    "derivation_layer",
+    "conflict_sets",
+    "relationships",
+    "review_events"
+  ],
+  "properties": {
+    "record_metadata": {"$ref": "#/$defs/record_metadata"},
+    "primary_document": {"$ref": "urn:polycryst:schema:documents:1.0.0#/$defs/primary_document"},
+    "associated_resources": {
+      "type": "array",
+      "items": {"$ref": "urn:polycryst:schema:documents:1.0.0#/$defs/associated_resource"}
+    },
+    "source_report": {"$ref": "#/$defs/source_report"},
+    "normalization_layer": {"$ref": "#/$defs/normalization_layer"},
+    "derivation_layer": {"$ref": "#/$defs/derivation_layer"},
+    "conflict_sets": {
+      "type": "array",
+      "items": {"$ref": "urn:polycryst:schema:provenance:1.0.0#/$defs/conflict_set"}
+    },
+    "relationships": {
+      "type": "array",
+      "items": {"$ref": "urn:polycryst:schema:normalization:1.0.0#/$defs/relationship"}
+    },
+    "review_events": {
+      "type": "array",
+      "items": {"$ref": "urn:polycryst:schema:validation:1.0.0#/$defs/review_event"}
+    },
+    "validation_report": {"$ref": "urn:polycryst:schema:validation:1.0.0#/$defs/validation_report"},
+    "extensions": {
+      "type": "object",
+      "description": "Namespaced extensions not yet represented in the core schema.",
+      "x-description-zh": "核心Schema尚未表示的命名空间扩展。",
+      "propertyNames": {"pattern": "^[A-Za-z][A-Za-z0-9_.-]+:[A-Za-z][A-Za-z0-9_.-]+$"},
+      "additionalProperties": true
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "record_metadata": {
+            "properties": {
+              "revision": {
+                "properties": {"status": {"const": "released"}},
+                "required": ["status"]
+              }
+            },
+            "required": ["revision"]
+          }
+        },
+        "required": ["record_metadata"]
+      },
+      "then": {"required": ["validation_report"]}
+    }
+  ],
+  "$defs": {
+    "record_metadata": {
+      "description": "Schema identity, local identifier, globally stable logical-record identifier, exact revision identity, and language policy for one literature extraction record.",
+      "x-description-zh": "单条文献提取记录的Schema身份、局部ID、跨修订稳定的逻辑记录全局ID、确切修订身份及语言策略。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema_version", "schema_id", "record_id", "global_id", "revision", "language_policy"],
+      "properties": {
+        "schema_version": {"const": "1.0.0"},
+        "schema_id": {"const": "urn:polycryst:schema:literature-record:1.0.0"},
+        "record_id": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/local_id"},
+        "global_id": {
+          "$ref": "urn:polycryst:schema:common:1.0.0#/$defs/global_id",
+          "description": "Globally stable identifier for the logical literature extraction record; every revision of the same record retains this value.",
+          "x-description-zh": "逻辑文献提取记录的全局稳定ID；同一记录的每个修订均保留此值。"
+        },
+        "revision": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/record_revision"},
+        "language_policy": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["keys", "schema_descriptions"],
+          "properties": {
+            "keys": {"const": "english_snake_case"},
+            "schema_descriptions": {"const": "english_with_x_description_zh"},
+            "source_text_language": {"type": "string"}
+          }
+        },
+        "extraction_scope_note": {"type": "string"},
+        "license": {"type": "string"}
+      }
+    },
+    "source_report": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "artifacts",
+        "extraction_agents",
+        "evidence_spans",
+        "coverage",
+        "polymer_entities",
+        "samples",
+        "phases",
+        "phase_states",
+        "diffraction_experiments",
+        "supporting_observations",
+        "datasets",
+        "indexing_results",
+        "unit_cells",
+        "symmetry_assignments",
+        "polymer_crystal_features",
+        "density_observations",
+        "morphology_observations",
+        "structure_models",
+        "structure_solutions",
+        "refinements",
+        "source_reported_computations",
+        "figure_digitizations",
+        "advanced_extensions"
+      ],
+      "properties": {
+        "artifacts": {
+          "type": "array",
+          "items": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/artifact"}
+        },
+        "extraction_agents": {
+          "type": "array",
+          "items": {"$ref": "urn:polycryst:schema:provenance:1.0.0#/$defs/extraction_agent"}
+        },
+        "evidence_spans": {
+          "type": "array",
+          "items": {"$ref": "urn:polycryst:schema:provenance:1.0.0#/$defs/evidence_span"}
+        },
+        "coverage": {"$ref": "#/$defs/source_report_coverage"},
+        "polymer_entities": {
+          "type": "array",
+          "items": {"$ref": "urn:polycryst:schema:chemistry:1.0.0#/$defs/source_polymer_entity"}
+        },
+        "samples": {
+          "type": "array",
+          "items": {"$ref": "urn:polycryst:schema:chemistry:1.0.0#/$defs/source_sample"}
+        },
+        "phases": {
+          "type": "array",
+          "items": {"$ref": "urn:polycryst:schema:crystallography:1.0.0#/$defs/source_phase"}
+        },
+        "phase_states": {
+          "type": "array",
+          "items": {"$ref": "urn:polycryst:schema:crystallography:1.0.0#/$defs/phase_state"}
+        },
+        "diffraction_experiments": {
+          "type": "array",
+          "items": {"$ref": "urn:polycryst:schema:experiments:1.0.0#/$defs/diffraction_experiment"}
+        },
+        "supporting_observations": {
+          "type": "array",
+          "items": {"$ref": "urn:polycryst:schema:experiments:1.0.0#/$defs/supporting_observation"}
+        },
+        "datasets": {
+          "type": "array",
+          "items": {"$ref": "urn:polycryst:schema:experiments:1.0.0#/$defs/dataset"}
+        },
+        "indexing_results": {
+          "type": "array",
+          "items": {"$ref": "urn:polycryst:schema:experiments:1.0.0#/$defs/indexing_result"}
+        },
+        "unit_cells": {
+          "type": "array",
+          "items": {"$ref": "urn:polycryst:schema:crystallography:1.0.0#/$defs/unit_cell"}
+        },
+        "symmetry_assignments": {
+          "type": "array",
+          "items": {"$ref": "urn:polycryst:schema:crystallography:1.0.0#/$defs/symmetry_assignment"}
+        },
+        "polymer_crystal_features": {
+          "type": "array",
+          "items": {"$ref": "urn:polycryst:schema:crystallography:1.0.0#/$defs/polymer_crystal_features"}
+        },
+        "density_observations": {
+          "type": "array",
+          "items": {"$ref": "urn:polycryst:schema:crystallography:1.0.0#/$defs/density_observation"}
+        },
+        "morphology_observations": {
+          "type": "array",
+          "items": {"$ref": "urn:polycryst:schema:crystallography:1.0.0#/$defs/morphology_observation"}
+        },
+        "structure_models": {
+          "type": "array",
+          "items": {"$ref": "urn:polycryst:schema:crystallography:1.0.0#/$defs/structure_model"}
+        },
+        "structure_solutions": {
+          "type": "array",
+          "items": {"$ref": "urn:polycryst:schema:processes:1.0.0#/$defs/structure_solution"}
+        },
+        "refinements": {
+          "type": "array",
+          "items": {"$ref": "urn:polycryst:schema:processes:1.0.0#/$defs/refinement"}
+        },
+        "source_reported_computations": {
+          "type": "array",
+          "items": {"$ref": "urn:polycryst:schema:processes:1.0.0#/$defs/source_reported_computation"}
+        },
+        "figure_digitizations": {
+          "type": "array",
+          "items": {"$ref": "urn:polycryst:schema:provenance:1.0.0#/$defs/figure_digitization"}
+        },
+        "advanced_extensions": {
+          "type": "array",
+          "items": {"$ref": "urn:polycryst:schema:crystallography:1.0.0#/$defs/advanced_structure_extension"}
+        }
+      },
+      "description": "Only facts, values, models and processes explicitly reported in the primary article or an explicitly linked supplement or correction.",
+      "x-description-zh": "只保存主文献或明确关联的补充材料、勘误中报告的事实、数值、模型和过程。"
+    },
+    "source_report_coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "polymer_identity",
+        "samples",
+        "phases",
+        "diffraction",
+        "indexing",
+        "unit_cell",
+        "symmetry",
+        "polymer_chain",
+        "structure_models",
+        "structure_solution",
+        "refinement",
+        "source_computation",
+        "supporting_evidence"
+      ],
+      "properties": {
+        "polymer_identity": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/coverage_status"},
+        "samples": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/coverage_status"},
+        "phases": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/coverage_status"},
+        "diffraction": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/coverage_status"},
+        "indexing": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/coverage_status"},
+        "unit_cell": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/coverage_status"},
+        "symmetry": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/coverage_status"},
+        "polymer_chain": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/coverage_status"},
+        "structure_models": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/coverage_status"},
+        "structure_solution": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/coverage_status"},
+        "refinement": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/coverage_status"},
+        "source_computation": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/coverage_status"},
+        "supporting_evidence": {"$ref": "urn:polycryst:schema:common:1.0.0#/$defs/coverage_status"}
+      },
+      "description": "Explicitly separates what the source reports from how far extraction has progressed for critical modules.",
+      "x-description-zh": "对关键模块分别说明文献是否报告、项目是否提取完成，避免把空数组含义混淆。"
+    },
+    "normalization_layer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["canonical_entity_links", "project_reference_chemical_models", "normalization_events"],
+      "properties": {
+        "canonical_entity_links": {
+          "type": "array",
+          "items": {"$ref": "urn:polycryst:schema:normalization:1.0.0#/$defs/canonical_entity_link"}
+        },
+        "project_reference_chemical_models": {
+          "type": "array",
+          "items": {"$ref": "urn:polycryst:schema:normalization:1.0.0#/$defs/project_reference_chemical_model"}
+        },
+        "normalization_events": {
+          "type": "array",
+          "items": {"$ref": "urn:polycryst:schema:normalization:1.0.0#/$defs/normalization_event"}
+        }
+      },
+      "description": "Reversible project normalizations and registry links; never a replacement for source-reported values.",
+      "x-description-zh": "项目规范化和注册表关联；不能替换原文报告值。"
+    },
+    "derivation_layer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["derivation_events"],
+      "properties": {
+        "derivation_events": {
+          "type": "array",
+          "items": {"$ref": "urn:polycryst:schema:normalization:1.0.0#/$defs/derivation_event"}
+        }
+      },
+      "description": "Calculated or scientifically inferred values with explicit inputs, assumptions, method and propagated uncertainty.",
+      "x-description-zh": "计算或科学推断结果，必须明确输入、假设、方法和传播不确定度。"
+    }
+  }
+}

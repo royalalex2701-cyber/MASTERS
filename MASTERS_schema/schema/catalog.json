@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "catalog_id": "urn:polycryst:schema-catalog:1.0.0",
+  "version": "1.0.0",
+  "root_schema": "urn:polycryst:schema:literature-record:1.0.0",
+  "schemas": [
+    {"id": "urn:polycryst:schema:literature-record:1.0.0", "file": "record.schema.json", "role": "root"},
+    {"id": "urn:polycryst:schema:common:1.0.0", "file": "common.schema.json", "role": "shared definitions"},
+    {"id": "urn:polycryst:schema:documents:1.0.0", "file": "documents.schema.json", "role": "documents and linked resources"},
+    {"id": "urn:polycryst:schema:provenance:1.0.0", "file": "provenance.schema.json", "role": "evidence, extraction and conflicts"},
+    {"id": "urn:polycryst:schema:chemistry:1.0.0", "file": "chemistry.schema.json", "role": "source-reported polymer identity and samples"},
+    {"id": "urn:polycryst:schema:experiments:1.0.0", "file": "experiments.schema.json", "role": "experiments, datasets and indexing"},
+    {"id": "urn:polycryst:schema:crystallography:1.0.0", "file": "crystallography.schema.json", "role": "phases, cells, symmetry, chain features and models"},
+    {"id": "urn:polycryst:schema:processes:1.0.0", "file": "processes.schema.json", "role": "source-reported solution and refinement"},
+    {"id": "urn:polycryst:schema:normalization:1.0.0", "file": "normalization.schema.json", "role": "normalizations, derivations and relationships"},
+    {"id": "urn:polycryst:schema:validation:1.0.0", "file": "validation.schema.json", "role": "review, findings and readiness"}
+  ],
+  "standalone_bundle": "../dist/polycryst-literature-record-1.0.0.schema.json"
+}

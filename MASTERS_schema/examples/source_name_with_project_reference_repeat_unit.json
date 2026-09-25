@@ -1,0 +1,154 @@
+{
+  "record_metadata": {
+    "schema_version": "1.0.0",
+    "schema_id": "urn:polycryst:schema:literature-record:1.0.0",
+    "record_id": "record_project_reference_example",
+    "global_id": "urn:polycryst:record:example:project-reference",
+    "revision": {"revision_number": 1, "revision_global_id": "urn:polycryst:record-revision:example:project-reference:1", "status": "human_reviewed", "created_at": "2026-09-02T00:00:00Z", "created_by": "example-curator"},
+    "language_policy": {"keys": "english_snake_case", "schema_descriptions": "english_with_x_description_zh", "source_text_language": "en"}
+  },
+  "primary_document": {
+    "document_id": "doc_project_reference",
+    "global_id": "urn:polycryst:document:example:project-reference",
+    "document_type": "journal_article",
+    "title": "Example article naming polyethylene without drawing its repeat unit",
+    "authors": [{"display_name": "E. Example"}],
+    "source_artifact": {
+      "artifact_id": "artifact_project_reference_pdf",
+      "global_id": "urn:polycryst:artifact:example:project-reference:pdf",
+      "origin": "source_provided",
+      "role": "primary_document",
+      "availability": "available",
+      "uri": "https://example.org/polyethylene-name-only.pdf"
+    }
+  },
+  "associated_resources": [],
+  "source_report": {
+    "artifacts": [],
+    "extraction_agents": [{"agent_id": "agent_reference_curator", "agent_type": "human", "name": "Example curator"}],
+    "evidence_spans": [
+      {
+        "evidence_span_id": "evidence_pe_name_only",
+        "global_id": "urn:polycryst:evidence:example:pe-name-only",
+        "source_artifact_id": "artifact_project_reference_pdf",
+        "locator": {"page": 1, "section": "Abstract"},
+        "verbatim_text": "The crystal structure of polyethylene was investigated.",
+        "capture_method": "manual",
+        "extractor_agent_ids": ["agent_reference_curator"],
+        "review": {"risk_level": "high", "status": "human_verified", "extraction_confidence": 1.0}
+      }
+    ],
+    "coverage": {
+      "polymer_identity": {"source_availability": "reported", "extraction_progress": "reviewed_complete", "evidence_span_ids": ["evidence_pe_name_only"]},
+      "samples": {"source_availability": "ambiguous_in_source", "extraction_progress": "reviewed_complete", "note": "A physical sample is implied, but the source does not distinguish or describe it."},
+      "phases": {"source_availability": "reported", "extraction_progress": "reviewed_complete"},
+      "diffraction": {"source_availability": "not_reported", "extraction_progress": "reviewed_complete"},
+      "indexing": {"source_availability": "not_reported", "extraction_progress": "reviewed_complete"},
+      "unit_cell": {"source_availability": "not_reported", "extraction_progress": "reviewed_complete"},
+      "symmetry": {"source_availability": "not_reported", "extraction_progress": "reviewed_complete"},
+      "polymer_chain": {"source_availability": "not_reported", "extraction_progress": "reviewed_complete"},
+      "structure_models": {"source_availability": "not_reported", "extraction_progress": "reviewed_complete"},
+      "structure_solution": {"source_availability": "not_reported", "extraction_progress": "reviewed_complete"},
+      "refinement": {"source_availability": "not_reported", "extraction_progress": "reviewed_complete"},
+      "source_computation": {"source_availability": "not_reported", "extraction_progress": "reviewed_complete"},
+      "supporting_evidence": {"source_availability": "not_reported", "extraction_progress": "reviewed_complete"}
+    },
+    "polymer_entities": [
+      {
+        "polymer_id": "polymer_pe_name_only",
+        "global_id": "urn:polycryst:source-polymer:example:pe-name-only",
+        "reported_names": [
+          {
+            "claim": {"claim_id": "claim_pe_name_only", "global_id": "urn:polycryst:claim:example:pe-name-only", "status": "active", "evidence_span_ids": ["evidence_pe_name_only"], "review": {"risk_level": "high", "status": "human_verified", "extraction_confidence": 1.0}},
+            "value": "polyethylene",
+            "reported_text": "polyethylene"
+          }
+        ]
+      }
+    ],
+    "samples": [
+      {
+        "sample_id": "sample_pe_unspecified",
+        "global_id": "urn:polycryst:sample:example:pe-unspecified",
+        "polymer_ids": ["polymer_pe_name_only"],
+        "sample_form": {"status": "missing", "reason": "not_reported", "evidence_span_ids": ["evidence_pe_name_only"]}
+      }
+    ],
+    "phases": [
+      {
+        "phase_id": "phase_pe_unspecified",
+        "global_id": "urn:polycryst:source-phase:example:pe-unspecified",
+        "polymer_ids": ["polymer_pe_name_only"],
+        "sample_ids": ["sample_pe_unspecified"],
+        "reported_label": {
+          "claim": {"claim_id": "claim_pe_phase_unspecified", "global_id": "urn:polycryst:claim:example:pe-phase-unspecified", "status": "active", "evidence_span_ids": ["evidence_pe_name_only"], "review": {"risk_level": "high", "status": "human_verified", "extraction_confidence": 1.0}},
+          "value": "polyethylene crystal structure",
+          "reported_text": "crystal structure of polyethylene"
+        },
+        "phase_claim_level": "identified",
+        "claim_level_basis_claim_ids": ["claim_pe_phase_unspecified"]
+      }
+    ],
+    "phase_states": [
+      {"phase_state_id": "state_pe_unspecified", "global_id": "urn:polycryst:phase-state:example:pe-unspecified", "phase_id": "phase_pe_unspecified", "sample_ids": ["sample_pe_unspecified"]}
+    ],
+    "diffraction_experiments": [],
+    "supporting_observations": [],
+    "datasets": [],
+    "indexing_results": [],
+    "unit_cells": [],
+    "symmetry_assignments": [],
+    "polymer_crystal_features": [],
+    "density_observations": [],
+    "morphology_observations": [],
+    "structure_models": [],
+    "structure_solutions": [],
+    "refinements": [],
+    "source_reported_computations": [],
+    "figure_digitizations": [],
+    "advanced_extensions": []
+  },
+  "normalization_layer": {
+    "canonical_entity_links": [
+      {
+        "link_id": "link_pe_canonical",
+        "global_id": "urn:polycryst:entity-link:example:pe-canonical",
+        "source_entity_ref": {"entity_type": "source_polymer_entity", "local_id": "polymer_pe_name_only", "global_id": "urn:polycryst:source-polymer:example:pe-name-only"},
+        "canonical_entity_global_id": "urn:polycryst:registry:polymer:polyethylene",
+        "canonical_entity_type": "polymer",
+        "canonical_label": "polyethylene",
+        "mapping_strength": "exact_match",
+        "registry": {"name": "PolyCryst polymer registry", "version": "1.0.0", "uri": "urn:polycryst:registry:polymers:1.0.0"},
+        "input_claim_ids": ["claim_pe_name_only"],
+        "mapping_method": "human-confirmed normalization of an unambiguous common homopolymer name",
+        "confidence": 1.0,
+        "review": {"risk_level": "critical", "status": "human_verified", "extraction_confidence": 1.0, "reviewer": "Example curator", "reviewed_at": "2026-09-02T00:00:00Z"},
+        "not_reported_by_source": true,
+        "note": "This link is project interpretation and does not add a chemical drawing to source_report."
+      }
+    ],
+    "project_reference_chemical_models": [
+      {
+        "reference_model_id": "reference_pe_repeat_unit",
+        "global_id": "urn:polycryst:reference-model:polyethylene:1",
+        "source_polymer_id": "polymer_pe_name_only",
+        "canonical_entity_link_id": "link_pe_canonical",
+        "canonical_polymer_global_id": "urn:polycryst:registry:polymer:polyethylene",
+        "eligibility_scope": "unambiguous_common_homopolymer",
+        "eligibility_basis": "The source name polyethylene is an unambiguous common homopolymer identity under registry version 1.0.0.",
+        "representation_type": "PSMILES",
+        "representation": "[*]CC[*]",
+        "connection_atom_labels": ["left_star", "right_star"],
+        "registry": {"name": "PolyCryst polymer registry", "version": "1.0.0", "uri": "urn:polycryst:registry:polymers:1.0.0"},
+        "project_reference_only": true,
+        "not_reported_by_source": true,
+        "review": {"risk_level": "critical", "status": "human_verified", "extraction_confidence": 1.0, "reviewer": "Example curator", "reviewed_at": "2026-09-02T00:00:00Z"}
+      }
+    ],
+    "normalization_events": []
+  },
+  "derivation_layer": {"derivation_events": []},
+  "conflict_sets": [],
+  "relationships": [],
+  "review_events": []
+}

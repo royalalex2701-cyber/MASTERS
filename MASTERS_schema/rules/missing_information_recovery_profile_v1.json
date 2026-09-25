@@ -1,0 +1,489 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:polycryst:rules:missing-information-recovery:1.0.1",
+  "profile_id": "urn:polycryst:profile:missing-information-recovery:1.0.1",
+  "profile_version": "1.0.1",
+  "title": "PolyCryst missing-information recovery and output-gating profile",
+  "description_zh": "面向聚合物晶体文献记录的缺项识别、计算补全、外部佐证、验证与输出门控规则。计算或外部值不得覆盖source_report。",
+  "compatible_record_schema": "urn:polycryst:schema:literature-record:1.0.0",
+  "scope_constraints": {
+    "polymer_entity_type": "single_organic_homopolymer",
+    "distinct_constitutional_repeat_unit_count": 1,
+    "repeat_unit_must_be_explicit": true,
+    "copolymer_composition_and_ratio": "not_applicable",
+    "blend_composition_and_ratio": "not_applicable",
+    "still_applicable": [
+      "repeat-unit chemical graph and formula",
+      "main-chain connection pattern",
+      "tacticity when structurally relevant",
+      "regioregularity when structurally relevant",
+      "crystallographic repeat versus constitutional repeat distinction"
+    ],
+    "applicability_policy_zh": "共聚组成、共聚比例和共混比例在本项目中标为not_applicable，不得作为缺失项；但立构、区域连接和化学重复单元仍可能决定晶体结构，必须忠实记录。"
+  },
+  "policy": {
+    "source_report_is_immutable": true,
+    "normalization_must_preserve_meaning": true,
+    "computed_values_target_layer": "/derivation_layer/derivation_events",
+    "external_corroboration_target": "/relationships or /derivation_layer/derivation_events with value_origin=project_reference",
+    "external_values_may_replace_source_missing": false,
+    "contact_authors_or_search_unlinked_raw_data": false,
+    "new_experiments": false,
+    "unrecoverable_value_policy": "retain_explicit_missing_state",
+    "publication_grade_requires_experimental_refinement_evidence": true
+  },
+  "input_grades": [
+    {"grade": "I0", "name_zh": "身份级", "criteria": ["primary_document exists", "polymer identity exists"], "maximum_output": "bibliographic_and_identity_only"},
+    {"grade": "I1", "name_zh": "晶格级", "criteria": ["unit-cell metrics exist", "crystal system or symmetry candidate exists"], "maximum_output": "indexed_lattice_or_candidate_symmetry"},
+    {"grade": "I2", "name_zh": "坐标候选级", "criteria": ["atom coordinates exist", "setting, origin, occupancy or coordinate scope may be incomplete"], "maximum_output": "candidate_structure_only"},
+    {"grade": "I3", "name_zh": "完整模型级", "criteria": ["unambiguous cell and symmetry setting", "chemical model", "atom sites and coordinate convention"], "maximum_output": "normalized_model_and_conditional_derivations"},
+    {"grade": "I4a", "name_zh": "部分实验验证级", "criteria": ["I3", "partial reflection/profile or published Fc/Fo comparison data"], "maximum_output": "experimentally_cross_checked_candidate_model"},
+    {"grade": "I4b", "name_zh": "可重新精修级", "criteria": ["I3", "complete reduced intensities with uncertainties and correction semantics"], "maximum_output": "new_refinement_results_with_declared_provenance"},
+    {"grade": "I5", "name_zh": "出版复现级", "criteria": ["I4b", "complete experimental metadata, refinement details and validation artifacts"], "maximum_output": "publication_grade_cif_and_structure_factors_after_validation"}
+  ],
+  "output_statuses": {
+    "source_reported": "原文或其关联补充材料明确报告",
+    "normalized": "只改变单位、设置或编码，不增加科学结论",
+    "derived_deterministic": "由充分输入唯一计算得到",
+    "derived_conditional": "依赖已列明假设得到",
+    "derived_validated": "推导值已通过独立验证",
+    "externally_corroborated": "由其他论文、数据库或CIF支持，但不是目标文献值",
+    "model_assumption": "为建模采用的假设，未由目标实验确定",
+    "experimentally_refined": "使用足够实验数据重新精修得到",
+    "theory_optimized": "能量或电子结构计算得到",
+    "missing_unrecoverable": "在允许的数据来源和方法范围内无法补全"
+  },
+  "tool_catalog": {
+    "pymupdf": {"class": "open_source", "function_zh": "PDF文本、页面和图像提取"},
+    "pdfplumber": {"class": "open_source", "function_zh": "PDF文本与表格提取"},
+    "ocrmypdf_tesseract": {"class": "open_source", "function_zh": "扫描PDF OCR"},
+    "camelot_tabula": {"class": "open_source", "function_zh": "表格结构化提取"},
+    "crossref_openalex": {"class": "free_online", "function_zh": "书目信息外部核对；只能作为佐证"},
+    "spglib": {"class": "open_source", "function_zh": "空间群识别、标准化、Wyckoff和位点对称性"},
+    "gemmi": {"class": "open_source", "function_zh": "CIF解析、对称展开、d间距和结构因子计算"},
+    "bilbao": {"class": "free_online", "function_zh": "空间群设置、一般位置、Wyckoff和变换核对"},
+    "international_tables": {"class": "licensed_reference", "function_zh": "空间群与晶体学约定的权威参考"},
+    "ase": {"class": "open_source", "function_zh": "周期结构、邻居表和计算器接口"},
+    "pymatgen": {"class": "open_source", "function_zh": "周期邻居、结构比较、对称和格式转换"},
+    "networkx": {"class": "open_source", "function_zh": "周期连接图、连通分量和链轨道分析"},
+    "rdkit": {"class": "open_source", "function_zh": "化学图、价态和重复单元检查；不直接处理晶体周期键"},
+    "vesta": {"class": "free_desktop", "function_zh": "晶体和超晶胞人工可视化检查"},
+    "mercury": {"class": "free_or_licensed_desktop", "function_zh": "晶体结构、接触、超胞和CIF检查"},
+    "materials_studio": {"class": "commercial", "function_zh": "聚合物建模、周期结构、可视化和CASTEP接口"},
+    "gsasii": {"class": "open_source", "function_zh": "二维图像、粉末/纤维数据处理、指标化和精修"},
+    "jana": {"class": "free_academic_or_licensed", "function_zh": "单晶、粉末、调制/复合结构和精修"},
+    "fullprof": {"class": "free_academic", "function_zh": "粉末/磁结构Rietveld精修"},
+    "topas": {"class": "commercial", "function_zh": "粉末衍射、指标化与Rietveld精修"},
+    "fit2d": {"class": "free_academic", "function_zh": "二维衍射图像校准、积分和几何转换"},
+    "platon": {"class": "free_academic", "function_zh": "晶体几何、对称性和CIF验证"},
+    "checkcif": {"class": "free_online", "function_zh": "IUCr CIF一致性与出版警报检查"},
+    "xtb": {"class": "open_source", "function_zh": "快速结构预优化和候选筛选"},
+    "quantum_espresso": {"class": "open_source", "function_zh": "周期DFT、结构/晶胞优化、力、应力和声子"},
+    "cp2k": {"class": "open_source", "function_zh": "周期DFT、较大聚合物模型和分子动力学"},
+    "vasp": {"class": "commercial_academic_license", "function_zh": "周期平面波DFT和材料性质"},
+    "castep": {"class": "academic_license_or_commercial", "function_zh": "周期平面波DFT、声子和材料性质"},
+    "phonopy": {"class": "open_source", "function_zh": "基于力常数的声子和理论热位移分析"}
+  },
+  "validation_gates": [
+    {"gate_id": "VG-PROV", "name_zh": "来源与层级", "pass": ["every source value resolves to evidence", "no normalized, derived or external value stored as a source claim"]},
+    {"gate_id": "VG-SYM", "name_zh": "空间群与设置", "pass": ["setting and origin are explicit", "forward-inverse transform round trip passes", "symmetry operations close and reproduce the declared group"]},
+    {"gate_id": "VG-CELL", "name_zh": "晶胞", "pass": ["metric tensor is positive", "volume agrees with metric-derived value within declared uncertainty or rounding", "crystal system constraints are satisfied"]},
+    {"gate_id": "VG-CONTENT", "name_zh": "晶胞组成", "pass": ["formula times Z equals multiplicity times occupancy for every element", "formula-unit basis is explicit"]},
+    {"gate_id": "VG-TOPO", "name_zh": "聚合物周期拓扑", "pass": ["periodic bond endpoints resolve", "translations are integer vectors", "valence and distance checks pass", "periodic graph dimension and chain direction are determined"]},
+    {"gate_id": "VG-DIFF", "name_zh": "衍射回算", "pass": ["setting transformation preserves d and Fcalc", "available published Fcalc or Fo is reproduced within declared thresholds"]},
+    {"gate_id": "VG-REFINE", "name_zh": "实验精修", "pass": ["complete observations and uncertainties exist", "parameter, restraint, weighting and fit statistics are recorded", "occupancy and ADP correlations are reviewed"]},
+    {"gate_id": "VG-RELEASE", "name_zh": "CIF发布", "pass": ["schema and semantic validation pass", "checkCIF or equivalent report is attached", "all blocking missing items remain explicit"]}
+  ],
+  "missing_information_rules": [
+    {
+      "item_id": "MI-DOC-001", "category": "document", "name_zh": "完整书目信息和持久标识符",
+      "v1_paths": ["primary_document.title", "primary_document.authors[]", "primary_document.year", "primary_document.doi"],
+      "cif_targets": ["_publ_section.title", "_publ_author.name", "_journal_year", "_journal_paper_doi"],
+      "detection": "all_paths_present", "primary_tools": ["pymupdf", "crossref_openalex"], "alternative_tools": ["pdfplumber"],
+      "method_zh": "先从目标文献提取；Crossref/OpenAlex只核对，不覆盖原文冲突。", "allowed_outputs": ["source_reported", "externally_corroborated", "missing_unrecoverable"],
+      "validation_gate": "VG-PROV", "forbidden_claims": ["把外部书目值冒充原文值"]
+    },
+    {
+      "item_id": "MI-DOC-002", "category": "document", "name_zh": "主文与补充材料/勘误关联",
+      "v1_paths": ["associated_resources[]", "source_report.artifacts[]"], "cif_targets": ["_audit.creation_method"],
+      "detection": "any_path_present", "primary_tools": ["pymupdf"], "alternative_tools": ["crossref_openalex"],
+      "method_zh": "只登记已随目标资料提供或明确链接的资源；外部记录仅作关联佐证。", "allowed_outputs": ["source_reported", "externally_corroborated", "missing_unrecoverable"],
+      "validation_gate": "VG-PROV", "forbidden_claims": ["主动搜索未关联原始数据并视为目标来源"]
+    },
+    {
+      "item_id": "MI-SAMPLE-001", "category": "sample", "name_zh": "聚合物身份、单一组成重复单元、连接方式与立构/区域规整性",
+      "v1_paths": ["source_report.polymer_entities[]", "source_report.samples[]"], "cif_targets": ["_chemical.name_common", "_chemical.formula_sum"],
+      "detection": "all_paths_present", "primary_tools": ["pymupdf", "rdkit"], "alternative_tools": ["pdfplumber", "crossref_openalex"],
+      "method_zh": "提取原文名称、唯一组成重复单元、主链连接方式，以及原文明确报告且影响结构的立构或区域规整性。RDKit只用于规范化化学图、分子式和价态检查；其他论文或数据库只能佐证身份。共聚比例和共混比例固定为not_applicable，不参与缺项判定。", "allowed_outputs": ["source_reported", "normalized", "externally_corroborated", "missing_unrecoverable"],
+      "validation_gate": "VG-PROV", "forbidden_claims": ["把不适用的共聚比例或共混比例判为缺失", "由聚合物名称自动补写未报告的分子量、立构度或区域规整度", "把项目参考重复单元写成目标文献的原文报告值"]
+    },
+    {
+      "item_id": "MI-SAMPLE-002", "category": "sample", "name_zh": "样品制备、热史、拉伸/退火与取向处理",
+      "v1_paths": ["source_report.samples[]"], "cif_targets": ["_exptl_crystal.preparation"],
+      "detection": "any_path_present", "primary_tools": ["pymupdf"], "alternative_tools": ["pdfplumber", "ocrmypdf_tesseract"],
+      "method_zh": "从实验部分逐项提取；无法从结构计算可靠恢复。", "allowed_outputs": ["source_reported", "missing_unrecoverable"],
+      "validation_gate": "VG-PROV", "forbidden_claims": ["默认采用室温退火或常规制样条件"]
+    },
+    {
+      "item_id": "MI-PHASE-001", "category": "phase", "name_zh": "晶型、相状态、相纯度与多相关系",
+      "v1_paths": ["source_report.phases[]", "source_report.phase_states[]"], "cif_targets": ["_chemical.name_common", "_audit.creation_method"],
+      "detection": "all_paths_present", "primary_tools": ["pymupdf", "gsasii"], "alternative_tools": ["jana", "fullprof", "topas", "crossref_openalex"],
+      "method_zh": "优先保存作者晶型判断；已有衍射数据时可计算重检，外部同晶型资料只作佐证。", "allowed_outputs": ["source_reported", "derived_conditional", "externally_corroborated", "missing_unrecoverable"],
+      "validation_gate": "VG-DIFF", "forbidden_claims": ["仅凭相近晶胞断言完全相同晶型"]
+    },
+    {
+      "item_id": "MI-COND-001", "category": "conditions", "name_zh": "测量温度、压力、湿度和外场条件",
+      "v1_paths": ["source_report.diffraction_experiments[].conditions", "source_report.supporting_observations[].conditions"],
+      "cif_targets": ["_diffrn.ambient_temperature", "_diffrn.ambient_pressure"], "detection": "any_path_present",
+      "primary_tools": ["pymupdf"], "alternative_tools": ["pdfplumber"], "method_zh": "只从目标资料提取；未报告时保持缺失，不能默认室温常压。",
+      "allowed_outputs": ["source_reported", "missing_unrecoverable"], "validation_gate": "VG-PROV", "forbidden_claims": ["以ambient或room temperature自动填数值"]
+    },
+    {
+      "item_id": "MI-EXP-001", "category": "experiment", "name_zh": "衍射探针、辐射类型、波长或能量",
+      "v1_paths": ["source_report.diffraction_experiments[].probe", "source_report.diffraction_experiments[].radiation_type", "source_report.diffraction_experiments[].wavelength", "source_report.diffraction_experiments[].energy"],
+      "cif_targets": ["_diffrn_radiation.probe", "_diffrn_radiation.wavelength"], "detection": "all_paths_present",
+      "primary_tools": ["pymupdf"], "alternative_tools": ["international_tables", "crossref_openalex"], "method_zh": "从原文提取；只有辐射线标识唯一时才可规范化波长，否则只能给候选。",
+      "allowed_outputs": ["source_reported", "normalized", "derived_conditional", "missing_unrecoverable"], "validation_gate": "VG-PROV", "forbidden_claims": ["把Cu Kα自动等同于Cu Kα1而不说明"]
+    },
+    {
+      "item_id": "MI-EXP-002", "category": "experiment", "name_zh": "仪器、光源、设施和束线",
+      "v1_paths": ["source_report.diffraction_experiments[].instrument", "source_report.diffraction_experiments[].facility", "source_report.diffraction_experiments[].beamline"],
+      "cif_targets": ["_diffrn.measurement_device", "_diffrn_source.type"], "detection": "any_path_present",
+      "primary_tools": ["pymupdf"], "alternative_tools": ["crossref_openalex"], "method_zh": "从实验段和图注提取；外部仪器说明只能解释型号能力。",
+      "allowed_outputs": ["source_reported", "externally_corroborated", "missing_unrecoverable"], "validation_gate": "VG-PROV", "forbidden_claims": ["由论文年代或实验室推测仪器"]
+    },
+    {
+      "item_id": "MI-EXP-003", "category": "experiment", "name_zh": "衍射几何、样品安装与取向",
+      "v1_paths": ["source_report.diffraction_experiments[].geometry", "source_report.diffraction_experiments[].sample_mounting", "source_report.diffraction_experiments[].sample_orientation"],
+      "cif_targets": ["_diffrn.measurement_method", "_exptl_crystal.description"], "detection": "any_path_present",
+      "primary_tools": ["pymupdf"], "alternative_tools": ["fit2d", "gsasii"], "method_zh": "从原文提取；只有已有图像及标定信息时才允许重新计算几何。",
+      "allowed_outputs": ["source_reported", "derived_conditional", "missing_unrecoverable"], "validation_gate": "VG-DIFF", "forbidden_claims": ["从典型纤维几何推定目标实验几何"]
+    },
+    {
+      "item_id": "MI-EXP-004", "category": "experiment", "name_zh": "探测器、标定参数、曝光和扫描范围",
+      "v1_paths": ["source_report.diffraction_experiments[].detector", "source_report.diffraction_experiments[].calibration", "source_report.diffraction_experiments[].exposure_time", "source_report.diffraction_experiments[].scan_description"],
+      "cif_targets": ["_diffrn_detector", "_diffrn_reflns.limit_*"], "detection": "any_path_present",
+      "primary_tools": ["pymupdf"], "alternative_tools": ["fit2d", "gsasii"], "method_zh": "提取文中参数；如果现有记录没有原始图像和标定数据，则不能计算补全。",
+      "allowed_outputs": ["source_reported", "missing_unrecoverable"], "validation_gate": "VG-PROV", "forbidden_claims": ["使用仪器默认值填充目标实验"]
+    },
+    {
+      "item_id": "MI-EXP-005", "category": "experiment", "name_zh": "数据处理步骤、校正和软件版本",
+      "v1_paths": ["source_report.diffraction_experiments[].data_processing", "source_report.diffraction_experiments[].software"],
+      "cif_targets": ["_computing.data_collection", "_computing.data_reduction"], "detection": "any_path_present",
+      "primary_tools": ["pymupdf"], "alternative_tools": ["pdfplumber"], "method_zh": "从方法段、脚注和图注提取软件、版本、背景、吸收、偏振和Lorentz校正。",
+      "allowed_outputs": ["source_reported", "missing_unrecoverable"], "validation_gate": "VG-PROV", "forbidden_claims": ["把本项目重新计算的软件记为作者软件"]
+    },
+    {
+      "item_id": "MI-DATA-001", "category": "diffraction_data", "name_zh": "数据集类型、来源、处理等级和可获得性",
+      "v1_paths": ["source_report.datasets[].dataset_type", "source_report.datasets[].source_origin", "source_report.datasets[].processing_level", "source_report.datasets[].availability"],
+      "cif_targets": ["_audit.creation_method"], "detection": "all_paths_present", "primary_tools": ["pymupdf"], "alternative_tools": ["gemmi"],
+      "method_zh": "区分原始图像、积分强度、结构因子、粉末剖面和图表数字化数据。", "allowed_outputs": ["source_reported", "normalized", "missing_unrecoverable"],
+      "validation_gate": "VG-PROV", "forbidden_claims": ["把图表数字化数据标成原始强度"]
+    },
+    {
+      "item_id": "MI-DATA-002", "category": "diffraction_data", "name_zh": "hkl、峰位、d间距或q值",
+      "v1_paths": ["source_report.datasets[].reflections[].index_h", "source_report.datasets[].reflections[].index_k", "source_report.datasets[].reflections[].index_l", "source_report.datasets[].reflections[].d_spacing"],
+      "cif_targets": ["_refln.index_h", "_refln.index_k", "_refln.index_l"], "detection": "any_path_present",
+      "primary_tools": ["camelot_tabula", "pdfplumber"], "alternative_tools": ["ocrmypdf_tesseract", "gemmi", "gsasii"], "method_zh": "先转录；再用晶胞独立回算d值检查索引和小数点。",
+      "allowed_outputs": ["source_reported", "derived_validated", "missing_unrecoverable"], "validation_gate": "VG-CELL", "forbidden_claims": ["把无法分辨的重叠峰强制分配为唯一hkl"]
+    },
+    {
+      "item_id": "MI-DATA-003", "category": "diffraction_data", "name_zh": "强度、F、F²的数值语义和尺度",
+      "v1_paths": ["source_report.datasets[].intensity_semantics", "source_report.datasets[].reflections[].intensity_measured", "source_report.datasets[].reflections[].f_measured", "source_report.datasets[].reflections[].f_squared_measured"],
+      "cif_targets": ["_refln.intensity_meas", "_refln.F_meas", "_refln.F_squared_meas"], "detection": "any_path_present",
+      "primary_tools": ["pymupdf", "camelot_tabula"], "alternative_tools": ["gemmi", "gsasii", "jana"], "method_zh": "按表头和公式确定I、F或F²，尺度转换必须进入派生层并保留原值。",
+      "allowed_outputs": ["source_reported", "derived_conditional", "derived_validated", "missing_unrecoverable"], "validation_gate": "VG-DIFF", "forbidden_claims": ["没有公式依据就在I、F和F²间转换"]
+    },
+    {
+      "item_id": "MI-DATA-004", "category": "diffraction_data", "name_zh": "反射不确定度σ(I)、σ(F)或σ(F²)",
+      "v1_paths": ["source_report.datasets[].reflections[].intensity_measured.scientific_uncertainty", "source_report.datasets[].reflections[].f_measured.scientific_uncertainty", "source_report.datasets[].reflections[].f_squared_measured.scientific_uncertainty"],
+      "cif_targets": ["_refln.intensity_sigma", "_refln.F_sigma", "_refln.F_squared_sigma"], "detection": "any_path_present",
+      "primary_tools": ["pymupdf", "camelot_tabula"], "alternative_tools": ["gsasii", "jana", "fullprof", "topas"], "method_zh": "只提取或由已有原始计数误差模型重新传播；若仅有印刷强度表则通常不可恢复。",
+      "allowed_outputs": ["source_reported", "experimentally_refined", "missing_unrecoverable"], "validation_gate": "VG-REFINE", "forbidden_claims": ["用OCR置信度或拟合残差代替实验σ"]
+    },
+    {
+      "item_id": "MI-DATA-005", "category": "diffraction_data", "name_zh": "完整度、冗余度、I/σ、Rint和分辨率",
+      "v1_paths": ["source_report.datasets[].completeness", "source_report.datasets[].redundancy", "source_report.datasets[].mean_i_over_sigma", "source_report.datasets[].r_int", "source_report.datasets[].resolution_min_d"],
+      "cif_targets": ["_diffrn_reflns.av_R_equivalents", "_diffrn_reflns.percent_possible_obs", "_diffrn_reflns.d_resolution_high"], "detection": "any_path_present",
+      "primary_tools": ["pymupdf"], "alternative_tools": ["gemmi", "gsasii", "jana"], "method_zh": "完整反射清单和对称性足够时可重新统计；只有节选表时必须标为不可计算。",
+      "allowed_outputs": ["source_reported", "derived_validated", "missing_unrecoverable"], "validation_gate": "VG-DIFF", "forbidden_claims": ["把表中反射数当作完整采集完整度"]
+    },
+    {
+      "item_id": "MI-DATA-006", "category": "diffraction_data", "name_zh": "重叠、排除反射和未指标化峰",
+      "v1_paths": ["source_report.datasets[].reflections[].overlap_group", "source_report.datasets[].reflections[].exclusion_reason", "source_report.indexing_results[].unindexed_peaks"],
+      "cif_targets": ["_refln.status", "_diffrn_reflns.details"], "detection": "any_path_present",
+      "primary_tools": ["pymupdf", "gsasii"], "alternative_tools": ["jana", "fullprof", "topas"], "method_zh": "保存作者分组；已有剖面时可重新分峰，但新的分配必须进入派生/重新精修层。",
+      "allowed_outputs": ["source_reported", "experimentally_refined", "missing_unrecoverable"], "validation_gate": "VG-DIFF", "forbidden_claims": ["把模型分配后的重叠强度标为独立实测值"]
+    },
+    {
+      "item_id": "MI-CELL-001", "category": "unit_cell", "name_zh": "晶胞边长a、b、c",
+      "v1_paths": ["source_report.unit_cells[].length_a", "source_report.unit_cells[].length_b", "source_report.unit_cells[].length_c"],
+      "cif_targets": ["_cell.length_a", "_cell.length_b", "_cell.length_c"], "detection": "all_paths_present",
+      "primary_tools": ["pymupdf", "camelot_tabula"], "alternative_tools": ["gsasii", "jana", "fullprof", "topas"], "method_zh": "优先提取；有完整峰位时可重新晶胞最小二乘，结果进入派生/重新分析层。",
+      "allowed_outputs": ["source_reported", "experimentally_refined", "missing_unrecoverable"], "validation_gate": "VG-CELL", "forbidden_claims": ["以外部数据库晶胞填入目标source_report"]
+    },
+    {
+      "item_id": "MI-CELL-002", "category": "unit_cell", "name_zh": "晶胞角α、β、γ",
+      "v1_paths": ["source_report.unit_cells[].angle_alpha", "source_report.unit_cells[].angle_beta", "source_report.unit_cells[].angle_gamma"],
+      "cif_targets": ["_cell.angle_alpha", "_cell.angle_beta", "_cell.angle_gamma"], "detection": "all_paths_present",
+      "primary_tools": ["pymupdf", "spglib"], "alternative_tools": ["gemmi", "bilbao"], "method_zh": "原文未写但晶系明确时，可在派生层补出受晶系严格约束的角度。",
+      "allowed_outputs": ["source_reported", "derived_deterministic", "missing_unrecoverable"], "validation_gate": "VG-CELL", "forbidden_claims": ["把晶系隐含角写成原文报告值"]
+    },
+    {
+      "item_id": "MI-CELL-003", "category": "unit_cell", "name_zh": "晶胞体积",
+      "v1_paths": ["source_report.unit_cells[].volume"], "cif_targets": ["_cell.volume"], "detection": "any_path_present",
+      "primary_tools": ["gemmi"], "alternative_tools": ["spglib", "pymatgen"], "method_zh": "六个晶胞参数完整时由度量张量唯一计算；同时保留原文体积用于差异检查。",
+      "allowed_outputs": ["source_reported", "derived_deterministic", "derived_validated"], "validation_gate": "VG-CELL", "forbidden_claims": ["在角度未知时假设90度计算体积"]
+    },
+    {
+      "item_id": "MI-CELL-004", "category": "unit_cell", "name_zh": "晶胞参数标准不确定度",
+      "v1_paths": ["source_report.unit_cells[].length_a.scientific_uncertainty", "source_report.unit_cells[].length_b.scientific_uncertainty", "source_report.unit_cells[].length_c.scientific_uncertainty"],
+      "cif_targets": ["_cell.length_a_su", "_cell.length_b_su", "_cell.length_c_su"], "detection": "any_path_present",
+      "primary_tools": ["pymupdf", "camelot_tabula"], "alternative_tools": ["gsasii", "jana", "fullprof", "topas"], "method_zh": "只可提取或用完整峰位及其误差重新最小二乘；小数位数不能当作标准不确定度。",
+      "allowed_outputs": ["source_reported", "experimentally_refined", "missing_unrecoverable"], "validation_gate": "VG-REFINE", "forbidden_claims": ["由末位数字或跨文献离散度伪造su"]
+    },
+    {
+      "item_id": "MI-CELL-005", "category": "unit_cell", "name_zh": "晶系和Bravais点阵",
+      "v1_paths": ["source_report.unit_cells[].crystal_system", "source_report.unit_cells[].bravais_lattice"],
+      "cif_targets": ["_space_group.crystal_system"], "detection": "any_path_present",
+      "primary_tools": ["spglib", "gemmi"], "alternative_tools": ["bilbao", "international_tables"], "method_zh": "从原文保存作者判断；从完整晶胞和空间群可规范化或推导，但必须记录容差。",
+      "allowed_outputs": ["source_reported", "normalized", "derived_conditional"], "validation_gate": "VG-SYM", "forbidden_claims": ["仅凭近似90度角断言高对称晶系"]
+    },
+    {
+      "item_id": "MI-SYM-001", "category": "symmetry", "name_zh": "Hermann–Mauguin空间群和类型号",
+      "v1_paths": ["source_report.symmetry_assignments[].accepted_space_group.name_hm", "source_report.symmetry_assignments[].accepted_space_group.it_number"],
+      "cif_targets": ["_space_group.name_H-M_alt", "_space_group.IT_number"], "detection": "all_paths_present",
+      "primary_tools": ["pymupdf", "spglib"], "alternative_tools": ["gemmi", "bilbao", "international_tables", "platon"], "method_zh": "保留作者接受值；坐标和消光可产生机器候选，但不得改变作者未解决状态。",
+      "allowed_outputs": ["source_reported", "normalized", "derived_conditional", "externally_corroborated"], "validation_gate": "VG-SYM", "forbidden_claims": ["把机器识别候选写成作者接受空间群"]
+    },
+    {
+      "item_id": "MI-SYM-002", "category": "symmetry", "name_zh": "设置、原点、唯一轴、Hall符号和标准变换",
+      "v1_paths": ["source_report.symmetry_assignments[].accepted_space_group.setting", "source_report.symmetry_assignments[].accepted_space_group.origin_choice", "source_report.symmetry_assignments[].accepted_space_group.unique_axis", "source_report.symmetry_assignments[].accepted_space_group.name_hall"],
+      "cif_targets": ["_space_group.name_Hall", "_space_group.transform_Pp_abc"], "detection": "any_path_present",
+      "primary_tools": ["spglib", "bilbao"], "alternative_tools": ["gemmi", "international_tables", "platon"], "method_zh": "在空间群类型与坐标设置可确定时计算标准轴变换和原点平移，并验证逆变换。",
+      "allowed_outputs": ["source_reported", "normalized", "derived_validated", "missing_unrecoverable"], "validation_gate": "VG-SYM", "forbidden_claims": ["只换空间群名称而不变换坐标和hkl"]
+    },
+    {
+      "item_id": "MI-SYM-003", "category": "symmetry", "name_zh": "完整对称操作",
+      "v1_paths": ["source_report.symmetry_assignments[].accepted_space_group.symmetry_operations_xyz[]"],
+      "cif_targets": ["_space_group_symop.operation_xyz"], "detection": "any_path_present",
+      "primary_tools": ["gemmi", "spglib"], "alternative_tools": ["bilbao", "international_tables"], "method_zh": "设置和原点明确后从空间群库生成；用群闭合与坐标展开验证。",
+      "allowed_outputs": ["source_reported", "derived_deterministic", "derived_validated"], "validation_gate": "VG-SYM", "forbidden_claims": ["设置不明时输出标准设置操作并应用于原坐标"]
+    },
+    {
+      "item_id": "MI-SYM-004", "category": "symmetry", "name_zh": "系统消光与空间群判据",
+      "v1_paths": ["source_report.symmetry_assignments[].systematic_absences"], "cif_targets": ["_space_group.reflection_conditions"],
+      "detection": "any_path_present", "primary_tools": ["pymupdf", "gemmi"], "alternative_tools": ["bilbao", "gsasii", "jana"], "method_zh": "提取作者规则；完整hkl存在时按候选空间群计算允许/禁戒并比较。",
+      "allowed_outputs": ["source_reported", "derived_validated", "missing_unrecoverable"], "validation_gate": "VG-DIFF", "forbidden_claims": ["仅凭少量未见反射排除所有其他空间群"]
+    },
+    {
+      "item_id": "MI-SYM-005", "category": "symmetry", "name_zh": "Wyckoff字母、位点多重性和位点对称性",
+      "v1_paths": ["source_report.structure_models[].atom_sites[].wyckoff_symbol", "source_report.structure_models[].atom_sites[].site_multiplicity"],
+      "cif_targets": ["_atom_site.Wyckoff_symbol", "_atom_site.symmetry_multiplicity"], "detection": "all_paths_present",
+      "primary_tools": ["spglib", "gemmi"], "alternative_tools": ["bilbao", "platon", "mercury"], "method_zh": "空间群设置和坐标明确后计算；记录所用容差并检查特殊位置重合。",
+      "allowed_outputs": ["source_reported", "derived_deterministic", "derived_validated"], "validation_gate": "VG-SYM", "forbidden_claims": ["占位率不明时用多重性直接断言晶胞组成"]
+    },
+    {
+      "item_id": "MI-CHEM-001", "category": "chemical_model", "name_zh": "化学式、化学重复单元和晶体学重复段",
+      "v1_paths": ["source_report.polymer_entities[].source_chemical_representations[]", "normalization_layer.project_reference_chemical_models[]"],
+      "cif_targets": ["_chemical.formula_sum", "_chemical.formula_structural"], "detection": "any_path_present",
+      "primary_tools": ["pymupdf", "rdkit"], "alternative_tools": ["materials_studio", "crossref_openalex"], "method_zh": "分别记录作者化学表示、项目规范化重复单元和晶体学链周期组成。",
+      "allowed_outputs": ["source_reported", "normalized", "externally_corroborated", "missing_unrecoverable"], "validation_gate": "VG-CONTENT", "forbidden_claims": ["混同单体、组成重复单元和晶体学重复段"]
+    },
+    {
+      "item_id": "MI-CONTENT-001", "category": "cell_content", "name_zh": "完整晶胞组成、Z、F(000)和计算密度",
+      "v1_paths": ["source_report.unit_cells[].z_value", "source_report.density_observations[]", "source_report.structure_models[].atom_sites[]"],
+      "cif_targets": ["_cell.formula_units_Z", "_exptl_crystal.density_diffrn", "_exptl_crystal.F_000"], "detection": "any_path_present",
+      "primary_tools": ["gemmi", "spglib"], "alternative_tools": ["pymatgen", "platon", "checkcif"], "method_zh": "按位点多重性×占位率求晶胞组成；Z必须绑定公式单位；F000和密度只作一致性验证。",
+      "allowed_outputs": ["source_reported", "derived_conditional", "derived_validated", "missing_unrecoverable"], "validation_gate": "VG-CONTENT", "forbidden_claims": ["公式基准或占位率不明时输出无条件Z"]
+    },
+    {
+      "item_id": "MI-POLY-001", "category": "polymer_topology", "name_zh": "链轴、纤维轴和纤维重复距离",
+      "v1_paths": ["source_report.polymer_crystal_features[].chain_axis", "source_report.polymer_crystal_features[].chain_axis_vector", "source_report.polymer_crystal_features[].fiber_repeat"],
+      "cif_targets": ["_audit.creation_method"], "detection": "any_path_present", "primary_tools": ["pymupdf", "gemmi"], "alternative_tools": ["spglib", "vesta", "mercury"],
+      "method_zh": "保存作者纤维轴；通过周期连接图和晶胞方向计算验证标准设置中的轴向。", "allowed_outputs": ["source_reported", "normalized", "derived_validated", "missing_unrecoverable"],
+      "validation_gate": "VG-TOPO", "forbidden_claims": ["只因最短晶轴而指定链轴"]
+    },
+    {
+      "item_id": "MI-POLY-002", "category": "polymer_topology", "name_zh": "每个纤维重复周期中的重复单元数",
+      "v1_paths": ["source_report.polymer_crystal_features[].repeat_units_per_fiber_repeat"], "cif_targets": ["_audit.creation_method"],
+      "detection": "any_path_present", "primary_tools": ["pymupdf", "rdkit"], "alternative_tools": ["networkx", "ase", "pymatgen"], "method_zh": "由作者链对称性直接提取，或由周期图最小平移与化学重复单元映射计算。",
+      "allowed_outputs": ["source_reported", "derived_conditional", "derived_validated", "missing_unrecoverable"], "validation_gate": "VG-TOPO", "forbidden_claims": ["未定义重复单元基准时输出单一数值"]
+    },
+    {
+      "item_id": "MI-POLY-003", "category": "polymer_topology", "name_zh": "每晶胞独立链数",
+      "v1_paths": ["source_report.polymer_crystal_features[].chains_per_unit_cell"], "cif_targets": ["_audit.creation_method"],
+      "detection": "any_path_present", "primary_tools": ["networkx", "ase"], "alternative_tools": ["pymatgen", "vesta", "mercury", "materials_studio"], "method_zh": "用带晶格平移标签的周期图计数链轨道，并与Z/每链周期重复单元数独立交叉验证。",
+      "allowed_outputs": ["source_reported", "derived_conditional", "derived_validated", "missing_unrecoverable"], "validation_gate": "VG-TOPO", "forbidden_claims": ["仅凭晶胞图中可见线段肉眼计数"]
+    },
+    {
+      "item_id": "MI-POLY-004", "category": "polymer_topology", "name_zh": "链构象、螺旋参数、设置角和轴向位移",
+      "v1_paths": ["source_report.polymer_crystal_features[].chain_conformation", "source_report.polymer_crystal_features[].helix_notation", "source_report.polymer_crystal_features[].chain_setting_angle", "source_report.polymer_crystal_features[].axial_chain_shift"],
+      "cif_targets": ["_geom_torsion.angle", "_audit.creation_method"], "detection": "any_path_present",
+      "primary_tools": ["pymupdf", "gemmi"], "alternative_tools": ["rdkit", "materials_studio", "vesta", "xtb", "quantum_espresso"], "method_zh": "有坐标时计算键角、二面角和链轴夹角；优化值必须标成理论结果。",
+      "allowed_outputs": ["source_reported", "derived_deterministic", "theory_optimized", "missing_unrecoverable"], "validation_gate": "VG-TOPO", "forbidden_claims": ["把优化后构象写成作者精修构象"]
+    },
+    {
+      "item_id": "MI-POLY-005", "category": "polymer_topology", "name_zh": "跨晶胞周期键",
+      "v1_paths": ["source_report.structure_models[].periodic_bonds[]", "source_report.polymer_crystal_features[].periodic_bonds[]"],
+      "cif_targets": ["_geom_bond.atom_site_label_1", "_geom_bond.atom_site_label_2", "_geom_bond.site_symmetry_2"], "detection": "any_path_present",
+      "primary_tools": ["ase", "networkx"], "alternative_tools": ["pymatgen", "gemmi", "materials_studio", "mercury"], "method_zh": "对称展开后用元素对距离、价态和晶格平移建立周期键；胞内键和跨胞键必须分开。",
+      "allowed_outputs": ["source_reported", "derived_conditional", "derived_validated", "missing_unrecoverable"], "validation_gate": "VG-TOPO", "forbidden_claims": ["使用无平移标签的普通键代替跨晶胞连接"]
+    },
+    {
+      "item_id": "MI-MODEL-001", "category": "structure_model", "name_zh": "坐标类型、范围、约定和单位",
+      "v1_paths": ["source_report.structure_models[].coordinate_type", "source_report.structure_models[].coordinate_scope", "source_report.structure_models[].coordinate_convention"],
+      "cif_targets": ["_atom_site.fract_x", "_atom_site.Cartn_x"], "detection": "all_paths_present",
+      "primary_tools": ["pymupdf", "gemmi"], "alternative_tools": ["spglib", "pymatgen"], "method_zh": "根据表头、公式和晶胞判断分数/笛卡尔/内坐标及不对称单元/完整晶胞范围。",
+      "allowed_outputs": ["source_reported", "normalized", "derived_validated", "missing_unrecoverable"], "validation_gate": "VG-SYM", "forbidden_claims": ["坐标约定不明时直接应用对称操作"]
+    },
+    {
+      "item_id": "MI-MODEL-002", "category": "structure_model", "name_zh": "原子标签、元素和完整原子坐标",
+      "v1_paths": ["source_report.structure_models[].atom_sites[].label", "source_report.structure_models[].atom_sites[].type_symbol", "source_report.structure_models[].atom_sites[].coordinates"],
+      "cif_targets": ["_atom_site.label", "_atom_site.type_symbol", "_atom_site.fract_x", "_atom_site.fract_y", "_atom_site.fract_z"], "detection": "all_paths_present",
+      "primary_tools": ["camelot_tabula", "pdfplumber"], "alternative_tools": ["ocrmypdf_tesseract", "gemmi", "materials_studio"], "method_zh": "逐位点提取并保留括号su；缺少坐标时只能由CSP或建模产生候选，不能视为文献复原。",
+      "allowed_outputs": ["source_reported", "normalized", "model_assumption", "theory_optimized", "missing_unrecoverable"], "validation_gate": "VG-SYM", "forbidden_claims": ["把CSP预测坐标写成原文坐标"]
+    },
+    {
+      "item_id": "MI-MODEL-003", "category": "structure_model", "name_zh": "氢原子位置与处理方式",
+      "v1_paths": ["source_report.structure_models[].hydrogen_treatment", "source_report.structure_models[].atom_sites[]"],
+      "cif_targets": ["_atom_site.calc_flag", "_refine_ls.hydrogen_treatment"], "detection": "any_path_present",
+      "primary_tools": ["pymupdf", "rdkit"], "alternative_tools": ["materials_studio", "mercury", "xtb", "quantum_espresso", "cp2k", "vasp", "castep"], "method_zh": "区分差值图找到、几何生成、骑乘模型、固定或自由精修；计算添加的H只能进入模型/理论层。",
+      "allowed_outputs": ["source_reported", "model_assumption", "theory_optimized", "missing_unrecoverable"], "validation_gate": "VG-TOPO", "forbidden_claims": ["把理想化H坐标称为实验定位"]
+    },
+    {
+      "item_id": "MI-MODEL-004", "category": "occupancy", "name_zh": "位点占位率",
+      "v1_paths": ["source_report.structure_models[].atom_sites[].occupancy"], "cif_targets": ["_atom_site.occupancy"],
+      "detection": "any_path_present", "primary_tools": ["pymupdf", "jana"], "alternative_tools": ["gsasii", "fullprof", "topas"], "method_zh": "优先提取；只有I4b及以上数据才允许重新精修。无完整数据时可建立满占位假设，但必须单独标注。",
+      "allowed_outputs": ["source_reported", "model_assumption", "experimentally_refined", "missing_unrecoverable"], "validation_gate": "VG-REFINE", "forbidden_claims": ["以CIF默认1.0、化学合理性或DFT稳定性替代实验占位率"]
+    },
+    {
+      "item_id": "MI-MODEL-005", "category": "disorder", "name_zh": "位置、构象、取向、组成和层错无序",
+      "v1_paths": ["source_report.structure_models[].disorder_model_ids[]", "source_report.polymer_crystal_features[].disorder[]"],
+      "cif_targets": ["_atom_site.disorder_group", "_refine.special_details"], "detection": "any_path_present",
+      "primary_tools": ["pymupdf", "jana"], "alternative_tools": ["gsasii", "fullprof", "topas", "materials_studio"], "method_zh": "提取作者模型；已有完整数据时比较有序和无序模型。理论枚举只能给候选。",
+      "allowed_outputs": ["source_reported", "derived_conditional", "experimentally_refined", "theory_optimized", "missing_unrecoverable"], "validation_gate": "VG-REFINE", "forbidden_claims": ["把平均结构自动解释为具体缺陷比例"]
+    },
+    {
+      "item_id": "MI-MODEL-006", "category": "geometry", "name_zh": "键长、键角、二面角和非键接触",
+      "v1_paths": ["source_report.structure_models[].bonds[]", "source_report.structure_models[].periodic_bonds[]"],
+      "cif_targets": ["_geom_bond.*", "_geom_angle.*", "_geom_torsion.*"], "detection": "any_path_present",
+      "primary_tools": ["gemmi", "pymatgen"], "alternative_tools": ["ase", "platon", "mercury", "vesta"], "method_zh": "从已验证晶胞、坐标、对称性和周期平移确定性计算，并与化学价态检查。",
+      "allowed_outputs": ["source_reported", "derived_deterministic", "derived_validated"], "validation_gate": "VG-TOPO", "forbidden_claims": ["坐标或对称设置未通过时发布几何表"]
+    },
+    {
+      "item_id": "MI-ADP-001", "category": "adp", "name_zh": "各向同性或等效位移参数及参数化类型",
+      "v1_paths": ["source_report.structure_models[].atom_sites[].adp.parameterization", "source_report.structure_models[].atom_sites[].adp.isotropic", "source_report.structure_models[].atom_sites[].adp.equivalent_isotropic"],
+      "cif_targets": ["_atom_site.U_iso_or_equiv", "_atom_site.adp_type"], "detection": "any_path_present",
+      "primary_tools": ["pymupdf", "camelot_tabula"], "alternative_tools": ["jana", "gsasii", "fullprof", "topas"], "method_zh": "提取U/B及iso/equiv含义；B和U转换进入规范化层。缺值不能由元素默认值补齐。",
+      "allowed_outputs": ["source_reported", "normalized", "experimentally_refined", "missing_unrecoverable"], "validation_gate": "VG-REFINE", "forbidden_claims": ["把B当U或把任意理论振幅当实验ADP"]
+    },
+    {
+      "item_id": "MI-ADP-002", "category": "adp", "name_zh": "完整各向异性ADP张量、坐标约定和对称约束",
+      "v1_paths": ["source_report.structure_models[].atom_sites[].adp.anisotropic_11", "source_report.structure_models[].atom_sites[].adp.anisotropic_22", "source_report.structure_models[].atom_sites[].adp.anisotropic_33", "source_report.structure_models[].atom_sites[].adp.anisotropic_12", "source_report.structure_models[].atom_sites[].adp.anisotropic_13", "source_report.structure_models[].atom_sites[].adp.anisotropic_23", "source_report.structure_models[].atom_sites[].adp.convention_description"],
+      "cif_targets": ["_atom_site_aniso.U_11", "_atom_site_aniso.U_22", "_atom_site_aniso.U_33", "_atom_site_aniso.U_12", "_atom_site_aniso.U_13", "_atom_site_aniso.U_23"], "detection": "all_paths_present",
+      "primary_tools": ["pymupdf", "spglib"], "alternative_tools": ["jana", "gsasii", "platon", "mercury", "phonopy"], "method_zh": "位点对称性只能判定哪些分量必须为零；其余缺失分量须保持缺失或由完整数据重精修。理论ADP另存。",
+      "allowed_outputs": ["source_reported", "normalized", "experimentally_refined", "theory_optimized", "missing_unrecoverable"], "validation_gate": "VG-REFINE", "forbidden_claims": ["把未报告非对角分量擅自填零"]
+    },
+    {
+      "item_id": "MI-REF-001", "category": "refinement", "name_zh": "结构解析/精修方法、软件和版本",
+      "v1_paths": ["source_report.structure_solutions[]", "source_report.refinements[].software", "source_report.refinements[].method"],
+      "cif_targets": ["_computing.structure_solution", "_computing.structure_refinement"], "detection": "any_path_present",
+      "primary_tools": ["pymupdf"], "alternative_tools": ["pdfplumber"], "method_zh": "提取作者所用程序、算法和版本；本项目软件必须写入派生事件而不是作者精修字段。",
+      "allowed_outputs": ["source_reported", "missing_unrecoverable"], "validation_gate": "VG-PROV", "forbidden_claims": ["以本项目复算软件替代作者未报告软件"]
+    },
+    {
+      "item_id": "MI-REF-002", "category": "refinement", "name_zh": "自由参数数目、约束和限制",
+      "v1_paths": ["source_report.refinements[]"], "cif_targets": ["_refine_ls.number_parameters", "_refine_ls.number_restraints"],
+      "detection": "any_path_present", "primary_tools": ["pymupdf"], "alternative_tools": ["jana", "gsasii", "fullprof", "topas"], "method_zh": "提取作者报告；只有完整重精修工程才能产生新的参数/约束计数。",
+      "allowed_outputs": ["source_reported", "experimentally_refined", "missing_unrecoverable"], "validation_gate": "VG-REFINE", "forbidden_claims": ["由坐标数量简单估算作者自由参数数目"]
+    },
+    {
+      "item_id": "MI-REF-003", "category": "refinement", "name_zh": "权重方案、目标函数和收敛标准",
+      "v1_paths": ["source_report.refinements[]"], "cif_targets": ["_refine_ls.weighting_scheme", "_refine_ls.weighting_details"],
+      "detection": "any_path_present", "primary_tools": ["pymupdf"], "alternative_tools": ["jana", "gsasii", "fullprof", "topas"], "method_zh": "从公式和软件日志提取；新的权重只能属于重新精修结果。",
+      "allowed_outputs": ["source_reported", "experimentally_refined", "missing_unrecoverable"], "validation_gate": "VG-REFINE", "forbidden_claims": ["用现代软件默认权重代替作者方法"]
+    },
+    {
+      "item_id": "MI-REF-004", "category": "refinement", "name_zh": "R、wR、Rwp、GoF、χ²及其数据基准",
+      "v1_paths": ["source_report.refinements[].fit_statistics"], "cif_targets": ["_refine_ls.R_factor_gt", "_refine_ls.wR_factor_ref", "_refine_ls.goodness_of_fit_ref"],
+      "detection": "any_path_present", "primary_tools": ["pymupdf", "camelot_tabula"], "alternative_tools": ["gemmi", "jana", "gsasii", "fullprof", "topas"], "method_zh": "提取数值及基于I、F或F²的定义；可独立回算但必须保留尺度和反射选择。",
+      "allowed_outputs": ["source_reported", "derived_validated", "experimentally_refined", "missing_unrecoverable"], "validation_gate": "VG-DIFF", "forbidden_claims": ["比较定义不同的R值而不注明"]
+    },
+    {
+      "item_id": "MI-REF-005", "category": "refinement", "name_zh": "坐标/参数su、最大位移和协方差信息",
+      "v1_paths": ["source_report.structure_models[].atom_sites[].coordinates", "source_report.refinements[]"], "cif_targets": ["_refine_ls.shift_over_su_max"],
+      "detection": "any_path_present", "primary_tools": ["pymupdf", "camelot_tabula"], "alternative_tools": ["jana", "gsasii", "fullprof", "topas"], "method_zh": "括号su直接提取；没有正规方程或协方差矩阵时不能事后恢复。",
+      "allowed_outputs": ["source_reported", "experimentally_refined", "missing_unrecoverable"], "validation_gate": "VG-REFINE", "forbidden_claims": ["用提取置信度、DFT偏差或末位数字代替su"]
+    },
+    {
+      "item_id": "MI-REF-006", "category": "refinement", "name_zh": "差值密度极值、残差图和拟合诊断",
+      "v1_paths": ["source_report.refinements[]"], "cif_targets": ["_refine.diff_density_max", "_refine.diff_density_min"],
+      "detection": "any_path_present", "primary_tools": ["pymupdf"], "alternative_tools": ["jana", "gsasii", "platon"], "method_zh": "原文未报告且无完整复算数据时不可恢复；重新精修结果必须单列。",
+      "allowed_outputs": ["source_reported", "experimentally_refined", "missing_unrecoverable"], "validation_gate": "VG-REFINE", "forbidden_claims": ["从R因子推测残差密度"]
+    },
+    {
+      "item_id": "MI-REF-007", "category": "refinement", "name_zh": "完整结构因子文件",
+      "v1_paths": ["source_report.datasets[]"], "cif_targets": ["_refln.*"], "detection": "any_path_present",
+      "primary_tools": ["gemmi"], "alternative_tools": ["jana", "gsasii", "fullprof", "topas"], "method_zh": "只有完整反射数据才生成投稿结构因子文件；由坐标计算的Fc不能替代Fo。",
+      "allowed_outputs": ["source_reported", "experimentally_refined", "missing_unrecoverable"], "validation_gate": "VG-REFINE", "forbidden_claims": ["把计算Fc文件称为实验结构因子文件"]
+    },
+    {
+      "item_id": "MI-VAL-001", "category": "validation", "name_zh": "公式—Z—占位率—多重性一致性",
+      "v1_paths": ["validation_report.findings[]", "validation_report.assessments[]"], "cif_targets": ["checkCIF CELLZ"],
+      "detection": "any_path_present", "primary_tools": ["checkcif", "gemmi"], "alternative_tools": ["platon", "pymatgen"], "method_zh": "逐元素比较formula×Z与Σ(多重性×占位率)，并报告公式基准。",
+      "allowed_outputs": ["derived_validated", "missing_unrecoverable"], "validation_gate": "VG-CONTENT", "forbidden_claims": ["一致性失败时发布Z或密度"]
+    },
+    {
+      "item_id": "MI-VAL-002", "category": "validation", "name_zh": "空间群变换往返与结构等价性",
+      "v1_paths": ["normalization_layer.normalization_events[]", "validation_report.findings[]"], "cif_targets": ["_space_group.transform_Pp_abc"],
+      "detection": "any_path_present", "primary_tools": ["spglib", "gemmi"], "alternative_tools": ["bilbao", "platon"], "method_zh": "验证晶格、坐标、ADP和hkl的正逆变换，并比较变换前后的d与Fc。",
+      "allowed_outputs": ["normalized", "derived_validated"], "validation_gate": "VG-SYM", "forbidden_claims": ["未验证逆变换即宣称标准化完成"]
+    },
+    {
+      "item_id": "MI-VAL-003", "category": "validation", "name_zh": "周期成键、价态、链维度和链数验证",
+      "v1_paths": ["validation_report.findings[]", "source_report.structure_models[].periodic_bonds[]"], "cif_targets": ["_geom_bond.*"],
+      "detection": "any_path_present", "primary_tools": ["ase", "networkx"], "alternative_tools": ["pymatgen", "mercury", "vesta", "materials_studio"], "method_zh": "周期图检查端点、平移、价态、连通分量和非零绕行向量；再与重复单元计数交叉验证。",
+      "allowed_outputs": ["derived_validated", "missing_unrecoverable"], "validation_gate": "VG-TOPO", "forbidden_claims": ["只通过可视化而无机器拓扑检查即发布链数"]
+    },
+    {
+      "item_id": "MI-VAL-004", "category": "validation", "name_zh": "衍射d间距、系统消光、Fc和R值复算",
+      "v1_paths": ["validation_report.findings[]", "source_report.datasets[].reflections[]"], "cif_targets": ["_refln.F_calc", "_refine_ls.R_factor_gt"],
+      "detection": "any_path_present", "primary_tools": ["gemmi"], "alternative_tools": ["gsasii", "jana", "fullprof", "topas"], "method_zh": "先验证设置变换不改变d/Fc，再与作者Fc/Fo比较；记录尺度、反射集合和指标。",
+      "allowed_outputs": ["derived_validated", "experimentally_refined", "missing_unrecoverable"], "validation_gate": "VG-DIFF", "forbidden_claims": ["使用不同反射集合或尺度直接比较R值"]
+    },
+    {
+      "item_id": "MI-VAL-005", "category": "validation", "name_zh": "几何/能量合理性验证",
+      "v1_paths": ["source_report.source_reported_computations[]", "derivation_layer.derivation_events[]"], "cif_targets": ["_computing.details", "_audit.creation_method"],
+      "detection": "any_path_present", "primary_tools": ["xtb", "quantum_espresso"], "alternative_tools": ["cp2k", "vasp", "castep"], "method_zh": "固定实验晶胞预优化与色散修正周期DFT；输出坐标、能量、力、应力和优化后对称性。",
+      "allowed_outputs": ["theory_optimized", "derived_validated", "missing_unrecoverable"], "validation_gate": "VG-TOPO", "forbidden_claims": ["用理论稳定性替代实验占位、ADP或R因子"]
+    },
+    {
+      "item_id": "MI-REL-001", "category": "release", "name_zh": "CIF语法、字典、文件一致性和出版警报",
+      "v1_paths": ["validation_report.schema_valid", "validation_report.findings[]", "validation_report.assessments[]"],
+      "cif_targets": ["_audit.*", "checkCIF report"], "detection": "all_paths_present", "primary_tools": ["checkcif", "gemmi"], "alternative_tools": ["platon"],
+      "method_zh": "先做JSON Schema和语义验证，再导出CIF并运行checkCIF；A级/B级警报必须解决或解释。",
+      "allowed_outputs": ["derived_validated", "missing_unrecoverable"], "validation_gate": "VG-RELEASE", "forbidden_claims": ["存在阻断警报时称为现代出版级CIF"]
+    }
+  ],
+  "release_profiles": {
+    "candidate_cif": {
+      "minimum_input_grade": "I3",
+      "required_gates": ["VG-PROV", "VG-SYM", "VG-CELL", "VG-CONTENT", "VG-TOPO"],
+      "allowed_origins": ["source_reported", "normalized", "derived_deterministic", "derived_conditional", "derived_validated", "model_assumption", "theory_optimized"],
+      "required_label": "candidate_not_for_deposition"
+    },
+    "experimentally_cross_checked_candidate": {
+      "minimum_input_grade": "I4a",
+      "required_gates": ["VG-PROV", "VG-SYM", "VG-CELL", "VG-CONTENT", "VG-TOPO", "VG-DIFF"],
+      "allowed_origins": ["source_reported", "normalized", "derived_deterministic", "derived_conditional", "derived_validated", "model_assumption"],
+      "required_label": "experimentally_cross_checked_but_not_rerefined"
+    },
+    "publication_grade_cif": {
+      "minimum_input_grade": "I5",
+      "required_gates": ["VG-PROV", "VG-SYM", "VG-CELL", "VG-CONTENT", "VG-TOPO", "VG-DIFF", "VG-REFINE", "VG-RELEASE"],
+      "allowed_origins": ["source_reported", "normalized", "derived_deterministic", "derived_validated", "experimentally_refined"],
+      "disallowed_origins_for_required_experimental_fields": ["externally_corroborated", "model_assumption", "theory_optimized", "missing_unrecoverable"]
+    }
+  }
+}

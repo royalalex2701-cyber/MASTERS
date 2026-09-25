@@ -1,0 +1,1420 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:polycryst:rules:semantic-validation:1.0.0",
+  "rule_set_id": "urn:polycryst:rules:semantic-validation:1.0.0",
+  "rule_set_version": "1.0.0",
+  "target_schema_id": "urn:polycryst:schema:literature-record:1.0.0",
+  "title": "PolyCryst semantic validation rules",
+  "title_zh": "PolyCryst 语义验证规则",
+  "description": "Machine-readable cross-object and crystallographic checks. The validator reports findings and never mutates source-reported content.",
+  "x-description-zh": "用于跨对象关系和晶体学一致性检查的机器可读规则。验证器只报告问题，绝不修改原文报告内容。",
+  "non_mutation_policy": {
+    "source_report_is_immutable": true,
+    "validator_may_autocorrect": false,
+    "source_anomalies_are_retained": true,
+    "description": "Even physically implausible source values remain in source_report and receive findings; corrected interpretations belong in normalization or derivation events.",
+    "description_zh": "即使原文数值在物理上不合理，也必须保留在 source_report 中并产生问题记录；修正解释只能进入规范化层或派生层。"
+  },
+  "result_values": ["pass", "fail", "not_applicable", "not_evaluated"],
+  "severity_definitions": {
+    "fatal": {
+      "description": "The record graph cannot be interpreted reliably.",
+      "description_zh": "记录关系已损坏，无法可靠解释。"
+    },
+    "error": {
+      "description": "A deterministic invariant is violated in an active relationship, normalization or derivation.",
+      "description_zh": "活动关系、规范化或派生结果违反明确不变量。"
+    },
+    "review_required": {
+      "description": "The source may be unusual, contradictory or extraction-risky and needs human judgement.",
+      "description_zh": "原文可能特殊、矛盾或提取风险较高，需要人工判断。"
+    },
+    "warning": {
+      "description": "A limitation or atypical condition that may block a use case but is not necessarily wrong.",
+      "description_zh": "存在信息限制或异常情形，可能阻断某个用途，但不一定是错误。"
+    },
+    "info": {
+      "description": "An informational result with no implied fault.",
+      "description_zh": "信息提示，不表示错误。"
+    }
+  },
+  "finding_output_fields": [
+    "finding_id",
+    "rule_id",
+    "rule_set_version",
+    "result",
+    "severity",
+    "status",
+    "entity_refs",
+    "json_pointers",
+    "related_claim_ids",
+    "related_evidence_span_ids",
+    "blocks_dimensions",
+    "message",
+    "message_zh"
+  ],
+  "rule_code_policy": {
+    "pattern": "^PCX-[A-Z]+-[0-9]{3}$",
+    "codes_are_immutable": true,
+    "logic_breaking_change_requires_new_rule_set_version": true
+  },
+  "rules": [
+    {
+      "rule_id": "PCX-ID-001",
+      "domain": "identifier_and_reference",
+      "title": "Local identifiers are unique",
+      "title_zh": "局部ID唯一",
+      "description": "Every addressable local identifier must be unique within the complete literature record package.",
+      "description_zh": "文献提取包内所有可寻址局部ID必须唯一。",
+      "severity": "fatal",
+      "check": {"operator": "unique_identifiers", "scope": "document_package", "field_pattern": "*_id"},
+      "release_blocking": true,
+      "blocks_dimensions": ["kg_linkability"]
+    },
+    {
+      "rule_id": "PCX-ID-002",
+      "domain": "identifier_and_reference",
+      "title": "References resolve to the expected type",
+      "title_zh": "引用解析到正确对象类型",
+      "description": "Every local or global reference must resolve and the referenced entity type must match the reference field.",
+      "description_zh": "每个局部或全局引用都必须能够解析，且对象类型必须与引用字段一致。",
+      "severity": "fatal",
+      "check": {"operator": "typed_reference_integrity", "scope": "document_package"},
+      "release_blocking": true,
+      "blocks_dimensions": ["source_fidelity", "csp_source_input_complete", "csp_energy_search_ready", "csp_diffraction_guided_ready", "ml_eligibility", "kg_linkability"]
+    },
+    {
+      "rule_id": "PCX-ID-003",
+      "domain": "identifier_and_reference",
+      "title": "Global identifiers are stable and one-to-one",
+      "title_zh": "全局ID稳定且一一对应",
+      "description": "A published global URN cannot be reassigned, and a local object cannot map to multiple active global identifiers.",
+      "description_zh": "已发布的全局URN不得重新分配，同一局部对象不得映射到多个活动全局ID。",
+      "severity": "fatal",
+      "check": {"operator": "stable_global_identifier_mapping"},
+      "release_blocking": true,
+      "blocks_dimensions": ["kg_linkability", "ml_eligibility"]
+    },
+    {
+      "rule_id": "PCX-ID-004",
+      "domain": "identifier_and_reference",
+      "title": "Directed provenance relations are acyclic",
+      "title_zh": "有向谱系关系无循环",
+      "description": "Associated-resource relations, normalization and derivation inputs, claim replacement links and model input-output lineage must not form cycles.",
+      "description_zh": "关联资源关系、规范化与派生输入、claim替代关系以及模型输入—输出谱系不得形成循环。",
+      "severity": "fatal",
+      "check": {
+        "operator": "acyclic_relation_graph",
+        "edge_sources": [
+          {"field_pattern": "/associated_resources/*/relation", "allowed_values": ["supplement_to", "correction_to"]},
+          {"embedded_field": "replaces_claim_ids", "schema_definition": "urn:polycryst:schema:common:1.0.0#/$defs/claim_meta"},
+          {"field_pattern": "/normalization_layer/normalization_events/*/inputs"},
+          {"field_pattern": "/derivation_layer/derivation_events/*/inputs"},
+          {
+            "field_patterns": [
+              "/source_report/structure_solutions/*/input_model_ids",
+              "/source_report/structure_solutions/*/selected_model_id",
+              "/source_report/refinements/*/input_model_ids",
+              "/source_report/refinements/*/output_model_ids",
+              "/source_report/source_reported_computations/*/input_model_ids",
+              "/source_report/source_reported_computations/*/output_model_ids"
+            ]
+          }
+        ]
+      },
+      "release_blocking": true,
+      "blocks_dimensions": ["source_fidelity", "ml_eligibility", "kg_linkability"]
+    },
+    {
+      "rule_id": "PCX-ID-005",
+      "domain": "identifier_and_reference",
+      "title": "Selected identifiers belong to their candidate set",
+      "title_zh": "选定ID属于对应候选集",
+      "description": "Any selected or preferred identifier must resolve to an active member of the referenced candidate or conflict set.",
+      "description_zh": "任何 selected 或 preferred ID 都必须指向对应候选集或冲突集中的活动成员。",
+      "severity": "error",
+      "check": {
+        "operator": "membership_reference_integrity",
+        "memberships": [
+          {
+            "selected_id_pattern": "/source_report/indexing_results/*/selected_candidate_id",
+            "candidate_collection_pattern": "/source_report/indexing_results/*/candidates",
+            "candidate_id_field": "candidate_id",
+            "required_parent_status": "accepted_solution"
+          },
+          {
+            "selected_id_pattern": "/source_report/structure_solutions/*/selected_model_id",
+            "candidate_collection_pattern": "/source_report/structure_solutions/*/candidates",
+            "candidate_id_field": "model_id",
+            "required_parent_status": "reported_success"
+          },
+          {
+            "selected_id_pattern": "/conflict_sets/*/selection/preferred_claim_id",
+            "candidate_collection_pattern": "/conflict_sets/*/claim_ids",
+            "candidate_id_field": "$value"
+          }
+        ]
+      },
+      "release_blocking": true,
+      "blocks_dimensions": ["source_fidelity", "csp_source_input_complete", "ml_eligibility", "kg_linkability"]
+    },
+    {
+      "rule_id": "PCX-ID-006",
+      "domain": "identifier_and_reference",
+      "title": "Published claims use immutable revision links",
+      "title_zh": "已发布主张采用不可变修订关系",
+      "description": "A published claim is not overwritten; a correction creates a new claim that references the old claim through replaces_claim_ids.",
+      "description_zh": "已发布主张不得原地覆盖；更正必须新建主张并通过 replaces_claim_ids 指向旧主张。",
+      "severity": "error",
+      "check": {"operator": "immutable_claim_revision"},
+      "release_blocking": true,
+      "blocks_dimensions": ["source_fidelity", "ml_eligibility", "kg_linkability"]
+    },
+    {
+      "rule_id": "PCX-SRC-001",
+      "domain": "source_fidelity",
+      "title": "Source report contains only source-reported content",
+      "title_zh": "来源层只包含文献明确报告内容",
+      "description": "source_report may contain only content explicitly reported in the primary document, a linked supplementary document, or a linked correction document.",
+      "description_zh": "source_report 只能保存主文献、明确关联的补充材料或明确关联的勘误/更正文献中报告的内容。",
+      "severity": "error",
+      "check": {
+        "operator": "provenance_layer_membership",
+        "layer_pointer": "/source_report",
+        "source_artifact_reference_field": "/source_report/evidence_spans/*/source_artifact_id",
+        "artifact_collection_pointers": [
+          "/primary_document/source_artifact",
+          "/associated_resources/*/artifact",
+          "/source_report/artifacts"
+        ],
+        "source_report_artifact_owner_contract": {
+          "artifact_pointer": "/source_report/artifacts/*",
+          "applies_when_origin": "source_provided",
+          "owner_field": "source_document_or_resource_id",
+          "allowed_owner_id_pointers": [
+            "/primary_document/document_id",
+            "/associated_resources/*/resource_id"
+          ],
+          "owner_resource_relation_role_pairs": [
+            {"relation": "supplement_to", "artifact_role": "supplementary_document"},
+            {"relation": "correction_to", "artifact_role": "correction_document"}
+          ]
+        },
+        "allowed_artifact_origin_values": ["source_provided"],
+        "allowed_document_sources": [
+          {
+            "document_pointer": "/primary_document",
+            "artifact_pointer": "/primary_document/source_artifact",
+            "artifact_role": "primary_document"
+          },
+          {
+            "document_pointer": "/associated_resources/*",
+            "relation": "supplement_to",
+            "artifact_pointer": "/associated_resources/*/artifact",
+            "artifact_role": "supplementary_document"
+          },
+          {
+            "document_pointer": "/associated_resources/*",
+            "relation": "correction_to",
+            "artifact_pointer": "/associated_resources/*/artifact",
+            "artifact_role": "correction_document"
+          }
+        ]
+      },
+      "release_blocking": true,
+      "blocks_dimensions": ["source_fidelity", "minimum_scope_c", "ml_eligibility", "kg_linkability"]
+    },
+    {
+      "rule_id": "PCX-SRC-002",
+      "domain": "source_fidelity",
+      "title": "Original wording and notation remain recoverable",
+      "title_zh": "原文字词和记号可恢复",
+      "description": "Reported names, values, units, space-group notation, settings and qualifiers retain reported_text or an equivalent exact source transcription.",
+      "description_zh": "原文名称、数值、单位、空间群写法、setting和限定语必须保留 reported_text 或等价的精确转录。",
+      "severity": "error",
+      "check": {"operator": "reported_text_present_for_source_claims"},
+      "release_blocking": true,
+      "blocks_dimensions": ["source_fidelity", "evidence_coverage", "kg_linkability"]
+    },
+    {
+      "rule_id": "PCX-SRC-003",
+      "domain": "source_fidelity",
+      "title": "Computed or reference values do not masquerade as source facts",
+      "title_zh": "计算值或参考值不得冒充来源事实",
+      "description": "Calculated, normalized, inferred or project-reference values must not be stored as source-reported claims.",
+      "description_zh": "计算、规范化、推断或项目参考值不得保存为来源报告主张。",
+      "severity": "error",
+      "check": {
+        "operator": "forbid_origin_in_layer",
+        "layer_pointer": "/source_report",
+        "forbidden_value_origin_values": ["normalized", "derived", "project_reference"],
+        "forbid_extractor_generated_scientific_values": true,
+        "curator_computation_target_layer": "/derivation_layer"
+      },
+      "release_blocking": true,
+      "blocks_dimensions": ["source_fidelity", "minimum_scope_c", "csp_source_input_complete", "ml_eligibility"]
+    },
+    {
+      "rule_id": "PCX-SRC-004",
+      "domain": "source_fidelity",
+      "title": "Author disposition is preserved",
+      "title_zh": "忠实保留作者判断状态",
+      "description": "Accepted, preferred, candidate, rejected, alternative, unresolved, failed and not_stated source dispositions remain distinct; process success, ambiguity and failure statuses remain a separate dimension.",
+      "description_zh": "作者接受、优选、候选、否定、备选、未决、失败和未说明等判断必须保持区分；过程成功、歧义与失败状态还必须作为另一维度保存。",
+      "severity": "error",
+      "check": {
+        "operator": "author_disposition_preservation",
+        "disposition_fields": [
+          {
+            "field_patterns": [
+              "/source_report/unit_cells/*/author_disposition",
+              "/source_report/indexing_results/*/candidates/*/author_disposition"
+            ],
+            "allowed_values": ["accepted", "preferred", "candidate", "rejected", "unresolved", "not_stated"]
+          },
+          {
+            "field_pattern": "/source_report/structure_models/*/author_disposition",
+            "allowed_values": ["accepted", "preferred", "candidate", "rejected", "alternative", "unresolved", "failed", "not_stated"]
+          },
+          {
+            "field_patterns": [
+              "/source_report/structure_solutions/*/candidates/*/author_disposition",
+              "/source_report/source_reported_computations/*/author_disposition"
+            ],
+            "allowed_values": ["accepted", "preferred", "candidate", "rejected", "unresolved", "failed", "not_stated"]
+          }
+        ],
+        "separate_process_status_fields": [
+          {
+            "field_pattern": "/source_report/indexing_results/*/status",
+            "allowed_values": ["accepted_solution", "candidates_only", "ambiguous", "failed"]
+          },
+          {
+            "field_pattern": "/source_report/structure_solutions/*/status",
+            "allowed_values": ["reported_success", "candidates_only", "ambiguous", "reported_failure"]
+          },
+          {
+            "field_pattern": "/source_report/refinements/*/status",
+            "allowed_values": ["reported_success", "reported_partial", "reported_failure", "method_only", "ambiguous_in_source"]
+          }
+        ]
+      },
+      "release_blocking": true,
+      "blocks_dimensions": ["source_fidelity", "minimum_scope_c", "csp_source_input_complete", "ml_eligibility", "kg_linkability"]
+    },
+    {
+      "rule_id": "PCX-SRC-005",
+      "domain": "source_fidelity",
+      "title": "Missing source values are not silently completed",
+      "title_zh": "不静默补全原文缺失值",
+      "description": "Crystallographic conventions or common chemical knowledge cannot be written as values explicitly reported by the authors.",
+      "description_zh": "不能把晶体学惯例或常见化学知识写成作者明确报告值。",
+      "severity": "error",
+      "check": {
+        "operator": "no_silent_source_completion",
+        "polymer_identity_missing_field_pattern": "/source_report/polymer_entities/*/identity_missing",
+        "rule": "identity_missing is preserved as an explicit source-layer missing value and must not be replaced by a normalized or project-reference identity",
+        "rule_zh": "identity_missing必须作为来源层明确缺失状态保留，不能被规范化身份或项目参考身份覆盖。"
+      },
+      "release_blocking": true,
+      "blocks_dimensions": ["source_fidelity", "minimum_scope_c", "csp_source_input_complete"]
+    },
+    {
+      "rule_id": "PCX-SRC-006",
+      "domain": "source_fidelity",
+      "title": "Claim lifecycle and scientific disposition are separate",
+      "title_zh": "主张生命周期与科学判断分离",
+      "description": "The claim.status values superseded and rejected are claim-lifecycle states. They must not be interpreted as author_disposition=rejected or any other source scientific outcome.",
+      "description_zh": "claim.status 中的 superseded 和 rejected 是主张生命周期状态，不能解释成 author_disposition=rejected 或其他作者科学判断。",
+      "severity": "error",
+      "check": {
+        "operator": "separate_status_dimensions",
+        "lifecycle_field": "claim.status",
+        "allowed_lifecycle_values": ["active", "superseded", "rejected", "conflicted"],
+        "scientific_disposition_field": "author_disposition",
+        "scientific_rejection_value": "rejected"
+      },
+      "release_blocking": true,
+      "blocks_dimensions": ["source_fidelity", "ml_eligibility", "kg_linkability"]
+    },
+    {
+      "rule_id": "PCX-EVD-001",
+      "domain": "evidence",
+      "title": "Every active source claim has evidence",
+      "title_zh": "每条活动来源主张都有证据",
+      "description": "Every active source claim must reference at least one resolvable evidence span.",
+      "description_zh": "每条活动来源主张必须引用至少一个可解析的证据片段。",
+      "severity": "error",
+      "check": {
+        "operator": "minimum_resolvable_references",
+        "claim_schema_definition": "urn:polycryst:schema:common:1.0.0#/$defs/claim_meta",
+        "applicable_claim_status": "active",
+        "reference_field": "evidence_span_ids",
+        "target_collection_pointer": "/source_report/evidence_spans",
+        "target_id_field": "evidence_span_id",
+        "minimum": 1
+      },
+      "release_blocking": true,
+      "blocks_dimensions": ["source_fidelity", "evidence_coverage", "minimum_scope_c", "ml_eligibility", "kg_linkability"]
+    },
+    {
+      "rule_id": "PCX-EVD-002",
+      "domain": "evidence",
+      "title": "Evidence locators resolve to source artifacts",
+      "title_zh": "证据位置可定位到来源文件",
+      "description": "Each evidence_span.source_artifact_id must resolve to an available or access-restricted source-provided artifact within the primary-document-plus-linked-resource record. unavailable and not_reported artifacts cannot serve as resolvable evidence sources. The span must contain at least one of locator, verbatim_text or artifact_id, as defined by the schema.",
+      "description_zh": "每个evidence_span.source_artifact_id必须解析到本主文献及其关联资源记录中 availability 为 available 或 restricted 的 source_provided artifact；unavailable 和 not_reported 的artifact不能作为可解析证据来源。证据片段还必须按Schema至少包含locator、verbatim_text或artifact_id之一。",
+      "severity": "fatal",
+      "check": {
+        "operator": "evidence_artifact_and_locator_integrity",
+        "evidence_collection_pointer": "/source_report/evidence_spans",
+        "source_artifact_reference_field": "source_artifact_id",
+        "artifact_collection_pointers": [
+          "/primary_document/source_artifact",
+          "/associated_resources/*/artifact",
+          "/source_report/artifacts"
+        ],
+        "artifact_id_field": "artifact_id",
+        "required_artifact_origin_value": "source_provided",
+        "allowed_artifact_availability_values": ["available", "restricted"],
+        "disallowed_artifact_availability_values": ["unavailable", "not_reported"],
+        "source_report_artifact_owner_field": "source_document_or_resource_id",
+        "required_location_alternatives": ["locator", "verbatim_text", "artifact_id"],
+        "source_scope_rule_id": "PCX-SRC-001"
+      },
+      "release_blocking": true,
+      "blocks_dimensions": ["source_fidelity", "evidence_coverage", "minimum_scope_c", "ml_eligibility", "kg_linkability"]
+    },
+    {
+      "rule_id": "PCX-EVD-003",
+      "domain": "evidence",
+      "title": "Critical leaves have field-level claims",
+      "title_zh": "关键叶字段具有字段级主张",
+      "description": "Unit-cell values, symmetry, chain parameters, coordinate components, occupancy, ADP components, reflection values, density and fit statistics require individually addressable claims.",
+      "description_zh": "晶胞值、对称性、链参数、坐标分量、占位率、ADP分量、反射值、密度和拟合指标必须具有可单独寻址的主张。",
+      "severity": "error",
+      "check": {"operator": "critical_field_claim_coverage", "granularity": "leaf_field"},
+      "release_blocking": true,
+      "blocks_dimensions": ["evidence_coverage", "minimum_scope_c", "csp_source_input_complete", "ml_eligibility"]
+    },
+    {
+      "rule_id": "PCX-EVD-004",
+      "domain": "evidence",
+      "title": "Shared evidence does not erase claim granularity",
+      "title_zh": "共享证据不降低主张粒度",
+      "description": "Multiple field-level claims may share one table row or figure region, but each claim remains separately identifiable.",
+      "description_zh": "多个字段级主张可以共享同一表格行或图像区域，但每条主张仍需独立标识。",
+      "severity": "warning",
+      "check": {"operator": "shared_evidence_with_distinct_claims"},
+      "release_blocking": false,
+      "blocks_dimensions": ["evidence_coverage"]
+    },
+    {
+      "rule_id": "PCX-EVD-005",
+      "domain": "evidence",
+      "title": "Digitized values record calibration and uncertainty",
+      "title_zh": "图像数字化值记录标定与误差",
+      "description": "Values digitized from figures must identify the evidence region, calibration, method and completed review. Digitization uncertainty or limitations, when assessed, are recorded in figure_digitization.notes or review.note rather than as source scientific uncertainty.",
+      "description_zh": "从图中数字化的数值必须记录证据区域、坐标标定、数字化方法并完成审核；评估得到的数字化误差或限制写入figure_digitization.notes或review.note，不能冒充来源科学不确定度。",
+      "severity": "review_required",
+      "check": {
+        "operator": "digitization_metadata_complete",
+        "figure_digitization_collection_pointer": "/source_report/figure_digitizations",
+        "required_fields": ["evidence_span_id", "method", "axis_calibration", "review"],
+        "limitation_note_fields": ["notes", "review.note"],
+        "forbid_scientific_uncertainty_substitution": true
+      },
+      "release_blocking": false,
+      "blocks_dimensions": ["risk_review", "evidence_coverage", "minimum_scope_c", "csp_diffraction_guided_ready", "ml_eligibility"]
+    },
+    {
+      "rule_id": "PCX-EVD-006",
+      "domain": "evidence",
+      "title": "Extractor-generated files have the correct role",
+      "title_zh": "提取系统生成文件角色正确",
+      "description": "A CSV or JSON created by the extractor must not be labelled as author-provided raw or supplementary data.",
+      "description_zh": "提取系统生成的CSV或JSON不得标为作者提供的原始数据或补充数据。",
+      "severity": "error",
+      "check": {"operator": "artifact_role_matches_provenance"},
+      "release_blocking": true,
+      "blocks_dimensions": ["source_fidelity", "evidence_coverage", "ml_eligibility", "kg_linkability"]
+    },
+    {
+      "rule_id": "PCX-EVD-007",
+      "domain": "evidence",
+      "title": "Missing reasons are semantically distinct",
+      "title_zh": "缺失原因语义明确区分",
+      "description": "not_reported, not_applicable, unavailable, illegible, ambiguous_in_source, conflicting_in_source, not_yet_extracted and explicitly_unknown_by_authors are not interchangeable. Module-level coverage additionally separates source_availability from extraction_progress.",
+      "description_zh": "not_reported、not_applicable、unavailable、illegible、ambiguous_in_source、conflicting_in_source、not_yet_extracted 和 explicitly_unknown_by_authors 不得混用；模块级coverage还必须把source_availability与extraction_progress分开。",
+      "severity": "error",
+      "check": {
+        "operator": "missing_reason_semantics",
+        "allowed_missing_reason_values": [
+          "not_reported",
+          "not_applicable",
+          "unavailable",
+          "illegible",
+          "ambiguous_in_source",
+          "conflicting_in_source",
+          "not_yet_extracted",
+          "explicitly_unknown_by_authors"
+        ],
+        "coverage_pointer": "/source_report/coverage",
+        "coverage_dimensions": ["source_availability", "extraction_progress"]
+      },
+      "release_blocking": false,
+      "blocks_dimensions": ["source_fidelity", "evidence_coverage", "csp_source_input_complete", "ml_eligibility"]
+    },
+    {
+      "rule_id": "PCX-CNF-001",
+      "domain": "conflict_management",
+      "title": "Conflicting source claims are all retained",
+      "title_zh": "冲突来源主张全部保留",
+      "description": "All source claims in a documented conflict remain active or superseded with explicit history and belong to one conflict set.",
+      "description_zh": "冲突中的全部来源主张必须保留并具有明确历史，同时归入同一冲突集。",
+      "severity": "error",
+      "check": {"operator": "conflict_claim_retention"},
+      "release_blocking": true,
+      "blocks_dimensions": ["source_fidelity", "ml_eligibility", "kg_linkability"]
+    },
+    {
+      "rule_id": "PCX-CNF-002",
+      "domain": "conflict_management",
+      "title": "Conflict selections do not overwrite claims",
+      "title_zh": "冲突选择不覆盖原始主张",
+      "description": "A preferred claim is represented by a separate conflict selection object and never replaces the source claims.",
+      "description_zh": "推荐值必须由独立的冲突选择对象表示，不能覆盖来源主张。",
+      "severity": "error",
+      "check": {"operator": "separate_conflict_selection"},
+      "release_blocking": true,
+      "blocks_dimensions": ["source_fidelity", "ml_eligibility", "kg_linkability"]
+    },
+    {
+      "rule_id": "PCX-CNF-003",
+      "domain": "conflict_management",
+      "title": "Machine preference remains a suggestion",
+      "title_zh": "机器优选保持为建议",
+      "description": "A machine-generated preference cannot be marked human-confirmed or change the source's unresolved status.",
+      "description_zh": "机器生成的推荐不能标为人工确认，也不能改变作者未决状态。",
+      "severity": "error",
+      "check": {"operator": "machine_selection_status_integrity"},
+      "release_blocking": true,
+      "blocks_dimensions": ["risk_review", "source_fidelity", "ml_eligibility"]
+    },
+    {
+      "rule_id": "PCX-CNF-004",
+      "domain": "conflict_management",
+      "title": "Human conflict selection is auditable",
+      "title_zh": "人工冲突选择可审计",
+      "description": "A human-confirmed preferred claim records reviewer, time, rationale, confidence and review status.",
+      "description_zh": "人工确认的推荐值必须记录审核者、时间、理由、置信度和审核状态。",
+      "severity": "review_required",
+      "check": {"operator": "conflict_selection_audit_metadata"},
+      "release_blocking": false,
+      "blocks_dimensions": ["risk_review", "csp_source_input_complete", "ml_eligibility"]
+    },
+    {
+      "rule_id": "PCX-CNF-005",
+      "domain": "conflict_management",
+      "title": "Unresolved conflicts remain visible downstream",
+      "title_zh": "未解决冲突在下游保持可见",
+      "description": "An unresolved conflict produces conflicting_items and cannot silently supply a unique CSP or supervised-ML input.",
+      "description_zh": "未解决冲突必须进入 conflicting_items，不能静默提供唯一的CSP或监督学习输入。",
+      "severity": "warning",
+      "check": {"operator": "unresolved_conflict_propagation"},
+      "release_blocking": false,
+      "blocks_dimensions": ["csp_source_input_complete", "csp_energy_search_ready", "csp_diffraction_guided_ready", "ml_eligibility"]
+    },
+    {
+      "rule_id": "PCX-NORM-001",
+      "domain": "normalization",
+      "title": "Normalizations reference source inputs",
+      "title_zh": "规范化引用来源输入",
+      "description": "Every normalization event references one or more resolvable source claims or source entities.",
+      "description_zh": "每条规范化事件必须引用一个或多个可解析的来源主张或来源实体。",
+      "severity": "fatal",
+      "check": {"operator": "normalization_input_integrity"},
+      "release_blocking": true,
+      "blocks_dimensions": ["source_fidelity", "csp_source_input_complete", "ml_eligibility", "kg_linkability"]
+    },
+    {
+      "rule_id": "PCX-NORM-002",
+      "domain": "normalization",
+      "title": "Normalization is reproducible",
+      "title_zh": "规范化可复现",
+      "description": "Each normalization records operation, rule or mapping version, agent and timestamp.",
+      "description_zh": "每条规范化必须记录操作、规则或映射版本、执行者和时间。",
+      "severity": "error",
+      "check": {"operator": "normalization_method_metadata"},
+      "release_blocking": true,
+      "blocks_dimensions": ["csp_source_input_complete", "ml_eligibility", "kg_linkability"]
+    },
+    {
+      "rule_id": "PCX-NORM-003",
+      "domain": "normalization",
+      "title": "Normalization preserves scientific meaning",
+      "title_zh": "规范化不改变科学含义",
+      "description": "Unit, symbol and controlled-vocabulary normalization must be reversible or explicitly mapped without adding an unsupported scientific conclusion.",
+      "description_zh": "单位、符号和受控词表规范化必须可逆或有明确映射，不能增加无依据的科学结论。",
+      "severity": "error",
+      "check": {"operator": "semantics_preserving_normalization"},
+      "release_blocking": true,
+      "blocks_dimensions": ["source_fidelity", "crystallographic_consistency", "csp_source_input_complete", "ml_eligibility"]
+    },
+    {
+      "rule_id": "PCX-NORM-004",
+      "domain": "normalization",
+      "title": "Ambiguous mappings do not become exact links",
+      "title_zh": "歧义映射不得变成精确关联",
+      "description": "An ambiguous polymer, phase or space-group mapping remains candidate or unresolved until reviewed.",
+      "description_zh": "存在歧义的聚合物、晶型或空间群映射必须保持候选或未决，直至人工审核。",
+      "severity": "review_required",
+      "check": {"operator": "mapping_cardinality_and_status"},
+      "release_blocking": false,
+      "blocks_dimensions": ["risk_review", "csp_source_input_complete", "ml_eligibility", "kg_linkability"]
+    },
+    {
+      "rule_id": "PCX-NORM-005",
+      "domain": "normalization",
+      "title": "Project chemical references are identified as non-source",
+      "title_zh": "项目化学参考结构标明非来源报告",
+      "description": "A project reference repeat unit is allowed only for an unambiguous common homopolymer identity established by a human-reviewed exact canonical link, and is explicitly marked project_reference_only and not_reported_by_source.",
+      "description_zh": "项目参考重复单元只允许用于经人工审核、精确规范链接确认的无歧义常见均聚物身份，并且必须明确标为project_reference_only和not_reported_by_source。",
+      "severity": "error",
+      "check": {
+        "operator": "project_reference_eligibility_and_origin",
+        "required_eligibility_scope": "unambiguous_common_homopolymer",
+        "required_canonical_link_mapping_strength": "exact_match",
+        "required_canonical_link_review_status": "human_verified",
+        "require_source_polymer_match": true,
+        "require_canonical_global_id_match": true,
+        "required_origin_flags": {"project_reference_only": true, "not_reported_by_source": true}
+      },
+      "release_blocking": true,
+      "blocks_dimensions": ["source_fidelity", "csp_source_input_complete", "ml_eligibility"]
+    },
+    {
+      "rule_id": "PCX-NORM-006",
+      "domain": "normalization",
+      "title": "Relationship layer has matching provenance",
+      "title_zh": "关系层级具有相匹配的依据",
+      "description": "A source_reported relationship cites basis_claim_ids, a normalized relationship cites normalization_ids, and a derived relationship cites derivation_ids. A record_structural relationship expresses only the record's explicit containment or linkage and must not be presented as an author claim.",
+      "description_zh": "source_reported关系必须引用basis_claim_ids，normalized关系必须引用normalization_ids，derived关系必须引用derivation_ids；record_structural只表达记录自身明确的包含或连接结构，不能冒充作者主张。",
+      "severity": "error",
+      "check": {
+        "operator": "relationship_layer_provenance_integrity",
+        "layer_to_basis_field": {
+          "source_reported": "basis_claim_ids",
+          "normalized": "normalization_ids",
+          "derived": "derivation_ids",
+          "record_structural": null
+        }
+      },
+      "release_blocking": true,
+      "blocks_dimensions": ["source_fidelity", "ml_eligibility", "kg_linkability"]
+    },
+    {
+      "rule_id": "PCX-DER-001",
+      "domain": "derivation",
+      "title": "Derivations have complete input lineage",
+      "title_zh": "派生值具有完整输入谱系",
+      "description": "Every derivation lists all source, normalized or prior-derived inputs by stable reference.",
+      "description_zh": "每条派生结果必须以稳定引用列出全部来源、规范化或先前派生输入。",
+      "severity": "fatal",
+      "check": {"operator": "derivation_input_integrity"},
+      "release_blocking": true,
+      "blocks_dimensions": ["source_fidelity", "csp_energy_search_ready", "ml_eligibility", "kg_linkability"]
+    },
+    {
+      "rule_id": "PCX-DER-002",
+      "domain": "derivation",
+      "title": "Derivations record method and assumptions",
+      "title_zh": "派生值记录方法和假设",
+      "description": "Every derivation records method, formula or software version, assumptions and execution time.",
+      "description_zh": "每条派生必须记录方法、公式或软件版本、假设和执行时间。",
+      "severity": "error",
+      "check": {"operator": "derivation_method_metadata"},
+      "release_blocking": true,
+      "blocks_dimensions": ["csp_energy_search_ready", "ml_eligibility", "kg_linkability"]
+    },
+    {
+      "rule_id": "PCX-DER-003",
+      "domain": "derivation",
+      "title": "Derived values do not satisfy source-report claims",
+      "title_zh": "派生值不冒充文献报告",
+      "description": "Derived cell angles, volume, density, symmetry or coordinates cannot be counted as explicitly reported by the source.",
+      "description_zh": "派生的晶胞角、体积、密度、对称性或坐标不能计作来源明确报告。",
+      "severity": "error",
+      "check": {"operator": "derived_value_not_source_fact"},
+      "release_blocking": true,
+      "blocks_dimensions": ["source_fidelity", "minimum_scope_c", "csp_source_input_complete"]
+    },
+    {
+      "rule_id": "PCX-DER-004",
+      "domain": "derivation",
+      "title": "Derived uncertainty is propagated separately",
+      "title_zh": "派生不确定度单独传播",
+      "description": "A derived uncertainty records propagation inputs and method and is not stored as an author-reported standard uncertainty.",
+      "description_zh": "派生不确定度必须记录传播输入和方法，且不得存为作者报告的标准不确定度。",
+      "severity": "error",
+      "check": {"operator": "propagated_uncertainty_integrity"},
+      "release_blocking": true,
+      "blocks_dimensions": ["source_fidelity", "ml_eligibility"]
+    },
+    {
+      "rule_id": "PCX-DER-005",
+      "domain": "derivation",
+      "title": "Setting transformations are complete and reversible",
+      "title_zh": "setting变换完整且可逆",
+      "description": "A standard-setting or coordinate transformation records matrix, origin shift, direction, convention and inverse validation.",
+      "description_zh": "标准setting或坐标变换必须记录矩阵、原点平移、方向、约定和逆变换验证。",
+      "severity": "error",
+      "check": {"operator": "crystallographic_transformation_integrity"},
+      "release_blocking": true,
+      "blocks_dimensions": ["risk_review", "crystallographic_consistency", "csp_energy_search_ready", "ml_eligibility"]
+    },
+    {
+      "rule_id": "PCX-PHS-001",
+      "domain": "phase_state",
+      "title": "Phase state references phase and sample",
+      "title_zh": "phase_state 引用物相和样品",
+      "description": "Every phase_state references one phase and at least one source sample; an unspecified sample may be represented explicitly without invented details.",
+      "description_zh": "每个 phase_state 必须引用一个物相和至少一个来源样品；文献未细分样品时可明确建立未细分样品对象，但不得虚构细节。",
+      "severity": "fatal",
+      "check": {"operator": "phase_state_parent_integrity"},
+      "release_blocking": true,
+      "blocks_dimensions": ["minimum_scope_c", "crystallographic_consistency", "csp_source_input_complete", "ml_eligibility", "kg_linkability"]
+    },
+    {
+      "rule_id": "PCX-PHS-002",
+      "domain": "phase_state",
+      "title": "State-dependent properties attach to phase_state",
+      "title_zh": "状态相关属性关联 phase_state",
+      "description": "Unit cells, state-specific symmetry, density, phase fraction and structure models reference phase_state rather than only the abstract phase.",
+      "description_zh": "晶胞、状态相关空间群、密度、相分数和结构模型应引用 phase_state，而不是只引用抽象物相。",
+      "severity": "error",
+      "check": {"operator": "state_property_attachment"},
+      "release_blocking": true,
+      "blocks_dimensions": ["crystallographic_consistency", "csp_source_input_complete", "ml_eligibility", "kg_linkability"]
+    },
+    {
+      "rule_id": "PCX-PHS-003",
+      "domain": "phase_state",
+      "title": "Different physical conditions are not silently merged",
+      "title_zh": "不同物理条件不静默合并",
+      "description": "Measurements at materially different temperature, pressure, humidity, time, strain or field conditions require separate phase states or an explicit series representation.",
+      "description_zh": "温度、压力、湿度、时间、应变或外场条件显著不同的数据必须建立不同phase_state或明确的序列表示。",
+      "severity": "error",
+      "check": {"operator": "phase_state_condition_partition"},
+      "release_blocking": false,
+      "blocks_dimensions": ["crystallographic_consistency", "csp_source_input_complete", "ml_eligibility"]
+    },
+    {
+      "rule_id": "PCX-PHS-004",
+      "domain": "phase_state",
+      "title": "Missing conditions are not defaulted to ambient",
+      "title_zh": "缺失条件不默认成常温常压",
+      "description": "An unreported condition remains missing and is not replaced by an ambient-condition assumption in source_report.",
+      "description_zh": "文献未报告的条件必须保持缺失，不能在来源层默认填写常温常压。",
+      "severity": "error",
+      "check": {"operator": "no_ambient_default_for_missing_conditions"},
+      "release_blocking": true,
+      "blocks_dimensions": ["source_fidelity", "csp_source_input_complete", "ml_eligibility"]
+    },
+    {
+      "rule_id": "PCX-PHS-005",
+      "domain": "phase_state",
+      "title": "Experiment and phase-state conditions agree or conflict explicitly",
+      "title_zh": "实验条件与phase_state条件一致或显式冲突",
+      "description": "Conflicting experiment and phase-state conditions are placed in a conflict set rather than overwritten.",
+      "description_zh": "实验条件与 phase_state 条件冲突时必须建立冲突集，不得覆盖。",
+      "severity": "review_required",
+      "check": {"operator": "condition_cross_reference_consistency"},
+      "release_blocking": false,
+      "blocks_dimensions": ["risk_review", "crystallographic_consistency", "csp_source_input_complete", "ml_eligibility"]
+    },
+    {
+      "rule_id": "PCX-PHS-006",
+      "domain": "phase_state",
+      "title": "Process objects use compatible phase states",
+      "title_zh": "过程对象使用相容phase_state",
+      "description": "Datasets, indexing, structure solution, refinement and models must reference compatible phase states; multi-state analyses enumerate all states.",
+      "description_zh": "数据集、指标化、结构解析、精修和模型必须引用相容的phase_state；联合多状态分析必须列出全部状态。",
+      "severity": "error",
+      "check": {"operator": "process_phase_state_compatibility"},
+      "release_blocking": true,
+      "blocks_dimensions": ["crystallographic_consistency", "csp_diffraction_guided_ready", "ml_eligibility", "kg_linkability"]
+    },
+    {
+      "rule_id": "PCX-PHS-007",
+      "domain": "phase_state",
+      "title": "Similar phases are not automatically merged",
+      "title_zh": "相似物相不自动合并",
+      "description": "A shared name or similar unit cell is insufficient for an exact phase identity assertion without a reviewed normalization link.",
+      "description_zh": "仅凭相同名称或相似晶胞不能断言物相完全相同，必须有经过审核的规范化关联。",
+      "severity": "review_required",
+      "check": {"operator": "phase_identity_link_evidence"},
+      "release_blocking": false,
+      "blocks_dimensions": ["risk_review", "ml_eligibility", "kg_linkability"]
+    },
+    {
+      "rule_id": "PCX-CELL-001",
+      "domain": "unit_cell",
+      "title": "Cell lengths and angles are physically admissible",
+      "title_zh": "晶胞长度和角度物理可行",
+      "description": "Lengths should be positive and angles should lie strictly between 0 and 180 degrees; anomalous source values are retained and reviewed.",
+      "description_zh": "晶胞长度应为正，角度应严格位于0°和180°之间；异常原文值仍保留并提交复核。",
+      "severity": "review_required",
+      "check": {"operator": "unit_cell_scalar_bounds", "retain_source_value_on_failure": true},
+      "release_blocking": false,
+      "blocks_dimensions": ["crystallographic_consistency", "minimum_scope_c", "csp_source_input_complete", "csp_energy_search_ready", "ml_eligibility"]
+    },
+    {
+      "rule_id": "PCX-CELL-002",
+      "domain": "unit_cell",
+      "title": "Complete cell metric is positive definite",
+      "title_zh": "完整晶胞度量正定",
+      "description": "A complete three-dimensional cell must have a positive-definite metric tensor and positive volume.",
+      "description_zh": "完整三维晶胞必须具有正定度量张量和正体积。",
+      "severity": "error",
+      "check": {"operator": "positive_definite_cell_metric"},
+      "release_blocking": false,
+      "blocks_dimensions": ["crystallographic_consistency", "minimum_scope_c", "csp_source_input_complete", "csp_energy_search_ready", "ml_eligibility"]
+    },
+    {
+      "rule_id": "PCX-CELL-003",
+      "domain": "unit_cell",
+      "title": "Reported completeness matches available parameters",
+      "title_zh": "晶胞完整度与参数相符",
+      "description": "A cell labelled complete contains the independent parameters required by its dimensionality, crystal system and setting.",
+      "description_zh": "标为complete的晶胞必须具有其维度、晶系和setting所需的独立参数。",
+      "severity": "error",
+      "check": {"operator": "unit_cell_completeness_by_system"},
+      "release_blocking": false,
+      "blocks_dimensions": ["minimum_scope_c", "crystallographic_consistency", "csp_source_input_complete", "csp_energy_search_ready"]
+    },
+    {
+      "rule_id": "PCX-CELL-004",
+      "domain": "unit_cell",
+      "title": "Cell metric is compatible with crystal system",
+      "title_zh": "晶胞度量与晶系相容",
+      "description": "Lengths and angles are checked against the stated crystal system and setting using uncertainty-aware tolerances.",
+      "description_zh": "使用考虑不确定度的容差检查晶胞长度和角度是否与所述晶系及setting相容。",
+      "severity": "review_required",
+      "check": {"operator": "crystal_system_metric_compatibility", "tolerance_policy": "uncertainty_aware"},
+      "release_blocking": false,
+      "blocks_dimensions": ["crystallographic_consistency", "csp_source_input_complete", "csp_energy_search_ready", "ml_eligibility"]
+    },
+    {
+      "rule_id": "PCX-CELL-005",
+      "domain": "unit_cell",
+      "title": "Reported and calculated volume are compared without overwrite",
+      "title_zh": "报告体积与计算体积比较但不覆盖",
+      "description": "A reported volume is compared with the metric-derived volume; disagreement creates a finding while preserving both values.",
+      "description_zh": "报告体积应与由晶胞度量计算的体积比较；不一致时保留两者并产生问题。",
+      "severity": "review_required",
+      "check": {"operator": "cell_volume_cross_check", "tolerance_policy": "uncertainty_aware"},
+      "release_blocking": false,
+      "blocks_dimensions": ["crystallographic_consistency", "ml_eligibility"]
+    },
+    {
+      "rule_id": "PCX-CELL-006",
+      "domain": "unit_cell",
+      "title": "Implied angles remain derived",
+      "title_zh": "晶系隐含角保留为派生值",
+      "description": "Angles implied by the reported crystal system are stored in derivation_layer and not as source-reported numbers.",
+      "description_zh": "由晶系隐含的角度只能进入 derivation_layer，不能写成来源报告数值。",
+      "severity": "error",
+      "check": {"operator": "implied_cell_angle_layer"},
+      "release_blocking": true,
+      "blocks_dimensions": ["source_fidelity", "minimum_scope_c"]
+    },
+    {
+      "rule_id": "PCX-CELL-007",
+      "domain": "unit_cell",
+      "title": "Cell-setting transformations are typed and invertible",
+      "title_zh": "晶胞setting变换有类型且可逆",
+      "description": "A setting transformation is invertible; supercell or subcell transformations are explicitly typed rather than treated as ordinary setting changes.",
+      "description_zh": "setting变换必须可逆；超胞或子胞变换必须明确标注，不能当作普通setting变化。",
+      "severity": "error",
+      "check": {"operator": "cell_transformation_type_and_inverse"},
+      "release_blocking": true,
+      "blocks_dimensions": ["risk_review", "crystallographic_consistency", "csp_energy_search_ready", "ml_eligibility"]
+    },
+    {
+      "rule_id": "PCX-CELL-008",
+      "domain": "unit_cell",
+      "title": "Conflicting cells are represented explicitly",
+      "title_zh": "冲突晶胞显式表示",
+      "description": "Incompatible cells for the same phase_state are either distinct candidates or members of a conflict set.",
+      "description_zh": "同一phase_state中不相容的晶胞必须表示为不同候选或同一冲突集成员。",
+      "severity": "review_required",
+      "check": {"operator": "cell_candidate_or_conflict_partition"},
+      "release_blocking": false,
+      "blocks_dimensions": ["minimum_scope_c", "crystallographic_consistency", "csp_source_input_complete", "ml_eligibility"]
+    },
+    {
+      "rule_id": "PCX-SYM-001",
+      "domain": "symmetry",
+      "title": "Space-group identifiers agree in one setting",
+      "title_zh": "同一setting中的空间群标识一致",
+      "description": "Hermann-Mauguin symbol, Hall symbol, IT number and listed operations are mutually compatible in the specified setting.",
+      "description_zh": "Hermann–Mauguin符号、Hall符号、国际表编号和所列对称操作在指定setting下应相互兼容。",
+      "severity": "review_required",
+      "check": {"operator": "space_group_identifier_consistency"},
+      "release_blocking": false,
+      "blocks_dimensions": ["crystallographic_consistency", "csp_source_input_complete", "csp_energy_search_ready", "ml_eligibility"]
+    },
+    {
+      "rule_id": "PCX-SYM-002",
+      "domain": "symmetry",
+      "title": "Space group and cell crystal system agree",
+      "title_zh": "空间群与晶胞晶系一致",
+      "description": "The crystal system implied by an accepted space group is compatible with the associated unit cell.",
+      "description_zh": "接受空间群所对应的晶系必须与关联晶胞相容。",
+      "severity": "review_required",
+      "check": {"operator": "space_group_cell_system_compatibility"},
+      "release_blocking": false,
+      "blocks_dimensions": ["crystallographic_consistency", "csp_source_input_complete", "csp_energy_search_ready", "ml_eligibility"]
+    },
+    {
+      "rule_id": "PCX-SYM-003",
+      "domain": "symmetry",
+      "title": "Non-standard setting metadata is explicit",
+      "title_zh": "非标准setting元数据明确",
+      "description": "Unique axis, origin choice and non-standard setting are recorded whenever needed to interpret the source symbol or coordinates.",
+      "description_zh": "解释来源空间群符号或坐标所需的unique axis、origin choice和非标准setting必须明确记录。",
+      "severity": "review_required",
+      "check": {"operator": "space_group_setting_metadata_complete"},
+      "release_blocking": false,
+      "blocks_dimensions": ["risk_review", "crystallographic_consistency", "csp_source_input_complete", "csp_energy_search_ready", "ml_eligibility"]
+    },
+    {
+      "rule_id": "PCX-SYM-004",
+      "domain": "symmetry",
+      "title": "Provided symmetry operations form a valid group",
+      "title_zh": "所提供对称操作构成有效群",
+      "description": "When a complete operation list is claimed, identity, inverse, closure and general-position multiplicity are checked.",
+      "description_zh": "若声明提供完整对称操作，应检查恒等元、逆元、封闭性和一般位置倍数。",
+      "severity": "error",
+      "check": {"operator": "symmetry_operation_group_validation"},
+      "release_blocking": false,
+      "blocks_dimensions": ["crystallographic_consistency", "csp_energy_search_ready", "ml_eligibility"]
+    },
+    {
+      "rule_id": "PCX-SYM-005",
+      "domain": "symmetry",
+      "title": "Candidate symmetry is not promoted silently",
+      "title_zh": "候选对称性不被静默提升",
+      "description": "candidate_only, ambiguous_in_source and failed_assignment cannot be treated as accepted_by_source without an explicit source claim.",
+      "description_zh": "candidate_only、ambiguous_in_source 和 failed_assignment 不能在没有来源主张时当作 accepted_by_source。",
+      "severity": "error",
+      "check": {"operator": "symmetry_assignment_status_preservation"},
+      "release_blocking": true,
+      "blocks_dimensions": ["source_fidelity", "minimum_scope_c", "csp_source_input_complete", "ml_eligibility"]
+    },
+    {
+      "rule_id": "PCX-SYM-006",
+      "domain": "symmetry",
+      "title": "Historical symbols are retained when parsing fails",
+      "title_zh": "历史符号解析失败时仍保留",
+      "description": "An unparsed historical or non-standard space-group symbol remains in reported_text and is not discarded.",
+      "description_zh": "无法解析的历史或非标准空间群符号仍必须保留在 reported_text 中。",
+      "severity": "error",
+      "check": {"operator": "raw_symmetry_notation_retention"},
+      "release_blocking": true,
+      "blocks_dimensions": ["source_fidelity", "kg_linkability"]
+    },
+    {
+      "rule_id": "PCX-SYM-007",
+      "domain": "symmetry",
+      "title": "Forbidden reflections trigger review rather than deletion",
+      "title_zh": "禁戒反射触发复核而非删除",
+      "description": "Observed reflections forbidden by the assigned space group are flagged for review and retained because disorder, mixtures or experimental effects may be responsible.",
+      "description_zh": "与指定空间群消光规则冲突的实测反射应保留并复核，因为可能来自无序、杂相或实验效应。",
+      "severity": "review_required",
+      "check": {"operator": "systematic_absence_observation_check"},
+      "release_blocking": false,
+      "blocks_dimensions": ["crystallographic_consistency", "csp_diffraction_guided_ready", "ml_eligibility"]
+    },
+    {
+      "rule_id": "PCX-MOD-001",
+      "domain": "structure_model",
+      "title": "Structure model context resolves",
+      "title_zh": "结构模型上下文可解析",
+      "description": "Every structure model resolves to a phase_state and, when applicable, exact unit-cell and symmetry objects.",
+      "description_zh": "每个结构模型必须解析到一个phase_state，并在适用时引用确切晶胞和对称性对象。",
+      "severity": "fatal",
+      "check": {"operator": "structure_model_context_integrity"},
+      "release_blocking": true,
+      "blocks_dimensions": ["crystallographic_consistency", "csp_energy_search_ready", "ml_eligibility", "kg_linkability"]
+    },
+    {
+      "rule_id": "PCX-MOD-002",
+      "domain": "structure_model",
+      "title": "Coordinate representation is interpretable",
+      "title_zh": "坐标表示可解释",
+      "description": "Cartesian coordinates include units, fractional coordinates identify the cell, and internal coordinates identify topology and conventions.",
+      "description_zh": "Cartesian坐标必须有单位，fractional坐标必须指明晶胞，internal坐标必须指明拓扑和约定。",
+      "severity": "error",
+      "check": {"operator": "coordinate_representation_context"},
+      "release_blocking": false,
+      "blocks_dimensions": ["crystallographic_consistency", "ml_eligibility", "kg_linkability"]
+    },
+    {
+      "rule_id": "PCX-MOD-003",
+      "domain": "structure_model",
+      "title": "Atom-site identifiers and labels are unique",
+      "title_zh": "原子位点ID和标签唯一",
+      "description": "Atom-site identifiers are unique and labels do not ambiguously identify multiple active sites within one model.",
+      "description_zh": "同一模型中原子位点ID必须唯一，标签不得模糊地指向多个活动位点。",
+      "severity": "error",
+      "check": {"operator": "unique_atom_sites_within_model"},
+      "release_blocking": false,
+      "blocks_dimensions": ["crystallographic_consistency", "ml_eligibility", "kg_linkability"]
+    },
+    {
+      "rule_id": "PCX-MOD-004",
+      "domain": "structure_model",
+      "title": "Fractional coordinate wrapping preserves source values",
+      "title_zh": "分数坐标取模保留原值",
+      "description": "Source fractional coordinates outside [0,1) remain valid source transcriptions; any modulo-one wrapping is a separate normalization.",
+      "description_zh": "原文位于[0,1)之外的分数坐标仍可合法保存；取模到单位晶胞必须作为独立规范化。",
+      "severity": "info",
+      "check": {"operator": "fractional_coordinate_normalization_separation"},
+      "release_blocking": false
+    },
+    {
+      "rule_id": "PCX-MOD-005",
+      "domain": "structure_model",
+      "title": "Occupancy and disorder groups are coherent",
+      "title_zh": "占位率与无序组相容",
+      "description": "Occupancies are reviewed against 0 to 1 and mutually exclusive disorder-group sums do not materially exceed one.",
+      "description_zh": "占位率应对照0至1复核，互斥无序组的占位率和不得明显超过1。",
+      "severity": "review_required",
+      "check": {"operator": "occupancy_and_disorder_sum_check", "retain_source_value_on_failure": true},
+      "release_blocking": false,
+      "blocks_dimensions": ["crystallographic_consistency", "ml_eligibility"]
+    },
+    {
+      "rule_id": "PCX-MOD-006",
+      "domain": "structure_model",
+      "title": "Wyckoff data agree with symmetry",
+      "title_zh": "Wyckoff数据与对称性一致",
+      "description": "Wyckoff symbol, site multiplicity, special-position coordinates and accepted space group are mutually compatible.",
+      "description_zh": "Wyckoff字母、位点倍数、特殊位置坐标和接受空间群应相互兼容。",
+      "severity": "review_required",
+      "check": {"operator": "wyckoff_site_symmetry_consistency"},
+      "release_blocking": false,
+      "blocks_dimensions": ["crystallographic_consistency", "ml_eligibility"]
+    },
+    {
+      "rule_id": "PCX-MOD-007",
+      "domain": "structure_model",
+      "title": "Expanded composition is chemically coherent",
+      "title_zh": "对称展开后的组成化学相容",
+      "description": "Expanded asymmetric-unit content is compared with reported composition, occupancy, Z and density without overwriting source values.",
+      "description_zh": "对称展开后的不对称单元组成应与报告组成、占位率、Z和密度比较，但不得覆盖原值。",
+      "severity": "review_required",
+      "check": {"operator": "expanded_composition_z_density_cross_check"},
+      "release_blocking": false,
+      "blocks_dimensions": ["crystallographic_consistency", "csp_energy_search_ready", "ml_eligibility"]
+    },
+    {
+      "rule_id": "PCX-MOD-008",
+      "domain": "structure_model",
+      "title": "Non-bonded clashes are reviewed with disorder awareness",
+      "title_zh": "考虑无序后复核非键碰撞",
+      "description": "Symmetry-expanded models are checked for severe clashes after excluding mutually exclusive disorder alternatives.",
+      "description_zh": "对称展开模型在排除互斥无序位置后检查严重原子碰撞。",
+      "severity": "review_required",
+      "check": {"operator": "symmetry_expanded_clash_check", "disorder_aware": true},
+      "release_blocking": false,
+      "blocks_dimensions": ["crystallographic_consistency", "ml_eligibility"]
+    },
+    {
+      "rule_id": "PCX-MOD-009",
+      "domain": "structure_model",
+      "title": "Periodic bonds reference valid atoms and translations",
+      "title_zh": "周期键引用有效原子和晶格平移",
+      "description": "The lattice translation is an integer three-vector. For periodic bonds embedded in a structure model, both endpoints resolve to atom_site_id or label in that model; an abstract source-reported chain connection outside a model is retained but cannot by itself establish model-level connectivity.",
+      "description_zh": "周期键的晶格平移必须为整数三元组。若周期键位于具体结构模型中，两端必须按atom_site_id或label解析到该模型原子位点；模型之外的来源抽象链连接可以保留，但不能单独证明模型级连接性。",
+      "severity": "error",
+      "check": {"operator": "periodic_bond_endpoint_and_translation_integrity", "model_embedded_endpoint_resolution_fields": ["atom_site_id", "label"], "abstract_feature_bond_policy": "retain_but_do_not_count_as_model_validated_connectivity"},
+      "release_blocking": false,
+      "blocks_dimensions": ["crystallographic_consistency", "csp_source_input_complete", "csp_energy_search_ready", "ml_eligibility", "kg_linkability"]
+    },
+    {
+      "rule_id": "PCX-MOD-010",
+      "domain": "structure_model",
+      "title": "Claimed polymer chains are periodically continuous",
+      "title_zh": "声明的聚合物链周期连续",
+      "description": "A model claimed to represent a periodic polymer chain forms a continuous chain through periodic boundary bonds.",
+      "description_zh": "声称表示周期聚合物链的模型必须通过周期边界键形成连续链。",
+      "severity": "error",
+      "check": {"operator": "periodic_polymer_connectivity"},
+      "release_blocking": false,
+      "blocks_dimensions": ["crystallographic_consistency", "csp_source_input_complete", "csp_energy_search_ready", "ml_eligibility", "kg_linkability"]
+    },
+    {
+      "rule_id": "PCX-MOD-011",
+      "domain": "structure_model",
+      "title": "Ordinary and periodic bonds are distinct and resolve to model sites",
+      "title_zh": "普通键与周期键分开且端点可解析",
+      "description": "Each structure_model.bonds entry references two atom sites in that model and represents an intra-cell or intra-fragment bond; boundary-crossing connectivity is represented only in periodic_bonds with an explicit lattice translation.",
+      "description_zh": "structure_model.bonds中的每条普通键必须引用该模型的两个原子位点，并只表示胞内或片段内连接；跨晶胞连接只能写入periodic_bonds并明确给出晶格平移。",
+      "severity": "error",
+      "check": {
+        "operator": "intra_cell_bond_endpoint_and_type_integrity",
+        "model_collection_pointer": "/source_report/structure_models",
+        "bond_collection_field": "bonds",
+        "periodic_bond_collection_field": "periodic_bonds",
+        "endpoint_resolution_fields": ["atom_site_id", "label"]
+      },
+      "release_blocking": false,
+      "blocks_dimensions": ["crystallographic_consistency", "ml_eligibility", "kg_linkability"]
+    },
+    {
+      "rule_id": "PCX-MOD-012",
+      "domain": "structure_model",
+      "title": "Structure-to-chemical-representation links resolve",
+      "title_zh": "晶体结构到化学表示的链接可解析",
+      "description": "Every structure_model.source_chemical_representation_ids value resolves to a source_chemical_representation belonging to a polymer entity in the same record; any atom-label correspondence used downstream must be explicit rather than inferred from array order.",
+      "description_zh": "structure_model.source_chemical_representation_ids中的每个ID都必须解析到同一记录某个聚合物实体的source_chemical_representation；下游使用的原子标签对应关系必须明确，不能从数组顺序猜测。",
+      "severity": "error",
+      "check": {
+        "operator": "structure_model_chemical_representation_link_integrity",
+        "model_collection_pointer": "/source_report/structure_models",
+        "reference_field": "source_chemical_representation_ids",
+        "target_collection_pointer": "/source_report/polymer_entities/*/source_chemical_representations",
+        "forbid_positional_atom_mapping": true
+      },
+      "release_blocking": false,
+      "blocks_dimensions": ["csp_energy_search_ready", "ml_eligibility", "kg_linkability"]
+    },
+    {
+      "rule_id": "PCX-ADP-001",
+      "domain": "atomic_displacement",
+      "title": "ADP parameterization matches components",
+      "title_zh": "ADP参数化与分量匹配",
+      "description": "Isotropic parameterizations retain a reported value or explicit missing state. Anisotropic parameterizations retain every reported independent component, classify completeness, and preserve any source-reported constraints without inventing omitted components.",
+      "description_zh": "各向同性参数化应保留原文数值或明确缺失状态；各向异性参数化应保留所有已报告的独立分量、标明完整度并保存原文约束，不得补造省略分量。",
+      "severity": "error",
+      "check": {"operator": "adp_parameterization_component_check"},
+      "release_blocking": false,
+      "blocks_dimensions": ["crystallographic_consistency", "ml_eligibility"]
+    },
+    {
+      "rule_id": "PCX-ADP-002",
+      "domain": "atomic_displacement",
+      "title": "ADP convention and units are known",
+      "title_zh": "ADP约定和单位明确",
+      "description": "The source symbol, U/B/beta convention, coordinate basis and units are retained whenever needed for interpretation.",
+      "description_zh": "解释ADP所需的原文符号、U/B/beta约定、坐标基底和单位必须保留。",
+      "severity": "review_required",
+      "check": {"operator": "adp_convention_metadata_complete"},
+      "release_blocking": false,
+      "blocks_dimensions": ["risk_review", "crystallographic_consistency", "ml_eligibility"]
+    },
+    {
+      "rule_id": "PCX-ADP-003",
+      "domain": "atomic_displacement",
+      "title": "ADP standard uncertainties are non-negative",
+      "title_zh": "ADP标准不确定度非负",
+      "description": "Scientific standard uncertainties attached to ADP components cannot be negative.",
+      "description_zh": "ADP分量的科学标准不确定度不得为负。",
+      "severity": "error",
+      "check": {"operator": "nonnegative_scientific_uncertainty", "scope": "adp"},
+      "release_blocking": false,
+      "blocks_dimensions": ["crystallographic_consistency", "ml_eligibility"]
+    },
+    {
+      "rule_id": "PCX-ADP-004",
+      "domain": "atomic_displacement",
+      "title": "B and U representations agree",
+      "title_zh": "B与U表示一致",
+      "description": "When both representations are available for the same quantity, they satisfy B = 8 pi squared U within propagated uncertainty.",
+      "description_zh": "同一物理量同时有B和U表示时，应在传播不确定度范围内满足 B=8π²U。",
+      "severity": "review_required",
+      "check": {"operator": "b_u_conversion_consistency"},
+      "release_blocking": false,
+      "blocks_dimensions": ["crystallographic_consistency", "ml_eligibility"]
+    },
+    {
+      "rule_id": "PCX-ADP-005",
+      "domain": "atomic_displacement",
+      "title": "Anisotropic displacement tensor is positive semidefinite",
+      "title_zh": "各向异性位移张量半正定",
+      "description": "When convention and basis are known, the transformed anisotropic displacement tensor is checked for non-negative eigenvalues.",
+      "description_zh": "在约定和基底明确时，应检查变换后的各向异性位移张量本征值是否非负。",
+      "severity": "review_required",
+      "check": {"operator": "adp_tensor_positive_semidefinite", "on_unknown_convention": "not_evaluated"},
+      "release_blocking": false,
+      "blocks_dimensions": ["crystallographic_consistency", "ml_eligibility"]
+    },
+    {
+      "rule_id": "PCX-ADP-006",
+      "domain": "atomic_displacement",
+      "title": "Special-position ADPs obey site symmetry",
+      "title_zh": "特殊位置ADP符合位点对称性",
+      "description": "ADP components for a special position satisfy the constraints imposed by site symmetry.",
+      "description_zh": "特殊位置的ADP分量应符合位点对称性施加的约束。",
+      "severity": "review_required",
+      "check": {"operator": "adp_site_symmetry_constraints"},
+      "release_blocking": false,
+      "blocks_dimensions": ["crystallographic_consistency", "ml_eligibility"]
+    },
+    {
+      "rule_id": "PCX-ADP-007",
+      "domain": "atomic_displacement",
+      "title": "Unknown historical ADP conventions are not guessed",
+      "title_zh": "不猜测未知历史ADP约定",
+      "description": "If a historical tensor cannot be identified as Uij, Bij or beta_ij, no automatic conversion is performed.",
+      "description_zh": "若历史张量无法确定为Uij、Bij或βij，则不得自动转换。",
+      "severity": "error",
+      "check": {"operator": "forbid_ambiguous_adp_conversion"},
+      "release_blocking": true,
+      "blocks_dimensions": ["source_fidelity", "risk_review", "crystallographic_consistency", "ml_eligibility"]
+    },
+    {
+      "rule_id": "PCX-RFL-001",
+      "domain": "reflection_data",
+      "title": "The origin is not a normal Bragg reflection",
+      "title_zh": "原点不作为普通Bragg反射",
+      "description": "The hkl triplet 0,0,0 is not represented as an ordinary Bragg reflection.",
+      "description_zh": "hkl=(0,0,0)不得表示为普通Bragg反射。",
+      "severity": "error",
+      "check": {"operator": "forbid_zero_reflection"},
+      "release_blocking": false,
+      "blocks_dimensions": ["crystallographic_consistency", "csp_diffraction_guided_ready", "ml_eligibility"]
+    },
+    {
+      "rule_id": "PCX-RFL-002",
+      "domain": "reflection_data",
+      "title": "Peaks and indexed reflections remain distinct",
+      "title_zh": "峰与已指标化反射保持区分",
+      "description": "Unindexed peaks, indexed peaks and structure-factor reflections use distinct record types and no invented hkl values.",
+      "description_zh": "未指标化峰、已指标化峰和结构因子反射必须使用不同记录类型，不能虚构hkl。",
+      "severity": "error",
+      "check": {"operator": "diffraction_observation_type_integrity"},
+      "release_blocking": false,
+      "blocks_dimensions": ["source_fidelity", "crystallographic_consistency", "csp_diffraction_guided_ready", "ml_eligibility"]
+    },
+    {
+      "rule_id": "PCX-RFL-003",
+      "domain": "reflection_data",
+      "title": "hkl and d spacing agree with the cell",
+      "title_zh": "hkl与d间距和晶胞一致",
+      "description": "For a known setting, reported d spacing is compared with the reciprocal-metric value for hkl using uncertainty-aware tolerances.",
+      "description_zh": "setting明确时，应使用考虑不确定度的容差比较报告d间距与由倒易度量和hkl计算的值。",
+      "severity": "review_required",
+      "check": {"operator": "reflection_d_spacing_cell_consistency", "tolerance_policy": "uncertainty_aware"},
+      "release_blocking": false,
+      "blocks_dimensions": ["crystallographic_consistency", "csp_diffraction_guided_ready", "ml_eligibility"]
+    },
+    {
+      "rule_id": "PCX-RFL-004",
+      "domain": "reflection_data",
+      "title": "d, scattering angle and Q conversions agree",
+      "title_zh": "d、散射角和Q换算一致",
+      "description": "When wavelength and convention are known, d, two-theta and Q are checked through Bragg's law and the stated Q definition.",
+      "description_zh": "波长和约定明确时，应通过Bragg定律和所述Q定义检查d、2θ和Q。",
+      "severity": "review_required",
+      "check": {"operator": "diffraction_coordinate_conversion_consistency"},
+      "release_blocking": false,
+      "blocks_dimensions": ["crystallographic_consistency", "csp_diffraction_guided_ready", "ml_eligibility"]
+    },
+    {
+      "rule_id": "PCX-RFL-005",
+      "domain": "reflection_data",
+      "title": "Calculated structure-factor representations agree",
+      "title_zh": "计算结构因子表示一致",
+      "description": "When both calculated F and calculated F-squared are supplied for the same reflection, their numerical relation is checked.",
+      "description_zh": "同一反射同时提供计算F与计算F²时，应检查二者数值关系。",
+      "severity": "review_required",
+      "check": {"operator": "calculated_f_and_f_squared_consistency"},
+      "release_blocking": false,
+      "blocks_dimensions": ["crystallographic_consistency", "ml_eligibility"]
+    },
+    {
+      "rule_id": "PCX-RFL-006",
+      "domain": "reflection_data",
+      "title": "Measured negative intensities are retained",
+      "title_zh": "保留实测负强度",
+      "description": "Background-subtracted measured intensities or F-squared estimates may be negative and are not automatically deleted or clipped.",
+      "description_zh": "背景扣除后的实测强度或F²估计可能为负，不得自动删除或截断。",
+      "severity": "info",
+      "check": {"operator": "retain_negative_measured_observations"},
+      "release_blocking": false
+    },
+    {
+      "rule_id": "PCX-RFL-007",
+      "domain": "reflection_data",
+      "title": "Duplicate hkl entries are explained",
+      "title_zh": "重复hkl具有说明",
+      "description": "Repeated hkl entries identify repeated measurement, Friedel equivalence, overlap grouping or source duplication.",
+      "description_zh": "重复hkl必须说明属于重复测量、Friedel等价、峰重叠组或来源重复。",
+      "severity": "warning",
+      "check": {"operator": "duplicate_reflection_explanation"},
+      "release_blocking": false,
+      "blocks_dimensions": ["crystallographic_consistency", "csp_diffraction_guided_ready", "ml_eligibility"]
+    },
+    {
+      "rule_id": "PCX-RFL-008",
+      "domain": "reflection_data",
+      "title": "Excluded reflections have reasons",
+      "title_zh": "被排除反射具有理由",
+      "description": "A reflection or profile region marked excluded records the source-reported or extractor-assigned exclusion reason and its origin.",
+      "description_zh": "标记为排除的反射或曲线区间必须记录排除理由及其来源。",
+      "severity": "error",
+      "check": {"operator": "excluded_observation_reason_present"},
+      "release_blocking": false,
+      "blocks_dimensions": ["source_fidelity", "csp_diffraction_guided_ready", "ml_eligibility"]
+    },
+    {
+      "rule_id": "PCX-RFL-009",
+      "domain": "reflection_data",
+      "title": "Overlap-group references are valid",
+      "title_zh": "峰重叠组引用有效",
+      "description": "All members of an overlap group resolve and belong to the same compatible dataset and phase-state context.",
+      "description_zh": "峰重叠组的全部成员必须可解析，并属于同一相容数据集和phase_state上下文。",
+      "severity": "error",
+      "check": {"operator": "overlap_group_integrity"},
+      "release_blocking": false,
+      "blocks_dimensions": ["crystallographic_consistency", "csp_diffraction_guided_ready", "ml_eligibility"]
+    },
+    {
+      "rule_id": "PCX-RFL-010",
+      "domain": "reflection_data",
+      "title": "Reflection and model settings are aligned",
+      "title_zh": "反射与模型setting对齐",
+      "description": "hkl, unit cell, symmetry and structure model use the same setting or are connected by an explicit validated transformation.",
+      "description_zh": "hkl、晶胞、对称性和结构模型必须使用同一setting，或通过明确且验证过的变换相连。",
+      "severity": "error",
+      "check": {"operator": "reflection_model_setting_alignment"},
+      "release_blocking": false,
+      "blocks_dimensions": ["crystallographic_consistency", "csp_diffraction_guided_ready", "ml_eligibility"]
+    },
+    {
+      "rule_id": "PCX-NUM-001",
+      "domain": "numeric_fidelity",
+      "title": "Atypical reported fractions are retained and interpreted by scale",
+      "title_zh": "异常比例原值保留并按scale解释",
+      "description": "A source-reported fraction-like value is never clipped, rewritten or rejected solely because it is negative or outside a common physical range. scale=fraction may trigger review outside 0 to 1, and scale=percent may trigger review outside 0 to 100; scale=other has no automatic 0-to-1 or 0-to-100 range assumption. The finding concerns interpretation and possible source or extraction anomalies, not JSON Schema validity.",
+      "description_zh": "来源报告的比例类原值即使为负数或超出常见物理范围，也不得仅因此截断、改写或拒绝。scale=fraction 时可对0到1之外的数值触发审核，scale=percent 时可对0到100之外的数值触发审核；scale=other 不得自动套用0到1或0到100范围。该问题只提示解释、原文或提取异常，不影响JSON Schema结构有效性。",
+      "severity": "review_required",
+      "check": {
+        "operator": "reported_fraction_scale_aware_range_review",
+        "target_schema_definition": "urn:polycryst:schema:common:1.0.0#/$defs/reported_fraction",
+        "preserve_original_value": true,
+        "schema_validation_must_not_fail_for_range_only": true,
+        "scale_policies": [
+          {"scale": "fraction", "common_review_range": {"minimum": 0, "maximum": 1}},
+          {"scale": "percent", "common_review_range": {"minimum": 0, "maximum": 100}},
+          {"scale": "other", "common_review_range": null, "automatic_range_check": false}
+        ],
+        "out_of_common_range_result": "review_required",
+        "negative_value_result": "review_required",
+        "autocorrection_forbidden": true
+      },
+      "release_blocking": false,
+      "blocks_dimensions": ["source_fidelity", "crystallographic_consistency", "refinement_reproducibility", "ml_eligibility"]
+    },
+    {
+      "rule_id": "PCX-NUM-002",
+      "domain": "numeric_fidelity",
+      "title": "Reported range bounds are ordered without rewriting the source",
+      "title_zh": "报告范围上下界有序且不改写原文",
+      "description": "For a reported_numeric_range, lower_value greater than upper_value triggers review for a possible source, transcription or convention issue. The original ordering and reported_text are retained; validators do not silently swap the bounds.",
+      "description_zh": "reported_numeric_range若lower_value大于upper_value，应提示审核原文、转录或坐标约定问题；原始顺序与reported_text必须保留，验证器不得静默交换上下界。",
+      "severity": "review_required",
+      "check": {
+        "operator": "reported_numeric_range_order_review",
+        "target_schema_definition": "urn:polycryst:schema:common:1.0.0#/$defs/reported_numeric_range",
+        "preserve_original_values": true,
+        "autocorrection_forbidden": true
+      },
+      "release_blocking": false,
+      "blocks_dimensions": ["source_fidelity", "crystallographic_consistency", "refinement_reproducibility", "csp_energy_search_ready", "ml_eligibility"]
+    },
+    {
+      "rule_id": "PCX-UNC-001",
+      "domain": "uncertainty",
+      "title": "Four uncertainty classes remain separate",
+      "title_zh": "四类不确定性保持分离",
+      "description": "Scientific uncertainty, extraction confidence, digitization uncertainty and propagated uncertainty occupy distinct fields.",
+      "description_zh": "作者科学不确定度、提取置信度、数字化误差和传播不确定度必须使用不同字段。",
+      "severity": "error",
+      "check": {"operator": "uncertainty_class_separation"},
+      "release_blocking": true,
+      "blocks_dimensions": ["source_fidelity", "evidence_coverage", "ml_eligibility"]
+    },
+    {
+      "rule_id": "PCX-UNC-002",
+      "domain": "uncertainty",
+      "title": "Extraction confidence is not scientific uncertainty",
+      "title_zh": "提取置信度不等于科学不确定度",
+      "description": "A high OCR or LLM extraction confidence cannot fill a source-missing standard uncertainty.",
+      "description_zh": "较高的OCR或LLM提取置信度不能代替文献未报告的标准不确定度。",
+      "severity": "error",
+      "check": {"operator": "forbid_confidence_as_standard_uncertainty"},
+      "release_blocking": true,
+      "blocks_dimensions": ["source_fidelity", "ml_eligibility"]
+    },
+    {
+      "rule_id": "PCX-UNC-003",
+      "domain": "uncertainty",
+      "title": "Uncertainty magnitudes are non-negative",
+      "title_zh": "不确定度数值非负",
+      "description": "Scientific, digitization and propagated uncertainty magnitudes cannot be negative.",
+      "description_zh": "科学不确定度、数字化误差和传播不确定度数值不得为负。",
+      "severity": "error",
+      "check": {"operator": "nonnegative_uncertainty_magnitude"},
+      "release_blocking": false,
+      "blocks_dimensions": ["crystallographic_consistency", "ml_eligibility"]
+    },
+    {
+      "rule_id": "PCX-UNC-004",
+      "domain": "uncertainty",
+      "title": "Unavailable propagation remains explicit",
+      "title_zh": "无法传播不确定度时明确说明",
+      "description": "If uncertainty propagation cannot be performed, the result is marked not calculated rather than assigned a guessed value.",
+      "description_zh": "无法传播不确定度时应明确标为未计算，不得填写猜测值。",
+      "severity": "warning",
+      "check": {"operator": "no_guessed_propagated_uncertainty"},
+      "release_blocking": false,
+      "blocks_dimensions": ["ml_eligibility"]
+    },
+    {
+      "rule_id": "PCX-UNC-005",
+      "domain": "uncertainty",
+      "title": "Scientific uncertainty interval bounds are ordered",
+      "title_zh": "科学不确定度区间上下界有序",
+      "description": "Scientific-uncertainty interval bounds may legitimately be negative, but lower_bound greater than upper_bound triggers review. Source values and ordering remain unchanged until the transcription or convention is resolved.",
+      "description_zh": "科学不确定度区间的上下界可以合理地为负数，但lower_bound大于upper_bound时必须复核；在确认转录或约定之前不得改写原值及其顺序。",
+      "severity": "review_required",
+      "check": {"operator": "scientific_uncertainty_interval_order_review", "preserve_original_values": true, "autocorrection_forbidden": true},
+      "release_blocking": false,
+      "blocks_dimensions": ["source_fidelity", "refinement_reproducibility", "ml_eligibility"]
+    },
+    {
+      "rule_id": "PCX-VAL-001",
+      "domain": "validation_report_integrity",
+      "title": "Embedded assessments satisfy their profile contract and are not stale",
+      "title_zh": "内嵌评价满足配置契约且没有陈旧",
+      "description": "Every assessment embedded in validation_report must resolve to an installed profile whose identifier, version and assessment type agree, must contain that profile's declared output fields, and—when the current validator can recompute the same target—must report the same status. Dynamic identifiers and evaluation timestamps are not compared. The recomputation is completed before this integrity check so this rule cannot recursively change the task-specific result being compared.",
+      "description_zh": "validation_report中每条内嵌评价都必须对应已安装的配置，配置ID、版本和评价类型必须一致，并且必须包含该配置声明的输出字段；当前验证器能够对同一目标重新计算时，状态也必须一致。动态ID和评价时间不参与比较。验证器应先完成任务评价再执行本完整性检查，避免本规则递归改变正在比较的任务结果。",
+      "severity": "error",
+      "check": {
+        "operator": "embedded_assessment_profile_contract_and_status",
+        "compare_fields": ["profile_id", "profile_version", "assessment_type", "status"],
+        "enforce_profile_declared_output_fields": true,
+        "ignore_fields": ["assessment_id", "global_id", "evaluated_at", "validator_version"],
+        "recompute_before_integrity_check": true,
+        "must_not_change_compared_task_status": true
+      },
+      "release_blocking": true,
+      "blocks_dimensions": ["source_fidelity"]
+    }
+  ]
+}
