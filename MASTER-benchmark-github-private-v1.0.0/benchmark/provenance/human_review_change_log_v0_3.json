@@ -1,0 +1,10 @@
+[
+  {
+    "page_id": "T0125",
+    "anno_id": "box_id_0016",
+    "field": "text",
+    "before": "indicates that there is one repeating unit in a unit cell. The repeat unit of PtCN in a triclinic unit cell possess two crystallographic centers of symmetry (space group P1̄). It is also identified that cycloaliphatic unit is in the all-trans conformation and that the trans-1,4-cyclohexylenedimethyl group, −O−CH₂−(C₆H₁₀)−CH₂−O−, is in the conformation of \\(t_{+g}^{t}(t\\pm gt)_{t}^{-gt}t\\) (g, gauche; t, trans) in the PtCN unit cell. The energy-minimized molecular packing in the unit cell shows that neighbor-",
+    "after": "indicates that there is one repeating unit in a unit cell. The repeat unit of PtCN in a triclinic unit cell possess two crystallographic centers of symmetry (space group P1̄). It is also identified that cycloaliphatic unit is in the all-trans conformation and that the trans-1,4-cyclohexylenedimethyl group, −O−CH₂−(C₆H₁₀)−CH₂−O−, is in the conformation of \\(t_{+g}^{t}(t\\pm gt)_{t}^{-g}t\\) (g, gauche; t, trans) in the PtCN unit cell. The energy-minimized molecular packing in the unit cell shows that neighbor-",
+    "reason": "R087人工明确纠正并经原页视觉核验：第二处上标为-g；其后的t位于基线，只删除误加在上标内的t。"
+  }
+]

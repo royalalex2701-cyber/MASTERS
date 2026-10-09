@@ -1,0 +1,15 @@
+{
+  "pages": 182,
+  "papers": 93,
+  "source_pdf_documents": 105,
+  "single_page_pdfs": 182,
+  "rendered_pngs": 182,
+  "reviewed_annotation_blocks": 2471,
+  "end2end_annotation_blocks": 2471,
+  "primary_layout_scoring_boxes": 2387,
+  "ignored_boxes": 84,
+  "tables": 113,
+  "isolated_formulas": 88,
+  "truncated_relations": 91,
+  "scene_types": 18
+}

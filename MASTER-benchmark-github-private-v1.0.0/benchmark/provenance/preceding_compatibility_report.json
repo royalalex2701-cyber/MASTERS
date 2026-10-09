@@ -1,0 +1,1008 @@
+{
+  "record_type": "OMNIDOCBENCH_182_PAGE_COMPATIBILITY_AUDIT",
+  "created_at": "2026-10-08T11:10:37.056205+00:00",
+  "candidate_path": "D:\\ProgramFiles\\Desktop\\文献检索\\outputs\\pdf_parser_benchmark_v1\\expanded_benchmark_v3\\page_challenge_testset_v1\\s04_expanded_v1_1\\reading_order_audit_182_v0_1\\human_review_confirmed_v0_3\\HUMAN_REVIEWED_182_PAGES_v0_3.json",
+  "candidate_sha256": "a13aa6200bfc7a857ab7ac66a0fb776b59d6972f99f4ec81fc8306f99879ff63",
+  "status": "STATIC_AND_LOADER_COMPATIBILITY_PASS_WITH_PACKAGING_AND_REPRESENTATION_LIMITS",
+  "statistics": {
+    "page_count": 182,
+    "block_count": 2471,
+    "category_counts": {
+      "page_number": 179,
+      "header": 220,
+      "text_block": 836,
+      "title": 174,
+      "reference": 153,
+      "page_footnote": 25,
+      "footer": 49,
+      "abandon": 94,
+      "table_caption": 104,
+      "table": 113,
+      "equation_isolated": 88,
+      "figure": 178,
+      "figure_caption": 163,
+      "table_footnote": 47,
+      "equation_caption": 48
+    },
+    "schema_errors": 0,
+    "official_end2end_loaded_pages": 182,
+    "normalized_tables": 113,
+    "total_tables": 113,
+    "normalized_formulas": 88,
+    "total_formulas": 88,
+    "truncated_relations": 91,
+    "loaded_category_counts_after_merge": {
+      "page_number": 178,
+      "header": 220,
+      "text_block": 745,
+      "title": 174,
+      "reference": 153,
+      "page_footnote": 25,
+      "footer": 49,
+      "table_caption": 104,
+      "table": 113,
+      "equation_isolated": 88,
+      "figure": 178,
+      "figure_caption": 163,
+      "table_footnote": 47,
+      "equation_caption": 48,
+      "abandon": 11
+    },
+    "ignore_blocks": 84,
+    "page_index_mismatches": 0,
+    "logical_image_paths_not_present_from_workspace": 182,
+    "bbox_conversion_differences": 0,
+    "boundary_concatenation_counts": {
+      "alphanumeric_join": 56,
+      "other_join": 21,
+      "retained_line_hyphen": 14
+    },
+    "table_numeric_normalization_warnings": 12,
+    "pages_with_text": 154,
+    "pages_with_tables": 84,
+    "pages_with_formulas": 26,
+    "pages_with_pre_match_order_elements": 178,
+    "actual_scored_page_denominators_not_measured": true,
+    "table_cellwise_canonical_numeric_sequences_preserved": 113,
+    "boundary_changes_invariant_at_official_clean_string": 91
+  },
+  "layout_views": [
+    {
+      "view": "literal_official",
+      "loaded_pages": 182,
+      "loaded_boxes": 2318,
+      "class_counts": {
+        "abandon": 567,
+        "text": 836,
+        "title": 174,
+        "table_caption": 104,
+        "table": 113,
+        "isolate_formula": 88,
+        "figure": 178,
+        "figure_caption": 163,
+        "table_footnote": 47,
+        "formula_caption": 48
+      },
+      "excluded_by_mapping": {
+        "reference": 153
+      },
+      "excluded_items": [
+        {
+          "page_id": "T0001",
+          "anno_id": "box_id_0006",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0001",
+          "anno_id": "box_id_0007",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0001",
+          "anno_id": "box_id_0008",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0001",
+          "anno_id": "box_id_0009",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0001",
+          "anno_id": "box_id_0010",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0001",
+          "anno_id": "box_id_0011",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0001",
+          "anno_id": "box_id_0012",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0001",
+          "anno_id": "box_id_0013",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0001",
+          "anno_id": "box_id_0014",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0001",
+          "anno_id": "box_id_0015",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0001",
+          "anno_id": "box_id_0016",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0001",
+          "anno_id": "box_id_0017",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0001",
+          "anno_id": "box_id_0018",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0001",
+          "anno_id": "box_id_0019",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0001",
+          "anno_id": "box_id_0020",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0001",
+          "anno_id": "box_id_0021",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0001",
+          "anno_id": "box_id_0022",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0001",
+          "anno_id": "box_id_0023",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0001",
+          "anno_id": "box_id_0024",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0001",
+          "anno_id": "box_id_0025",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0001",
+          "anno_id": "box_id_0026",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0001",
+          "anno_id": "box_id_0027",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0001",
+          "anno_id": "box_id_0028",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0001",
+          "anno_id": "box_id_0029",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0001",
+          "anno_id": "box_id_0030",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0001",
+          "anno_id": "box_id_0031",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0001",
+          "anno_id": "box_id_0032",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0001",
+          "anno_id": "box_id_0033",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0001",
+          "anno_id": "box_id_0034",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0001",
+          "anno_id": "box_id_0035",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0001",
+          "anno_id": "box_id_0036",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0001",
+          "anno_id": "box_id_0037",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0001",
+          "anno_id": "box_id_0038",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0001",
+          "anno_id": "box_id_0039",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0023",
+          "anno_id": "box_id_0014",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0023",
+          "anno_id": "box_id_0015",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0023",
+          "anno_id": "box_id_0016",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0027",
+          "anno_id": "box_id_0008",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0027",
+          "anno_id": "box_id_0020",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0027",
+          "anno_id": "box_id_0021",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0027",
+          "anno_id": "box_id_0022",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0027",
+          "anno_id": "box_id_0023",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0027",
+          "anno_id": "box_id_0024",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0027",
+          "anno_id": "box_id_0025",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0027",
+          "anno_id": "box_id_0026",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0027",
+          "anno_id": "box_id_0027",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0027",
+          "anno_id": "box_id_0029",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0027",
+          "anno_id": "box_id_0030",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0027",
+          "anno_id": "box_id_0031",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0035",
+          "anno_id": "box_id_0021",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0035",
+          "anno_id": "box_id_0022",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0036",
+          "anno_id": "box_id_0020",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0036",
+          "anno_id": "box_id_0021",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0036",
+          "anno_id": "box_id_0022",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0036",
+          "anno_id": "box_id_0023",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0037",
+          "anno_id": "box_id_0016",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0037",
+          "anno_id": "box_id_0017",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0037",
+          "anno_id": "box_id_0018",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0037",
+          "anno_id": "box_id_0019",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0037",
+          "anno_id": "box_id_0020",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0038",
+          "anno_id": "box_id_0012",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0038",
+          "anno_id": "box_id_0016",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0040",
+          "anno_id": "box_id_0003",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0040",
+          "anno_id": "box_id_0004",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0040",
+          "anno_id": "box_id_0005",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0040",
+          "anno_id": "box_id_0006",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0040",
+          "anno_id": "box_id_0007",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0040",
+          "anno_id": "box_id_0008",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0040",
+          "anno_id": "box_id_0009",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0049",
+          "anno_id": "box_id_0026",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0057",
+          "anno_id": "box_id_0015",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0079",
+          "anno_id": "box_id_0007",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0101",
+          "anno_id": "box_0037",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0101",
+          "anno_id": "box_id_0049",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0101",
+          "anno_id": "box_id_0050",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0101",
+          "anno_id": "box_id_0051",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0101",
+          "anno_id": "box_id_0052",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0101",
+          "anno_id": "box_id_0053",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0101",
+          "anno_id": "box_id_0054",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0101",
+          "anno_id": "box_id_0055",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0101",
+          "anno_id": "box_id_0056",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0101",
+          "anno_id": "box_id_0057",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0101",
+          "anno_id": "box_id_0058",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0103",
+          "anno_id": "box_id_0016",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0103",
+          "anno_id": "box_id_0017",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0103",
+          "anno_id": "box_id_0030",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0104",
+          "anno_id": "box_id_0018",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0104",
+          "anno_id": "box_id_0019",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0107",
+          "anno_id": "box_id_0008",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0109",
+          "anno_id": "box_id_0028",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0109",
+          "anno_id": "box_id_0029",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0109",
+          "anno_id": "box_id_0030",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0113",
+          "anno_id": "box_id_0009",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0113",
+          "anno_id": "box_id_0010",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0113",
+          "anno_id": "box_id_0017",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0119",
+          "anno_id": "box_0017",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0119",
+          "anno_id": "box_id_0019",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0119",
+          "anno_id": "box_id_0020",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0119",
+          "anno_id": "box_id_0021",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0119",
+          "anno_id": "box_id_0022",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0119",
+          "anno_id": "box_id_0023",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0119",
+          "anno_id": "box_id_0024",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0128",
+          "anno_id": "box_id_0012",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0128",
+          "anno_id": "box_id_0013",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0128",
+          "anno_id": "box_id_0014",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0128",
+          "anno_id": "box_id_0015",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0128",
+          "anno_id": "box_id_0016",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0128",
+          "anno_id": "box_id_0017",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0128",
+          "anno_id": "box_id_0018",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0128",
+          "anno_id": "box_id_0019",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0128",
+          "anno_id": "box_id_0020",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0128",
+          "anno_id": "box_id_0021",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0128",
+          "anno_id": "box_id_0022",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0128",
+          "anno_id": "box_id_0023",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0128",
+          "anno_id": "box_id_0024",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0128",
+          "anno_id": "box_id_0025",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0128",
+          "anno_id": "box_id_0026",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0133",
+          "anno_id": "box_id_0014",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0133",
+          "anno_id": "box_id_0015",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0133",
+          "anno_id": "box_id_0016",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0133",
+          "anno_id": "box_id_0017",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0133",
+          "anno_id": "box_id_0018",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0133",
+          "anno_id": "box_id_0019",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0155",
+          "anno_id": "box_id_0011",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0155",
+          "anno_id": "box_id_0012",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0155",
+          "anno_id": "box_id_0013",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0155",
+          "anno_id": "box_id_0014",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0155",
+          "anno_id": "box_id_0015",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0155",
+          "anno_id": "box_id_0016",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0155",
+          "anno_id": "box_id_0017",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0155",
+          "anno_id": "box_id_0018",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0155",
+          "anno_id": "box_id_0019",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0155",
+          "anno_id": "box_id_0020",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0176",
+          "anno_id": "box_id_0010",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0176",
+          "anno_id": "box_id_0011",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0176",
+          "anno_id": "box_id_0012",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0176",
+          "anno_id": "box_id_0013",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0176",
+          "anno_id": "box_id_0014",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0176",
+          "anno_id": "box_id_0015",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0176",
+          "anno_id": "box_id_0016",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0176",
+          "anno_id": "box_id_0017",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0176",
+          "anno_id": "box_id_0018",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0176",
+          "anno_id": "box_id_0019",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0176",
+          "anno_id": "box_id_0020",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0176",
+          "anno_id": "box_id_0021",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0176",
+          "anno_id": "box_id_0022",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0176",
+          "anno_id": "box_id_0023",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0176",
+          "anno_id": "box_id_0024",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0176",
+          "anno_id": "box_id_0025",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0176",
+          "anno_id": "box_id_0026",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0176",
+          "anno_id": "box_id_0027",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0176",
+          "anno_id": "box_id_0028",
+          "category": "reference"
+        },
+        {
+          "page_id": "T0176",
+          "anno_id": "box_id_0029",
+          "category": "reference"
+        }
+      ],
+      "removed_ignore_boxes": 0,
+      "official_ignore_flags_true": 0
+    },
+    {
+      "view": "existing_project_reference_fix",
+      "loaded_pages": 182,
+      "loaded_boxes": 2471,
+      "class_counts": {
+        "abandon": 567,
+        "text": 989,
+        "title": 174,
+        "table_caption": 104,
+        "table": 113,
+        "isolate_formula": 88,
+        "figure": 178,
+        "figure_caption": 163,
+        "table_footnote": 47,
+        "formula_caption": 48
+      },
+      "excluded_by_mapping": {},
+      "excluded_items": [],
+      "removed_ignore_boxes": 0,
+      "official_ignore_flags_true": 0
+    },
+    {
+      "view": "existing_project_reference_fix_and_ignore_filter",
+      "loaded_pages": 182,
+      "loaded_boxes": 2387,
+      "class_counts": {
+        "abandon": 483,
+        "text": 989,
+        "title": 174,
+        "table_caption": 104,
+        "table": 113,
+        "isolate_formula": 88,
+        "figure": 178,
+        "figure_caption": 163,
+        "table_footnote": 47,
+        "formula_caption": 48
+      },
+      "excluded_by_mapping": {},
+      "excluded_items": [],
+      "removed_ignore_boxes": 84,
+      "official_ignore_flags_true": 0
+    }
+  ],
+  "prior_code_hash_agreement": {
+    "end2end_loader": true,
+    "normalizer": true,
+    "layout_loader": true,
+    "reading_order_match": true
+  },
+  "external_runtime_availability": {
+    "xelatex": null,
+    "magick": null,
+    "latexmlc": null
+  },
+  "formula_syntax_check": {
+    "tool": "KaTeX",
+    "version": "0.16.22",
+    "passed": 86,
+    "total": 88,
+    "advisory_warnings": 2,
+    "not_equivalent_to_official_cdm": true
+  },
+  "scope": [
+    "schema",
+    "all frozen PDF/PNG hashes and PNG canvas",
+    "official GT element loading",
+    "official table/formula normalization without scores",
+    "official layout GT conversion without COCODet instantiation",
+    "truncated relation consistency and concatenation audit"
+  ],
+  "not_run": [
+    "model inference",
+    "prediction matching",
+    "Edit_dist",
+    "TEDS",
+    "CDM",
+    "COCODet",
+    "Oracle self-evaluation"
+  ],
+  "gold_frozen": false,
+  "source_annotation_modified": false,
+  "runtime_check": {
+    "python_executable": "D:\\Program Files\\Python311\\python.exe",
+    "python_version": "3.11.8",
+    "external_programs": {
+      "xelatex": null,
+      "magick": null,
+      "latexmlc": null
+    }
+  },
+  "findings": [
+    {
+      "id": "C01",
+      "severity": "pre_freeze_packaging",
+      "title": "逻辑图片路径需要在交付包中落地",
+      "affected": 182,
+      "explanation": "源文件和校验值均正确；标注使用input/rendered_png_300dpi/...，当前工作区没有这一相对路径。端到端代码按文件名匹配，版面原生读取按完整image_path匹配；因此当前加载不报错，但不能宣称交付包已自包含。",
+      "recommendation": "后续交付包保留标注不变，将PNG按input/rendered_png_300dpi布局放入包中；工具预测使用与GT完全一致的页键。"
+    },
+    {
+      "id": "C02",
+      "severity": "existing_adapter_must_be_carried_forward",
+      "title": "官方原样版面映射漏掉reference",
+      "affected": 153,
+      "explanation": "v1_5字面配置将reference拼成refernece。本数据153个reference框全被排除，字面版仅计2318框。后续项目已经采用公开记录的reference→text配置修正；代码、10类清单无需改。",
+      "recommendation": "后续182页评分包沿用已授权的配置勘误；原样对照与修正版分开标明。不要改已确认的reference标注类别。"
+    },
+    {
+      "id": "C03",
+      "severity": "existing_adapter_must_be_carried_forward",
+      "title": "官方版面读取器不处理ignore",
+      "affected": 84,
+      "explanation": "官方reform_gt把全部ignore_flags设为False。84个ignore=true块中83个abandon、1个page_number；官方字面路径会把它们纳入。已有项目规则是移除GT忽略块，并按预测框被忽略区域覆盖比例≥0.5屏蔽预测。",
+      "recommendation": "182页正式包须重建忽略区清单，并沿用既定过滤规则；不能仅删除GT框而保留同位置的预测，否则会产生不公平的假阳性。按该视图剩2387个评分框。"
+    },
+    {
+      "id": "C04",
+      "severity": "representation_warning_before_freeze",
+      "title": "两条复合公式不能直接作为单一数学环境渲染",
+      "affected": 2,
+      "explanation": "T0103/box_id_0024与box_id_0025含“$h+k$: even/odd”和后续独立$F...$；官方归一化能处理，但KaTeX整体解析失败。先前只有Oracle编码适配，不能据此保证实际工具输出和CDM流程兼容。",
+      "recommendation": "建议只在可追溯的表示格式副本里改为完整aligned环境，保留even/odd条件、公式、原块ID与框；方案需统一用于GT与工具无金标依赖的表示适配。本次没有改标注。"
+    },
+    {
+      "id": "C05",
+      "severity": "nonblocking_readability_audit",
+      "title": "截断段落合并没有自动词间分隔",
+      "affected": 91,
+      "explanation": "56处英文字母/数字直接相接，14处保留行末连字符，21处其他标点/公式/文字边界。官方get_page_elements直接拼接text。对全部91处，增加空格或去候选行末连字符在官方clean_string末级清理后字符序列不变，但这不是实际评分结果，也不证明删除连字符在语义上都正确。",
+      "recommendation": "用于可读参考文本时明确边界规则并逐项保留依据；不要把不同段落强行合并，也不要把所有连字符自动删除。当前Edit_dist不应仅因空格误判为失败。"
+    },
+    {
+      "id": "C06",
+      "severity": "runtime_not_validated",
+      "title": "CDM渲染环境及完整评分路径未验证",
+      "affected": 88,
+      "explanation": "88个公式均能归一化，86个通过本地KaTeX解析。xelatex、magick未在本次环境PATH中找到；KaTeX检查不等于CDM可运行。本轮按要求没有运行预测匹配、Edit_dist、TEDS、COCODet或Oracle。",
+      "recommendation": "如后续仍只报告公式Edit_dist，明确CDM未运行；若要CDM，先补环境并另行授权自检。实际评分分母与排名稳定性不能由本次加载检查推断。"
+    },
+    {
+      "id": "C07",
+      "severity": "resolved_diagnostic_false_alarm",
+      "title": "表格数字归一化误报已排除",
+      "affected": 12,
+      "explanation": "12张表的全表数字分词最初提示变化；其中8张只是HTML上/下标节点合并，4张含²、³、¹⁰等Unicode规范化。113张表逐单元格NFKC后的数字序列全部一致，没有发现数值丢失或重排。",
+      "recommendation": "按官方归一化口径解释；不得为消除误报重写原表数值。"
+    }
+  ],
+  "release_recommendation": "NOT_YET_CERTIFIED_AS_READY_TO_SCORE_OR_PUBLISH; complete declared package adapters and representation handling; full scoring validation remains intentionally deferred"
+}

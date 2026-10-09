@@ -1,0 +1,35 @@
+﻿图X. 聚合物晶体结构文献PDF解析挑战标注集的建立流程。a，通过OpenAlex/Crossref进行数据库主导检索，全文核验研究是否具有晶胞参数、明确空间群和数值原子坐标，建立90篇论文、102个PDF、986页的本地来源语料库，并保留PDF补充材料。b，以18项预设解析场景的页面属性审计为基础，按主场景均衡选页，同时考察聚合物类别、年份、期刊、出版社和版面多样性，进行选中页面的视觉复核，并针对受损扫描场景S04定向补充，最终得到93篇论文、105个来源PDF中的182页，每个主场景分配10或11页。c，AI预标注经人工逐页逐块修正标注框、内容与阅读顺序，并关闭集中复核事项；最终具有2471个标注块、113个表格、88个独立公式和91条续接关系。d，保持原始页内容不变的单页PDF、对应300 dpi RGB图像、版本化标注和SHA-256清单共同构成可追溯的冻结交付包。渲染等价性及官方加载器/静态检查说明文件完整性和输入兼容性，不代表解析工具准确率，也不代表评分运行环境已全面通过验证。
+
+English caption
+Figure X. Construction of a scene-balanced PDF annotation benchmark for polymer crystal-structure literature. (a) Database-led retrieval using OpenAlex and Crossref and full-text eligibility checking produced a local source corpus of 90 papers, 102 PDF documents and 986 pages. Eligible studies supply unit-cell parameters, an explicit space group and numerical atomic coordinates for a matched phase/model; PDF supplementary materials are retained. (b) An 18-scenario page-property audit guided primary-scenario balancing, secondary diversity checks and visual verification. Targeted supplementation of the degraded-scan scenario (S04) produced 182 selected pages from 93 papers and 105 source PDFs, with 10 or 11 pages assigned to each primary scenario. (c) AI-generated annotations in an OmniDocBench-guided schema were corrected through human review of geometry, content and reading order, followed by focused adjudication. The reviewed annotation comprises 2,471 blocks, 113 tables, 88 displayed formulas and 91 continuation relations. (d) Source-preserving single-page PDFs, matched 300-dpi RGB images, versioned annotations and SHA-256 manifests form a frozen, traceable release. Render-equivalence and official-loader/static checks support integrity and input compatibility, not measured parser accuracy or full scoring-runtime certification.
+
+使用与表述边界
+1. 主图是180 mm宽的全矢量图，英文字体Arial；SVG文字可编辑，PDF字体嵌入。图中最小文字为7.5 pt，建议按180 mm双栏宽度使用，不缩为单栏。
+2. 10/11页的均衡指每页唯一分配的“主场景”，不指全部可重叠的场景标签分布。
+3. 这是目的性、场景均衡挑战集，不是未来文献自然分布的概率样本。原始90篇仍全部覆盖；S04扩检新增3篇来源论文。最终来源跨1947-2023年、28种期刊、13家出版社。
+4. AI预标注不是金标；早期批次有Codex与Kimi双源对照，后续批次以Kimi预标注进入人工审核。不能把全体182页描述为双模型独立标注、双盲评审或多专家一致性验证。
+5. 127项关闭是复核事项的闭环计数，不是标注准确率或标注者间一致率。
+6. S10、S17保留页面的跨页来源场景信息；当前任务是单页解析，不评价跨页表格合并或晶体学语义抽取。续接关系也不能仅凭“同一主题”建立。
+7. 2471是原始审核标注块数；主版面评分视图是2387框（排除84个忽略框）。这两个计数不能混用。
+8. 冻结的是本地数据和标注交付快照。实际模型推理、Oracle、CDM、完整正式评分尚未在此冻结包中完成；公开再分发版权也尚未全部清理。不得在论文中写“已公开发布”或“已通过全部评分验证”。
+9. 本图未对原始冻结交付包做任何修改。图形采用独立绘制的矢量元素，没有复制出版商页面图像。
+
+18项场景编号（主图柱形图）
+S01：扫描PDF；主场景页数 10
+S02：原生PDF；主场景页数 10
+S03：混合PDF；主场景页数 10
+S04：受损扫描可读性；主场景页数 10
+S05：单栏正文；主场景页数 10
+S06：双栏正文；主场景页数 10
+S07：跨栏元素；主场景页数 10
+S08：密集数值表；主场景页数 10
+S09：复杂表结构；主场景页数 11
+S10：跨页表格；主场景页数 10
+S11：独立二维公式；主场景页数 11
+S12：科学字符；主场景页数 10
+S13：多面板图；主场景页数 10
+S14：图表题注绑定；主场景页数 10
+S15：脚注或表注；主场景页数 10
+S16：章节层级与参考文献；主场景页数 10
+S17：跨页正文阅读；主场景页数 10
+S18：页边非正文；主场景页数 10

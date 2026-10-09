@@ -1,0 +1,53 @@
+{
+  "record_type": "OVERALL_REVIEW_CORRECTION_CONFIRMATION",
+  "version": "0.2",
+  "candidate_sha256": "583fbc04dd97dc7607fadff77222131fb0337081e936ba64d3528f8a48525bec",
+  "source_human_review_sha256": "1103f22ae180102ec9288a0b126d518e4a0c9af14f437dd9af9f67ccbefa58b4",
+  "expected_pages": 182,
+  "expected_blocks": 2471,
+  "expected_tasks": 6,
+  "decisions": {
+    "R054": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:48:18.317Z"
+    },
+    "R087": {
+      "status": "issue",
+      "note": "上标是-g不是-gt",
+      "character_choice": "",
+      "at": "2026-10-08T10:48:43.929Z"
+    },
+    "R106": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:48:52.782Z"
+    },
+    "R107": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:48:56.256Z"
+    },
+    "R108": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "C1",
+      "at": "2026-10-08T10:50:37.143Z"
+    },
+    "R109": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "C1",
+      "at": "2026-10-08T10:51:00.995Z"
+    }
+  },
+  "geometry_overrides": {},
+  "proposed_orders": {},
+  "gold_frozen": false,
+  "updated_at": "2026-10-08T10:51:04.365Z",
+  "exported_at": "2026-10-08T10:51:04.365Z",
+  "incomplete_geometry": 0
+}

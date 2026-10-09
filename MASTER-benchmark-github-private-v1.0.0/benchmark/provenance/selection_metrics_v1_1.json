@@ -1,0 +1,150 @@
+{
+  "version": "1.1-s04-expanded",
+  "based_on": "page_challenge_testset_v1 / selected_pages_final.json",
+  "total_pages": 182,
+  "unique_papers": 93,
+  "unique_documents": 105,
+  "journals": 28,
+  "publishers": 13,
+  "year_min": 1947,
+  "year_max": 2023,
+  "s04_primary_pages": 10,
+  "s04_independent_papers": 8,
+  "removed_selection_ids": [
+    "T0032"
+  ],
+  "added_selection_ids": [
+    "T0181",
+    "T0182",
+    "T0184"
+  ],
+  "original_90_papers_still_covered": true,
+  "scene_summary": [
+    {
+      "scene": "S01",
+      "name": "扫描PDF",
+      "primary_pages": 10,
+      "independent_papers": 10,
+      "all_positive_pages": 115
+    },
+    {
+      "scene": "S02",
+      "name": "原生PDF",
+      "primary_pages": 10,
+      "independent_papers": 10,
+      "all_positive_pages": 66
+    },
+    {
+      "scene": "S03",
+      "name": "混合PDF",
+      "primary_pages": 10,
+      "independent_papers": 10,
+      "all_positive_pages": 29
+    },
+    {
+      "scene": "S04",
+      "name": "受损扫描可读性",
+      "primary_pages": 10,
+      "independent_papers": 8,
+      "all_positive_pages": 10
+    },
+    {
+      "scene": "S05",
+      "name": "单栏正文",
+      "primary_pages": 10,
+      "independent_papers": 10,
+      "all_positive_pages": 88
+    },
+    {
+      "scene": "S06",
+      "name": "双栏正文",
+      "primary_pages": 10,
+      "independent_papers": 10,
+      "all_positive_pages": 97
+    },
+    {
+      "scene": "S07",
+      "name": "跨栏元素",
+      "primary_pages": 10,
+      "independent_papers": 10,
+      "all_positive_pages": 19
+    },
+    {
+      "scene": "S08",
+      "name": "密集数值表",
+      "primary_pages": 10,
+      "independent_papers": 10,
+      "all_positive_pages": 31
+    },
+    {
+      "scene": "S09",
+      "name": "复杂表结构",
+      "primary_pages": 11,
+      "independent_papers": 11,
+      "all_positive_pages": 20
+    },
+    {
+      "scene": "S10",
+      "name": "跨页表格",
+      "primary_pages": 10,
+      "independent_papers": 10,
+      "all_positive_pages": 14
+    },
+    {
+      "scene": "S11",
+      "name": "独立二维公式",
+      "primary_pages": 11,
+      "independent_papers": 9,
+      "all_positive_pages": 13
+    },
+    {
+      "scene": "S12",
+      "name": "科学字符",
+      "primary_pages": 10,
+      "independent_papers": 10,
+      "all_positive_pages": 126
+    },
+    {
+      "scene": "S13",
+      "name": "多面板图",
+      "primary_pages": 10,
+      "independent_papers": 10,
+      "all_positive_pages": 25
+    },
+    {
+      "scene": "S14",
+      "name": "图表题注绑定",
+      "primary_pages": 10,
+      "independent_papers": 10,
+      "all_positive_pages": 138
+    },
+    {
+      "scene": "S15",
+      "name": "脚注或表注",
+      "primary_pages": 10,
+      "independent_papers": 10,
+      "all_positive_pages": 25
+    },
+    {
+      "scene": "S16",
+      "name": "章节层级与参考文献",
+      "primary_pages": 10,
+      "independent_papers": 10,
+      "all_positive_pages": 96
+    },
+    {
+      "scene": "S17",
+      "name": "跨页正文阅读",
+      "primary_pages": 10,
+      "independent_papers": 10,
+      "all_positive_pages": 51
+    },
+    {
+      "scene": "S18",
+      "name": "页边非正文",
+      "primary_pages": 10,
+      "independent_papers": 10,
+      "all_positive_pages": 145
+    }
+  ]
+}

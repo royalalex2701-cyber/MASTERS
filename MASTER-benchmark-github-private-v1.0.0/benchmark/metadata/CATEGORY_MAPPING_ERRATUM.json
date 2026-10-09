@@ -1,0 +1,11 @@
+{
+  "official_literal_key": "refernece",
+  "corrected_key": "reference",
+  "mapped_category": "text",
+  "reference_boxes_retained": 153,
+  "official_scorer_source_unchanged": true,
+  "primary_layout_ignore_filter": "84 GT boxes removed; predictions suppressed at >=0.5 single-zone area fraction",
+  "primary_layout_boxes": 2387,
+  "literal_official_control_boxes": 2318,
+  "literal_control_rule": "Unfiltered raw GT/predictions and original category mapping; separate diagnostic only"
+}

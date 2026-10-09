@@ -1,0 +1,1777 @@
+[
+  {
+    "paper_id": "E12",
+    "title": "Crystal Structure of High Pressure Phase of Polytetrafluoroethylene",
+    "doi": "10.1143/jjap.14.599",
+    "year": 1975,
+    "polymer_codes": "PTFE",
+    "polymer_family": "主链碳直接含氟的饱和碳链",
+    "journal": "Japanese Journal of Applied Physics",
+    "publisher": "IOP Publishing",
+    "language": "en",
+    "selected_pages": [
+      "T0011"
+    ],
+    "source_documents": [
+      "E12-D01"
+    ],
+    "doi_url": "https://doi.org/10.1143/jjap.14.599"
+  },
+  {
+    "paper_id": "F001",
+    "title": "THE CRYSTAL STRUCTURE AND THE REFRACTIVE INDEX OF DRAWN AND ANNEALED POLY (ETHER-ETHER-KETONE) (PEEK) FIBERS",
+    "doi": "10.2115/fiber.41.11_t461",
+    "year": 1985,
+    "polymer_codes": "PEEK",
+    "polymer_family": "芳香聚醚酮",
+    "journal": "Sen'i Gakkaishi",
+    "publisher": "Society of Fiber Science and Technology, Japan",
+    "language": "ja",
+    "selected_pages": [
+      "T0100",
+      "T0101",
+      "T0131"
+    ],
+    "source_documents": [
+      "F001-D01"
+    ],
+    "doi_url": "https://doi.org/10.2115/fiber.41.11_t461"
+  },
+  {
+    "paper_id": "F002",
+    "title": "The crystal structure of α-chitin (poly-N-acetyl-D-glucosamine)",
+    "doi": "10.1083/jcb.3.5.669",
+    "year": 1957,
+    "polymer_codes": "Chitin",
+    "polymer_family": "多糖",
+    "journal": "Journal of Biophysical and Biochemical Cytology",
+    "publisher": "Rockefeller University Press",
+    "language": "en",
+    "selected_pages": [
+      "T0039",
+      "T0069"
+    ],
+    "source_documents": [
+      "F002-D01"
+    ],
+    "doi_url": "https://doi.org/10.1083/jcb.3.5.669"
+  },
+  {
+    "paper_id": "F003",
+    "title": "Structural Investigation of Poly(ethylene furanoate) Polymorphs",
+    "doi": "10.3390/polym10030296",
+    "year": 2018,
+    "polymer_codes": "PEF",
+    "polymer_family": "聚酯",
+    "journal": "Polymers",
+    "publisher": "MDPI",
+    "language": "en",
+    "selected_pages": [
+      "T0079",
+      "T0151"
+    ],
+    "source_documents": [
+      "F003-D01",
+      "F003-D02"
+    ],
+    "doi_url": "https://doi.org/10.3390/polym10030296"
+  },
+  {
+    "paper_id": "F004",
+    "title": "Direct determination of polymer crystal structures by electron crystallography – isotactic poly(1-butene), form (III)",
+    "doi": "10.1107/s0108768193009140",
+    "year": 1994,
+    "polymer_codes": "PB1",
+    "polymer_family": "饱和碳链烃类",
+    "journal": "Acta Crystallographica Section B Structural Science",
+    "publisher": "International Union of Crystallography",
+    "language": "en",
+    "selected_pages": [
+      "T0001",
+      "T0059"
+    ],
+    "source_documents": [
+      "F004-D01"
+    ],
+    "doi_url": "https://doi.org/10.1107/s0108768193009140"
+  },
+  {
+    "paper_id": "F005",
+    "title": "Neutron crystal structure analysis of polyethylene‐d4: The application of a neutron imaging plate",
+    "doi": "10.1002/polb.20245",
+    "year": 2004,
+    "polymer_codes": "PE",
+    "polymer_family": "饱和碳链烃类",
+    "journal": "Journal of Polymer Science Part B: Polymer Physics",
+    "publisher": "Wiley",
+    "language": "en",
+    "selected_pages": [
+      "T0102",
+      "T0152"
+    ],
+    "source_documents": [
+      "F005-D01"
+    ],
+    "doi_url": "https://doi.org/10.1002/polb.20245"
+  },
+  {
+    "paper_id": "F006",
+    "title": "Low temperature crystal structure of polyethylene: Results from a neutron diffraction study and from potential energy calculations",
+    "doi": "10.1002/pol.1975.130130607",
+    "year": 1975,
+    "polymer_codes": "PE",
+    "polymer_family": "饱和碳链烃类",
+    "journal": "Journal of Polymer Science: Polymer Letters Edition",
+    "publisher": "Wiley",
+    "language": "en",
+    "selected_pages": [
+      "T0080",
+      "T0153"
+    ],
+    "source_documents": [
+      "F006-D01"
+    ],
+    "doi_url": "https://doi.org/10.1002/pol.1975.130130607"
+  },
+  {
+    "paper_id": "F007",
+    "title": "Crystal Structure of Form I of Syndiotactic Polypropylene",
+    "doi": "10.1021/ma9601326",
+    "year": 1996,
+    "polymer_codes": "PP",
+    "polymer_family": "饱和碳链烃类",
+    "journal": "Macromolecules",
+    "publisher": "American Chemical Society",
+    "language": "en",
+    "selected_pages": [
+      "T0012",
+      "T0171"
+    ],
+    "source_documents": [
+      "F007-D01"
+    ],
+    "doi_url": "https://doi.org/10.1021/ma9601326"
+  },
+  {
+    "paper_id": "F008",
+    "title": "A low symmetry structure of isotactic poly(4-methyl-pentene-1), Form II. An illustration of the impact of chain folding on polymer crystal structure and unit-cell symmetry",
+    "doi": "10.1016/j.polymer.2005.08.101",
+    "year": 2006,
+    "polymer_codes": "P4MP1",
+    "polymer_family": "饱和碳链烃类",
+    "journal": "Polymer",
+    "publisher": "Elsevier",
+    "language": "en",
+    "selected_pages": [
+      "T0060",
+      "T0132"
+    ],
+    "source_documents": [
+      "F008-D01"
+    ],
+    "doi_url": "https://doi.org/10.1016/j.polymer.2005.08.101"
+  },
+  {
+    "paper_id": "F009",
+    "title": "Refinement of the crystal structure of polyethylene terephthalate",
+    "doi": "10.1007/bf01202554",
+    "year": 1975,
+    "polymer_codes": "PET",
+    "polymer_family": "聚酯",
+    "journal": "Journal of Crystal and Molecular Structure",
+    "publisher": "Springer Nature",
+    "language": "en",
+    "selected_pages": [
+      "T0141"
+    ],
+    "source_documents": [
+      "F009-D01"
+    ],
+    "doi_url": "https://doi.org/10.1007/bf01202554"
+  },
+  {
+    "paper_id": "F010",
+    "title": "Electron diffraction and computer modeling studies of the crystal structure of poly(butylene terephthalate) α-form single crystals",
+    "doi": "10.1080/00222349708220430",
+    "year": 1997,
+    "polymer_codes": "PBT",
+    "polymer_family": "聚酯",
+    "journal": "Journal of Macromolecular Science Part B",
+    "publisher": "Taylor & Francis",
+    "language": "en",
+    "selected_pages": [
+      "T0021",
+      "T0111"
+    ],
+    "source_documents": [
+      "F010-D01"
+    ],
+    "doi_url": "https://doi.org/10.1080/00222349708220430"
+  },
+  {
+    "paper_id": "F011",
+    "title": "Crystal Structure Analysis of Poly( l -lactic Acid) α Form On the basis of the 2-Dimensional Wide-Angle Synchrotron X-ray and Neutron Diffraction Measurements",
+    "doi": "10.1021/ma2006624",
+    "year": 2011,
+    "polymer_codes": "PLA",
+    "polymer_family": "聚酯",
+    "journal": "Macromolecules",
+    "publisher": "American Chemical Society",
+    "language": "en",
+    "selected_pages": [
+      "T0013",
+      "T0070"
+    ],
+    "source_documents": [
+      "F011-D01",
+      "F011-D02"
+    ],
+    "doi_url": "https://doi.org/10.1021/ma2006624"
+  },
+  {
+    "paper_id": "F012",
+    "title": "Crystal Structure of Poly(glycolic acid) β Form",
+    "doi": "10.1021/acs.macromol.3c01909",
+    "year": 2023,
+    "polymer_codes": "PGA",
+    "polymer_family": "聚酯",
+    "journal": "Macromolecules",
+    "publisher": "American Chemical Society",
+    "language": "en",
+    "selected_pages": [
+      "T0049",
+      "T0090"
+    ],
+    "source_documents": [
+      "F012-D01"
+    ],
+    "doi_url": "https://doi.org/10.1021/acs.macromol.3c01909"
+  },
+  {
+    "paper_id": "F013",
+    "title": "X-ray Crystal Structure Analysis of Poly(3-hydroxybutyrate) β-Form and the Proposition of a Mechanism of the Stress-Induced α-to-β Phase Transition",
+    "doi": "10.1021/acs.macromol.9b00225",
+    "year": 2019,
+    "polymer_codes": "PHB",
+    "polymer_family": "聚酯",
+    "journal": "Macromolecules",
+    "publisher": "American Chemical Society",
+    "language": "en",
+    "selected_pages": [
+      "T0014",
+      "T0061"
+    ],
+    "source_documents": [
+      "F013-D01",
+      "F013-D02"
+    ],
+    "doi_url": "https://doi.org/10.1021/acs.macromol.9b00225"
+  },
+  {
+    "paper_id": "F014",
+    "title": "Structural Studies of Polyesters. III. Crystal Structure of Poly-ε-caprolactone",
+    "doi": "10.1295/polymj.1.555",
+    "year": 1970,
+    "polymer_codes": "PCL",
+    "polymer_family": "聚酯",
+    "journal": "Polymer Journal",
+    "publisher": "Springer Nature",
+    "language": "en",
+    "selected_pages": [
+      "T0081",
+      "T0161"
+    ],
+    "source_documents": [
+      "F014-D01"
+    ],
+    "doi_url": "https://doi.org/10.1295/polymj.1.555"
+  },
+  {
+    "paper_id": "F015",
+    "title": "The crystal structure of polycaproamide: Nylon 6",
+    "doi": "10.1002/pol.1955.120178401",
+    "year": 1955,
+    "polymer_codes": "PA6",
+    "polymer_family": "聚酰胺",
+    "journal": "Journal of Polymer Science",
+    "publisher": "Wiley",
+    "language": "en",
+    "selected_pages": [
+      "T0040",
+      "T0091"
+    ],
+    "source_documents": [
+      "F015-D01"
+    ],
+    "doi_url": "https://doi.org/10.1002/pol.1955.120178401"
+  },
+  {
+    "paper_id": "F016",
+    "title": "The crystal structures of two polyamides (‘nylons’)",
+    "doi": "10.1098/rspa.1947.0028",
+    "year": 1947,
+    "polymer_codes": "PA66; PA610",
+    "polymer_family": "聚酰胺",
+    "journal": "Proceedings of the Royal Society of London A Mathematical and Physical Sciences",
+    "publisher": "The Royal Society",
+    "language": "en",
+    "selected_pages": [
+      "T0031",
+      "T0033",
+      "T0034"
+    ],
+    "source_documents": [
+      "F016-D01"
+    ],
+    "doi_url": "https://doi.org/10.1098/rspa.1947.0028"
+  },
+  {
+    "paper_id": "F017",
+    "title": "Structural Studies of Polyethers, (-(CH2)m-O-)n. X. Crystal Structure of Poly(ethylene oxide)",
+    "doi": "10.1021/ma60035a005",
+    "year": 1973,
+    "polymer_codes": "PEO",
+    "polymer_family": "聚醚/聚缩醛",
+    "journal": "Macromolecules",
+    "publisher": "American Chemical Society",
+    "language": "en",
+    "selected_pages": [
+      "T0035",
+      "T0103",
+      "T0104"
+    ],
+    "source_documents": [
+      "F017-D01"
+    ],
+    "doi_url": "https://doi.org/10.1021/ma60035a005"
+  },
+  {
+    "paper_id": "F018",
+    "title": "Crystal structure of a new form of polyoxymethylene",
+    "doi": "10.1002/pol.1963.100010311",
+    "year": 1963,
+    "polymer_codes": "POM",
+    "polymer_family": "聚醚/聚缩醛",
+    "journal": "Journal of Polymer Science Part A: General Papers",
+    "publisher": "Wiley",
+    "language": "en",
+    "selected_pages": [
+      "T0041",
+      "T0092"
+    ],
+    "source_documents": [
+      "F018-D01"
+    ],
+    "doi_url": "https://doi.org/10.1002/pol.1963.100010311"
+  },
+  {
+    "paper_id": "F019",
+    "title": "Structural studies of polyethers, [‐(CH2)m‐O‐]n. III1. Molecular and crystal structure of polytetrahydrofuran",
+    "doi": "10.1002/macp.1965.020830109",
+    "year": 1965,
+    "polymer_codes": "PTMO",
+    "polymer_family": "聚醚/聚缩醛",
+    "journal": "Die Makromolekulare Chemie",
+    "publisher": "Wiley",
+    "language": "en",
+    "selected_pages": [
+      "T0112",
+      "T0121"
+    ],
+    "source_documents": [
+      "F019-D01"
+    ],
+    "doi_url": "https://doi.org/10.1002/macp.1965.020830109"
+  },
+  {
+    "paper_id": "F020",
+    "title": "Crystal Structures of Three Crystalline Forms of Poly(vinylidene fluoride)",
+    "doi": "10.1295/polymj.3.600",
+    "year": 1972,
+    "polymer_codes": "PVDF",
+    "polymer_family": "主链碳直接含氟的饱和碳链",
+    "journal": "Polymer Journal",
+    "publisher": "Springer Nature",
+    "language": "en",
+    "selected_pages": [
+      "T0042",
+      "T0142"
+    ],
+    "source_documents": [
+      "F020-D01"
+    ],
+    "doi_url": "https://doi.org/10.1295/polymj.3.600"
+  },
+  {
+    "paper_id": "F021",
+    "title": "Crystal Structure of the α-Form of Syndiotactic Polystyrene",
+    "doi": "10.1295/polymj.23.1435",
+    "year": 1991,
+    "polymer_codes": "PS",
+    "polymer_family": "侧基官能化饱和碳链",
+    "journal": "Polymer Journal",
+    "publisher": "Springer Nature",
+    "language": "en",
+    "selected_pages": [
+      "T0050",
+      "T0062"
+    ],
+    "source_documents": [
+      "F021-D01"
+    ],
+    "doi_url": "https://doi.org/10.1295/polymj.23.1435"
+  },
+  {
+    "paper_id": "F022",
+    "title": "Introduction of Disorder in the Crystal Structures of Atactic Poly(vinyl Alcohol) and Its Iodine Complex To Solve a Dilemma between X-ray and Neutron Diffraction Data Analyses",
+    "doi": "10.1021/acs.macromol.0c00839",
+    "year": 2020,
+    "polymer_codes": "PVA",
+    "polymer_family": "侧基官能化饱和碳链",
+    "journal": "Macromolecules",
+    "publisher": "American Chemical Society",
+    "language": "en",
+    "selected_pages": [
+      "T0015",
+      "T0122"
+    ],
+    "source_documents": [
+      "F022-D01",
+      "F022-D02"
+    ],
+    "doi_url": "https://doi.org/10.1021/acs.macromol.0c00839"
+  },
+  {
+    "paper_id": "F023",
+    "title": "Experimentally- and theoretically-evaluated ultimate 3-dimensional elastic constants of trans-1,4-polyisoprene α and β crystalline forms on the basis of the newly-refined crystal structure information",
+    "doi": "10.1016/j.polymer.2012.06.003",
+    "year": 2012,
+    "polymer_codes": "PI",
+    "polymer_family": "非共轭不饱和碳链",
+    "journal": "Polymer",
+    "publisher": "Elsevier",
+    "language": "en",
+    "selected_pages": [
+      "T0063",
+      "T0154"
+    ],
+    "source_documents": [
+      "F023-D01"
+    ],
+    "doi_url": "https://doi.org/10.1016/j.polymer.2012.06.003"
+  },
+  {
+    "paper_id": "F024",
+    "title": "The crystal structure of cis 1,4 polybutadiene",
+    "doi": "10.1007/bf02731865",
+    "year": 1960,
+    "polymer_codes": "PBD",
+    "polymer_family": "非共轭不饱和碳链",
+    "journal": "Il Nuovo Cimento",
+    "publisher": "Springer Nature",
+    "language": "en",
+    "selected_pages": [
+      "T0043",
+      "T0162"
+    ],
+    "source_documents": [
+      "F024-D01"
+    ],
+    "doi_url": "https://doi.org/10.1007/bf02731865"
+  },
+  {
+    "paper_id": "F025",
+    "title": "Crystal Structure and Hydrogen-Bonding System in Cellulose Iβ from Synchrotron X-ray and Neutron Fiber Diffraction",
+    "doi": "10.1021/ja0257319",
+    "year": 2002,
+    "polymer_codes": "Cellulose",
+    "polymer_family": "多糖",
+    "journal": "Journal of the American Chemical Society",
+    "publisher": "American Chemical Society",
+    "language": "en",
+    "selected_pages": [
+      "T0064",
+      "T0113"
+    ],
+    "source_documents": [
+      "F025-D01"
+    ],
+    "doi_url": "https://doi.org/10.1021/ja0257319"
+  },
+  {
+    "paper_id": "F026",
+    "title": "Crystal Structure of A-amylose: A Revisit from Synchrotron Microdiffraction Analysis of Single Crystals",
+    "doi": "10.1021/ma801789j",
+    "year": 2009,
+    "polymer_codes": "Amylose",
+    "polymer_family": "多糖",
+    "journal": "Macromolecules",
+    "publisher": "American Chemical Society",
+    "language": "en",
+    "selected_pages": [
+      "T0044",
+      "T0123"
+    ],
+    "source_documents": [
+      "F026-D01",
+      "F026-D02"
+    ],
+    "doi_url": "https://doi.org/10.1021/ma801789j"
+  },
+  {
+    "paper_id": "F027",
+    "title": "The crystal structure of poly-p-phenylene sulphide",
+    "doi": "10.1016/0014-3057(71)90145-5",
+    "year": 1971,
+    "polymer_codes": "PPS",
+    "polymer_family": "聚硫醚",
+    "journal": "European Polymer Journal",
+    "publisher": "Elsevier",
+    "language": "en",
+    "selected_pages": [
+      "T0082",
+      "T0172"
+    ],
+    "source_documents": [
+      "F027-D01"
+    ],
+    "doi_url": "https://doi.org/10.1016/0014-3057(71)90145-5"
+  },
+  {
+    "paper_id": "F028",
+    "title": "A Strategy for Revealing the Packing in Semicrystalline π‐Conjugated Polymers: Crystal Structure of Bulk Poly‐3‐hexyl‐thiophene (P3HT)",
+    "doi": "10.1002/anie.201205075",
+    "year": 2012,
+    "polymer_codes": "P3HT",
+    "polymer_family": "共轭主链（非稠杂环组）",
+    "journal": "Angewandte Chemie International Edition",
+    "publisher": "Wiley",
+    "language": "en",
+    "selected_pages": [
+      "T0071",
+      "T0155"
+    ],
+    "source_documents": [
+      "F028-D01",
+      "F028-D02"
+    ],
+    "doi_url": "https://doi.org/10.1002/anie.201205075"
+  },
+  {
+    "paper_id": "F029",
+    "title": "Structural Model of Regioregular Poly(3-hexylthiophene) Obtained by Electron Diffraction Analysis",
+    "doi": "10.1021/ma100551m",
+    "year": 2010,
+    "polymer_codes": "P3HT",
+    "polymer_family": "共轭主链（非稠杂环组）",
+    "journal": "Macromolecules",
+    "publisher": "American Chemical Society",
+    "language": "en",
+    "selected_pages": [
+      "T0016",
+      "T0072"
+    ],
+    "source_documents": [
+      "F029-D01",
+      "F029-D02"
+    ],
+    "doi_url": "https://doi.org/10.1021/ma100551m"
+  },
+  {
+    "paper_id": "F030",
+    "title": "Crystal structures of α and β forms of poly(tetramethylene succinate)",
+    "doi": "10.1016/s0032-3861(99)00659-x",
+    "year": 2000,
+    "polymer_codes": "PBS",
+    "polymer_family": "聚酯",
+    "journal": "Polymer",
+    "publisher": "Elsevier",
+    "language": "en",
+    "selected_pages": [
+      "T0093",
+      "T0156"
+    ],
+    "source_documents": [
+      "F030-D01"
+    ],
+    "doi_url": "https://doi.org/10.1016/s0032-3861(99)00659-x"
+  },
+  {
+    "paper_id": "F031",
+    "title": "X‐ray crystal structure of anhydrous chitosan at atomic resolution",
+    "doi": "10.1002/bip.22818",
+    "year": 2016,
+    "polymer_codes": "Chitosan",
+    "polymer_family": "多糖",
+    "journal": "Biopolymers",
+    "publisher": "Wiley",
+    "language": "en",
+    "selected_pages": [
+      "T0017",
+      "T0073"
+    ],
+    "source_documents": [
+      "F031-D01",
+      "F031-D02"
+    ],
+    "doi_url": "https://doi.org/10.1002/bip.22818"
+  },
+  {
+    "paper_id": "F032",
+    "title": "The crystal structure of polylauryllactam (nylon 12)",
+    "doi": "10.1002/macp.1973.021680123",
+    "year": 1973,
+    "polymer_codes": "PA12",
+    "polymer_family": "聚酰胺",
+    "journal": "Die Makromolekulare Chemie",
+    "publisher": "Wiley",
+    "language": "en",
+    "selected_pages": [
+      "T0045",
+      "T0143"
+    ],
+    "source_documents": [
+      "F032-D01"
+    ],
+    "doi_url": "https://doi.org/10.1002/macp.1973.021680123"
+  },
+  {
+    "paper_id": "F033",
+    "title": "X‐ray investigation on highly oriented polyacetylene, 1. Crystal structure of cis‐ and trans‐polyacetylene",
+    "doi": "10.1002/macp.1988.021891113",
+    "year": 1988,
+    "polymer_codes": "PAc",
+    "polymer_family": "共轭主链（非稠杂环组）",
+    "journal": "Die Makromolekulare Chemie",
+    "publisher": "Wiley",
+    "language": "en",
+    "selected_pages": [
+      "T0124",
+      "T0173"
+    ],
+    "source_documents": [
+      "F033-D01"
+    ],
+    "doi_url": "https://doi.org/10.1002/macp.1988.021891113"
+  },
+  {
+    "paper_id": "F034",
+    "title": "X-ray diffraction study of poly(p-phenylene terephthalamide) fibres",
+    "doi": "10.1016/0014-3057(74)90131-1",
+    "year": 1974,
+    "polymer_codes": "PPTA",
+    "polymer_family": "聚酰胺",
+    "journal": "European Polymer Journal",
+    "publisher": "Elsevier",
+    "language": "en",
+    "selected_pages": [
+      "T0074",
+      "T0083"
+    ],
+    "source_documents": [
+      "F034-D01"
+    ],
+    "doi_url": "https://doi.org/10.1016/0014-3057(74)90131-1"
+  },
+  {
+    "paper_id": "F035",
+    "title": "Crystal Structure of Poly(vinyl chloride) Single Crystals",
+    "doi": "10.1021/ma60032a017",
+    "year": 1973,
+    "polymer_codes": "PVC",
+    "polymer_family": "侧基官能化饱和碳链",
+    "journal": "Macromolecules",
+    "publisher": "American Chemical Society",
+    "language": "en",
+    "selected_pages": [
+      "T0018",
+      "T0036"
+    ],
+    "source_documents": [
+      "F035-D01",
+      "F035-D02"
+    ],
+    "doi_url": "https://doi.org/10.1021/ma60032a017"
+  },
+  {
+    "paper_id": "F036",
+    "title": "Crystal structure of poly(butylene-2,6-naphthalate)",
+    "doi": "10.1016/s0032-3861(97)00618-6",
+    "year": 1998,
+    "polymer_codes": "PBN",
+    "polymer_family": "聚酯",
+    "journal": "Polymer",
+    "publisher": "Elsevier",
+    "language": "en",
+    "selected_pages": [
+      "T0094",
+      "T0163"
+    ],
+    "source_documents": [
+      "F036-D01"
+    ],
+    "doi_url": "https://doi.org/10.1016/s0032-3861(97)00618-6"
+  },
+  {
+    "paper_id": "F037",
+    "title": "Crystal structure of poly(pentamethylene 2,6-naphthalate)",
+    "doi": "10.1016/s0032-3861(02)00661-4",
+    "year": 2002,
+    "polymer_codes": "PPN",
+    "polymer_family": "聚酯",
+    "journal": "Polymer",
+    "publisher": "Elsevier",
+    "language": "en",
+    "selected_pages": [
+      "T0084",
+      "T0105"
+    ],
+    "source_documents": [
+      "F037-D01"
+    ],
+    "doi_url": "https://doi.org/10.1016/s0032-3861(02)00661-4"
+  },
+  {
+    "paper_id": "F038",
+    "title": "Crystal Structure of Poly(hexamethylene 2,6-naphthalate)",
+    "doi": "10.1295/polymj.33.913",
+    "year": 2001,
+    "polymer_codes": "PHN",
+    "polymer_family": "聚酯",
+    "journal": "Polymer Journal",
+    "publisher": "Springer Nature",
+    "language": "en",
+    "selected_pages": [
+      "T0051",
+      "T0106"
+    ],
+    "source_documents": [
+      "F038-D01"
+    ],
+    "doi_url": "https://doi.org/10.1295/polymj.33.913"
+  },
+  {
+    "paper_id": "F039",
+    "title": "High‐pressure phase of polytetrafluoroethylene",
+    "doi": "10.1002/pol.1972.160100915",
+    "year": 1972,
+    "polymer_codes": "PTFE",
+    "polymer_family": "主链碳直接含氟的饱和碳链",
+    "journal": "Journal of Polymer Science Part A-2: Polymer Physics",
+    "publisher": "Wiley",
+    "language": "en",
+    "selected_pages": [
+      "T0114",
+      "T0144"
+    ],
+    "source_documents": [
+      "F039-D01"
+    ],
+    "doi_url": "https://doi.org/10.1002/pol.1972.160100915"
+  },
+  {
+    "paper_id": "F040",
+    "title": "The crystal structure of poly(trimethylene terephthalate) by X-ray and electron diffraction",
+    "doi": "10.1016/0032-3861(79)90064-8",
+    "year": 1979,
+    "polymer_codes": "PTT",
+    "polymer_family": "聚酯",
+    "journal": "Polymer",
+    "publisher": "Elsevier",
+    "language": "en",
+    "selected_pages": [
+      "T0075",
+      "T0085"
+    ],
+    "source_documents": [
+      "F040-D01"
+    ],
+    "doi_url": "https://doi.org/10.1016/0032-3861(79)90064-8"
+  },
+  {
+    "paper_id": "F041",
+    "title": "Crystal structure identification of poly(trimethylene 2,6-naphthalate) β-form crystal by X-ray diffraction and molecular modeling",
+    "doi": "10.1016/j.polymer.2003.11.023",
+    "year": 2004,
+    "polymer_codes": "P3N",
+    "polymer_family": "聚酯",
+    "journal": "Polymer",
+    "publisher": "Elsevier",
+    "language": "en",
+    "selected_pages": [
+      "T0065",
+      "T0133"
+    ],
+    "source_documents": [
+      "F041-D01"
+    ],
+    "doi_url": "https://doi.org/10.1016/j.polymer.2003.11.023"
+  },
+  {
+    "paper_id": "F042",
+    "title": "Crystal Structure Determination of Poly(1,4-trans-cylcohexylenedimethylene 2,6-naphthalate) by X-ray Diffraction and Molecular Modeling",
+    "doi": "10.1021/ma0215666",
+    "year": 2003,
+    "polymer_codes": "PtCN",
+    "polymer_family": "聚酯",
+    "journal": "Macromolecules",
+    "publisher": "American Chemical Society",
+    "language": "en",
+    "selected_pages": [
+      "T0125",
+      "T0164"
+    ],
+    "source_documents": [
+      "F042-D01"
+    ],
+    "doi_url": "https://doi.org/10.1021/ma0215666"
+  },
+  {
+    "paper_id": "F043",
+    "title": "Crystal structure of poly(isobutylene oxide)",
+    "doi": "10.1002/macp.1971.021480122",
+    "year": 1971,
+    "polymer_codes": "PIBO",
+    "polymer_family": "聚醚/聚缩醛",
+    "journal": "Die Makromolekulare Chemie",
+    "publisher": "Wiley",
+    "language": "en",
+    "selected_pages": [
+      "T0145",
+      "T0174"
+    ],
+    "source_documents": [
+      "F043-D01"
+    ],
+    "doi_url": "https://doi.org/10.1002/macp.1971.021480122"
+  },
+  {
+    "paper_id": "F044",
+    "title": "Crystal structure of poly(m‐phenylene isophthalamide)",
+    "doi": "10.1002/pol.1976.180140305",
+    "year": 1976,
+    "polymer_codes": "PMIA",
+    "polymer_family": "聚酰胺",
+    "journal": "Journal of Polymer Science: Polymer Physics Edition",
+    "publisher": "Wiley",
+    "language": "en",
+    "selected_pages": [
+      "T0095",
+      "T0175"
+    ],
+    "source_documents": [
+      "F044-D01"
+    ],
+    "doi_url": "https://doi.org/10.1002/pol.1976.180140305"
+  },
+  {
+    "paper_id": "F045",
+    "title": "Crystal Structure of Poly(trimethylene carbonate)",
+    "doi": "10.1021/ma030076q",
+    "year": 2003,
+    "polymer_codes": "PTMC",
+    "polymer_family": "聚碳酸酯",
+    "journal": "Macromolecules",
+    "publisher": "American Chemical Society",
+    "language": "en",
+    "selected_pages": [
+      "T0052",
+      "T0126"
+    ],
+    "source_documents": [
+      "F045-D01"
+    ],
+    "doi_url": "https://doi.org/10.1021/ma030076q"
+  },
+  {
+    "paper_id": "F046",
+    "title": "Crystal Structure of Poly(1,5-naphthalenebenzobisthiazole)",
+    "doi": "10.1021/ma047967y",
+    "year": 2005,
+    "polymer_codes": "Naph-1,5-PBZT",
+    "polymer_family": "稠杂环主链聚合物",
+    "journal": "Macromolecules",
+    "publisher": "American Chemical Society",
+    "language": "en",
+    "selected_pages": [
+      "T0115",
+      "T0127"
+    ],
+    "source_documents": [
+      "F046-D01"
+    ],
+    "doi_url": "https://doi.org/10.1021/ma047967y"
+  },
+  {
+    "paper_id": "F047",
+    "title": "The crystal structure of poly(2,6-naphthalenebenzobisthiazole)",
+    "doi": "10.1016/j.polymer.2005.04.070",
+    "year": 2005,
+    "polymer_codes": "Naph-2,6-PBZT",
+    "polymer_family": "稠杂环主链聚合物",
+    "journal": "Polymer",
+    "publisher": "Elsevier",
+    "language": "en",
+    "selected_pages": [
+      "T0053",
+      "T0066"
+    ],
+    "source_documents": [
+      "F047-D01"
+    ],
+    "doi_url": "https://doi.org/10.1016/j.polymer.2005.04.070"
+  },
+  {
+    "paper_id": "F048",
+    "title": "Crystal Structure of Poly(7-heptalactone)",
+    "doi": "10.1021/acs.macromol.3c00710",
+    "year": 2023,
+    "polymer_codes": "PHL",
+    "polymer_family": "聚酯",
+    "journal": "Macromolecules",
+    "publisher": "American Chemical Society",
+    "language": "en",
+    "selected_pages": [
+      "T0019",
+      "T0107",
+      "T0134"
+    ],
+    "source_documents": [
+      "F048-D01",
+      "F048-D02"
+    ],
+    "doi_url": "https://doi.org/10.1021/acs.macromol.3c00710"
+  },
+  {
+    "paper_id": "F049",
+    "title": "Crystal Structure of Poly(pyridobisimidazole), PIPD",
+    "doi": "10.1021/ma030289f",
+    "year": 2003,
+    "polymer_codes": "PIPD",
+    "polymer_family": "稠杂环主链聚合物",
+    "journal": "Macromolecules",
+    "publisher": "American Chemical Society",
+    "language": "en",
+    "selected_pages": [
+      "T0020",
+      "T0135"
+    ],
+    "source_documents": [
+      "F049-D01"
+    ],
+    "doi_url": "https://doi.org/10.1021/ma030289f"
+  },
+  {
+    "paper_id": "F050",
+    "title": "The crystal structure of isotactic poly(methyl methacrylate): packing-mode of double stranded helices",
+    "doi": "10.1016/0032-3861(94)90224-0",
+    "year": 1994,
+    "polymer_codes": "PMMA",
+    "polymer_family": "侧基官能化饱和碳链",
+    "journal": "Polymer",
+    "publisher": "Elsevier",
+    "language": "en",
+    "selected_pages": [
+      "T0086",
+      "T0096"
+    ],
+    "source_documents": [
+      "F050-D01"
+    ],
+    "doi_url": "https://doi.org/10.1016/0032-3861(94)90224-0"
+  },
+  {
+    "paper_id": "F051",
+    "title": "X-ray Structure Analysis of an Aromatic Polyimide",
+    "doi": "10.1021/ma00109a028",
+    "year": 1995,
+    "polymer_codes": "PMB-polyimide",
+    "polymer_family": "芳香聚酰亚胺",
+    "journal": "Macromolecules",
+    "publisher": "American Chemical Society",
+    "language": "en",
+    "selected_pages": [
+      "T0022",
+      "T0108",
+      "T0176"
+    ],
+    "source_documents": [
+      "F051-D01"
+    ],
+    "doi_url": "https://doi.org/10.1021/ma00109a028"
+  },
+  {
+    "paper_id": "F052",
+    "title": "The crystal structure of isotactic poly (propylene oxide)",
+    "doi": "10.1002/macp.1966.020940121",
+    "year": 1966,
+    "polymer_codes": "PPO",
+    "polymer_family": "聚醚/聚缩醛",
+    "journal": "Die Makromolekulare Chemie",
+    "publisher": "Wiley",
+    "language": "en",
+    "selected_pages": [
+      "T0046",
+      "T0097"
+    ],
+    "source_documents": [
+      "F052-D01"
+    ],
+    "doi_url": "https://doi.org/10.1002/macp.1966.020940121"
+  },
+  {
+    "paper_id": "F053",
+    "title": "The crystal structure of isotactic polyepichlorohydrin",
+    "doi": "10.1002/macp.1970.021330111",
+    "year": 1970,
+    "polymer_codes": "PECH",
+    "polymer_family": "聚醚/聚缩醛",
+    "journal": "Die Makromolekulare Chemie",
+    "publisher": "Wiley",
+    "language": "en",
+    "selected_pages": [
+      "T0002",
+      "T0054"
+    ],
+    "source_documents": [
+      "F053-D01"
+    ],
+    "doi_url": "https://doi.org/10.1002/macp.1970.021330111"
+  },
+  {
+    "paper_id": "F054",
+    "title": "Structural Studies of the Optically Active and Racemic Poly(propylene sulfides)",
+    "doi": "10.1021/ma60011a012",
+    "year": 1969,
+    "polymer_codes": "PPrS",
+    "polymer_family": "聚硫醚",
+    "journal": "Macromolecules",
+    "publisher": "American Chemical Society",
+    "language": "en",
+    "selected_pages": [
+      "T0023",
+      "T0037",
+      "T0109"
+    ],
+    "source_documents": [
+      "F054-D01"
+    ],
+    "doi_url": "https://doi.org/10.1021/ma60011a012"
+  },
+  {
+    "paper_id": "F055",
+    "title": "Poly(ethylene sulfide): Reevaluation of the electron diffraction structure analysis",
+    "doi": "10.1080/00222348308215493",
+    "year": 1983,
+    "polymer_codes": "PESulfide",
+    "polymer_family": "聚硫醚",
+    "journal": "Journal of Macromolecular Science, Part B",
+    "publisher": "Taylor & Francis",
+    "language": "en",
+    "selected_pages": [
+      "T0024",
+      "T0047"
+    ],
+    "source_documents": [
+      "F055-D01"
+    ],
+    "doi_url": "https://doi.org/10.1080/00222348308215493"
+  },
+  {
+    "paper_id": "F056",
+    "title": "Crystal Structure of Poly(tert-Butylethylene sulfide):  A Reappraisal in the Light of Frustration",
+    "doi": "10.1021/ma971844e",
+    "year": 1998,
+    "polymer_codes": "PTBES",
+    "polymer_family": "聚硫醚",
+    "journal": "Macromolecules",
+    "publisher": "American Chemical Society",
+    "language": "en",
+    "selected_pages": [
+      "T0055",
+      "T0067"
+    ],
+    "source_documents": [
+      "F056-D01"
+    ],
+    "doi_url": "https://doi.org/10.1021/ma971844e"
+  },
+  {
+    "paper_id": "F057",
+    "title": "Structural Studies of Polyesters. IV. Molecular and Crystal Structures of Poly(ethylene succinate) and Poly(ethylene oxalate)",
+    "doi": "10.1295/polymj.2.387",
+    "year": 1971,
+    "polymer_codes": "PEOxalate",
+    "polymer_family": "聚酯",
+    "journal": "Polymer Journal",
+    "publisher": "Springer Nature",
+    "language": "en",
+    "selected_pages": [
+      "T0076",
+      "T0136"
+    ],
+    "source_documents": [
+      "F057-D01"
+    ],
+    "doi_url": "https://doi.org/10.1295/polymj.2.387"
+  },
+  {
+    "paper_id": "F058",
+    "title": "Structural Studies of Polyesters. VII. Molecular and Crystal Structures of Racemic Poly(β-ethyl-β-propiolactone)",
+    "doi": "10.1295/polymj.6.248",
+    "year": 1974,
+    "polymer_codes": "PHV",
+    "polymer_family": "聚酯",
+    "journal": "Polymer Journal",
+    "publisher": "Springer Nature",
+    "language": "en",
+    "selected_pages": [
+      "T0048",
+      "T0165"
+    ],
+    "source_documents": [
+      "F058-D01"
+    ],
+    "doi_url": "https://doi.org/10.1295/polymj.6.248"
+  },
+  {
+    "paper_id": "F059",
+    "title": "Critical Role of Diffraction Simulation in Establishing the Crystal and Molecular Structures of Poly(biaryl ether ketone)s",
+    "doi": "10.1021/ma020910w",
+    "year": 2002,
+    "polymer_codes": "Biaryl-PEK-3",
+    "polymer_family": "芳香聚醚酮",
+    "journal": "Macromolecules",
+    "publisher": "American Chemical Society",
+    "language": "en",
+    "selected_pages": [
+      "T0003",
+      "T0128"
+    ],
+    "source_documents": [
+      "F059-D01",
+      "F059-D02"
+    ],
+    "doi_url": "https://doi.org/10.1021/ma020910w"
+  },
+  {
+    "paper_id": "F060",
+    "title": "First Structural Analysis of a Naphthalene-Based Poly(ether ketone):  Crystal and Molecular Simulation from X-ray Powder Data and Diffraction Modeling",
+    "doi": "10.1021/ma030193l",
+    "year": 2003,
+    "polymer_codes": "Naph-PEK",
+    "polymer_family": "芳香聚醚酮",
+    "journal": "Macromolecules",
+    "publisher": "American Chemical Society",
+    "language": "en",
+    "selected_pages": [
+      "T0004",
+      "T0146"
+    ],
+    "source_documents": [
+      "F060-D01",
+      "F060-D02"
+    ],
+    "doi_url": "https://doi.org/10.1021/ma030193l"
+  },
+  {
+    "paper_id": "F061",
+    "title": "X-ray structure analysis of a thermoplastic polyimide",
+    "doi": "10.1021/ma00052a030",
+    "year": 1992,
+    "polymer_codes": "TPI",
+    "polymer_family": "芳香聚酰亚胺",
+    "journal": "Macromolecules",
+    "publisher": "American Chemical Society",
+    "language": "en",
+    "selected_pages": [
+      "T0025",
+      "T0157"
+    ],
+    "source_documents": [
+      "F061-D01"
+    ],
+    "doi_url": "https://doi.org/10.1021/ma00052a030"
+  },
+  {
+    "paper_id": "F062",
+    "title": "Structural studies of poly(ethylenimine). 2. Double-stranded helical chains in the anhydrate",
+    "doi": "10.1021/ma00229a034",
+    "year": 1982,
+    "polymer_codes": "PEI",
+    "polymer_family": "聚胺",
+    "journal": "Macromolecules",
+    "publisher": "American Chemical Society",
+    "language": "en",
+    "selected_pages": [
+      "T0026",
+      "T0056"
+    ],
+    "source_documents": [
+      "F062-D01"
+    ],
+    "doi_url": "https://doi.org/10.1021/ma00229a034"
+  },
+  {
+    "paper_id": "F063",
+    "title": "X‐ray structure determination of isotactic poly(2‐vinylpyridine)",
+    "doi": "10.1002/pol.1977.180150505",
+    "year": 1977,
+    "polymer_codes": "P2VP",
+    "polymer_family": "侧基官能化饱和碳链",
+    "journal": "Journal of Polymer Science: Polymer Physics Edition",
+    "publisher": "Wiley",
+    "language": "en",
+    "selected_pages": [
+      "T0147",
+      "T0158"
+    ],
+    "source_documents": [
+      "F063-D01"
+    ],
+    "doi_url": "https://doi.org/10.1002/pol.1977.180150505"
+  },
+  {
+    "paper_id": "F064",
+    "title": "Structural studies of crystalline poly(p‐phenylene oxides) I. Poly(p‐phenylene oxide)",
+    "doi": "10.1002/macp.1969.021260115",
+    "year": 1969,
+    "polymer_codes": "PPO-aromatic",
+    "polymer_family": "聚醚/聚缩醛",
+    "journal": "Die Makromolekulare Chemie",
+    "publisher": "Wiley",
+    "language": "en",
+    "selected_pages": [
+      "T0116",
+      "T0148"
+    ],
+    "source_documents": [
+      "F064-D01"
+    ],
+    "doi_url": "https://doi.org/10.1002/macp.1969.021260115"
+  },
+  {
+    "paper_id": "F065",
+    "title": "Structural studies of crystalline poly(p‐phenylene oxides) II. Poly(2.6‐diphenyl p‐phenylene oxides)",
+    "doi": "10.1002/macp.1970.021360124",
+    "year": 1970,
+    "polymer_codes": "PDPhPO",
+    "polymer_family": "聚醚/聚缩醛",
+    "journal": "Die Makromolekulare Chemie",
+    "publisher": "Wiley",
+    "language": "en",
+    "selected_pages": [
+      "T0117",
+      "T0149"
+    ],
+    "source_documents": [
+      "F065-D01"
+    ],
+    "doi_url": "https://doi.org/10.1002/macp.1970.021360124"
+  },
+  {
+    "paper_id": "F066",
+    "title": "The structure of γ-polypivalolactone: a combined analysis of single-crystal electron diffraction data and powder X-ray diffraction profiles with the Rietveld method",
+    "doi": "10.1016/0032-3861(89)90174-2",
+    "year": 1989,
+    "polymer_codes": "gamma-PPVL",
+    "polymer_family": "聚酯",
+    "journal": "Polymer",
+    "publisher": "Elsevier",
+    "language": "en",
+    "selected_pages": [
+      "T0057",
+      "T0159"
+    ],
+    "source_documents": [
+      "F066-D01"
+    ],
+    "doi_url": "https://doi.org/10.1016/0032-3861(89)90174-2"
+  },
+  {
+    "paper_id": "F067",
+    "title": "Crystal structure of isotactic poly(3 methyl butene-1)",
+    "doi": "10.1016/0014-3057(70)90161-8",
+    "year": 1970,
+    "polymer_codes": "P3M1B",
+    "polymer_family": "饱和碳链烃类",
+    "journal": "European Polymer Journal",
+    "publisher": "Elsevier",
+    "language": "en",
+    "selected_pages": [
+      "T0137"
+    ],
+    "source_documents": [
+      "F067-D01"
+    ],
+    "doi_url": "https://doi.org/10.1016/0014-3057(70)90161-8"
+  },
+  {
+    "paper_id": "F068",
+    "title": "Crystal and molecular structure of cis-tactic poly-1-octenylene",
+    "doi": "10.1016/0014-3057(77)90078-7",
+    "year": 1977,
+    "polymer_codes": "cis-POctenylene",
+    "polymer_family": "非共轭不饱和碳链",
+    "journal": "European Polymer Journal",
+    "publisher": "Elsevier",
+    "language": "en",
+    "selected_pages": [
+      "T0087"
+    ],
+    "source_documents": [
+      "F068-D01"
+    ],
+    "doi_url": "https://doi.org/10.1016/0014-3057(77)90078-7"
+  },
+  {
+    "paper_id": "F069",
+    "title": "Crystal structure of orthorhombic polyselenomethylene",
+    "doi": "10.1002/macp.1967.021000105",
+    "year": 1967,
+    "polymer_codes": "PSeM",
+    "polymer_family": "聚硒醚",
+    "journal": "Die Makromolekulare Chemie",
+    "publisher": "Wiley",
+    "language": "en",
+    "selected_pages": [
+      "T0005",
+      "T0177"
+    ],
+    "source_documents": [
+      "F069-D01"
+    ],
+    "doi_url": "https://doi.org/10.1002/macp.1967.021000105"
+  },
+  {
+    "paper_id": "F070",
+    "title": "Crystal structure of poly(p-benzamide).",
+    "doi": "10.2115/fiber.45.4_141",
+    "year": 1989,
+    "polymer_codes": "PBA",
+    "polymer_family": "聚酰胺",
+    "journal": "Sen'i Gakkaishi",
+    "publisher": "Society of Fiber Science and Technology, Japan",
+    "language": "ja",
+    "selected_pages": [
+      "T0068",
+      "T0178"
+    ],
+    "source_documents": [
+      "F070-D01"
+    ],
+    "doi_url": "https://doi.org/10.2115/fiber.45.4_141"
+  },
+  {
+    "paper_id": "F071",
+    "title": "Structural studies of polyethers, [(CH2)mO]n. V. Polyoxacyclobutane",
+    "doi": "10.1002/macp.1967.021090110",
+    "year": 1967,
+    "polymer_codes": "PTrMO",
+    "polymer_family": "聚醚/聚缩醛",
+    "journal": "Die Makromolekulare Chemie",
+    "publisher": "Wiley",
+    "language": "en",
+    "selected_pages": [
+      "T0129",
+      "T0179"
+    ],
+    "source_documents": [
+      "F071-D01"
+    ],
+    "doi_url": "https://doi.org/10.1002/macp.1967.021090110"
+  },
+  {
+    "paper_id": "F072",
+    "title": "Molecular and Crystal Structure of Poly(vinylidene chloride)",
+    "doi": "10.1295/polymj.20.883",
+    "year": 1988,
+    "polymer_codes": "PVDC",
+    "polymer_family": "侧基官能化饱和碳链",
+    "journal": "Polymer Journal",
+    "publisher": "Springer Nature",
+    "language": "en",
+    "selected_pages": [
+      "T0077",
+      "T0118"
+    ],
+    "source_documents": [
+      "F072-D01"
+    ],
+    "doi_url": "https://doi.org/10.1295/polymj.20.883"
+  },
+  {
+    "paper_id": "F073",
+    "title": "Poly(thiodiethylene adipate): Melting behavior, crystallization kinetics, morphology, and crystal structure",
+    "doi": "10.1002/polb.10723",
+    "year": 2004,
+    "polymer_codes": "PSDEA",
+    "polymer_family": "聚酯",
+    "journal": "Journal of Polymer Science Part B: Polymer Physics",
+    "publisher": "Wiley",
+    "language": "en",
+    "selected_pages": [
+      "T0130",
+      "T0138"
+    ],
+    "source_documents": [
+      "F073-D01"
+    ],
+    "doi_url": "https://doi.org/10.1002/polb.10723"
+  },
+  {
+    "paper_id": "F074",
+    "title": "Structural Studies on Polyurethane Fibers. I. Crystal and Molecular Structures of Aliphatic Polyurethanes from Hexamethylene Diisocyanate and Some Linear Glycols",
+    "doi": "10.1295/polymj.3.113",
+    "year": 1972,
+    "polymer_codes": "PU-2,6; PU-5,6",
+    "polymer_family": "聚氨酯",
+    "journal": "Polymer Journal",
+    "publisher": "Springer Nature",
+    "language": "en",
+    "selected_pages": [
+      "T0006",
+      "T0150"
+    ],
+    "source_documents": [
+      "F074-D01"
+    ],
+    "doi_url": "https://doi.org/10.1295/polymj.3.113"
+  },
+  {
+    "paper_id": "F075",
+    "title": "Crystal Structure of Poly-ortho-Fluorostyrene",
+    "doi": "10.1007/bf02731862",
+    "year": 1960,
+    "polymer_codes": "PoFStyrene",
+    "polymer_family": "侧基官能化饱和碳链",
+    "journal": "Il Nuovo Cimento",
+    "publisher": "Springer Nature",
+    "language": "en",
+    "selected_pages": [
+      "T0088"
+    ],
+    "source_documents": [
+      "F075-D01"
+    ],
+    "doi_url": "https://doi.org/10.1007/bf02731862"
+  },
+  {
+    "paper_id": "F076",
+    "title": "Crystal structure of poly-alpha-vinylnaphtalene",
+    "doi": "10.1007/bf02731864",
+    "year": 1960,
+    "polymer_codes": "PalphaVNaphthalene",
+    "polymer_family": "侧基官能化饱和碳链",
+    "journal": "Il Nuovo Cimento",
+    "publisher": "Springer Nature",
+    "language": "en",
+    "selected_pages": [
+      "T0139",
+      "T0166"
+    ],
+    "source_documents": [
+      "F076-D01"
+    ],
+    "doi_url": "https://doi.org/10.1007/bf02731864"
+  },
+  {
+    "paper_id": "F077",
+    "title": "Crystal structure of poly-ortho-methylstyrene",
+    "doi": "10.1007/bf02731863",
+    "year": 1960,
+    "polymer_codes": "PoMStyrene",
+    "polymer_family": "侧基官能化饱和碳链",
+    "journal": "Il Nuovo Cimento",
+    "publisher": "Springer Nature",
+    "language": "en",
+    "selected_pages": [
+      "T0140",
+      "T0167"
+    ],
+    "source_documents": [
+      "F077-D01"
+    ],
+    "doi_url": "https://doi.org/10.1007/bf02731863"
+  },
+  {
+    "paper_id": "F078",
+    "title": "Molecular and crystal structure of a polycyanoarylether: poly[oxy-1,3-(2-cyanophenylene)-oxy-1,3-phenylene]",
+    "doi": "10.1016/0032-3861(94)90043-4",
+    "year": 1994,
+    "polymer_codes": "PcyanoArylether",
+    "polymer_family": "聚醚/聚缩醛",
+    "journal": "Polymer",
+    "publisher": "Elsevier",
+    "language": "en",
+    "selected_pages": [
+      "T0007",
+      "T0098"
+    ],
+    "source_documents": [
+      "F078-D01"
+    ],
+    "doi_url": "https://doi.org/10.1016/0032-3861(94)90043-4"
+  },
+  {
+    "paper_id": "F079",
+    "title": "The crystal structure of 1, 2 isotactic poly-4-methyl-pentadiene-1, 3",
+    "doi": "10.1016/0014-3057(68)90043-8",
+    "year": 1968,
+    "polymer_codes": "i-P4MPD-1,2",
+    "polymer_family": "侧基官能化饱和碳链",
+    "journal": "European Polymer Journal",
+    "publisher": "Elsevier",
+    "language": "en",
+    "selected_pages": [
+      "T0168"
+    ],
+    "source_documents": [
+      "F079-D01"
+    ],
+    "doi_url": "https://doi.org/10.1016/0014-3057(68)90043-8"
+  },
+  {
+    "paper_id": "F080",
+    "title": "Structure of isotactic polyaldehydes",
+    "doi": "10.1002/pol.1961.1205115609",
+    "year": 1961,
+    "polymer_codes": "i-PAcetaldehyde; i-PnButyraldehyde",
+    "polymer_family": "聚醚/聚缩醛",
+    "journal": "Journal of Polymer Science",
+    "publisher": "Wiley",
+    "language": "en",
+    "selected_pages": [
+      "T0008",
+      "T0169"
+    ],
+    "source_documents": [
+      "F080-D01"
+    ],
+    "doi_url": "https://doi.org/10.1002/pol.1961.1205115609"
+  },
+  {
+    "paper_id": "F081",
+    "title": "The crystal structure of trans polydodecenamer",
+    "doi": "10.1016/0014-3057(67)90082-1",
+    "year": 1967,
+    "polymer_codes": "trans-PDodecenamer",
+    "polymer_family": "非共轭不饱和碳链",
+    "journal": "European Polymer Journal",
+    "publisher": "Elsevier",
+    "language": "en",
+    "selected_pages": [
+      "T0089"
+    ],
+    "source_documents": [
+      "F081-D01"
+    ],
+    "doi_url": "https://doi.org/10.1016/0014-3057(67)90082-1"
+  },
+  {
+    "paper_id": "F082",
+    "title": "Crystal Structure of Isotactic Poly(trans-1,4-penta-1,3-diene)",
+    "doi": "10.1021/ma60023a011",
+    "year": 1971,
+    "polymer_codes": "i-trans-1,4-PPentadiene",
+    "polymer_family": "非共轭不饱和碳链",
+    "journal": "Macromolecules",
+    "publisher": "American Chemical Society",
+    "language": "en",
+    "selected_pages": [
+      "T0038",
+      "T0119"
+    ],
+    "source_documents": [
+      "F082-D01"
+    ],
+    "doi_url": "https://doi.org/10.1021/ma60023a011"
+  },
+  {
+    "paper_id": "F083",
+    "title": "Structural Studies on Linear Polyurethanes. II. Crystal and Molecular Structures of Aliphatic Polyurethanes from Trimethylene Diisocyanate, and Tetra- and Hexa-Methylene Glycols",
+    "doi": "10.1295/polymj.14.19",
+    "year": 1982,
+    "polymer_codes": "PU-4,3; PU-6,3",
+    "polymer_family": "聚氨酯",
+    "journal": "Polymer Journal",
+    "publisher": "Springer Nature",
+    "language": "en",
+    "selected_pages": [
+      "T0099"
+    ],
+    "source_documents": [
+      "F083-D01"
+    ],
+    "doi_url": "https://doi.org/10.1295/polymj.14.19"
+  },
+  {
+    "paper_id": "F084",
+    "title": "The crystal structure of trans polyalkenamers",
+    "doi": "10.1016/0014-3057(67)90081-x",
+    "year": 1967,
+    "polymer_codes": "trans-polyheptenamer",
+    "polymer_family": "非共轭不饱和碳链",
+    "journal": "European Polymer Journal",
+    "publisher": "Elsevier",
+    "language": "en",
+    "selected_pages": [
+      "T0181"
+    ],
+    "source_documents": [
+      "F084-D01"
+    ],
+    "doi_url": "https://doi.org/10.1016/0014-3057(67)90081-x"
+  },
+  {
+    "paper_id": "F085",
+    "title": "Crystal structure of isotactic poly-alpha-butene",
+    "doi": "10.1007/bf02731860",
+    "year": 1960,
+    "polymer_codes": "iPB1-form-I",
+    "polymer_family": "饱和碳链烃类",
+    "journal": "Il Nuovo Cimento",
+    "publisher": "Springer Nature",
+    "language": "en",
+    "selected_pages": [
+      "T0182"
+    ],
+    "source_documents": [
+      "F085-D01"
+    ],
+    "doi_url": "https://doi.org/10.1007/bf02731860"
+  },
+  {
+    "paper_id": "F087",
+    "title": "The structure of crystalline 1,2-polybutadiene and of other ‘syndiotactic polymers’",
+    "doi": "10.1002/pol.1956.120209503",
+    "year": 1956,
+    "polymer_codes": "s-1,2-PB",
+    "polymer_family": "非共轭不饱和碳链",
+    "journal": "Journal of Polymer Science",
+    "publisher": "Wiley",
+    "language": "en",
+    "selected_pages": [
+      "T0184"
+    ],
+    "source_documents": [
+      "F087-D01"
+    ],
+    "doi_url": "https://doi.org/10.1002/pol.1956.120209503"
+  },
+  {
+    "paper_id": "K01",
+    "title": "Crystal Structure of Alpha Poly-p-Xylylene",
+    "doi": "10.1063/1.1659824",
+    "year": 1971,
+    "polymer_codes": "PPX",
+    "polymer_family": "芳香族烃主链聚合物（挑战层扩展类）",
+    "journal": "Journal of Applied Physics",
+    "publisher": "AIP Publishing",
+    "language": "en",
+    "selected_pages": [
+      "T0009",
+      "T0027"
+    ],
+    "source_documents": [
+      "K01-D01"
+    ],
+    "doi_url": "https://doi.org/10.1063/1.1659824"
+  },
+  {
+    "paper_id": "M01",
+    "title": "Crystal Structure of Drawn Polythiophene Film",
+    "doi": "10.1080/00268948808075279",
+    "year": 1988,
+    "polymer_codes": "PTh",
+    "polymer_family": "共轭主链（非稠杂环组）",
+    "journal": "Molecular Crystals and Liquid Crystals Incorporating Nonlinear Optics",
+    "publisher": "Taylor & Francis",
+    "language": "en",
+    "selected_pages": [
+      "T0028",
+      "T0058"
+    ],
+    "source_documents": [
+      "M01-D01"
+    ],
+    "doi_url": "https://doi.org/10.1080/00268948808075279"
+  },
+  {
+    "paper_id": "M02",
+    "title": "Pyroelectric response and crystal structure of nylon 11",
+    "doi": "10.1080/00150198108008076",
+    "year": 1981,
+    "polymer_codes": "PA11",
+    "polymer_family": "聚酰胺",
+    "journal": "Ferroelectrics",
+    "publisher": "Taylor & Francis",
+    "language": "en",
+    "selected_pages": [
+      "T0029",
+      "T0160"
+    ],
+    "source_documents": [
+      "M02-D01"
+    ],
+    "doi_url": "https://doi.org/10.1080/00150198108008076"
+  },
+  {
+    "paper_id": "M03",
+    "title": "A high-pressure x-ray study of Nylon 11",
+    "doi": "10.1063/1.323435",
+    "year": 1977,
+    "polymer_codes": "PA11",
+    "polymer_family": "聚酰胺",
+    "journal": "Journal of Applied Physics",
+    "publisher": "AIP Publishing",
+    "language": "en",
+    "selected_pages": [
+      "T0030",
+      "T0110",
+      "T0120"
+    ],
+    "source_documents": [
+      "M03-D01"
+    ],
+    "doi_url": "https://doi.org/10.1063/1.323435"
+  },
+  {
+    "paper_id": "X18",
+    "title": "Zur Kristallstruktur der Polycarbonate aus 4,4′-Dihydroxydiphenyl-2,2-propan, 4,4′-Dihydroxydiphenylsulfid und 4,4′-Dihydroxydiphenylmethan",
+    "doi": "10.1002/macp.1966.020920111",
+    "year": 1966,
+    "polymer_codes": "PC-BPA; PC-BPS; PC-BPM",
+    "polymer_family": "聚碳酸酯",
+    "journal": "Die Makromolekulare Chemie",
+    "publisher": "Wiley",
+    "language": "de",
+    "selected_pages": [
+      "T0010",
+      "T0180"
+    ],
+    "source_documents": [
+      "X18-D01"
+    ],
+    "doi_url": "https://doi.org/10.1002/macp.1966.020920111"
+  },
+  {
+    "paper_id": "X19",
+    "title": "Conformational features of bisphenol-A polycarbonate",
+    "doi": "10.1139/v85-018",
+    "year": 1985,
+    "polymer_codes": "PC-BPA",
+    "polymer_family": "聚碳酸酯",
+    "journal": "Canadian Journal of Chemistry",
+    "publisher": "Canadian Science Publishing",
+    "language": "en",
+    "selected_pages": [
+      "T0078",
+      "T0170"
+    ],
+    "source_documents": [
+      "X19-D01"
+    ],
+    "doi_url": "https://doi.org/10.1139/v85-018"
+  }
+]

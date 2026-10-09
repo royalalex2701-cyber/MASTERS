@@ -1,0 +1,35 @@
+{
+  "status": "STATISTICAL_CHECKS_PASS",
+  "pages": 182,
+  "profiles": 136,
+  "pdf_pages_expected": 4,
+  "duplicate_profiles_coincide_verified": true,
+  "radar_counts_match_frozen_summary": true,
+  "original_inputs_unchanged": true,
+  "jitter_used": false,
+  "metrics": {
+    "pca": {
+      "method": "Centered binary-label PCA, SVD; no variance standardization",
+      "axis_variance_shares": [
+        0.24320760562675175,
+        0.13024227518859147
+      ],
+      "two_axis_variance_share": 0.37344988081534325,
+      "two_dimensional_relative_distance_error": 0.48346146939776485,
+      "distance_reference": "Euclidean distance of original 18-bit scene labels"
+    },
+    "pcoa": {
+      "method": "Principal coordinates of Jaccard distances; classical metric MDS",
+      "axis_positive_inertia_shares": [
+        0.2607324292177964,
+        0.13328890954040865
+      ],
+      "two_axis_positive_inertia_share": 0.394021338758205,
+      "negative_inertia_fraction": 0.15012445902254087,
+      "negative_eigenvalue_count": 115,
+      "two_dimensional_relative_distance_error": 0.41284185311792476,
+      "distance_reference": "Jaccard distance of original 18-bit scene labels"
+    },
+    "interpretation": "PCA variance and PCoA positive inertia use different denominators and cannot be compared as the same explained-variance metric."
+  }
+}

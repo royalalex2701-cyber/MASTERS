@@ -1,0 +1,10 @@
+{
+  "version": "1.0",
+  "same_function_for_ground_truth_and_predictions": true,
+  "function": "adapters/normalize_formula_representation.py::normalize_formula",
+  "rule": "Only a complete condition-label line and expression line in one formula block become aligned display",
+  "native_json_scope": "equation_isolated latex fields only",
+  "markdown_scope": "Explicit display-math regions only; unwrapped mixed blocks require an explicit tool adapter",
+  "conditions_and_expression_symbols_preserved": true,
+  "ground_truth_specific_prediction_repair_forbidden": true
+}

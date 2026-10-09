@@ -1,0 +1,14 @@
+[
+  {
+    "image_path": "rendered_png_300dpi/T0103__F017-D01__p0001.png",
+    "anno_id": "box_id_0024",
+    "before": "$h+k$: even\n$F(h, k, l) = 4\\sum_{n} G_{n,l}(R_h)\\ \\cos[n(\\mp\\phi_M + \\pi/2) + 2\\pi(hx_M + lz_M)]\\ \\cos(\\pm n\\psi_h + 2\\pi ky_M)$",
+    "after": "\\[\\begin{aligned}&h+k:\\ \\text{even}\\\\&F(h, k, l) = 4\\sum_{n} G_{n,l}(R_h)\\ \\cos[n(\\mp\\phi_M + \\pi/2) + 2\\pi(hx_M + lz_M)]\\ \\cos(\\pm n\\psi_h + 2\\pi ky_M)\\end{aligned}\\]"
+  },
+  {
+    "image_path": "rendered_png_300dpi/T0103__F017-D01__p0001.png",
+    "anno_id": "box_id_0025",
+    "before": "$h+k$: odd\n$F(h, k, l) = -4\\sum_{n} G_{n,l}(R_h)\\ \\sin[n(\\mp\\phi_M + \\pi/2) + 2\\pi(hx_M + lz_M)]\\ \\sin(\\pm n\\psi_h + 2\\pi ky_M)$",
+    "after": "\\[\\begin{aligned}&h+k:\\ \\text{odd}\\\\&F(h, k, l) = -4\\sum_{n} G_{n,l}(R_h)\\ \\sin[n(\\mp\\phi_M + \\pi/2) + 2\\pi(hx_M + lz_M)]\\ \\sin(\\pm n\\psi_h + 2\\pi ky_M)\\end{aligned}\\]"
+  }
+]

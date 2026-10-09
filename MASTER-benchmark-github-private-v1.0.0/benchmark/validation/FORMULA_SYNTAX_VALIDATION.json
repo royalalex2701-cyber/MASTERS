@@ -1,0 +1,8 @@
+{
+  "scope": "Local KaTeX syntax only, not official CDM",
+  "katex_version": "0.16.22",
+  "total": 88,
+  "passed": 88,
+  "warnings": [],
+  "official_cdm_run": false
+}

@@ -1,0 +1,8 @@
+{
+  "source": "benchmark/metadata/selected_pages_input_frozen_snapshot.json",
+  "asset_source": "benchmark/metadata/page_assets.json",
+  "display_fields_differing": 0,
+  "differences": [],
+  "original_frozen_bytes_changed": false,
+  "no_new_external_bibliographic_verification": true
+}

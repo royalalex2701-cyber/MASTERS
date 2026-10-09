@@ -1,0 +1,57 @@
+{
+  "release_id": "polycryst-pdf-page-parsing-benchmark-182-release-1.0.0",
+  "release_version": "1.0.0",
+  "frozen_at": "2026-10-08T19:53:36.616648+08:00",
+  "status": "FROZEN_DATA_RELEASE_NOT_SCORING_CERTIFICATION",
+  "dataset_snapshot_frozen": true,
+  "annotation_snapshot_frozen": true,
+  "adapter_and_config_templates_frozen": true,
+  "formal_metrics_run": false,
+  "oracle_run": false,
+  "cdm_run": false,
+  "full_runtime_verified": false,
+  "model_versions_parameters_and_real_output_adapters_frozen": false,
+  "public_redistribution_rights_cleared": false,
+  "scope": "Local page-level challenge benchmark; not a natural-population representative corpus",
+  "source_input_version": "1.1-s04-expanded",
+  "counts": {
+    "pages": 182,
+    "papers": 93,
+    "source_pdf_documents": 105,
+    "single_page_pdfs": 182,
+    "rendered_pngs": 182,
+    "reviewed_annotation_blocks": 2471,
+    "end2end_annotation_blocks": 2471,
+    "primary_layout_scoring_boxes": 2387,
+    "ignored_boxes": 84,
+    "tables": 113,
+    "isolated_formulas": 88,
+    "truncated_relations": 91,
+    "scene_types": 18
+  },
+  "score_scope": {
+    "text": [
+      "Edit_dist"
+    ],
+    "reading_order": [
+      "Edit_dist"
+    ],
+    "table": [
+      "TEDS",
+      "Edit_dist"
+    ],
+    "formula": [
+      "Edit_dist"
+    ],
+    "layout": [
+      "COCODet"
+    ]
+  },
+  "unmeasured": [
+    "CDM",
+    "cross-page table merging",
+    "crystallographic semantic extraction",
+    "extra caption-object relationship metrics"
+  ],
+  "change_policy": "No in-place edits. Confirmed errors require a patch release, change log and fresh hashes; all compared tools use the same version."
+}

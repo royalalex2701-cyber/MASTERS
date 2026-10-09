@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "verification_scope": "file integrity, inventories, portable HTML and metadata only",
+  "official_metrics_or_oracle_executed": false,
+  "root_checksum_files_verified": 981,
+  "total_delivered_files": 984,
+  "total_bytes": 276733652,
+  "frozen_release": {
+    "status": "PASS",
+    "release_id": "polycryst-pdf-page-parsing-benchmark-182-release-1.0.0",
+    "files_verified": 671,
+    "total_files": 673,
+    "pdfs": 182,
+    "pngs": 182,
+    "pages": 182,
+    "data_snapshot_frozen": true,
+    "official_metrics_or_oracle_executed": false,
+    "verification_scope": "byte integrity, fixed inventory and annotation/page correspondence only"
+  },
+  "pages": 182,
+  "papers": 93,
+  "portable_html_links_checked": 1284,
+  "largest_file": {
+    "path": "benchmark/rendered_png_300dpi/T0036__F035-D01__p0002.png",
+    "bytes": 6941668
+  },
+  "files_over_25_MiB": [],
+  "files_over_100_MiB": [],
+  "original_frozen_copy_all_bytes_equal": true,
+  "repo_upload_performed": false
+}

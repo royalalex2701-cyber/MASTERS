@@ -1,0 +1,134 @@
+{
+  "protocol_version": "0.1",
+  "status": "pilot_draft",
+  "target_framework": "OmniDocBench v1.7 semantics",
+  "block_categories": {
+    "title": {
+      "required_content_field": "text",
+      "layout_eval_category": "title",
+      "end2end_text_scored": true
+    },
+    "text_block": {
+      "required_content_field": "text",
+      "layout_eval_category": "text",
+      "end2end_text_scored": true
+    },
+    "reference": {
+      "required_content_field": "text",
+      "layout_eval_category": "text",
+      "end2end_text_scored": true,
+      "note": "Official README layout example spells this key as refernece. The corrected mapping must pass the pilot smoke test."
+    },
+    "figure": {
+      "required_content_field": null,
+      "layout_eval_category": "figure",
+      "end2end_text_scored": false
+    },
+    "figure_caption": {
+      "required_content_field": "text",
+      "layout_eval_category": "figure_caption",
+      "end2end_text_scored": false
+    },
+    "figure_footnote": {
+      "required_content_field": "text",
+      "layout_eval_category": "figure_footnote",
+      "end2end_text_scored": false,
+      "note": "Present in the official source mapping but absent from the displayed eval_cat list; must be resolved before v1.0."
+    },
+    "table": {
+      "required_content_field": "html",
+      "layout_eval_category": "table",
+      "end2end_table_scored": true
+    },
+    "table_caption": {
+      "required_content_field": "text",
+      "layout_eval_category": "table_caption",
+      "end2end_text_scored": false
+    },
+    "table_footnote": {
+      "required_content_field": "text",
+      "layout_eval_category": "table_footnote",
+      "end2end_text_scored": false
+    },
+    "equation_isolated": {
+      "required_content_field": "latex",
+      "layout_eval_category": "isolate_formula",
+      "end2end_formula_scored": true
+    },
+    "equation_caption": {
+      "required_content_field": "text",
+      "layout_eval_category": "formula_caption",
+      "end2end_text_scored": false
+    },
+    "header": {
+      "required_content_field": "text",
+      "layout_eval_category": "abandon",
+      "end2end_text_scored": false
+    },
+    "footer": {
+      "required_content_field": "text",
+      "layout_eval_category": "abandon",
+      "end2end_text_scored": false
+    },
+    "page_number": {
+      "required_content_field": "text",
+      "layout_eval_category": "abandon",
+      "end2end_text_scored": false
+    },
+    "page_footnote": {
+      "required_content_field": "text",
+      "layout_eval_category": "abandon",
+      "end2end_text_scored": false
+    },
+    "abandon": {
+      "required_content_field": null,
+      "layout_eval_category": "abandon",
+      "end2end_text_scored": false
+    },
+    "code_txt": {
+      "required_content_field": "text",
+      "layout_eval_category": "figure",
+      "end2end_text_scored": true,
+      "note": "Mapping follows the official README example; uncommon in this corpus."
+    },
+    "code_txt_caption": {
+      "required_content_field": "text",
+      "layout_eval_category": null,
+      "end2end_text_scored": true,
+      "note": "No layout target mapping is shown in the official example; resolve only if encountered."
+    }
+  },
+  "layout_eval_categories": [
+    "title",
+    "text",
+    "abandon",
+    "figure",
+    "figure_caption",
+    "table",
+    "table_caption",
+    "table_footnote",
+    "isolate_formula",
+    "formula_caption"
+  ],
+  "span_categories_not_required_for_current_tasks": [
+    "text_span",
+    "equation_ignore",
+    "equation_inline",
+    "footnote_mark"
+  ],
+  "external_only_metadata": [
+    "selection_id",
+    "page_id",
+    "paper_id",
+    "document_id",
+    "source_pdf_sha256",
+    "source_pdf_page",
+    "primary_scene",
+    "all_scene_labels",
+    "polymer_family",
+    "journal",
+    "publisher",
+    "publication_year",
+    "language_when_not_supported_by_official_page_attribute_enum"
+  ]
+}

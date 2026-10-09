@@ -1,0 +1,152 @@
+{
+  "package_id": "polycryst-benchmark-github-private-1.0.0",
+  "packaging_version": "1.0.0",
+  "dataset_release_id": "polycryst-pdf-page-parsing-benchmark-182-release-1.0.0",
+  "created_at": "2026-10-09T01:26:40.795986+00:00",
+  "intended_visibility": "private-team-only",
+  "remote_repository_created_or_uploaded": false,
+  "original_frozen_directory": "benchmark",
+  "original_frozen_file_count": 673,
+  "counts": {
+    "pages": 182,
+    "papers": 93,
+    "source_pdf_documents": 105,
+    "single_page_pdfs": 182,
+    "rendered_pngs": 182,
+    "reviewed_annotation_blocks": 2471,
+    "end2end_annotation_blocks": 2471,
+    "primary_layout_scoring_boxes": 2387,
+    "ignored_boxes": 84,
+    "tables": 113,
+    "isolated_formulas": 88,
+    "truncated_relations": 91,
+    "scene_types": 18
+  },
+  "portable_html": [
+    "index.html",
+    "metadata/page_gallery.html",
+    "figures/coverage_figures_v1/图表与统计说明.html",
+    "figures/coverage_views_v2/覆盖广泛性六图说明.html",
+    "figures/coverage_radar_projection_v1/雷达图与二维降维说明.html"
+  ],
+  "figure_groups": [
+    "coverage_figures_v1",
+    "coverage_views_v2",
+    "coverage_radar_projection_v1",
+    "selection_workflow_v3",
+    "annotation_workflow_v1",
+    "selection_workflow_v2"
+  ],
+  "final_coverage_chart_types": 12,
+  "workflow_design_versions": 3,
+  "excluded_temporary_figure_files": [
+    {
+      "source": "output/pdf/coverage_figures_v1/pdf_check-1.png",
+      "reason": "temporary visual-QA render or lower-resolution duplicate preview"
+    },
+    {
+      "source": "output/pdf/coverage_figures_v1/pdf_check-2.png",
+      "reason": "temporary visual-QA render or lower-resolution duplicate preview"
+    },
+    {
+      "source": "output/pdf/coverage_figures_v1/pdf_check-3.png",
+      "reason": "temporary visual-QA render or lower-resolution duplicate preview"
+    },
+    {
+      "source": "output/pdf/coverage_figures_v1/pdf_check-4.png",
+      "reason": "temporary visual-QA render or lower-resolution duplicate preview"
+    },
+    {
+      "source": "output/pdf/coverage_figures_v1/pdf_check-5.png",
+      "reason": "temporary visual-QA render or lower-resolution duplicate preview"
+    },
+    {
+      "source": "output/pdf/coverage_figures_v1/pdf_check-6.png",
+      "reason": "temporary visual-QA render or lower-resolution duplicate preview"
+    },
+    {
+      "source": "output/pdf/coverage_figures_v1/pdf_check-7.png",
+      "reason": "temporary visual-QA render or lower-resolution duplicate preview"
+    },
+    {
+      "source": "output/pdf/coverage_figures_v1/pdf_check-8.png",
+      "reason": "temporary visual-QA render or lower-resolution duplicate preview"
+    },
+    {
+      "source": "output/pdf/coverage_views_v2/1_source_alluvial_en_preview.jpg",
+      "reason": "temporary visual-QA render or lower-resolution duplicate preview"
+    },
+    {
+      "source": "output/pdf/coverage_views_v2/1_source_alluvial_zh_preview.jpg",
+      "reason": "temporary visual-QA render or lower-resolution duplicate preview"
+    },
+    {
+      "source": "output/pdf/coverage_views_v2/2_scenario_upset_en_preview.jpg",
+      "reason": "temporary visual-QA render or lower-resolution duplicate preview"
+    },
+    {
+      "source": "output/pdf/coverage_views_v2/2_scenario_upset_zh_preview.jpg",
+      "reason": "temporary visual-QA render or lower-resolution duplicate preview"
+    },
+    {
+      "source": "output/pdf/coverage_views_v2/3_clustered_matrix_en_preview.jpg",
+      "reason": "temporary visual-QA render or lower-resolution duplicate preview"
+    },
+    {
+      "source": "output/pdf/coverage_views_v2/3_clustered_matrix_zh_preview.jpg",
+      "reason": "temporary visual-QA render or lower-resolution duplicate preview"
+    },
+    {
+      "source": "output/pdf/coverage_views_v2/4_layout_atlas_en_preview.jpg",
+      "reason": "temporary visual-QA render or lower-resolution duplicate preview"
+    },
+    {
+      "source": "output/pdf/coverage_views_v2/4_layout_atlas_zh_preview.jpg",
+      "reason": "temporary visual-QA render or lower-resolution duplicate preview"
+    },
+    {
+      "source": "output/pdf/coverage_views_v2/5_pool_comparison_en_preview.jpg",
+      "reason": "temporary visual-QA render or lower-resolution duplicate preview"
+    },
+    {
+      "source": "output/pdf/coverage_views_v2/5_pool_comparison_zh_preview.jpg",
+      "reason": "temporary visual-QA render or lower-resolution duplicate preview"
+    },
+    {
+      "source": "output/pdf/coverage_views_v2/6_source_treemap_en_preview.jpg",
+      "reason": "temporary visual-QA render or lower-resolution duplicate preview"
+    },
+    {
+      "source": "output/pdf/coverage_views_v2/6_source_treemap_zh_preview.jpg",
+      "reason": "temporary visual-QA render or lower-resolution duplicate preview"
+    },
+    {
+      "source": "output/pdf/coverage_radar_projection_v1/7_scene_radar_en_preview.jpg",
+      "reason": "temporary visual-QA render or lower-resolution duplicate preview"
+    },
+    {
+      "source": "output/pdf/coverage_radar_projection_v1/7_scene_radar_zh_preview.jpg",
+      "reason": "temporary visual-QA render or lower-resolution duplicate preview"
+    },
+    {
+      "source": "output/pdf/coverage_radar_projection_v1/8_2d_projection_en_preview.jpg",
+      "reason": "temporary visual-QA render or lower-resolution duplicate preview"
+    },
+    {
+      "source": "output/pdf/coverage_radar_projection_v1/8_2d_projection_zh_preview.jpg",
+      "reason": "temporary visual-QA render or lower-resolution duplicate preview"
+    },
+    {
+      "source": "output/pdf/annotation_workflow_v1/preview.png",
+      "reason": "temporary visual-QA render or lower-resolution duplicate preview"
+    }
+  ],
+  "checksum_exempt": [
+    "CHECKSUMS_SHA256.json",
+    "CHECKSUMS_SHA256.txt",
+    "validation/package_validation.json"
+  ],
+  "rights": "No blanket license; public redistribution not cleared",
+  "historical_paths": "Frozen provenance and original plotting inputs retain historical paths; use tools/reproduce_figures.py",
+  "metadata_query_policy": "Descriptions from frozen selection snapshot; assets and hashes from frozen asset table; original unchanged"
+}

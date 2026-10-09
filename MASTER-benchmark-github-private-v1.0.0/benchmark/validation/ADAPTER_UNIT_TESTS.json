@@ -1,0 +1,6 @@
+{
+  "status": "PASS",
+  "synthetic_tests": 8,
+  "scope": "Adapter unit tests only; not Oracle",
+  "output": "........\n----------------------------------------------------------------------\nRan 8 tests in 0.002s\n\nOK\n"
+}

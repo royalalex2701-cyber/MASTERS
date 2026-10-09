@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+node_modules/
+.DS_Store
+Thumbs.db
+local_results/
+reproduced_figures/
+*.tmp

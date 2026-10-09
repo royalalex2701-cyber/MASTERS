@@ -1,0 +1,926 @@
+[
+  {
+    "image_path": "rendered_png_300dpi/T0001__F004-D01__p0008.png",
+    "anno_id": "box_id_0051",
+    "category_type": "abandon",
+    "bbox": [
+      2373.93,
+      47.54,
+      2415.14,
+      3001.5
+    ]
+  },
+  {
+    "image_path": "input/rendered_png_300dpi/T0005__F069-D01__p0011.png",
+    "anno_id": "box_id_0011",
+    "category_type": "abandon",
+    "bbox": [
+      1638,
+      45.94,
+      1677.41,
+      2656.1
+    ]
+  },
+  {
+    "image_path": "input/rendered_png_300dpi/T0008__F080-D01__p0008.png",
+    "anno_id": "box_id_0017",
+    "category_type": "abandon",
+    "bbox": [
+      1735.46,
+      52.86,
+      1760.07,
+      2793.63
+    ]
+  },
+  {
+    "image_path": "input/rendered_png_300dpi/T0009__K01-D01__p0003.png",
+    "anno_id": "box_0018",
+    "category_type": "abandon",
+    "bbox": [
+      2344.46,
+      1483.88,
+      2385.05,
+      1831.07
+    ]
+  },
+  {
+    "image_path": "input/rendered_png_300dpi/T0011__E12-D01__p0001.png",
+    "anno_id": "box_0007",
+    "category_type": "abandon",
+    "bbox": [
+      2060,
+      160,
+      2320,
+      240
+    ]
+  },
+  {
+    "image_path": "input/rendered_png_300dpi/T0011__E12-D01__p0001.png",
+    "anno_id": "box_0005",
+    "category_type": "abandon",
+    "bbox": [
+      1661.25,
+      460.21,
+      2324.27,
+      1025.78
+    ]
+  },
+  {
+    "image_path": "input/rendered_png_300dpi/T0011__E12-D01__p0001.png",
+    "anno_id": "box_0006",
+    "category_type": "abandon",
+    "bbox": [
+      590,
+      3300,
+      1900,
+      3360
+    ]
+  },
+  {
+    "image_path": "rendered_png_300dpi/T0013__F011-D02__p0007.png",
+    "anno_id": "box_id_0007",
+    "category_type": "abandon",
+    "bbox": [
+      2386.93,
+      905.34,
+      2424.59,
+      2462.26
+    ]
+  },
+  {
+    "image_path": "input/rendered_png_300dpi/T0017__F031-D01__p0004.png",
+    "anno_id": "box_id_0010",
+    "category_type": "abandon",
+    "bbox": [
+      2535,
+      60,
+      2622,
+      3320
+    ]
+  },
+  {
+    "image_path": "input/rendered_png_300dpi/T0018__F035-D02__p0001.png",
+    "anno_id": "box_id_0001_page_number",
+    "category_type": "page_number",
+    "bbox": [
+      312.05,
+      128.61,
+      372.05,
+      173.62
+    ]
+  },
+  {
+    "image_path": "input/rendered_png_300dpi/T0018__F035-D02__p0001.png",
+    "anno_id": "box_id_0017",
+    "category_type": "abandon",
+    "bbox": [
+      2469.48,
+      946.89,
+      2504.68,
+      2466.1
+    ]
+  },
+  {
+    "image_path": "input/rendered_png_300dpi/T0019__F048-D01__p0003.png",
+    "anno_id": "box_id_0020",
+    "category_type": "abandon",
+    "bbox": [
+      2427.59,
+      902.97,
+      2463.79,
+      2430.58
+    ]
+  },
+  {
+    "image_path": "input/rendered_png_300dpi/T0020__F049-D01__p0002.png",
+    "anno_id": "box_id_0013",
+    "category_type": "abandon",
+    "bbox": [
+      2444.22,
+      877.88,
+      2485.47,
+      2420.15
+    ]
+  },
+  {
+    "image_path": "rendered_png_300dpi/T0022__F051-D01__p0003.png",
+    "anno_id": "box_id_0019",
+    "category_type": "abandon",
+    "bbox": [
+      2461.9,
+      895.5,
+      2492.9,
+      2444.5
+    ]
+  },
+  {
+    "image_path": "rendered_png_300dpi/T0023__F054-D01__p0005.png",
+    "anno_id": "box_id_0021",
+    "category_type": "abandon",
+    "bbox": [
+      2444.9,
+      950.8,
+      2475.9,
+      2458.2
+    ]
+  },
+  {
+    "image_path": "input/rendered_png_300dpi/T0025__F061-D01__p0003.png",
+    "anno_id": "box_0023",
+    "category_type": "abandon",
+    "bbox": [
+      2420,
+      860,
+      2505,
+      2520
+    ]
+  },
+  {
+    "image_path": "input/rendered_png_300dpi/T0027__K01-D01__p0007.png",
+    "anno_id": "box_id_0018",
+    "category_type": "abandon",
+    "bbox": [
+      2347.48,
+      1486.89,
+      2383.55,
+      1823.52
+    ]
+  },
+  {
+    "image_path": "input/rendered_png_300dpi/T0030__M03-D01__p0005.png",
+    "anno_id": "box_0013",
+    "category_type": "abandon",
+    "bbox": [
+      2468.58,
+      1543.55,
+      2506.48,
+      1883.04
+    ]
+  },
+  {
+    "image_path": "input/rendered_png_300dpi/T0033__F016-D01__p0025.png",
+    "anno_id": "box_id_0007",
+    "category_type": "abandon",
+    "bbox": [
+      8.4,
+      2866,
+      1126.56,
+      2949.84
+    ]
+  },
+  {
+    "image_path": "input/rendered_png_300dpi/T0034__F016-D01__p0028.png",
+    "anno_id": "box_id_0009",
+    "category_type": "abandon",
+    "bbox": [
+      9.58,
+      2869.54,
+      1125.38,
+      2948.66
+    ]
+  },
+  {
+    "image_path": "rendered_png_300dpi/T0036__F035-D01__p0002.png",
+    "anno_id": "box_id_0024",
+    "category_type": "abandon",
+    "bbox": [
+      2259.9,
+      950.3,
+      2290.9,
+      2457.7
+    ]
+  },
+  {
+    "image_path": "input/rendered_png_300dpi/T0037__F054-D01__p0002.png",
+    "anno_id": "box_id_0021",
+    "category_type": "abandon",
+    "bbox": [
+      2226,
+      828,
+      2306,
+      3295
+    ]
+  },
+  {
+    "image_path": "images/T0038__F082-D01__p0003.png",
+    "anno_id": "box_id_0017",
+    "category_type": "abandon",
+    "bbox": [
+      2278,
+      555,
+      2342,
+      2615
+    ]
+  },
+  {
+    "image_path": "rendered_png_300dpi/T0040__F015-D01__p0018.png",
+    "anno_id": "box_id_0014",
+    "category_type": "abandon",
+    "bbox": [
+      1898,
+      54,
+      1929,
+      2947
+    ]
+  },
+  {
+    "image_path": "rendered_png_300dpi/T0041__F018-D01__p0004.png",
+    "anno_id": "box_id_0011",
+    "category_type": "abandon",
+    "bbox": [
+      1907.12,
+      41.62,
+      1934.86,
+      2872.02
+    ]
+  },
+  {
+    "image_path": "input/rendered_png_300dpi/T0045__F032-D01__p0007.png",
+    "anno_id": "box_id_0009",
+    "category_type": "abandon",
+    "bbox": [
+      1734.33,
+      44.99,
+      1763.45,
+      2663.17
+    ]
+  },
+  {
+    "image_path": "input/rendered_png_300dpi/T0046__F052-D01__p0003.png",
+    "anno_id": "box_id_0010",
+    "category_type": "abandon",
+    "bbox": [
+      1736.58,
+      44.99,
+      1766.82,
+      2653.05
+    ]
+  },
+  {
+    "image_path": "rendered_png_300dpi/T0049__F012-D01__p0008.png",
+    "anno_id": "box_id_0029",
+    "category_type": "abandon",
+    "bbox": [
+      2426.9,
+      908.9,
+      2457.9,
+      2429.1
+    ]
+  },
+  {
+    "image_path": "images/T0052__F045-D01__p0001.png",
+    "anno_id": "box_id_0023",
+    "category_type": "abandon",
+    "bbox": [
+      2435,
+      805,
+      2490,
+      3185
+    ]
+  },
+  {
+    "image_path": "input/rendered_png_300dpi/T0054__F053-D01__p0004.png",
+    "anno_id": "box_id_0007",
+    "category_type": "abandon",
+    "bbox": [
+      1732.08,
+      51.73,
+      1758.95,
+      2726.15
+    ]
+  },
+  {
+    "image_path": "input/rendered_png_300dpi/T0055__F056-D01__p0001.png",
+    "anno_id": "box_id_0020",
+    "category_type": "abandon",
+    "bbox": [
+      2445.82,
+      898.59,
+      2485.47,
+      2404.22
+    ]
+  },
+  {
+    "image_path": "input/rendered_png_300dpi/T0056__F062-D01__p0005.png",
+    "anno_id": "box_0014",
+    "category_type": "abandon",
+    "bbox": [
+      2425,
+      830,
+      2515,
+      2470
+    ]
+  },
+  {
+    "image_path": "rendered_png_300dpi/T0059__F004-D01__p0006.png",
+    "anno_id": "box_id_0015",
+    "category_type": "abandon",
+    "bbox": [
+      2206.1,
+      63.099999999999994,
+      2232,
+      2999.5
+    ]
+  },
+  {
+    "image_path": "rendered_png_300dpi/T0061__F013-D02__p0010.png",
+    "anno_id": "box_id_0016",
+    "category_type": "abandon",
+    "bbox": [
+      2462.9,
+      970.8,
+      2493.9,
+      2478.2
+    ]
+  },
+  {
+    "image_path": "input/rendered_png_300dpi/T0064__F025-D01__p0006.png",
+    "anno_id": "box_id_0011",
+    "category_type": "abandon",
+    "bbox": [
+      2444.22,
+      890.63,
+      2488.66,
+      2409
+    ]
+  },
+  {
+    "image_path": "input/rendered_png_300dpi/T0067__F056-D01__p0006.png",
+    "anno_id": "box_0017",
+    "category_type": "abandon",
+    "bbox": [
+      2441.04,
+      898.59,
+      2482.29,
+      2397.85
+    ]
+  },
+  {
+    "image_path": "input/rendered_png_300dpi/T0078__X19-D01__p0006.png",
+    "anno_id": "box_0015",
+    "category_type": "abandon",
+    "bbox": [
+      0,
+      875,
+      42,
+      2430
+    ]
+  },
+  {
+    "image_path": "rendered_png_300dpi/T0080__F006-D01__p0004.png",
+    "anno_id": "box_id_0006",
+    "category_type": "abandon",
+    "bbox": [
+      1878.1,
+      49.19,
+      1907.12,
+      2952.76
+    ]
+  },
+  {
+    "image_path": "rendered_png_300dpi/T0090__F012-D01__p0004.png",
+    "anno_id": "box_id_0023",
+    "category_type": "abandon",
+    "bbox": [
+      2426.9,
+      908.9,
+      2457.9,
+      2429.1
+    ]
+  },
+  {
+    "image_path": "rendered_png_300dpi/T0091__F015-D01__p0016.png",
+    "anno_id": "box_id_0005",
+    "category_type": "abandon",
+    "bbox": [
+      1878.1,
+      49.19,
+      1912.16,
+      2951.5
+    ]
+  },
+  {
+    "image_path": "rendered_png_300dpi/T0092__F018-D01__p0014.png",
+    "anno_id": "box_id_0004",
+    "category_type": "abandon",
+    "bbox": [
+      1882.1,
+      60.3,
+      1907.2,
+      2866.5
+    ]
+  },
+  {
+    "image_path": "input/rendered_png_300dpi/T0095__F044-D01__p0004.png",
+    "anno_id": "box_0005",
+    "category_type": "abandon",
+    "bbox": [
+      1882.51,
+      57.26,
+      1907.97,
+      2947.24
+    ]
+  },
+  {
+    "image_path": "input/rendered_png_300dpi/T0097__F052-D01__p0008.png",
+    "anno_id": "box_id_0006",
+    "category_type": "abandon",
+    "bbox": [
+      1728.71,
+      47.24,
+      1767.95,
+      2650.8
+    ]
+  },
+  {
+    "image_path": "rendered_png_300dpi/T0102__F005-D01__p0003.png",
+    "anno_id": "box_id_0017",
+    "category_type": "abandon",
+    "bbox": [
+      2550.29,
+      52.64,
+      2584.25,
+      3314.38
+    ]
+  },
+  {
+    "image_path": "rendered_png_300dpi/T0103__F017-D01__p0001.png",
+    "anno_id": "box_id_0031",
+    "category_type": "abandon",
+    "bbox": [
+      2437.04,
+      937.96,
+      2478.18,
+      2465.03
+    ]
+  },
+  {
+    "image_path": "rendered_png_300dpi/T0104__F017-D01__p0004.png",
+    "anno_id": "box_id_0051",
+    "category_type": "abandon",
+    "bbox": [
+      2456.9,
+      959.3,
+      2487.9,
+      2466.7
+    ]
+  },
+  {
+    "image_path": "input/rendered_png_300dpi/T0108__F051-D01__p0002.png",
+    "anno_id": "box_id_0018",
+    "category_type": "abandon",
+    "bbox": [
+      2462.77,
+      891.41,
+      2497.86,
+      2449.77
+    ]
+  },
+  {
+    "image_path": "input/rendered_png_300dpi/T0109__F054-D01__p0001.png",
+    "anno_id": "box_id_0031",
+    "category_type": "abandon",
+    "bbox": [
+      2431,
+      890,
+      2492,
+      2626
+    ]
+  },
+  {
+    "image_path": "input/rendered_png_300dpi/T0110__M03-D01__p0004.png",
+    "anno_id": "box_0024",
+    "category_type": "abandon",
+    "bbox": [
+      2457.47,
+      1532.45,
+      2514.41,
+      1883.04
+    ]
+  },
+  {
+    "image_path": "rendered_png_300dpi/T0112__F019-D01__p0013.png",
+    "anno_id": "box_id_0008",
+    "category_type": "abandon",
+    "bbox": [
+      1656.94,
+      49.09,
+      1685.95,
+      2653.34
+    ]
+  },
+  {
+    "image_path": "rendered_png_300dpi/T0113__F025-D01__p0004.png",
+    "anno_id": "box_id_0020",
+    "category_type": "abandon",
+    "bbox": [
+      2442.79,
+      879.14,
+      2485.67,
+      2408.15
+    ]
+  },
+  {
+    "image_path": "input/rendered_png_300dpi/T0114__F039-D01__p0010.png",
+    "anno_id": "box_id_0008",
+    "category_type": "abandon",
+    "bbox": [
+      1875,
+      48,
+      1912,
+      2992
+    ]
+  },
+  {
+    "image_path": "input/rendered_png_300dpi/T0116__F064-D01__p0008.png",
+    "anno_id": "box_id_0009",
+    "category_type": "abandon",
+    "bbox": [
+      1652.37,
+      48.5,
+      1687.82,
+      2654.61
+    ]
+  },
+  {
+    "image_path": "input/rendered_png_300dpi/T0117__F065-D01__p0013.png",
+    "anno_id": "box_id_0008",
+    "category_type": "abandon",
+    "bbox": [
+      1659.91,
+      50.66,
+      1686.74,
+      2654.61
+    ]
+  },
+  {
+    "image_path": "input/rendered_png_300dpi/T0119__F082-D01__p0005.png",
+    "anno_id": "box_0018",
+    "category_type": "abandon",
+    "bbox": [
+      2475.58,
+      960.87,
+      2510.82,
+      2483.47
+    ]
+  },
+  {
+    "image_path": "input/rendered_png_300dpi/T0120__M03-D01__p0007.png",
+    "anno_id": "box_id_0019",
+    "category_type": "abandon",
+    "bbox": [
+      2465.41,
+      1543.55,
+      2506.48,
+      1883.04
+    ]
+  },
+  {
+    "image_path": "rendered_png_300dpi/T0121__F019-D01__p0004.png",
+    "anno_id": "box_id_0009",
+    "category_type": "abandon",
+    "bbox": [
+      1674.9,
+      125.69999999999999,
+      1698.5,
+      2648.3
+    ]
+  },
+  {
+    "image_path": "rendered_png_300dpi/T0123__F026-D02__p0005.png",
+    "anno_id": "box_id_0013",
+    "category_type": "abandon",
+    "bbox": [
+      2342.25,
+      878.15,
+      2391.48,
+      2408.96
+    ]
+  },
+  {
+    "image_path": "rendered_png_300dpi/T0124__F033-D01__p0004.png",
+    "anno_id": "box_id_0005",
+    "category_type": "abandon",
+    "bbox": [
+      1653.59,
+      44.63,
+      1691.53,
+      2657.81
+    ]
+  },
+  {
+    "image_path": "input/rendered_png_300dpi/T0125__F042-D01__p0006.png",
+    "anno_id": "box_id_0017",
+    "category_type": "abandon",
+    "bbox": [
+      2447.41,
+      874.7,
+      2480.69,
+      2421.74
+    ]
+  },
+  {
+    "image_path": "input/rendered_png_300dpi/T0126__F045-D01__p0003.png",
+    "anno_id": "box_0013",
+    "category_type": "abandon",
+    "bbox": [
+      2441.04,
+      876.29,
+      2485.47,
+      2421.74
+    ]
+  },
+  {
+    "image_path": "input/rendered_png_300dpi/T0127__F046-D01__p0004.png",
+    "anno_id": "box_0015",
+    "category_type": "abandon",
+    "bbox": [
+      2442.63,
+      879.48,
+      2487.07,
+      2415.37
+    ]
+  },
+  {
+    "image_path": "input/rendered_png_300dpi/T0128__F059-D01__p0006.png",
+    "anno_id": "box_id_0028",
+    "category_type": "abandon",
+    "bbox": [
+      2445.82,
+      871.51,
+      2485.47,
+      2423.34
+    ]
+  },
+  {
+    "image_path": "input/rendered_png_300dpi/T0129__F071-D01__p0002.png",
+    "anno_id": "box_id_0009",
+    "category_type": "abandon",
+    "bbox": [
+      1660.99,
+      52.81,
+      1682.43,
+      2652.45
+    ]
+  },
+  {
+    "image_path": "input/rendered_png_300dpi/T0130__F073-D01__p0007.png",
+    "anno_id": "box_id_0009",
+    "category_type": "abandon",
+    "bbox": [
+      2552.19,
+      65.6,
+      2588.1,
+      3317.95
+    ]
+  },
+  {
+    "image_path": "rendered_png_300dpi/T0134__F048-D01__p0007.png",
+    "anno_id": "box_id_0010",
+    "category_type": "abandon",
+    "bbox": [
+      2426.9,
+      908.9,
+      2457.9,
+      2429.1
+    ]
+  },
+  {
+    "image_path": "rendered_png_300dpi/T0135__F049-D01__p0003.png",
+    "anno_id": "box_id_0015",
+    "category_type": "abandon",
+    "bbox": [
+      2442.79,
+      856.05,
+      2484.02,
+      2418.05
+    ]
+  },
+  {
+    "image_path": "input/rendered_png_300dpi/T0138__F073-D01__p0009.png",
+    "anno_id": "box_id_0014",
+    "category_type": "abandon",
+    "bbox": [
+      2550.55,
+      63.96,
+      2594.66,
+      3316.31
+    ]
+  },
+  {
+    "image_path": "input/rendered_png_300dpi/T0146__F060-D02__p0001.png",
+    "anno_id": "box_id_0021",
+    "category_type": "abandon",
+    "bbox": [
+      2445.82,
+      881.07,
+      2483.88,
+      2415.37
+    ]
+  },
+  {
+    "image_path": "input/rendered_png_300dpi/T0147__F063-D01__p0010.png",
+    "anno_id": "box_id_0012",
+    "category_type": "abandon",
+    "bbox": [
+      1877.64,
+      57.26,
+      1910.4,
+      2944.8
+    ]
+  },
+  {
+    "image_path": "input/rendered_png_300dpi/T0148__F064-D01__p0005.png",
+    "anno_id": "box_id_0014",
+    "category_type": "abandon",
+    "bbox": [
+      1662.07,
+      49.58,
+      1687.82,
+      2653.52
+    ]
+  },
+  {
+    "image_path": "input/rendered_png_300dpi/T0155__F028-D01__p0004.png",
+    "anno_id": "box_id_0025",
+    "category_type": "abandon",
+    "bbox": [
+      2407.54,
+      69.76,
+      2446.12,
+      3444.42
+    ]
+  },
+  {
+    "image_path": "input/rendered_png_300dpi/T0158__F063-D01__p0008.png",
+    "anno_id": "box_id_0011",
+    "category_type": "abandon",
+    "bbox": [
+      1881.3,
+      59.7,
+      1909.18,
+      2941.15
+    ]
+  },
+  {
+    "image_path": "rendered_png_300dpi/T0164__F042-D01__p0002.png",
+    "anno_id": "box_id_0020",
+    "category_type": "abandon",
+    "bbox": [
+      2445.9,
+      882.5,
+      2476.9,
+      2417.6
+    ]
+  },
+  {
+    "image_path": "input/rendered_png_300dpi/T0169__F080-D01__p0002.png",
+    "anno_id": "box_0009",
+    "category_type": "abandon",
+    "bbox": [
+      1757.95,
+      12.37,
+      1788.19,
+      2800.37
+    ]
+  },
+  {
+    "image_path": "input/rendered_png_300dpi/T0170__X19-D01__p0003.png",
+    "anno_id": "box_0018",
+    "category_type": "abandon",
+    "bbox": [
+      0,
+      870,
+      85,
+      3135
+    ]
+  },
+  {
+    "image_path": "input/rendered_png_300dpi/T0171__F007-D01__p0007.png",
+    "anno_id": "box_id_0015",
+    "category_type": "abandon",
+    "bbox": [
+      2441.04,
+      873.1,
+      2485.47,
+      2420.15
+    ]
+  },
+  {
+    "image_path": "rendered_png_300dpi/T0173__F033-D01__p0006.png",
+    "anno_id": "box_id_0009",
+    "category_type": "abandon",
+    "bbox": [
+      1660.28,
+      46.86,
+      1687.06,
+      2654.46
+    ]
+  },
+  {
+    "image_path": "input/rendered_png_300dpi/T0174__F043-D01__p0008.png",
+    "anno_id": "box_0008",
+    "category_type": "abandon",
+    "bbox": [
+      1641.2,
+      47.01,
+      1673.14,
+      2653.96
+    ]
+  },
+  {
+    "image_path": "rendered_png_300dpi/T0176__F051-D01__p0005.png",
+    "anno_id": "box_id_0030",
+    "category_type": "abandon",
+    "bbox": [
+      1424.5,
+      2725.4,
+      1625.6,
+      2767.6
+    ]
+  },
+  {
+    "image_path": "rendered_png_300dpi/T0176__F051-D01__p0005.png",
+    "anno_id": "box_id_0031",
+    "category_type": "abandon",
+    "bbox": [
+      2493.8,
+      906.5,
+      2524.8,
+      2455.5
+    ]
+  },
+  {
+    "image_path": "input/rendered_png_300dpi/T0177__F069-D01__p0003.png",
+    "anno_id": "box_id_0013",
+    "category_type": "abandon",
+    "bbox": [
+      1643.34,
+      51.28,
+      1673.14,
+      2656.1
+    ]
+  },
+  {
+    "image_path": "input/rendered_png_300dpi/T0179__F071-D01__p0015.png",
+    "anno_id": "box_id_0009",
+    "category_type": "abandon",
+    "bbox": [
+      1660.99,
+      50.66,
+      1692.13,
+      2652.45
+    ]
+  },
+  {
+    "image_path": "input/rendered_png_300dpi/T0180__X18-D01__p0010.png",
+    "anno_id": "box_0009",
+    "category_type": "abandon",
+    "bbox": [
+      1733.21,
+      44.99,
+      1765.7,
+      2651.92
+    ]
+  }
+]

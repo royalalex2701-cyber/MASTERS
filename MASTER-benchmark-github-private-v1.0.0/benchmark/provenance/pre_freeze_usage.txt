@@ -1,0 +1,43 @@
+182页评分准备包（尚未运行正式评分）
+
+本包已处理：
+1. 版面检测将reference映射为text，保留153个参考文献块。官方原始拼写错误refernece也保留，另提供原样对照配置。
+2. 主版面GT排除84个ignore=true块，保留2387个评分框。所有模型的预测使用同一84区域、同一阈值：单个忽略区域交叠面积/预测框面积>=0.5则过滤，不累加多个区域。
+3. T0103的box_id_0024和box_id_0025只修改公式排版表示（条件+表达式统一为aligned）；条件、符号、标注框、类别、ID、顺序和关系不变。原人工确认JSON逐字节保留。
+4. 182个单页PDF复制到input/source_pages_pdf，182个PNG复制到原标注指定的rendered_png_300dpi，均保持原字节，相对路径实际可用。元数据和来源页码不变。可整体搬移本文件夹；执行配置时必须以本包根目录作为当前目录。
+
+文件：
+annotations/reviewed_original.json：原人工确认标注，不作改动。
+annotations/end2end_scoring.json：仅两条公式表示修正后的端到端GT。
+annotations/layout_scoring.json：独立忽略过滤后的主版面GT。
+annotations/layout_literal_control.json：原样版面GT，仅用于对照诊断。
+configs/：端到端四项、主版面检测和原样对照三份配置；主比较不用对照配置替代主配置。
+adapters/：公式表示规范化、预测完整性检查、同一忽略规则。所有输出写新文件，不覆盖原预测。
+metadata/：页面元数据、映射、更改记录。
+provenance/：评分源码及历史补丁的版本/哈希依据。
+validation/：静态读取、资源哈希、公式语法和适配器测试结果。
+
+检查范围与结果：
+182页均可由锁定官方GT读取函数加载；364个文件哈希相符；113个表格、88个公式正常规范化；88个公式均通过本地KaTeX语法检查。8项合成适配器测试通过。这些不是模型分数，也不是Oracle自检；KaTeX成功不等于CDM已通过。
+
+后续真实输出契约：
+端到端：每页一个Markdown文件，名字与PNG去除.png后的名字相同再加.md；所有182页必须有文件，失败页也要显式保留空文件并记录失败。不要复制GT内容当预测。
+原始输出先归档，再应用同一个公式表示适配器。JSON仅处理equation_isolated的latex；Markdown仅处理明确display math区域中的复合条件式；不通过GT页码或文本重写模型内容。工具若输出无外层显示公式标记的复合块，需要明确的工具适配方案，不能自动猜测。
+版面：使用原生page_info/layout_dets数组格式，不使用会自动加.jpg的简化格式。image_path需对应rendered_png_300dpi中的PNG；poly为300dpi画布上的8个数。PDF坐标、归一化坐标或不同分辨率必须先按工具已公开坐标约定转换，不猜单位。类别必须有公开固定映射，未知类别报错，不默默丢弃。
+prepare_layout_predictions.py会检查全部182页、重复页、画布、类别及置信度，并统一过滤ignore区域。允许空检测页，但不允许消失的页面。工具没有置信度时需显式使用--allow-missing-scores，并记录统一赋值1的事实。score=0会被当前官方loader误读为1，故本适配器报错阻止；不得悄悄把0当高置信度。实际模型输出尚未获得，不能声称已兼容每个候选工具。
+公式适配器命令：python adapters/normalize_formula_representation.py --input 原预测 --output 新预测 --audit 新记录 --format native-json或markdown。
+版面适配器命令：python adapters/prepare_layout_predictions.py --input 原生预测.json --output predictions/layout_filtered.json --audit 新过滤记录.json。
+原样对照应使用未经过主忽略过滤的原始原生预测；主评测不得绕过准备步骤。
+
+评分环境：
+端到端固定基线提交f133a71e9e91c3621c7ce8994200a7b394a06eb3，沿用已获同意的阅读顺序最小补丁；本轮未修改评分源码。版面固定v1.5提交59b103c4b47d3a01fada83491585d6512a40c0bc。
+两套backend分开建环境，保留vendor/end2end/pyproject.toml和vendor/layout/requirements.txt，不要合并两套依赖（其中pylatexenc版本不同）。依赖安装和完整评分启动未在本轮执行。
+端到端采用现有可执行指标：文本/阅读顺序/公式Edit_dist，表格TEDS+Edit_dist；版面COCODet。CDM未配置、未安装外部TeX渲染链、未运行；不能以缺失分数当0，也不能宣称已复现官方完整排行榜指标。
+未将耗时设为评价指标；端到端匹配沿用锁定代码默认超时（420秒和truncated匹配300秒），不用前期Oracle临时缩短参数。它们是匹配容错设置，并非模型推理时限。本轮不调整超时机制。
+未来启动时，在本包根目录，用对应环境运行vendor/end2end/pdf_validation.py --config configs/end2end_no_cdm.yaml，以及vendor/layout/pdf_validation.py --config configs/layout_scoring.yaml；每次用独立复制的配置/结果目录并保留实际预测、适配记录、环境和配置哈希，避免覆盖旧结果。现在尚不启动这些命令。
+
+仅复查输入（不评分）：python -B tests/validate_inputs.py；合成测试：python -B tests/test_adapters.py；公式语法：node tests/check_formula_syntax.cjs。
+CHECKSUMS_SHA256.json锁定本包初始文件，检查时新增模型预测不会进入初始锁；修改锁定文件需新版本，不覆盖当前包。
+
+保留限制：尚未进行实际模型输出匹配、正式指标、Oracle或完整运行环境检查；本包不是最终冻结版。91条truncated关系不改动，已有边界连接审计保留在provenance，不因空格/连字符的表面告警擅自改文意。
+这是本地使用包。PDF和PNG公开再分发须逐篇确认版权许可；准备公开论文/项目时不默认发布受版权限制的原文。

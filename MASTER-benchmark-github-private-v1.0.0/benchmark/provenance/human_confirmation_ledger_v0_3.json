@@ -1,0 +1,1562 @@
+[
+  {
+    "task_id": "R001",
+    "page_id": "T0001",
+    "anno_id": "box_id_0012",
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:15:06.323Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R002",
+    "page_id": "T0001",
+    "anno_id": "box_id_0013",
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:15:09.236Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R003",
+    "page_id": "T0002",
+    "anno_id": "box_id_0005",
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:15:19.693Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R004",
+    "page_id": "T0005",
+    "anno_id": "box_id_0004",
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:15:47.028Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R005",
+    "page_id": "T0007",
+    "anno_id": "box_id_0003",
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:16:13.068Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R006",
+    "page_id": "T0007",
+    "anno_id": "box_id_0005",
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:16:22.351Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R007",
+    "page_id": "T0007",
+    "anno_id": "box_id_0020",
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:16:27.313Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R008",
+    "page_id": "T0007",
+    "anno_id": "box_id_0021",
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:16:31.695Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R009",
+    "page_id": "T0011",
+    "anno_id": "box_0007",
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:16:37.121Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R010",
+    "page_id": "T0017",
+    "anno_id": "box_id_0003",
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:16:53.168Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R011",
+    "page_id": "T0018",
+    "anno_id": "box_id_0001",
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:17:10.116Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R012",
+    "page_id": "T0019",
+    "anno_id": "box_id_0009",
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:17:20.468Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R013",
+    "page_id": "T0019",
+    "anno_id": "box_id_0010",
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:17:21.649Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R014",
+    "page_id": "T0019",
+    "anno_id": "box_id_0011",
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:17:26.742Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R015",
+    "page_id": "T0019",
+    "anno_id": "box_id_0012",
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:17:30.408Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R016",
+    "page_id": "T0019",
+    "anno_id": "box_id_0013",
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:17:32.438Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R017",
+    "page_id": "T0019",
+    "anno_id": "box_id_0014",
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:17:39.236Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R018",
+    "page_id": "T0019",
+    "anno_id": "box_id_0015",
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:17:40.182Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R019",
+    "page_id": "T0019",
+    "anno_id": "box_id_0016",
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:17:41.179Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R020",
+    "page_id": "T0023",
+    "anno_id": "box_id_0010",
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:17:57.848Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R021",
+    "page_id": "T0023",
+    "anno_id": "box_id_0014",
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:18:25.183Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R022",
+    "page_id": "T0025",
+    "anno_id": "box_0001",
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:18:29.733Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R023",
+    "page_id": "T0025",
+    "anno_id": "box_0002",
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:18:32.148Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R024",
+    "page_id": "T0025",
+    "anno_id": "box_0003",
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:18:33.591Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R025",
+    "page_id": "T0027",
+    "anno_id": "box_id_0001",
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:18:36.741Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R026",
+    "page_id": "T0027",
+    "anno_id": "box_id_0019",
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:18:37.564Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R027",
+    "page_id": "T0030",
+    "anno_id": "box_0011",
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:18:43.454Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R028",
+    "page_id": "T0030",
+    "anno_id": "box_id_0014",
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:18:44.346Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R029",
+    "page_id": "T0034",
+    "anno_id": "box_id_0004",
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:18:54.556Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R030",
+    "page_id": "T0036",
+    "anno_id": "box_id_0013",
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:19:13.413Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R031",
+    "page_id": "T0036",
+    "anno_id": "box_id_0016",
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:19:21.236Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R032",
+    "page_id": "T0038",
+    "anno_id": "box_id_0012",
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:19:34.212Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R033",
+    "page_id": "T0038",
+    "anno_id": "box_id_0013",
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:19:38.963Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R034",
+    "page_id": "T0038",
+    "anno_id": "box_id_0014",
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:19:42.552Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R035",
+    "page_id": "T0038",
+    "anno_id": "box_id_0015",
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:19:43.382Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R036",
+    "page_id": "T0040",
+    "anno_id": "box_id_0014",
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:20:02.116Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R037",
+    "page_id": "T0042",
+    "anno_id": "box_id_0009",
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:20:11.793Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R038",
+    "page_id": "T0042",
+    "anno_id": "box_id_0010",
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:20:52.954Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R039",
+    "page_id": "T0050",
+    "anno_id": "box_id_0019",
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:20:57.844Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R040",
+    "page_id": "T0050",
+    "anno_id": "box_id_0020",
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:20:58.344Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R041",
+    "page_id": "T0051",
+    "anno_id": "box_id_0004",
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:21:10.182Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R042",
+    "page_id": "T0051",
+    "anno_id": "box_id_0014",
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:21:13.192Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R043",
+    "page_id": "T0051",
+    "anno_id": "box_id_0015",
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:21:13.559Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R044",
+    "page_id": "T0052",
+    "anno_id": "box_id_0018",
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:21:27.297Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R045",
+    "page_id": "T0055",
+    "anno_id": "box_id_0018",
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:21:56.486Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R046",
+    "page_id": "T0062",
+    "anno_id": "box_id_0003",
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:22:02.893Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R047",
+    "page_id": "T0062",
+    "anno_id": "box_id_0012",
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:22:05.342Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R048",
+    "page_id": "T0062",
+    "anno_id": "box_id_0013",
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:22:05.744Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R049",
+    "page_id": "T0071",
+    "anno_id": "box_id_0003",
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:22:23.972Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R050",
+    "page_id": "T0071",
+    "anno_id": "box_id_0006",
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:22:31.233Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R051",
+    "page_id": "T0081",
+    "anno_id": "box_id_0003",
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:22:35.599Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R052",
+    "page_id": "T0081",
+    "anno_id": "box_id_0004",
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:22:36.081Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R053",
+    "page_id": "T0081",
+    "anno_id": "box_id_0005",
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:22:36.447Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R054",
+    "page_id": "T0082",
+    "anno_id": "box_id_0003",
+    "decision": {
+      "status": "issue",
+      "note": "注册商标应该是上标",
+      "character_choice": "",
+      "at": "2026-10-08T10:23:04.081Z"
+    },
+    "state": "human_accepted",
+    "followup_decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:48:18.317Z"
+    }
+  },
+  {
+    "task_id": "R055",
+    "page_id": "T0084",
+    "anno_id": "box_0001",
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:23:08.449Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R056",
+    "page_id": "T0084",
+    "anno_id": "box_0002",
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:23:09.173Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R057",
+    "page_id": "T0084",
+    "anno_id": "box_0005",
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:23:16.723Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R058",
+    "page_id": "T0087",
+    "anno_id": "box_id_0001",
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:23:24.180Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R059",
+    "page_id": "T0090",
+    "anno_id": "box_id_0013",
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:23:29.911Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R060",
+    "page_id": "T0090",
+    "anno_id": "box_id_0014",
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:23:35.151Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R061",
+    "page_id": "T0090",
+    "anno_id": "box_id_0015",
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:23:36.726Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R062",
+    "page_id": "T0090",
+    "anno_id": "box_id_0017",
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:23:40.428Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R063",
+    "page_id": "T0090",
+    "anno_id": "box_id_0018",
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:23:41.967Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R064",
+    "page_id": "T0090",
+    "anno_id": "box_id_0019",
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:23:43.290Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R065",
+    "page_id": "T0090",
+    "anno_id": "box_id_0020",
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:23:44.007Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R066",
+    "page_id": "T0098",
+    "anno_id": "box_0011",
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:23:47.707Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R067",
+    "page_id": "T0098",
+    "anno_id": "box_id_0012",
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:23:48.068Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R068",
+    "page_id": "T0101",
+    "anno_id": "box_0013",
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:23:58.173Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R069",
+    "page_id": "T0101",
+    "anno_id": "box_0018",
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:24:02.845Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R070",
+    "page_id": "T0101",
+    "anno_id": "box_0019",
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:24:06.153Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R071",
+    "page_id": "T0102",
+    "anno_id": "box_id_0006",
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:24:12.330Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R072",
+    "page_id": "T0103",
+    "anno_id": "box_id_0024",
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:24:24.134Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R073",
+    "page_id": "T0103",
+    "anno_id": "box_id_0036",
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:24:37.155Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R074",
+    "page_id": "T0103",
+    "anno_id": "box_id_0027",
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:25:22.287Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R075",
+    "page_id": "T0103",
+    "anno_id": null,
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:25:31.640Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R076",
+    "page_id": "T0104",
+    "anno_id": "box_id_0020",
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:25:41.888Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R077",
+    "page_id": "T0104",
+    "anno_id": "box_id_0050",
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:26:01.320Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R078",
+    "page_id": "T0104",
+    "anno_id": null,
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:26:21.866Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R079",
+    "page_id": "T0108",
+    "anno_id": "box_id_0016",
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:26:32.734Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R080",
+    "page_id": "T0108",
+    "anno_id": "box_id_0017",
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:26:37.432Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R081",
+    "page_id": "T0112",
+    "anno_id": "box_id_0002",
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:26:51.109Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R082",
+    "page_id": "T0113",
+    "anno_id": null,
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:27:00.351Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R083",
+    "page_id": "T0120",
+    "anno_id": "box_id_0017",
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:27:02.492Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R084",
+    "page_id": "T0120",
+    "anno_id": "box_id_0020",
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:27:02.948Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R085",
+    "page_id": "T0122",
+    "anno_id": "box_id_0010",
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:27:17.920Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R086",
+    "page_id": "T0123",
+    "anno_id": null,
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:27:33.636Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R087",
+    "page_id": "T0125",
+    "anno_id": "box_id_0016",
+    "decision": {
+      "status": "issue",
+      "note": "多了一个t",
+      "character_choice": "",
+      "at": "2026-10-08T10:28:33.627Z"
+    },
+    "state": "human_requested_correction_applied_and_source_verified",
+    "followup_decision": {
+      "status": "issue",
+      "note": "上标是-g不是-gt",
+      "character_choice": "",
+      "at": "2026-10-08T10:48:43.929Z"
+    }
+  },
+  {
+    "task_id": "R088",
+    "page_id": "T0125",
+    "anno_id": null,
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:29:13.449Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R089",
+    "page_id": "T0126",
+    "anno_id": null,
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:29:37.203Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R090",
+    "page_id": "T0129",
+    "anno_id": "box_id_0002",
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:29:50.206Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R091",
+    "page_id": "T0133",
+    "anno_id": "box_id_0001",
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:29:52.262Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R092",
+    "page_id": "T0133",
+    "anno_id": "box_id_0002",
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:29:52.629Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R093",
+    "page_id": "T0143",
+    "anno_id": "box_id_0006",
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:30:00.189Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R094",
+    "page_id": "T0143",
+    "anno_id": "box_id_0007",
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:30:02.901Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R095",
+    "page_id": "T0146",
+    "anno_id": "box_id_0016",
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:30:14.049Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R096",
+    "page_id": "T0146",
+    "anno_id": "box_id_0019",
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:30:20.131Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R097",
+    "page_id": "T0147",
+    "anno_id": "box_id_0005",
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:30:29.845Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R098",
+    "page_id": "T0148",
+    "anno_id": "box_id_0006",
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:30:48.980Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R099",
+    "page_id": "T0150",
+    "anno_id": "box_0008",
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:31:02.936Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R100",
+    "page_id": "T0150",
+    "anno_id": "box_0009",
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:31:16.692Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R101",
+    "page_id": "T0152",
+    "anno_id": null,
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:31:25.502Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R102",
+    "page_id": "T0157",
+    "anno_id": "box_id_0013",
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:31:35.294Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R103",
+    "page_id": "T0159",
+    "anno_id": "box_0008",
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:31:39.126Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R104",
+    "page_id": "T0159",
+    "anno_id": "box_id_0018",
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:31:39.450Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R105",
+    "page_id": "T0163",
+    "anno_id": "box_id_0011",
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:31:47.754Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R106",
+    "page_id": "T0163",
+    "anno_id": null,
+    "decision": {
+      "status": "issue",
+      "note": "第8、9块应该是第6、7块，第6、7块应该是第8、9块",
+      "character_choice": "",
+      "at": "2026-10-08T10:32:52.881Z"
+    },
+    "state": "human_accepted",
+    "followup_decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:48:52.782Z"
+    }
+  },
+  {
+    "task_id": "R107",
+    "page_id": "T0166",
+    "anno_id": null,
+    "decision": {
+      "status": "issue",
+      "note": "3、6块的标注框我重新画了，请根据标注框修改内容及阅读顺序",
+      "character_choice": "",
+      "at": "2026-10-08T10:34:08.988Z"
+    },
+    "state": "human_accepted",
+    "followup_decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:48:56.256Z"
+    }
+  },
+  {
+    "task_id": "R108",
+    "page_id": "T0170",
+    "anno_id": "box_0016",
+    "decision": {
+      "status": "issue",
+      "note": "这是哪一篇文献？",
+      "character_choice": "pending",
+      "at": "2026-10-08T10:35:27.536Z"
+    },
+    "state": "human_accepted",
+    "followup_decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "C1",
+      "at": "2026-10-08T10:50:37.143Z"
+    }
+  },
+  {
+    "task_id": "R109",
+    "page_id": "T0170",
+    "anno_id": "box_0017",
+    "decision": {
+      "status": "issue",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:35:37.662Z"
+    },
+    "state": "human_accepted",
+    "followup_decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "C1",
+      "at": "2026-10-08T10:51:00.995Z"
+    }
+  },
+  {
+    "task_id": "R110",
+    "page_id": "T0177",
+    "anno_id": "box_id_0008",
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:35:45.193Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R111",
+    "page_id": "T0023",
+    "anno_id": "box_id_0016",
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:35:54.784Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R112",
+    "page_id": "T0037",
+    "anno_id": "box_id_0021",
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:35:59.525Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R113",
+    "page_id": "T0042",
+    "anno_id": "box_id_0011",
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:36:02.683Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R114",
+    "page_id": "T0042",
+    "anno_id": "box_id_0012",
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:36:03.832Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R115",
+    "page_id": "T0061",
+    "anno_id": "box_id_0016",
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:36:05.327Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R116",
+    "page_id": "T0072",
+    "anno_id": "box_id_0005",
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:36:08.100Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R117",
+    "page_id": "T0081",
+    "anno_id": "box_id_0006",
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:36:13.028Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R118",
+    "page_id": "T0081",
+    "anno_id": "box_id_0007",
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:36:14.497Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R119",
+    "page_id": "T0081",
+    "anno_id": "box_id_0008",
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:36:14.855Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R120",
+    "page_id": "T0082",
+    "anno_id": "box_id_0001",
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:36:17.463Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R121",
+    "page_id": "T0082",
+    "anno_id": "box_id_0002",
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:36:18.015Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R122",
+    "page_id": "T0108",
+    "anno_id": "box_id_0018",
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:36:20.324Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R123",
+    "page_id": "T0147",
+    "anno_id": "box_id_0004",
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:36:26.143Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R124",
+    "page_id": "T0163",
+    "anno_id": "box_id_0012",
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:36:29.137Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R125",
+    "page_id": "T0163",
+    "anno_id": "box_id_0013",
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:36:29.635Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R126",
+    "page_id": "T0166",
+    "anno_id": "box_id_0006",
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:37:04.791Z"
+    },
+    "state": "human_accepted"
+  },
+  {
+    "task_id": "R127",
+    "page_id": "T0170",
+    "anno_id": "box_0018",
+    "decision": {
+      "status": "accept",
+      "note": "",
+      "character_choice": "",
+      "at": "2026-10-08T10:37:09.683Z"
+    },
+    "state": "human_accepted"
+  }
+]

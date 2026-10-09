@@ -1,0 +1,41 @@
+{
+  "used": {
+    "end2end_loader": {
+      "path": "vendor/end2end/src/dataset/end2end_dataset.py",
+      "sha256": "fc62e2b70090a729fcc1821ada22c9a0d4242b2467c1a3567427cda612d73634"
+    },
+    "raw_end2end_loader": {
+      "path": "provenance/unpatched_end2end_loader.py",
+      "sha256": "fc62e2b70090a729fcc1821ada22c9a0d4242b2467c1a3567427cda612d73634"
+    },
+    "normalizer": {
+      "path": "vendor/end2end/src/core/preprocess/data_preprocess.py",
+      "sha256": "8589bf60feab06f52a23238fed33e0b3215dfa121b06ae8e82388fae2f0ef08d"
+    },
+    "layout_loader": {
+      "path": "vendor/layout/dataset/detection_dataset.py",
+      "sha256": "8086867def28aa06d6125682614fa3426e088acdf3a6b7764545e1af66b02f46"
+    },
+    "layout_bbox": {
+      "path": "vendor/layout/utils/ocr_utils.py",
+      "sha256": "c3b17012008a7dee5e17d7b75ac9ba5b273c41943958e3fdb7d82e5334e79f2d"
+    },
+    "layout_config": {
+      "path": "vendor/layout/configs/layout_detection.yaml",
+      "sha256": "3d95f07eecdf1f84a1fa3d4b40c11e0c083532b8b33d25489769fdf33d996579"
+    },
+    "reading_order_match": {
+      "path": "vendor/end2end/src/core/matching/match.py",
+      "sha256": "be1afe29b67bc6a9b312eb5dd88e5b7cb7cbe4665435c61ab0d0575d741e4782"
+    }
+  },
+  "agrees_with_prior_b02_code_hashes": {
+    "end2end_loader": true,
+    "normalizer": true,
+    "layout_loader": true,
+    "reading_order_match": true
+  },
+  "end2end_base_commit": "f133a71e9e91c3621c7ce8994200a7b394a06eb3",
+  "layout_base_commit": "59b103c4b47d3a01fada83491585d6512a40c0bc",
+  "patch": "existing isolated reading-order patch; no changes in this audit"
+}

@@ -1,0 +1,30 @@
+{
+  "pages": 182,
+  "blocks": 2471,
+  "focused_review_tasks": 127,
+  "human_accepted_tasks": 126,
+  "human_requested_correction_applied_tasks": 1,
+  "open_focused_review_tasks": 0,
+  "unrecorded_focused_review_tasks": 0,
+  "incomplete_geometry": 0,
+  "tables_grid_validated": 113,
+  "relations_checked": 91,
+  "final_character_choices": {
+    "T0170/box_0016": "C1",
+    "T0170/box_0017": "C1"
+  },
+  "changed_fields_this_round": [
+    [
+      "T0125",
+      "box_id_0016",
+      "text"
+    ]
+  ],
+  "source_sha256": "583fbc04dd97dc7607fadff77222131fb0337081e936ba64d3528f8a48525bec",
+  "human_export_sha256": "5b54aae9f2e9cefb7856fd9b8ee8cec9b95ad381c417257b82ba87ce3164db4d",
+  "candidate_sha256": "a13aa6200bfc7a857ab7ac66a0fb776b59d6972f99f4ec81fc8306f99879ff63",
+  "gold_frozen": false,
+  "official_scoring_run": false,
+  "oracle_scoring_run": false,
+  "scope_note": "集中人工复核事项已处理完；结构检查不等于官方评分通过，也不保证所有标注无误。"
+}

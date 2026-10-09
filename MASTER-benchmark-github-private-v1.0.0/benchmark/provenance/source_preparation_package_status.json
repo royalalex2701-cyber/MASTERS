@@ -1,0 +1,25 @@
+{
+  "status": "PRE_SCORING_ADAPTATIONS_APPLIED_STATIC_CHECKS_PASS",
+  "pages": 182,
+  "source_json_sha256": "a13aa6200bfc7a857ab7ac66a0fb776b59d6972f99f4ec81fc8306f99879ff63",
+  "gold_frozen": false,
+  "formal_metrics_run": false,
+  "oracle_run": false,
+  "cdm_run": false,
+  "full_runtime_verified": false,
+  "applied": [
+    "reference category mapping erratum",
+    "84-zone uniform ignore filtering",
+    "two generic compound-formula representation fixes",
+    "364 copied assets with relative paths"
+  ],
+  "remaining_before_actual_comparison": [
+    "choose and lock model versions/parameters",
+    "produce genuine predictions",
+    "tool-specific page/coordinate/category output adapters",
+    "complete scoring environment smoke test when authorized"
+  ],
+  "dependency_environments": "Separate Python environments for end2end and v1.5 layout; do not merge requirements",
+  "score_scope": "text Edit_dist; reading order Edit_dist; table TEDS+Edit_dist; formula Edit_dist; layout COCODet",
+  "cdm_status": "NOT_RUN and not configured; do not describe as complete official all-metric leaderboard reproduction"
+}

@@ -1,0 +1,61 @@
+{
+  "benchmark_id": "polycryst-pdf-page-parsing-benchmark",
+  "benchmark_version": "1.1",
+  "package_status": "FROZEN",
+  "frozen_at": "2026-09-22T19:59:05+08:00",
+  "selection_source_file": "selected_pages_final_v1_1.json",
+  "selection_source_sha256": "02bfbb71e9d1b634915a0ba5e7ced51fa7e7b9e896707073646d2cbd300a95bd",
+  "counts": {
+    "pages": 182,
+    "papers": 93,
+    "source_pdfs": 105,
+    "single_page_pdfs": 182,
+    "rendered_pngs": 182,
+    "contact_sheets": 16
+  },
+  "representations": {
+    "single_page_pdf": {
+      "method": "pypdf add_page; page content and page boxes preserved; no rasterization",
+      "pypdf_version": "6.10.0"
+    },
+    "png": {
+      "renderer": "pdftoppm version 26.07.0",
+      "resolution_dpi": 300,
+      "page_box": "CropBox",
+      "format": "PNG",
+      "color_output": "RGB",
+      "preprocessing": {
+        "deskew": false,
+        "denoise": false,
+        "contrast_enhancement": false,
+        "binarization": false,
+        "manual_cropping": false,
+        "rescaling_after_render": false
+      }
+    }
+  },
+  "tool_versions": {
+    "python": "3.12.14",
+    "pypdf": "6.10.0",
+    "pillow": "12.3.0",
+    "pdftoppm": "pdftoppm version 26.07.0",
+    "pdfinfo": "pdfinfo version 26.07.0"
+  },
+  "validation": {
+    "source_hashes_matched": true,
+    "all_source_pages_in_range": true,
+    "all_single_page_pdfs_have_one_page": true,
+    "pixel_identical_pdf_extraction_renderings": 182,
+    "pixel_equivalence_failures": 0,
+    "duplicate_selection_ids": 0,
+    "duplicate_source_pages": 0
+  },
+  "change_policy": {
+    "ordinary_additions_or_rebalancing": "not allowed after freeze",
+    "confirmed_error_correction": "requires new patch version and changelog entry",
+    "asset_regeneration": "requires identical rendering specification or a new version"
+  },
+  "redistribution_note": "This local evaluation package may contain copyrighted page extracts. Before public release, distribute only assets for which redistribution is permitted, or distribute hashes, page locators, and acquisition instructions.",
+  "assets_index": "page_assets.csv",
+  "selected_pages_snapshot": "selected_pages_frozen_snapshot.json"
+}

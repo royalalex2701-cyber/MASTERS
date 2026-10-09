@@ -1,0 +1,5 @@
+# Plotting only; not a complete OmniDocBench evaluation environment.
+numpy==2.4.6
+matplotlib==3.11.1
+scipy==1.17.1
+Pillow>=11,<13

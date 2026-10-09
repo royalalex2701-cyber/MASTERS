@@ -1,0 +1,92 @@
+﻿polymer_code,polymer_name_canonical_project,polymer_name_reported,polymer_family_secondary,sampling_stratum_id,sampling_stratum_primary,paper_count,paper_ids,taxonomy_version
+Amylose,amylose,A-amylose,糖苷键多糖,S17,多糖,1,F026,polycryst-taxonomy-v1.0.0-2026-09-22
+Biaryl-PEK-3,"poly(biaryl ether ketone), project structure 3",poly(biaryl ether ketone) structure 3,芳香族聚醚酮,S14,芳香聚醚酮,1,F059,polycryst-taxonomy-v1.0.0-2026-09-22
+Cellulose,cellulose,cellulose,糖苷键多糖,S17,多糖,1,F025,polycryst-taxonomy-v1.0.0-2026-09-22
+Chitin,α-chitin,α-chitin (poly-N-acetyl-D-glucosamine),糖苷键多糖,S17,多糖,1,F002,polycryst-taxonomy-v1.0.0-2026-09-22
+Chitosan,chitosan,chitosan,糖苷键多糖,S17,多糖,1,F031,polycryst-taxonomy-v1.0.0-2026-09-22
+cis-POctenylene,cis-poly(1-octenylene),cis-tactic poly-1-octenylene,非共轭不饱和碳链聚合物,S04,非共轭不饱和碳链,1,F068,polycryst-taxonomy-v1.0.0-2026-09-22
+gamma-PPVL,γ-polypivalolactone,γ-polypivalolactone,主链聚酯,S06,聚酯,1,F066,polycryst-taxonomy-v1.0.0-2026-09-22
+"i-P4MPD-1,2","isotactic 1,2-poly(4-methyl-1,3-pentadiene)","1,2-isotactic poly(4-methyl-pentadiene-1,3)",取代乙烯基聚合物; 饱和碳链主链,S02,侧基官能化饱和碳链,1,F079,polycryst-taxonomy-v1.0.0-2026-09-22
+i-PAcetaldehyde,isotactic polyacetaldehyde,isotactic polyacetaldehyde,主链聚醚或聚缩醛,S08,聚醚/聚缩醛,1,F080,polycryst-taxonomy-v1.0.0-2026-09-22
+i-PnButyraldehyde,isotactic poly(n-butyraldehyde),isotactic poly(n-butyraldehyde),主链聚醚或聚缩醛,S08,聚醚/聚缩醛,1,F080,polycryst-taxonomy-v1.0.0-2026-09-22
+"i-trans-1,4-PPentadiene","isotactic poly(trans-1,4-penta-1,3-diene)","isotactic poly(trans-1,4-penta-1,3-diene)",非共轭不饱和碳链聚合物,S04,非共轭不饱和碳链,1,F082,polycryst-taxonomy-v1.0.0-2026-09-22
+"Naph-1,5-PBZT","poly(1,5-naphthalenebenzobisthiazole)","poly(1,5-naphthalenebenzobisthiazole)",稠合杂环刚性主链聚合物,S16,稠杂环主链聚合物,1,F046,polycryst-taxonomy-v1.0.0-2026-09-22
+"Naph-2,6-PBZT","poly(2,6-naphthalenebenzobisthiazole)","poly(2,6-naphthalenebenzobisthiazole)",稠合杂环刚性主链聚合物,S16,稠杂环主链聚合物,1,F047,polycryst-taxonomy-v1.0.0-2026-09-22
+Naph-PEK,naphthalene-based poly(ether ketone),naphthalene-based poly(ether ketone),芳香族聚醚酮,S14,芳香聚醚酮,1,F060,polycryst-taxonomy-v1.0.0-2026-09-22
+P2VP,poly(2-vinylpyridine),poly(2-vinylpyridine),取代乙烯基聚合物; 饱和碳链主链,S02,侧基官能化饱和碳链,1,F063,polycryst-taxonomy-v1.0.0-2026-09-22
+P3HT,poly(3-hexylthiophene),poly(3-hexylthiophene),π共轭主链聚合物,S05,共轭主链（非稠杂环组）,2,F028; F029,polycryst-taxonomy-v1.0.0-2026-09-22
+P3M1B,poly(3-methyl-1-butene),poly(3 methyl butene-1),聚烯烃; 聚α-烯烃,S01,饱和碳链烃类,1,F067,polycryst-taxonomy-v1.0.0-2026-09-22
+P3N,"poly(trimethylene 2,6-naphthalate)","poly(trimethylene 2,6-naphthalate)",主链聚酯,S06,聚酯,1,F041,polycryst-taxonomy-v1.0.0-2026-09-22
+P4MP1,poly(4-methyl-1-pentene),poly(4-methyl-pentene-1),聚烯烃; 聚α-烯烃,S01,饱和碳链烃类,1,F008,polycryst-taxonomy-v1.0.0-2026-09-22
+PA11,polyamide 11,nylon 11,主链聚酰胺,S07,聚酰胺,2,M02; M03,polycryst-taxonomy-v1.0.0-2026-09-22
+PA12,polyamide 12,polylauryllactam (nylon 12),主链聚酰胺,S07,聚酰胺,1,F032,polycryst-taxonomy-v1.0.0-2026-09-22
+PA6,polyamide 6,polycaproamide (nylon 6),主链聚酰胺,S07,聚酰胺,1,F015,polycryst-taxonomy-v1.0.0-2026-09-22
+PA610,polyamide 610,nylon 610,主链聚酰胺,S07,聚酰胺,1,F016,polycryst-taxonomy-v1.0.0-2026-09-22
+PA66,polyamide 66,nylon 66,主链聚酰胺,S07,聚酰胺,1,F016,polycryst-taxonomy-v1.0.0-2026-09-22
+PAc,polyacetylene,polyacetylene,π共轭主链聚合物,S05,共轭主链（非稠杂环组）,1,F033,polycryst-taxonomy-v1.0.0-2026-09-22
+PalphaVNaphthalene,poly(α-vinylnaphthalene),poly-alpha-vinylnaphthalene,取代乙烯基聚合物; 饱和碳链主链,S02,侧基官能化饱和碳链,1,F076,polycryst-taxonomy-v1.0.0-2026-09-22
+PB1,poly(1-butene),poly(1-butene),聚烯烃; 聚α-烯烃,S01,饱和碳链烃类,1,F004,polycryst-taxonomy-v1.0.0-2026-09-22
+PBA,poly(p-benzamide),poly(p-benzamide),主链聚酰胺,S07,聚酰胺,1,F070,polycryst-taxonomy-v1.0.0-2026-09-22
+PBD,"cis-1,4-polybutadiene","cis-1,4-polybutadiene",非共轭不饱和碳链聚合物,S04,非共轭不饱和碳链,1,F024,polycryst-taxonomy-v1.0.0-2026-09-22
+PBN,"poly(butylene 2,6-naphthalate)","poly(butylene-2,6-naphthalate)",主链聚酯,S06,聚酯,1,F036,polycryst-taxonomy-v1.0.0-2026-09-22
+PBS,poly(butylene succinate),poly(tetramethylene succinate),主链聚酯,S06,聚酯,1,F030,polycryst-taxonomy-v1.0.0-2026-09-22
+PBT,poly(butylene terephthalate),poly(butylene terephthalate),主链聚酯,S06,聚酯,1,F010,polycryst-taxonomy-v1.0.0-2026-09-22
+PC-BPA,bisphenol A polycarbonate,polycarbonate from bisphenol A,主链聚碳酸酯,S10,聚碳酸酯,2,X18; X19,polycryst-taxonomy-v1.0.0-2026-09-22
+PC-BPM,polycarbonate derived from bis(4-hydroxyphenyl)methane,"polycarbonate from 4,4′-dihydroxydiphenylmethane",主链聚碳酸酯,S10,聚碳酸酯,1,X18,polycryst-taxonomy-v1.0.0-2026-09-22
+PC-BPS,polycarbonate derived from bis(4-hydroxyphenyl) sulfide,"polycarbonate from 4,4′-dihydroxydiphenyl sulfide",主链聚碳酸酯,S10,聚碳酸酯,1,X18,polycryst-taxonomy-v1.0.0-2026-09-22
+PCL,poly(ε-caprolactone),poly-ε-caprolactone,主链聚酯,S06,聚酯,1,F014,polycryst-taxonomy-v1.0.0-2026-09-22
+PcyanoArylether,"poly[oxy-1,3-(2-cyanophenylene)-oxy-1,3-phenylene]",polycyanoarylether,主链聚醚或聚缩醛,S08,聚醚/聚缩醛,1,F078,polycryst-taxonomy-v1.0.0-2026-09-22
+PDPhPO,"poly(2,6-diphenyl-p-phenylene oxide)","poly(2,6-diphenyl p-phenylene oxide)",主链聚醚或聚缩醛,S08,聚醚/聚缩醛,1,F065,polycryst-taxonomy-v1.0.0-2026-09-22
+PE,polyethylene,polyethylene,聚烯烃; 聚α-烯烃,S01,饱和碳链烃类,2,F005; F006,polycryst-taxonomy-v1.0.0-2026-09-22
+PECH,poly(epichlorohydrin),polyepichlorohydrin,主链聚醚或聚缩醛,S08,聚醚/聚缩醛,1,F053,polycryst-taxonomy-v1.0.0-2026-09-22
+PEEK,poly(ether ether ketone),poly(ether-ether-ketone),芳香族聚醚酮,S14,芳香聚醚酮,1,F001,polycryst-taxonomy-v1.0.0-2026-09-22
+PEF,"poly(ethylene 2,5-furandicarboxylate)",poly(ethylene furanoate),主链聚酯,S06,聚酯,1,F003,polycryst-taxonomy-v1.0.0-2026-09-22
+PEI,poly(ethylenimine),poly(ethylenimine),主链聚胺,S13,聚胺,1,F062,polycryst-taxonomy-v1.0.0-2026-09-22
+PEO,poly(ethylene oxide),poly(ethylene oxide),主链聚醚或聚缩醛,S08,聚醚/聚缩醛,1,F017,polycryst-taxonomy-v1.0.0-2026-09-22
+PEOxalate,poly(ethylene oxalate),poly(ethylene oxalate),主链聚酯,S06,聚酯,1,F057,polycryst-taxonomy-v1.0.0-2026-09-22
+PESulfide,poly(ethylene sulfide),poly(ethylene sulfide),主链聚硫醚,S11,聚硫醚,1,F055,polycryst-taxonomy-v1.0.0-2026-09-22
+PET,poly(ethylene terephthalate),polyethylene terephthalate,主链聚酯,S06,聚酯,1,F009,polycryst-taxonomy-v1.0.0-2026-09-22
+PGA,poly(glycolic acid),poly(glycolic acid),主链聚酯,S06,聚酯,1,F012,polycryst-taxonomy-v1.0.0-2026-09-22
+PHB,poly(3-hydroxybutyrate),poly(3-hydroxybutyrate),主链聚酯,S06,聚酯,1,F013,polycryst-taxonomy-v1.0.0-2026-09-22
+PHL,poly(7-heptalactone),poly(7-heptalactone),主链聚酯,S06,聚酯,1,F048,polycryst-taxonomy-v1.0.0-2026-09-22
+PHN,"poly(hexamethylene 2,6-naphthalate)","poly(hexamethylene 2,6-naphthalate)",主链聚酯,S06,聚酯,1,F038,polycryst-taxonomy-v1.0.0-2026-09-22
+PHV,poly(3-hydroxyvalerate),poly(β-ethyl-β-propiolactone),主链聚酯,S06,聚酯,1,F058,polycryst-taxonomy-v1.0.0-2026-09-22
+PI,"trans-1,4-polyisoprene","trans-1,4-polyisoprene",非共轭不饱和碳链聚合物,S04,非共轭不饱和碳链,1,F023,polycryst-taxonomy-v1.0.0-2026-09-22
+PIBO,poly(isobutylene oxide),poly(isobutylene oxide),主链聚醚或聚缩醛,S08,聚醚/聚缩醛,1,F043,polycryst-taxonomy-v1.0.0-2026-09-22
+PIPD,poly(pyridobisimidazole),poly(pyridobisimidazole),稠合杂环刚性主链聚合物,S16,稠杂环主链聚合物,1,F049,polycryst-taxonomy-v1.0.0-2026-09-22
+PLA,poly(L-lactic acid),poly(L-lactic acid),主链聚酯,S06,聚酯,1,F011,polycryst-taxonomy-v1.0.0-2026-09-22
+PMB-polyimide,aromatic polyimide (PMB project designation),aromatic polyimide,芳香族聚酰亚胺,S15,芳香聚酰亚胺,1,F051,polycryst-taxonomy-v1.0.0-2026-09-22
+PMIA,poly(m-phenylene isophthalamide),poly(m-phenylene isophthalamide),主链聚酰胺,S07,聚酰胺,1,F044,polycryst-taxonomy-v1.0.0-2026-09-22
+PMMA,poly(methyl methacrylate),poly(methyl methacrylate),取代乙烯基聚合物; 饱和碳链主链,S02,侧基官能化饱和碳链,1,F050,polycryst-taxonomy-v1.0.0-2026-09-22
+PoFStyrene,poly(o-fluorostyrene),poly-ortho-fluorostyrene,取代乙烯基聚合物; 饱和碳链主链,S02,侧基官能化饱和碳链,1,F075,polycryst-taxonomy-v1.0.0-2026-09-22
+POM,polyoxymethylene,polyoxymethylene,主链聚醚或聚缩醛,S08,聚醚/聚缩醛,1,F018,polycryst-taxonomy-v1.0.0-2026-09-22
+PoMStyrene,poly(o-methylstyrene),poly-ortho-methylstyrene,取代乙烯基聚合物; 饱和碳链主链,S02,侧基官能化饱和碳链,1,F077,polycryst-taxonomy-v1.0.0-2026-09-22
+PP,polypropylene,polypropylene,聚烯烃; 聚α-烯烃,S01,饱和碳链烃类,1,F007,polycryst-taxonomy-v1.0.0-2026-09-22
+PPN,"poly(pentamethylene 2,6-naphthalate)","poly(pentamethylene 2,6-naphthalate)",主链聚酯,S06,聚酯,1,F037,polycryst-taxonomy-v1.0.0-2026-09-22
+PPO,poly(propylene oxide),poly(propylene oxide),主链聚醚或聚缩醛,S08,聚醚/聚缩醛,1,F052,polycryst-taxonomy-v1.0.0-2026-09-22
+PPO-aromatic,poly(p-phenylene oxide),poly(p-phenylene oxide),主链聚醚或聚缩醛,S08,聚醚/聚缩醛,1,F064,polycryst-taxonomy-v1.0.0-2026-09-22
+PPrS,poly(propylene sulfide),poly(propylene sulfide),主链聚硫醚,S11,聚硫醚,1,F054,polycryst-taxonomy-v1.0.0-2026-09-22
+PPS,poly(p-phenylene sulfide),poly-p-phenylene sulphide,主链聚硫醚,S11,聚硫醚,1,F027,polycryst-taxonomy-v1.0.0-2026-09-22
+PPTA,poly(p-phenylene terephthalamide),poly(p-phenylene terephthalamide),主链聚酰胺,S07,聚酰胺,1,F034,polycryst-taxonomy-v1.0.0-2026-09-22
+PPX,poly(p-xylylene),poly-p-xylylene,芳香族烃主链聚合物,X01,芳香族烃主链聚合物（挑战层扩展类）,1,K01,polycryst-taxonomy-v1.0.0-2026-09-22
+PS,polystyrene,polystyrene,取代乙烯基聚合物; 饱和碳链主链,S02,侧基官能化饱和碳链,1,F021,polycryst-taxonomy-v1.0.0-2026-09-22
+PSDEA,poly(thiodiethylene adipate),poly(thiodiethylene adipate),主链聚酯,S06,聚酯,1,F073,polycryst-taxonomy-v1.0.0-2026-09-22
+PSeM,polyselenomethylene,polyselenomethylene,主链聚硒醚,S12,聚硒醚,1,F069,polycryst-taxonomy-v1.0.0-2026-09-22
+PTBES,poly(tert-butylethylene sulfide),poly(tert-butylethylene sulfide),主链聚硫醚,S11,聚硫醚,1,F056,polycryst-taxonomy-v1.0.0-2026-09-22
+PtCN,"poly(1,4-trans-cyclohexylenedimethylene 2,6-naphthalate)","poly(1,4-trans-cyclohexylenedimethylene 2,6-naphthalate)",主链聚酯,S06,聚酯,1,F042,polycryst-taxonomy-v1.0.0-2026-09-22
+PTFE,polytetrafluoroethylene,polytetrafluoroethylene,含氟碳链聚合物,S03,主链碳直接含氟的饱和碳链,2,F039; E12,polycryst-taxonomy-v1.0.0-2026-09-22
+PTh,polythiophene,polythiophene,π共轭主链聚合物,S05,共轭主链（非稠杂环组）,1,M01,polycryst-taxonomy-v1.0.0-2026-09-22
+PTMC,poly(trimethylene carbonate),poly(trimethylene carbonate),主链聚碳酸酯,S10,聚碳酸酯,1,F045,polycryst-taxonomy-v1.0.0-2026-09-22
+PTMO,poly(tetramethylene oxide),polytetrahydrofuran,主链聚醚或聚缩醛,S08,聚醚/聚缩醛,1,F019,polycryst-taxonomy-v1.0.0-2026-09-22
+PTrMO,poly(trimethylene oxide),polyoxacyclobutane,主链聚醚或聚缩醛,S08,聚醚/聚缩醛,1,F071,polycryst-taxonomy-v1.0.0-2026-09-22
+PTT,poly(trimethylene terephthalate),poly(trimethylene terephthalate),主链聚酯,S06,聚酯,1,F040,polycryst-taxonomy-v1.0.0-2026-09-22
+"PU-2,6",polyurethane from ethylene glycol and hexamethylene diisocyanate,"aliphatic polyurethane PU-2,6",脂肪族聚氨酯,S09,聚氨酯,1,F074,polycryst-taxonomy-v1.0.0-2026-09-22
+"PU-4,3",polyurethane from tetramethylene glycol and trimethylene diisocyanate,"aliphatic polyurethane PU-4,3",脂肪族聚氨酯,S09,聚氨酯,1,F083,polycryst-taxonomy-v1.0.0-2026-09-22
+"PU-5,6",polyurethane from pentamethylene glycol and hexamethylene diisocyanate,"aliphatic polyurethane PU-5,6",脂肪族聚氨酯,S09,聚氨酯,1,F074,polycryst-taxonomy-v1.0.0-2026-09-22
+"PU-6,3",polyurethane from hexamethylene glycol and trimethylene diisocyanate,"aliphatic polyurethane PU-6,3",脂肪族聚氨酯,S09,聚氨酯,1,F083,polycryst-taxonomy-v1.0.0-2026-09-22
+PVA,poly(vinyl alcohol),poly(vinyl alcohol),取代乙烯基聚合物; 饱和碳链主链,S02,侧基官能化饱和碳链,1,F022,polycryst-taxonomy-v1.0.0-2026-09-22
+PVC,poly(vinyl chloride),poly(vinyl chloride),取代乙烯基聚合物; 饱和碳链主链,S02,侧基官能化饱和碳链,1,F035,polycryst-taxonomy-v1.0.0-2026-09-22
+PVDC,poly(vinylidene chloride),poly(vinylidene chloride),取代乙烯基聚合物; 饱和碳链主链,S02,侧基官能化饱和碳链,1,F072,polycryst-taxonomy-v1.0.0-2026-09-22
+PVDF,poly(vinylidene fluoride),poly(vinylidene fluoride),含氟碳链聚合物,S03,主链碳直接含氟的饱和碳链,1,F020,polycryst-taxonomy-v1.0.0-2026-09-22
+TPI,thermoplastic aromatic polyimide,thermoplastic polyimide,芳香族聚酰亚胺,S15,芳香聚酰亚胺,1,F061,polycryst-taxonomy-v1.0.0-2026-09-22
+trans-PDodecenamer,trans-polydodecenamer,trans polydodecenamer,非共轭不饱和碳链聚合物,S04,非共轭不饱和碳链,1,F081,polycryst-taxonomy-v1.0.0-2026-09-22

@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "checked_at": "2026-09-22T19:59:05+08:00",
+  "counts": {
+    "pages": 182,
+    "papers": 93,
+    "source_pdfs": 105,
+    "single_page_pdfs": 182,
+    "rendered_pngs": 182,
+    "contact_sheets": 16
+  },
+  "checks": {
+    "source_hashes_matched": true,
+    "all_source_pages_in_range": true,
+    "all_single_page_pdfs_have_one_page": true,
+    "pixel_identical_pdf_extraction_renderings": 182,
+    "pixel_equivalence_failures": 0,
+    "duplicate_selection_ids": 0,
+    "duplicate_source_pages": 0
+  },
+  "errors": [],
+  "notes": [
+    "Every selected source page was rendered directly from the frozen source PDF at 300 DPI.",
+    "Every extracted single-page PDF was independently rendered at the same settings and compared pixel-for-pixel with the direct source render.",
+    "Contact sheets cover all 182 pages and are intended for final visual orientation/blank-page review."
+  ]
+}

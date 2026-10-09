@@ -1,0 +1,23 @@
+--- before/src/core/preprocess/extract.py
++++ after/src/core/preprocess/extract.py
+@@ -847,14 +847,17 @@
+     content = re.sub(r'\\section\*?\{\s*(.*?)\s*\}', r'\1', content, flags=re.DOTALL)
+ 
+     # extract texts
+-    res = content.split('\n\n')
++    text_separator = '\n\n'
++    res = content.split(text_separator)
+     if len(res) == 1:
+-        res = content.split('\n')  # some models do not use double newlines, so use single newlines to split
++        text_separator = '\n'
++        res = content.split(text_separator)  # some models do not use double newlines, so use single newlines to split
+ 
+     content_position = 0
+     for text in res:
+         position = [content_position, content_position+len(text)]
+-        content_position += len(text)
++        # Offsets share the formula/table character coordinate system; include separators.
++        content_position += len(text) + len(text_separator)
+         text = text.strip()
+         text = text.strip('\n')
+         # print('ori_text: ', text)

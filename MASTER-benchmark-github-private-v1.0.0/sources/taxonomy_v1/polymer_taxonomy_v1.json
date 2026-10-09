@@ -1,0 +1,266 @@
+{
+  "taxonomy_version": "polycryst-taxonomy-v1.0.0-2026-09-22",
+  "status": "frozen",
+  "frozen_on": "2026-09-22",
+  "purpose": "Project sampling strata for stratified evaluation of polymer-crystal-structure PDF parsers and for corpus coverage auditing.",
+  "non_claims": [
+    "Not an exhaustive polymer taxonomy.",
+    "Not a replacement for IUPAC nomenclature.",
+    "The project canonical names are stable identifiers for this corpus, not asserted IUPAC preferred names.",
+    "The strata describe chemical coverage, not real-world literature prevalence."
+  ],
+  "hierarchy": [
+    {
+      "level": 1,
+      "field": "sampling_stratum_primary",
+      "cardinality": "exactly one per paper",
+      "purpose": "17 strict sampling strata plus an explicit challenge-only extension when required"
+    },
+    {
+      "level": 2,
+      "field": "polymer_family_secondary",
+      "cardinality": "one or more",
+      "purpose": "more chemically descriptive family labels without changing the primary sampling denominator"
+    },
+    {
+      "level": 3,
+      "field": "polymer_codes / polymer_names_canonical",
+      "cardinality": "one or more",
+      "purpose": "stable project polymer identity and crosswalk"
+    },
+    {
+      "level": 4,
+      "field": "phase_or_form",
+      "cardinality": "one or more contextual labels",
+      "purpose": "bind a paper to the reported crystalline form without making phase an independent paper"
+    }
+  ],
+  "unit_of_assignment": "paper; a paper has one primary sampling stratum, while multiple target polymers and phases remain nested arrays",
+  "decision_order": [
+    "S17",
+    "S16",
+    "S15",
+    "S14",
+    "S09",
+    "S10",
+    "S12",
+    "S11",
+    "S13",
+    "S07",
+    "S06",
+    "S08",
+    "S05",
+    "S04",
+    "S03",
+    "S01",
+    "S02"
+  ],
+  "strict_strata": [
+    {
+      "id": "S01",
+      "label": "饱和碳链烃类",
+      "scope": "strict",
+      "priority": 16,
+      "criterion": "主链为饱和碳链，重复单元仅含碳、氢；包括聚乙烯和聚α-烯烃。",
+      "exclusion": "主链碳直接含氟时转入S03；带杂原子或芳香/官能侧基的乙烯基聚合物转入S02。"
+    },
+    {
+      "id": "S02",
+      "label": "侧基官能化饱和碳链",
+      "scope": "strict",
+      "priority": 17,
+      "criterion": "主链为饱和碳链，侧基含卤素、羟基、酯基、吡啶基、苯基或其他功能基。",
+      "exclusion": "侧基官能团不自动改变为聚酯、聚醚等主链官能团类别；主链碳直接含氟者转入S03。"
+    },
+    {
+      "id": "S03",
+      "label": "主链碳直接含氟的饱和碳链",
+      "scope": "strict",
+      "priority": 15,
+      "criterion": "饱和碳链主链的碳原子直接连接氟，典型为PTFE与PVDF。",
+      "exclusion": "芳环侧基上的氟不属于本类。"
+    },
+    {
+      "id": "S04",
+      "label": "非共轭不饱和碳链",
+      "scope": "strict",
+      "priority": 14,
+      "criterion": "主链保留彼此不连续的碳碳双键，不能形成连续π共轭。",
+      "exclusion": "连续共轭主链转入S05；1,2-加成后仅侧基保留双键者转入S02。"
+    },
+    {
+      "id": "S05",
+      "label": "共轭主链（非稠杂环组）",
+      "scope": "strict",
+      "priority": 13,
+      "criterion": "主链具有连续π共轭，包括聚乙炔、聚噻吩及其非稠合衍生物。",
+      "exclusion": "稠合杂环刚性主链转入S16。"
+    },
+    {
+      "id": "S06",
+      "label": "聚酯",
+      "scope": "strict",
+      "priority": 11,
+      "criterion": "重复单元主链含羧酸酯键，且不满足优先级更高的聚碳酸酯、聚氨酯等专类。",
+      "exclusion": "侧链酯基不计；碳酸酯键转入S10。"
+    },
+    {
+      "id": "S07",
+      "label": "聚酰胺",
+      "scope": "strict",
+      "priority": 10,
+      "criterion": "重复单元主链含酰胺键，包括脂肪族尼龙和芳香族聚酰胺。",
+      "exclusion": "酰亚胺转入S15；氨基但无酰胺羰基的主链转入S13。"
+    },
+    {
+      "id": "S08",
+      "label": "聚醚/聚缩醛",
+      "scope": "strict",
+      "priority": 12,
+      "criterion": "重复单元主链以醚键或缩醛型C–O–C连接为主要分类特征。",
+      "exclusion": "糖苷链优先转入S17；芳香聚醚酮转入S14。"
+    },
+    {
+      "id": "S09",
+      "label": "聚氨酯",
+      "scope": "strict",
+      "priority": 5,
+      "criterion": "重复单元主链含氨基甲酸酯（urethane）键。",
+      "exclusion": "不并入一般聚酯或聚酰胺。"
+    },
+    {
+      "id": "S10",
+      "label": "聚碳酸酯",
+      "scope": "strict",
+      "priority": 6,
+      "criterion": "重复单元主链含碳酸酯键。",
+      "exclusion": "不并入一般聚酯。"
+    },
+    {
+      "id": "S11",
+      "label": "聚硫醚",
+      "scope": "strict",
+      "priority": 8,
+      "criterion": "重复单元主链以硫醚键连接。",
+      "exclusion": "含硫但以酯键定义的混合主链聚合物仍按S06。"
+    },
+    {
+      "id": "S12",
+      "label": "聚硒醚",
+      "scope": "strict",
+      "priority": 7,
+      "criterion": "重复单元主链以硒醚键连接。",
+      "exclusion": "无。"
+    },
+    {
+      "id": "S13",
+      "label": "聚胺",
+      "scope": "strict",
+      "priority": 9,
+      "criterion": "重复单元主链含胺氮而不含酰胺羰基。",
+      "exclusion": "酰胺转入S07；水合状态属于相态字段，不改变本类。"
+    },
+    {
+      "id": "S14",
+      "label": "芳香聚醚酮",
+      "scope": "strict",
+      "priority": 4,
+      "criterion": "芳香主链同时含醚键和酮基，按专类优先于一般聚醚。",
+      "exclusion": "无酮基的芳香聚醚转入S08。"
+    },
+    {
+      "id": "S15",
+      "label": "芳香聚酰亚胺",
+      "scope": "strict",
+      "priority": 3,
+      "criterion": "芳香主链含酰亚胺环。",
+      "exclusion": "不并入一般聚酰胺。"
+    },
+    {
+      "id": "S16",
+      "label": "稠杂环主链聚合物",
+      "scope": "strict",
+      "priority": 2,
+      "criterion": "主链由稠合含氮/含硫杂环刚性单元构成。",
+      "exclusion": "非稠合噻吩共轭链转入S05。"
+    },
+    {
+      "id": "S17",
+      "label": "多糖",
+      "scope": "strict",
+      "priority": 1,
+      "criterion": "糖单元通过糖苷键连接的天然或衍生多糖。",
+      "exclusion": "糖苷键优先于一般聚醚/缩醛判定。"
+    }
+  ],
+  "challenge_extensions": [
+    {
+      "id": "X01",
+      "label": "芳香族烃主链聚合物（挑战层扩展类）",
+      "scope": "challenge_extension",
+      "priority": null,
+      "criterion": "芳环与亚甲基共同构成非共轭主链，现有17个严格层项目抽样类无自然归属。",
+      "exclusion": "仅用于挑战层；在扩充严格层分类前不得计入17类宏平均。"
+    }
+  ],
+  "override_rules": [
+    {
+      "id": "TX1-O01",
+      "condition": "cis-POctenylene",
+      "result": "S04"
+    },
+    {
+      "id": "TX1-O02",
+      "condition": "fluorine only on a pendant aromatic ring",
+      "result": "S02, not S03"
+    },
+    {
+      "id": "TX1-O03",
+      "condition": "i-P4MPD-1,2; 1,2-addition leaves unsaturation pendant",
+      "result": "S02"
+    },
+    {
+      "id": "TX1-O04",
+      "condition": "trans-PDodecenamer",
+      "result": "S04"
+    },
+    {
+      "id": "TX1-M01",
+      "condition": "paper contains additional polymer not accepted as benchmark target",
+      "result": "classify only polymer_codes bound to accepted crystallographic evidence"
+    },
+    {
+      "id": "TX1-M02",
+      "condition": "mixed-function backbone containing thioether and ester groups",
+      "result": "use the functional class defining the accepted target; PSDEA remains S06"
+    },
+    {
+      "id": "TX1-C01",
+      "condition": "challenge paper chemically fits one strict stratum",
+      "result": "retain challenge tier while recording the matching Sxx stratum"
+    },
+    {
+      "id": "TX1-X01",
+      "condition": "challenge polymer has no natural place in the strict 17",
+      "result": "use X01 and exclude from strict-stratum macro average"
+    }
+  ],
+  "change_control": {
+    "frozen_fields": [
+      "sampling_stratum_id",
+      "sampling_stratum_primary",
+      "polymer_codes",
+      "polymer_names_canonical",
+      "classification_rule_id"
+    ],
+    "patch_version": "typographical correction or added alias without changing a paper's primary stratum",
+    "minor_version": "new secondary family, new polymer code, or new challenge extension without changing existing assignments",
+    "major_version": "changed strict strata, priority order, or any existing paper's primary stratum",
+    "adjudication": "Any reassignment must record old value, new value, rule, evidence, reviewer, and date in a change log."
+  },
+  "source_artifacts": [
+    "selection_specification.json",
+    "selected_records_with_normalized_metadata_v4.json",
+    "existing full-text review ledgers"
+  ]
+}

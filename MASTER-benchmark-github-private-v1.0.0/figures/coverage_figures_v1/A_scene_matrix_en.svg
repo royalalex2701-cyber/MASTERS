@@ -1,0 +1,401 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="510.23622pt" height="493.2pt" viewBox="0 0 510.23622 493.2" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-10-08T22:31:07.622177</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.1, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 493.2 
+L 510.23622 493.2 
+L 510.23622 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 56.125984 414.288 
+L 423.496063 414.288 
+L 423.496063 59.184 
+L 56.125984 59.184 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g clip-path="url(#p8f2d606ce1)">
+    <image xlink:href="data:image/png;base64,
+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" id="imagec42b8c25ab" transform="scale(1 -1) translate(0 -354.96)" x="56.16" y="-59.04" width="367.2" height="354.96"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1"/>
+     <g id="text_1">
+      <text style="font-size: 7.5px; font-family: 'Arial'; fill: #576771" transform="translate(68.271627 431.132141) rotate(-90)">S01</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2"/>
+     <g id="text_2">
+      <text style="font-size: 7.5px; font-family: 'Arial'; fill: #576771" transform="translate(88.681075 431.132141) rotate(-90)">S02</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3"/>
+     <g id="text_3">
+      <text style="font-size: 7.5px; font-family: 'Arial'; fill: #576771" transform="translate(109.090524 431.132141) rotate(-90)">S03</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_4"/>
+     <g id="text_4">
+      <text style="font-size: 7.5px; font-family: 'Arial'; fill: #576771" transform="translate(129.499973 431.132141) rotate(-90)">S04</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_5"/>
+     <g id="text_5">
+      <text style="font-size: 7.5px; font-family: 'Arial'; fill: #576771" transform="translate(149.909422 431.132141) rotate(-90)">S05</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_6"/>
+     <g id="text_6">
+      <text style="font-size: 7.5px; font-family: 'Arial'; fill: #576771" transform="translate(170.318871 431.132141) rotate(-90)">S06</text>
+     </g>
+    </g>
+    <g id="xtick_7">
+     <g id="line2d_7"/>
+     <g id="text_7">
+      <text style="font-size: 7.5px; font-family: 'Arial'; fill: #576771" transform="translate(190.72832 431.132141) rotate(-90)">S07</text>
+     </g>
+    </g>
+    <g id="xtick_8">
+     <g id="line2d_8"/>
+     <g id="text_8">
+      <text style="font-size: 7.5px; font-family: 'Arial'; fill: #576771" transform="translate(211.137768 431.132141) rotate(-90)">S08</text>
+     </g>
+    </g>
+    <g id="xtick_9">
+     <g id="line2d_9"/>
+     <g id="text_9">
+      <text style="font-size: 7.5px; font-family: 'Arial'; fill: #576771" transform="translate(231.547217 431.132141) rotate(-90)">S09</text>
+     </g>
+    </g>
+    <g id="xtick_10">
+     <g id="line2d_10"/>
+     <g id="text_10">
+      <text style="font-size: 7.5px; font-family: 'Arial'; fill: #576771" transform="translate(251.956666 431.132141) rotate(-90)">S10</text>
+     </g>
+    </g>
+    <g id="xtick_11">
+     <g id="line2d_11"/>
+     <g id="text_11">
+      <text style="font-size: 7.5px; font-family: 'Arial'; fill: #576771" transform="translate(272.366115 430.5755) rotate(-90)">S11</text>
+     </g>
+    </g>
+    <g id="xtick_12">
+     <g id="line2d_12"/>
+     <g id="text_12">
+      <text style="font-size: 7.5px; font-family: 'Arial'; fill: #576771" transform="translate(292.775564 431.132141) rotate(-90)">S12</text>
+     </g>
+    </g>
+    <g id="xtick_13">
+     <g id="line2d_13"/>
+     <g id="text_13">
+      <text style="font-size: 7.5px; font-family: 'Arial'; fill: #576771" transform="translate(313.185012 431.132141) rotate(-90)">S13</text>
+     </g>
+    </g>
+    <g id="xtick_14">
+     <g id="line2d_14"/>
+     <g id="text_14">
+      <text style="font-size: 7.5px; font-family: 'Arial'; fill: #576771" transform="translate(333.594461 431.132141) rotate(-90)">S14</text>
+     </g>
+    </g>
+    <g id="xtick_15">
+     <g id="line2d_15"/>
+     <g id="text_15">
+      <text style="font-size: 7.5px; font-family: 'Arial'; fill: #576771" transform="translate(354.00391 431.132141) rotate(-90)">S15</text>
+     </g>
+    </g>
+    <g id="xtick_16">
+     <g id="line2d_16"/>
+     <g id="text_16">
+      <text style="font-size: 7.5px; font-family: 'Arial'; fill: #576771" transform="translate(374.413359 431.132141) rotate(-90)">S16</text>
+     </g>
+    </g>
+    <g id="xtick_17">
+     <g id="line2d_17"/>
+     <g id="text_17">
+      <text style="font-size: 7.5px; font-family: 'Arial'; fill: #576771" transform="translate(394.822808 431.132141) rotate(-90)">S17</text>
+     </g>
+    </g>
+    <g id="xtick_18">
+     <g id="line2d_18"/>
+     <g id="text_18">
+      <text style="font-size: 7.5px; font-family: 'Arial'; fill: #576771" transform="translate(415.232257 431.132141) rotate(-90)">S18</text>
+     </g>
+    </g>
+    <g id="text_19">
+     <text style="font-size: 8px; font-family: 'Arial'; text-anchor: middle; fill: #576771" x="239.811024" y="440.956359" transform="rotate(-0 239.811024 440.956359)">Parsing scenarios (cross-page provenance is retained, not merging)</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_19"/>
+     <g id="text_20">
+      <text style="font-size: 8px; font-family: 'Arial'; text-anchor: end; fill: #576771" x="52.625984" y="63.07167" transform="rotate(-0 52.625984 63.07167)">1</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_20"/>
+     <g id="text_21">
+      <text style="font-size: 8px; font-family: 'Arial'; text-anchor: end; fill: #576771" x="52.625984" y="100.142967" transform="rotate(-0 52.625984 100.142967)">20</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_21"/>
+     <g id="text_22">
+      <text style="font-size: 8px; font-family: 'Arial'; text-anchor: end; fill: #576771" x="52.625984" y="139.165384" transform="rotate(-0 52.625984 139.165384)">40</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_22"/>
+     <g id="text_23">
+      <text style="font-size: 8px; font-family: 'Arial'; text-anchor: end; fill: #576771" x="52.625984" y="178.187802" transform="rotate(-0 52.625984 178.187802)">60</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_23"/>
+     <g id="text_24">
+      <text style="font-size: 8px; font-family: 'Arial'; text-anchor: end; fill: #576771" x="52.625984" y="217.210219" transform="rotate(-0 52.625984 217.210219)">80</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_24"/>
+     <g id="text_25">
+      <text style="font-size: 8px; font-family: 'Arial'; text-anchor: end; fill: #576771" x="52.625984" y="256.232637" transform="rotate(-0 52.625984 256.232637)">100</text>
+     </g>
+    </g>
+    <g id="ytick_7">
+     <g id="line2d_25"/>
+     <g id="text_26">
+      <text style="font-size: 8px; font-family: 'Arial'; text-anchor: end; fill: #576771" x="52.625984" y="295.255054" transform="rotate(-0 52.625984 295.255054)">120</text>
+     </g>
+    </g>
+    <g id="ytick_8">
+     <g id="line2d_26"/>
+     <g id="text_27">
+      <text style="font-size: 8px; font-family: 'Arial'; text-anchor: end; fill: #576771" x="52.625984" y="334.277472" transform="rotate(-0 52.625984 334.277472)">140</text>
+     </g>
+    </g>
+    <g id="ytick_9">
+     <g id="line2d_27"/>
+     <g id="text_28">
+      <text style="font-size: 8px; font-family: 'Arial'; text-anchor: end; fill: #576771" x="52.625984" y="373.29989" transform="rotate(-0 52.625984 373.29989)">160</text>
+     </g>
+    </g>
+    <g id="ytick_10">
+     <g id="line2d_28"/>
+     <g id="text_29">
+      <text style="font-size: 8px; font-family: 'Arial'; text-anchor: end; fill: #576771" x="52.625984" y="416.224549" transform="rotate(-0 52.625984 416.224549)">182</text>
+     </g>
+    </g>
+    <g id="text_30">
+     <text style="font-size: 8px; font-family: 'Arial'; text-anchor: middle; fill: #576771" x="33.595984" y="236.736" transform="rotate(-90 33.595984 236.736)">Ordered page index</text>
+    </g>
+   </g>
+   <g id="line2d_29">
+    <path d="M 56.125984 78.695209 
+L 423.496063 78.695209 
+" clip-path="url(#p8f2d606ce1)" style="fill: none; stroke: #ffffff; stroke-width: 0.65; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_30">
+    <path d="M 56.125984 98.206418 
+L 423.496063 98.206418 
+" clip-path="url(#p8f2d606ce1)" style="fill: none; stroke: #ffffff; stroke-width: 0.65; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_31">
+    <path d="M 56.125984 117.717626 
+L 423.496063 117.717626 
+" clip-path="url(#p8f2d606ce1)" style="fill: none; stroke: #ffffff; stroke-width: 0.65; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_32">
+    <path d="M 56.125984 137.228835 
+L 423.496063 137.228835 
+" clip-path="url(#p8f2d606ce1)" style="fill: none; stroke: #ffffff; stroke-width: 0.65; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_33">
+    <path d="M 56.125984 156.740044 
+L 423.496063 156.740044 
+" clip-path="url(#p8f2d606ce1)" style="fill: none; stroke: #ffffff; stroke-width: 0.65; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_34">
+    <path d="M 56.125984 176.251253 
+L 423.496063 176.251253 
+" clip-path="url(#p8f2d606ce1)" style="fill: none; stroke: #ffffff; stroke-width: 0.65; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_35">
+    <path d="M 56.125984 195.762462 
+L 423.496063 195.762462 
+" clip-path="url(#p8f2d606ce1)" style="fill: none; stroke: #ffffff; stroke-width: 0.65; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_36">
+    <path d="M 56.125984 215.27367 
+L 423.496063 215.27367 
+" clip-path="url(#p8f2d606ce1)" style="fill: none; stroke: #ffffff; stroke-width: 0.65; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_37">
+    <path d="M 56.125984 236.736 
+L 423.496063 236.736 
+" clip-path="url(#p8f2d606ce1)" style="fill: none; stroke: #ffffff; stroke-width: 0.65; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_38">
+    <path d="M 56.125984 256.247209 
+L 423.496063 256.247209 
+" clip-path="url(#p8f2d606ce1)" style="fill: none; stroke: #ffffff; stroke-width: 0.65; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_39">
+    <path d="M 56.125984 277.709538 
+L 423.496063 277.709538 
+" clip-path="url(#p8f2d606ce1)" style="fill: none; stroke: #ffffff; stroke-width: 0.65; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_40">
+    <path d="M 56.125984 297.220747 
+L 423.496063 297.220747 
+" clip-path="url(#p8f2d606ce1)" style="fill: none; stroke: #ffffff; stroke-width: 0.65; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_41">
+    <path d="M 56.125984 316.731956 
+L 423.496063 316.731956 
+" clip-path="url(#p8f2d606ce1)" style="fill: none; stroke: #ffffff; stroke-width: 0.65; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_42">
+    <path d="M 56.125984 336.243165 
+L 423.496063 336.243165 
+" clip-path="url(#p8f2d606ce1)" style="fill: none; stroke: #ffffff; stroke-width: 0.65; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_43">
+    <path d="M 56.125984 355.754374 
+L 423.496063 355.754374 
+" clip-path="url(#p8f2d606ce1)" style="fill: none; stroke: #ffffff; stroke-width: 0.65; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_44">
+    <path d="M 56.125984 375.265582 
+L 423.496063 375.265582 
+" clip-path="url(#p8f2d606ce1)" style="fill: none; stroke: #ffffff; stroke-width: 0.65; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_45">
+    <path d="M 56.125984 394.776791 
+L 423.496063 394.776791 
+" clip-path="url(#p8f2d606ce1)" style="fill: none; stroke: #ffffff; stroke-width: 0.65; stroke-linecap: square"/>
+   </g>
+   <g id="text_31">
+    <text style="font-size: 7.5px; font-family: 'Arial'; text-anchor: start; fill: #576771" x="435.741732" y="70.880522" transform="rotate(-0 435.741732 70.880522)">S01</text>
+   </g>
+   <g id="text_32">
+    <text style="font-size: 7.5px; font-family: 'Arial'; text-anchor: start; fill: #576771" x="435.741732" y="90.391731" transform="rotate(-0 435.741732 90.391731)">S02</text>
+   </g>
+   <g id="text_33">
+    <text style="font-size: 7.5px; font-family: 'Arial'; text-anchor: start; fill: #576771" x="435.741732" y="109.90294" transform="rotate(-0 435.741732 109.90294)">S03</text>
+   </g>
+   <g id="text_34">
+    <text style="font-size: 7.5px; font-family: 'Arial'; text-anchor: start; fill: #576771" x="435.741732" y="129.414149" transform="rotate(-0 435.741732 129.414149)">S04</text>
+   </g>
+   <g id="text_35">
+    <text style="font-size: 7.5px; font-family: 'Arial'; text-anchor: start; fill: #576771" x="435.741732" y="148.925358" transform="rotate(-0 435.741732 148.925358)">S05</text>
+   </g>
+   <g id="text_36">
+    <text style="font-size: 7.5px; font-family: 'Arial'; text-anchor: start; fill: #576771" x="435.741732" y="168.436566" transform="rotate(-0 435.741732 168.436566)">S06</text>
+   </g>
+   <g id="text_37">
+    <text style="font-size: 7.5px; font-family: 'Arial'; text-anchor: start; fill: #576771" x="435.741732" y="187.947775" transform="rotate(-0 435.741732 187.947775)">S07</text>
+   </g>
+   <g id="text_38">
+    <text style="font-size: 7.5px; font-family: 'Arial'; text-anchor: start; fill: #576771" x="435.741732" y="207.458984" transform="rotate(-0 435.741732 207.458984)">S08</text>
+   </g>
+   <g id="text_39">
+    <text style="font-size: 7.5px; font-family: 'Arial'; text-anchor: start; fill: #576771" x="435.741732" y="227.945753" transform="rotate(-0 435.741732 227.945753)">S09</text>
+   </g>
+   <g id="text_40">
+    <text style="font-size: 7.5px; font-family: 'Arial'; text-anchor: start; fill: #576771" x="435.741732" y="248.432522" transform="rotate(-0 435.741732 248.432522)">S10</text>
+   </g>
+   <g id="text_41">
+    <text style="font-size: 7.5px; font-family: 'Arial'; text-anchor: start; fill: #576771" x="435.741732" y="268.919292" transform="rotate(-0 435.741732 268.919292)">S11</text>
+   </g>
+   <g id="text_42">
+    <text style="font-size: 7.5px; font-family: 'Arial'; text-anchor: start; fill: #576771" x="435.741732" y="289.406061" transform="rotate(-0 435.741732 289.406061)">S12</text>
+   </g>
+   <g id="text_43">
+    <text style="font-size: 7.5px; font-family: 'Arial'; text-anchor: start; fill: #576771" x="435.741732" y="308.91727" transform="rotate(-0 435.741732 308.91727)">S13</text>
+   </g>
+   <g id="text_44">
+    <text style="font-size: 7.5px; font-family: 'Arial'; text-anchor: start; fill: #576771" x="435.741732" y="328.428478" transform="rotate(-0 435.741732 328.428478)">S14</text>
+   </g>
+   <g id="text_45">
+    <text style="font-size: 7.5px; font-family: 'Arial'; text-anchor: start; fill: #576771" x="435.741732" y="347.939687" transform="rotate(-0 435.741732 347.939687)">S15</text>
+   </g>
+   <g id="text_46">
+    <text style="font-size: 7.5px; font-family: 'Arial'; text-anchor: start; fill: #576771" x="435.741732" y="367.450896" transform="rotate(-0 435.741732 367.450896)">S16</text>
+   </g>
+   <g id="text_47">
+    <text style="font-size: 7.5px; font-family: 'Arial'; text-anchor: start; fill: #576771" x="435.741732" y="386.962105" transform="rotate(-0 435.741732 386.962105)">S17</text>
+   </g>
+   <g id="text_48">
+    <text style="font-size: 7.5px; font-family: 'Arial'; text-anchor: start; fill: #576771" x="435.741732" y="406.473314" transform="rotate(-0 435.741732 406.473314)">S18</text>
+   </g>
+  </g>
+  <g id="text_49">
+   <text style="font-weight: 700; font-size: 11px; font-family: 'Arial'; text-anchor: start; fill: #23323b" x="17.858268" y="23.790701" transform="rotate(-0 17.858268 23.790701)">A  Page-by-scenario registered positive evidence</text>
+  </g>
+  <g id="text_50">
+   <text style="font-size: 8px; font-family: 'Arial'; text-anchor: start; fill: #576771" x="17.858268" y="39.855019" transform="rotate(-0 17.858268 39.855019)">182 pages grouped by assigned primary scenario; labels can overlap</text>
+  </g>
+  <g id="text_51">
+   <text style="font-size: 7.5px; font-family: 'Arial'; text-anchor: start; fill: #576771" x="17.858268" y="483.336" transform="rotate(-0 17.858268 483.336)">Coverage: 18/18 predefined scenarios. Ordered page IDs are supplied in the data table.</text>
+  </g>
+  <g id="legend_1">
+   <g id="patch_3">
+    <path d="M 125.736079 457.745484 
+L 133.236079 457.745484 
+L 133.236079 452.495484 
+L 125.736079 452.495484 
+z
+" style="fill: #247c73; stroke: #247c73; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_52">
+    <text style="font-size: 7.5px; font-family: 'Arial'; text-anchor: start; fill: #23323b" x="139.236079" y="457.745484" transform="rotate(-0 139.236079 457.745484)">Registered positive</text>
+   </g>
+   <g id="patch_4">
+    <path d="M 218.015376 457.745484 
+L 225.515376 457.745484 
+L 225.515376 452.495484 
+L 218.015376 452.495484 
+z
+" style="fill: #eef1f3; stroke: #eef1f3; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_53">
+    <text style="font-size: 7.5px; font-family: 'Arial'; text-anchor: start; fill: #23323b" x="231.515376" y="457.745484" transform="rotate(-0 231.515376 457.745484)">No registered positive (not a verified negative)</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p8f2d606ce1">
+   <rect x="56.125984" y="59.184" width="367.370079" height="355.104"/>
+  </clipPath>
+ </defs>
+</svg>

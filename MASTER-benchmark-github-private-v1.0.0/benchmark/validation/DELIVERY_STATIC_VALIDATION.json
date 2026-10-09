@@ -1,0 +1,38 @@
+{
+  "checked_at": "2026-10-08T19:53:36.616648+08:00",
+  "status": "PASS",
+  "source_preparation_files_verified": 647,
+  "source_reviewed_annotation_unchanged": true,
+  "official_code_unchanged": true,
+  "loader_validation": {
+    "status": "STATIC_INPUT_AND_LOADERS_PASS",
+    "pages": 182,
+    "asset_hashes_checked": 364,
+    "source_reviewed_json_preserved": true,
+    "authorized_latex_changes_only": 2,
+    "boxes_categories_order_relations_preserved": true,
+    "formulas_normalized": 88,
+    "tables_normalized": 113,
+    "official_end2end_loaded_pages": 182,
+    "layout_primary_boxes": 2387,
+    "layout_literal_control_boxes": 2318,
+    "ignored_boxes_removed_from_layout": 84,
+    "reference_boxes_kept_as_text": 153,
+    "annotation_snapshot_frozen": false,
+    "not_run": [
+      "model inference",
+      "prediction matching",
+      "Edit_dist",
+      "TEDS",
+      "CDM",
+      "COCODet",
+      "Oracle"
+    ],
+    "full_scoring_runtime_verified": false
+  },
+  "synthetic_adapter_tests": "8 passed",
+  "synthetic_test_output": "........\n----------------------------------------------------------------------\nRan 8 tests in 0.002s\n\nOK\n",
+  "formal_metrics_run": false,
+  "oracle_run": false,
+  "note": "Loader result collected during packaging before final sealing; not a model/Oracle evaluation."
+}

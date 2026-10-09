@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180mm" height="173.919mm" viewBox="0 0 510.23622 493.0">
+<title>Construction of a scene-balanced PDF annotation benchmark</title>
+<desc>Database-led source curation and full-text eligibility, scenario-balanced page selection, AI-assisted human annotation, and a traceable frozen release. Counts are taken from the frozen local release. No tool performance is claimed.</desc>
+<rect width="510.23622" height="493.0" fill="white"/>
+<text x="18.000" y="24.000" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#365F7D" text-anchor="start" font-weight="700">a</text>
+<text x="35.000" y="24.000" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#202C35" text-anchor="start" font-weight="700">Corpus construction</text>
+<text x="18.000" y="50.000" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#202C35" text-anchor="start" font-weight="700">Database-led retrieval</text>
+<text x="18.000" y="65.000" font-family="Arial, Helvetica, sans-serif" font-size="8.7" fill="#52616C" text-anchor="start" >OpenAlex + Crossref</text>
+<line x1="18" y1="80" x2="170" y2="80" stroke="#CBD3D8" stroke-width="0.65"/>
+<text x="18.000" y="96.000" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#202C35" text-anchor="start" font-weight="700">Full-text eligibility</text>
+<text x="18.000" y="112.000" font-family="Arial, Helvetica, sans-serif" font-size="8.3" fill="#202C35" text-anchor="start" >Unit cell + explicit space group</text>
+<text x="18.000" y="127.000" font-family="Arial, Helvetica, sans-serif" font-size="8.3" fill="#202C35" text-anchor="start" >+ numerical atomic coordinates</text>
+<text x="18.000" y="142.000" font-family="Arial, Helvetica, sans-serif" font-size="7.5" fill="#52616C" text-anchor="start" >Matched to the same phase/model</text>
+<line x1="94" y1="148" x2="94" y2="158" stroke="#52616C" stroke-width="0.8"/>
+<polygon points="94,158 91.5,153.5 96.5,153.5" fill="#52616C"/>
+<text x="18.000" y="177.000" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#365F7D" text-anchor="start" font-weight="700">90 papers</text>
+<text x="18.000" y="196.000" font-family="Arial, Helvetica, sans-serif" font-size="8.7" fill="#202C35" text-anchor="start" >102 source PDFs | 986 pages</text>
+<text x="18.000" y="213.000" font-family="Arial, Helvetica, sans-serif" font-size="8.4" fill="#52616C" text-anchor="start" >Main text + PDF supplements</text>
+<line x1="177" y1="177" x2="195" y2="177" stroke="#52616C" stroke-width="0.8"/>
+<polygon points="195,177 190.5,174.5 190.5,179.5" fill="#52616C"/>
+<text x="202.000" y="24.000" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#365F7D" text-anchor="start" font-weight="700">b</text>
+<text x="219.000" y="24.000" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#202C35" text-anchor="start" font-weight="700">Scenario-balanced selection</text>
+<text x="202.000" y="50.000" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#202C35" text-anchor="start" font-weight="700">18-scenario page-property audit</text>
+<text x="202.000" y="65.000" font-family="Arial, Helvetica, sans-serif" font-size="8.7" fill="#52616C" text-anchor="start" >10 or 11 pages per primary scenario</text>
+<rect x="204.2" y="92.0" width="9.6" height="29.0" fill="#365F7D" stroke="none" stroke-width="0.7"/>
+<text x="209.000" y="87.000" font-family="Arial, Helvetica, sans-serif" font-size="7.5" fill="#202C35" text-anchor="middle" >10</text>
+<text x="209.000" y="134.000" font-family="Arial, Helvetica, sans-serif" font-size="7.5" fill="#52616C" text-anchor="middle" >S01</text>
+<rect x="220.27999999999997" y="92.0" width="9.6" height="29.0" fill="#365F7D" stroke="none" stroke-width="0.7"/>
+<text x="225.080" y="87.000" font-family="Arial, Helvetica, sans-serif" font-size="7.5" fill="#202C35" text-anchor="middle" >10</text>
+<text x="225.080" y="134.000" font-family="Arial, Helvetica, sans-serif" font-size="7.5" fill="#52616C" text-anchor="middle" >S02</text>
+<rect x="236.35999999999999" y="92.0" width="9.6" height="29.0" fill="#365F7D" stroke="none" stroke-width="0.7"/>
+<text x="241.160" y="87.000" font-family="Arial, Helvetica, sans-serif" font-size="7.5" fill="#202C35" text-anchor="middle" >10</text>
+<text x="241.160" y="134.000" font-family="Arial, Helvetica, sans-serif" font-size="7.5" fill="#52616C" text-anchor="middle" >S03</text>
+<rect x="252.44" y="92.0" width="9.6" height="29.0" fill="#365F7D" stroke="none" stroke-width="0.7"/>
+<text x="257.240" y="87.000" font-family="Arial, Helvetica, sans-serif" font-size="7.5" fill="#202C35" text-anchor="middle" >10</text>
+<text x="257.240" y="134.000" font-family="Arial, Helvetica, sans-serif" font-size="7.5" fill="#52616C" text-anchor="middle" >S04</text>
+<rect x="268.52" y="92.0" width="9.6" height="29.0" fill="#365F7D" stroke="none" stroke-width="0.7"/>
+<text x="273.320" y="87.000" font-family="Arial, Helvetica, sans-serif" font-size="7.5" fill="#202C35" text-anchor="middle" >10</text>
+<text x="273.320" y="134.000" font-family="Arial, Helvetica, sans-serif" font-size="7.5" fill="#52616C" text-anchor="middle" >S05</text>
+<rect x="284.59999999999997" y="92.0" width="9.6" height="29.0" fill="#365F7D" stroke="none" stroke-width="0.7"/>
+<text x="289.400" y="87.000" font-family="Arial, Helvetica, sans-serif" font-size="7.5" fill="#202C35" text-anchor="middle" >10</text>
+<text x="289.400" y="134.000" font-family="Arial, Helvetica, sans-serif" font-size="7.5" fill="#52616C" text-anchor="middle" >S06</text>
+<rect x="300.68" y="92.0" width="9.6" height="29.0" fill="#365F7D" stroke="none" stroke-width="0.7"/>
+<text x="305.480" y="87.000" font-family="Arial, Helvetica, sans-serif" font-size="7.5" fill="#202C35" text-anchor="middle" >10</text>
+<text x="305.480" y="134.000" font-family="Arial, Helvetica, sans-serif" font-size="7.5" fill="#52616C" text-anchor="middle" >S07</text>
+<rect x="316.76" y="92.0" width="9.6" height="29.0" fill="#365F7D" stroke="none" stroke-width="0.7"/>
+<text x="321.560" y="87.000" font-family="Arial, Helvetica, sans-serif" font-size="7.5" fill="#202C35" text-anchor="middle" >10</text>
+<text x="321.560" y="134.000" font-family="Arial, Helvetica, sans-serif" font-size="7.5" fill="#52616C" text-anchor="middle" >S08</text>
+<rect x="332.84" y="89.1" width="9.6" height="31.9" fill="#365F7D" stroke="none" stroke-width="0.7"/>
+<text x="337.640" y="84.100" font-family="Arial, Helvetica, sans-serif" font-size="7.5" fill="#202C35" text-anchor="middle" >11</text>
+<text x="337.640" y="134.000" font-family="Arial, Helvetica, sans-serif" font-size="7.5" fill="#52616C" text-anchor="middle" >S09</text>
+<rect x="348.91999999999996" y="92.0" width="9.6" height="29.0" fill="#365F7D" stroke="none" stroke-width="0.7"/>
+<text x="353.720" y="87.000" font-family="Arial, Helvetica, sans-serif" font-size="7.5" fill="#202C35" text-anchor="middle" >10</text>
+<text x="353.720" y="134.000" font-family="Arial, Helvetica, sans-serif" font-size="7.5" fill="#52616C" text-anchor="middle" >S10</text>
+<rect x="364.99999999999994" y="89.1" width="9.6" height="31.9" fill="#365F7D" stroke="none" stroke-width="0.7"/>
+<text x="369.800" y="84.100" font-family="Arial, Helvetica, sans-serif" font-size="7.5" fill="#202C35" text-anchor="middle" >11</text>
+<text x="369.800" y="134.000" font-family="Arial, Helvetica, sans-serif" font-size="7.5" fill="#52616C" text-anchor="middle" >S11</text>
+<rect x="381.08" y="92.0" width="9.6" height="29.0" fill="#365F7D" stroke="none" stroke-width="0.7"/>
+<text x="385.880" y="87.000" font-family="Arial, Helvetica, sans-serif" font-size="7.5" fill="#202C35" text-anchor="middle" >10</text>
+<text x="385.880" y="134.000" font-family="Arial, Helvetica, sans-serif" font-size="7.5" fill="#52616C" text-anchor="middle" >S12</text>
+<rect x="397.15999999999997" y="92.0" width="9.6" height="29.0" fill="#365F7D" stroke="none" stroke-width="0.7"/>
+<text x="401.960" y="87.000" font-family="Arial, Helvetica, sans-serif" font-size="7.5" fill="#202C35" text-anchor="middle" >10</text>
+<text x="401.960" y="134.000" font-family="Arial, Helvetica, sans-serif" font-size="7.5" fill="#52616C" text-anchor="middle" >S13</text>
+<rect x="413.23999999999995" y="92.0" width="9.6" height="29.0" fill="#365F7D" stroke="none" stroke-width="0.7"/>
+<text x="418.040" y="87.000" font-family="Arial, Helvetica, sans-serif" font-size="7.5" fill="#202C35" text-anchor="middle" >10</text>
+<text x="418.040" y="134.000" font-family="Arial, Helvetica, sans-serif" font-size="7.5" fill="#52616C" text-anchor="middle" >S14</text>
+<rect x="429.32" y="92.0" width="9.6" height="29.0" fill="#365F7D" stroke="none" stroke-width="0.7"/>
+<text x="434.120" y="87.000" font-family="Arial, Helvetica, sans-serif" font-size="7.5" fill="#202C35" text-anchor="middle" >10</text>
+<text x="434.120" y="134.000" font-family="Arial, Helvetica, sans-serif" font-size="7.5" fill="#52616C" text-anchor="middle" >S15</text>
+<rect x="445.4" y="92.0" width="9.6" height="29.0" fill="#365F7D" stroke="none" stroke-width="0.7"/>
+<text x="450.200" y="87.000" font-family="Arial, Helvetica, sans-serif" font-size="7.5" fill="#202C35" text-anchor="middle" >10</text>
+<text x="450.200" y="134.000" font-family="Arial, Helvetica, sans-serif" font-size="7.5" fill="#52616C" text-anchor="middle" >S16</text>
+<rect x="461.47999999999996" y="92.0" width="9.6" height="29.0" fill="#365F7D" stroke="none" stroke-width="0.7"/>
+<text x="466.280" y="87.000" font-family="Arial, Helvetica, sans-serif" font-size="7.5" fill="#202C35" text-anchor="middle" >10</text>
+<text x="466.280" y="134.000" font-family="Arial, Helvetica, sans-serif" font-size="7.5" fill="#52616C" text-anchor="middle" >S17</text>
+<rect x="477.55999999999995" y="92.0" width="9.6" height="29.0" fill="#365F7D" stroke="none" stroke-width="0.7"/>
+<text x="482.360" y="87.000" font-family="Arial, Helvetica, sans-serif" font-size="7.5" fill="#202C35" text-anchor="middle" >10</text>
+<text x="482.360" y="134.000" font-family="Arial, Helvetica, sans-serif" font-size="7.5" fill="#52616C" text-anchor="middle" >S18</text>
+<line x1="202" y1="121" x2="492" y2="121" stroke="#CBD3D8" stroke-width="0.45"/>
+<text x="202.000" y="155.000" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#202C35" text-anchor="start" font-weight="700">Page-level visual verification</text>
+<text x="202.000" y="172.000" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#202C35" text-anchor="start" >Diversity: polymer family, year, journal,</text>
+<text x="202.000" y="186.000" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#202C35" text-anchor="start" >publisher and layout</text>
+<text x="202.000" y="202.000" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#247B75" text-anchor="start" >Targeted supplementation for S04</text>
+<text x="202.000" y="220.000" font-family="Arial, Helvetica, sans-serif" font-size="10.5" fill="#365F7D" text-anchor="start" font-weight="700">182 pages | 93 papers | 105 source PDFs</text>
+<line x1="18" y1="233" x2="492" y2="233" stroke="#CBD3D8" stroke-width="0.65"/>
+<line x1="255" y1="235" x2="255" y2="247" stroke="#52616C" stroke-width="0.8"/>
+<polygon points="255,247 252.5,242.5 257.5,242.5" fill="#52616C"/>
+<text x="18.000" y="267.000" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#A6583D" text-anchor="start" font-weight="700">c</text>
+<text x="35.000" y="267.000" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#202C35" text-anchor="start" font-weight="700">AI-assisted annotation and human quality control</text>
+<line x1="24" y1="281" x2="156" y2="281" stroke="#365F7D" stroke-width="1.8"/>
+<text x="24.000" y="298.000" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#365F7D" text-anchor="start" font-weight="700">AI preannotation</text>
+<line x1="187" y1="281" x2="319" y2="281" stroke="#A6583D" stroke-width="1.8"/>
+<text x="187.000" y="298.000" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#A6583D" text-anchor="start" font-weight="700">Human correction</text>
+<line x1="355" y1="281" x2="487" y2="281" stroke="#247B75" stroke-width="1.8"/>
+<text x="355.000" y="298.000" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#247B75" text-anchor="start" font-weight="700">Focused adjudication</text>
+<text x="24.000" y="316.000" font-family="Arial, Helvetica, sans-serif" font-size="8.3" fill="#202C35" text-anchor="start" >OmniDocBench-guided schema</text>
+<text x="24.000" y="330.000" font-family="Arial, Helvetica, sans-serif" font-size="8.3" fill="#202C35" text-anchor="start" >Boxes, content and reading order</text>
+<text x="187.000" y="316.000" font-family="Arial, Helvetica, sans-serif" font-size="8.3" fill="#202C35" text-anchor="start" >Every page and block reviewed</text>
+<text x="187.000" y="330.000" font-family="Arial, Helvetica, sans-serif" font-size="8.3" fill="#202C35" text-anchor="start" >Redraw, transcription and order</text>
+<text x="355.000" y="316.000" font-family="Arial, Helvetica, sans-serif" font-size="8.3" fill="#202C35" text-anchor="start" >127 review items closed</text>
+<text x="355.000" y="330.000" font-family="Arial, Helvetica, sans-serif" font-size="8.3" fill="#202C35" text-anchor="start" >No recorded items outstanding</text>
+<line x1="163" y1="313" x2="180" y2="313" stroke="#52616C" stroke-width="0.8"/>
+<polygon points="180,313 175.5,310.5 175.5,315.5" fill="#52616C"/>
+<line x1="332" y1="313" x2="347" y2="313" stroke="#52616C" stroke-width="0.8"/>
+<polygon points="347,313 342.5,310.5 342.5,315.5" fill="#52616C"/>
+<text x="24.000" y="352.000" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#202C35" text-anchor="start" font-weight="700">2,471 blocks | 113 tables | 88 displayed formulas | 91 continuation links</text>
+<line x1="18" y1="365" x2="492" y2="365" stroke="#CBD3D8" stroke-width="0.65"/>
+<line x1="255" y1="367" x2="255" y2="380" stroke="#52616C" stroke-width="0.8"/>
+<polygon points="255,380 252.5,375.5 257.5,375.5" fill="#52616C"/>
+<text x="18.000" y="400.000" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#247B75" text-anchor="start" font-weight="700">d</text>
+<text x="35.000" y="400.000" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#202C35" text-anchor="start" font-weight="700">Traceable, frozen data release</text>
+<text x="24.000" y="421.000" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#247B75" text-anchor="start" font-weight="700">182 single-page PDFs</text>
+<text x="202.000" y="421.000" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#247B75" text-anchor="start" font-weight="700">182 matched page images</text>
+<text x="380.000" y="421.000" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#247B75" text-anchor="start" font-weight="700">Version 1.0.0</text>
+<text x="24.000" y="437.000" font-family="Arial, Helvetica, sans-serif" font-size="8.3" fill="#202C35" text-anchor="start" >Original page content retained</text>
+<text x="202.000" y="437.000" font-family="Arial, Helvetica, sans-serif" font-size="8.3" fill="#202C35" text-anchor="start" >300 dpi RGB; no enhancement</text>
+<text x="380.000" y="437.000" font-family="Arial, Helvetica, sans-serif" font-size="8.3" fill="#202C35" text-anchor="start" >SHA-256 manifest</text>
+<text x="24.000" y="456.000" font-family="Arial, Helvetica, sans-serif" font-size="8.3" fill="#52616C" text-anchor="start" >182/182 render-equivalence checks | 364 asset hashes | official-loader/static checks</text>
+<text x="18.000" y="474.000" font-family="Arial, Helvetica, sans-serif" font-size="8" fill="#52616C" text-anchor="start" >Page-level challenge set; natural-frequency representativeness is not claimed.</text>
+</svg>

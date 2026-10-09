@@ -1,0 +1,853 @@
+{
+  "release_id": "polycryst-pdf-page-parsing-benchmark-182-release-1.0.0",
+  "figure_width_mm": 180,
+  "min_font_pt": 7.5,
+  "facts": {
+    "counts": {
+      "pages": 182,
+      "papers": 93,
+      "source_pdf_documents": 105,
+      "single_page_pdfs": 182,
+      "rendered_pngs": 182,
+      "reviewed_annotation_blocks": 2471,
+      "end2end_annotation_blocks": 2471,
+      "primary_layout_scoring_boxes": 2387,
+      "ignored_boxes": 84,
+      "tables": 113,
+      "isolated_formulas": 88,
+      "truncated_relations": 91,
+      "scene_types": 18
+    },
+    "selection": {
+      "version": "1.1-s04-expanded",
+      "based_on": "page_challenge_testset_v1 / selected_pages_final.json",
+      "total_pages": 182,
+      "unique_papers": 93,
+      "unique_documents": 105,
+      "journals": 28,
+      "publishers": 13,
+      "year_min": 1947,
+      "year_max": 2023,
+      "s04_primary_pages": 10,
+      "s04_independent_papers": 8,
+      "removed_selection_ids": [
+        "T0032"
+      ],
+      "added_selection_ids": [
+        "T0181",
+        "T0182",
+        "T0184"
+      ],
+      "original_90_papers_still_covered": true,
+      "scene_summary": [
+        {
+          "scene": "S01",
+          "name": "扫描PDF",
+          "primary_pages": 10,
+          "independent_papers": 10,
+          "all_positive_pages": 115
+        },
+        {
+          "scene": "S02",
+          "name": "原生PDF",
+          "primary_pages": 10,
+          "independent_papers": 10,
+          "all_positive_pages": 66
+        },
+        {
+          "scene": "S03",
+          "name": "混合PDF",
+          "primary_pages": 10,
+          "independent_papers": 10,
+          "all_positive_pages": 29
+        },
+        {
+          "scene": "S04",
+          "name": "受损扫描可读性",
+          "primary_pages": 10,
+          "independent_papers": 8,
+          "all_positive_pages": 10
+        },
+        {
+          "scene": "S05",
+          "name": "单栏正文",
+          "primary_pages": 10,
+          "independent_papers": 10,
+          "all_positive_pages": 88
+        },
+        {
+          "scene": "S06",
+          "name": "双栏正文",
+          "primary_pages": 10,
+          "independent_papers": 10,
+          "all_positive_pages": 97
+        },
+        {
+          "scene": "S07",
+          "name": "跨栏元素",
+          "primary_pages": 10,
+          "independent_papers": 10,
+          "all_positive_pages": 19
+        },
+        {
+          "scene": "S08",
+          "name": "密集数值表",
+          "primary_pages": 10,
+          "independent_papers": 10,
+          "all_positive_pages": 31
+        },
+        {
+          "scene": "S09",
+          "name": "复杂表结构",
+          "primary_pages": 11,
+          "independent_papers": 11,
+          "all_positive_pages": 20
+        },
+        {
+          "scene": "S10",
+          "name": "跨页表格",
+          "primary_pages": 10,
+          "independent_papers": 10,
+          "all_positive_pages": 14
+        },
+        {
+          "scene": "S11",
+          "name": "独立二维公式",
+          "primary_pages": 11,
+          "independent_papers": 9,
+          "all_positive_pages": 13
+        },
+        {
+          "scene": "S12",
+          "name": "科学字符",
+          "primary_pages": 10,
+          "independent_papers": 10,
+          "all_positive_pages": 126
+        },
+        {
+          "scene": "S13",
+          "name": "多面板图",
+          "primary_pages": 10,
+          "independent_papers": 10,
+          "all_positive_pages": 25
+        },
+        {
+          "scene": "S14",
+          "name": "图表题注绑定",
+          "primary_pages": 10,
+          "independent_papers": 10,
+          "all_positive_pages": 138
+        },
+        {
+          "scene": "S15",
+          "name": "脚注或表注",
+          "primary_pages": 10,
+          "independent_papers": 10,
+          "all_positive_pages": 25
+        },
+        {
+          "scene": "S16",
+          "name": "章节层级与参考文献",
+          "primary_pages": 10,
+          "independent_papers": 10,
+          "all_positive_pages": 96
+        },
+        {
+          "scene": "S17",
+          "name": "跨页正文阅读",
+          "primary_pages": 10,
+          "independent_papers": 10,
+          "all_positive_pages": 51
+        },
+        {
+          "scene": "S18",
+          "name": "页边非正文",
+          "primary_pages": 10,
+          "independent_papers": 10,
+          "all_positive_pages": 145
+        }
+      ]
+    },
+    "review": {
+      "pages": 182,
+      "blocks": 2471,
+      "focused_review_tasks": 127,
+      "human_accepted_tasks": 126,
+      "human_requested_correction_applied_tasks": 1,
+      "open_focused_review_tasks": 0,
+      "unrecorded_focused_review_tasks": 0,
+      "incomplete_geometry": 0,
+      "tables_grid_validated": 113,
+      "relations_checked": 91,
+      "final_character_choices": {
+        "T0170/box_0016": "C1",
+        "T0170/box_0017": "C1"
+      },
+      "changed_fields_this_round": [
+        [
+          "T0125",
+          "box_id_0016",
+          "text"
+        ]
+      ],
+      "source_sha256": "583fbc04dd97dc7607fadff77222131fb0337081e936ba64d3528f8a48525bec",
+      "human_export_sha256": "5b54aae9f2e9cefb7856fd9b8ee8cec9b95ad381c417257b82ba87ce3164db4d",
+      "candidate_sha256": "a13aa6200bfc7a857ab7ac66a0fb776b59d6972f99f4ec81fc8306f99879ff63",
+      "gold_frozen": false,
+      "official_scoring_run": false,
+      "oracle_scoring_run": false,
+      "scope_note": "集中人工复核事项已处理完；结构检查不等于官方评分通过，也不保证所有标注无误。"
+    },
+    "validation": {
+      "checked_at": "2026-10-08T19:53:36.616648+08:00",
+      "status": "PASS",
+      "source_preparation_files_verified": 647,
+      "source_reviewed_annotation_unchanged": true,
+      "official_code_unchanged": true,
+      "loader_validation": {
+        "status": "STATIC_INPUT_AND_LOADERS_PASS",
+        "pages": 182,
+        "asset_hashes_checked": 364,
+        "source_reviewed_json_preserved": true,
+        "authorized_latex_changes_only": 2,
+        "boxes_categories_order_relations_preserved": true,
+        "formulas_normalized": 88,
+        "tables_normalized": 113,
+        "official_end2end_loaded_pages": 182,
+        "layout_primary_boxes": 2387,
+        "layout_literal_control_boxes": 2318,
+        "ignored_boxes_removed_from_layout": 84,
+        "reference_boxes_kept_as_text": 153,
+        "annotation_snapshot_frozen": false,
+        "not_run": [
+          "model inference",
+          "prediction matching",
+          "Edit_dist",
+          "TEDS",
+          "CDM",
+          "COCODet",
+          "Oracle"
+        ],
+        "full_scoring_runtime_verified": false
+      },
+      "synthetic_adapter_tests": "8 passed",
+      "synthetic_test_output": "........\n----------------------------------------------------------------------\nRan 8 tests in 0.002s\n\nOK\n",
+      "formal_metrics_run": false,
+      "oracle_run": false,
+      "note": "Loader result collected during packaging before final sealing; not a model/Oracle evaluation."
+    },
+    "input_validation": {
+      "status": "PASS",
+      "checked_at": "2026-09-22T19:59:05+08:00",
+      "counts": {
+        "pages": 182,
+        "papers": 93,
+        "source_pdfs": 105,
+        "single_page_pdfs": 182,
+        "rendered_pngs": 182,
+        "contact_sheets": 16
+      },
+      "checks": {
+        "source_hashes_matched": true,
+        "all_source_pages_in_range": true,
+        "all_single_page_pdfs_have_one_page": true,
+        "pixel_identical_pdf_extraction_renderings": 182,
+        "pixel_equivalence_failures": 0,
+        "duplicate_selection_ids": 0,
+        "duplicate_source_pages": 0
+      },
+      "errors": [],
+      "notes": [
+        "Every selected source page was rendered directly from the frozen source PDF at 300 DPI.",
+        "Every extracted single-page PDF was independently rendered at the same settings and compared pixel-for-pixel with the direct source render.",
+        "Contact sheets cover all 182 pages and are intended for final visual orientation/blank-page review."
+      ]
+    }
+  },
+  "sources": [
+    {
+      "path": "D:\\ProgramFiles\\Desktop\\文献检索\\交付文件\\polycryst_pdf_benchmark_182_v1.0\\metadata\\FROZEN_COUNTS.json",
+      "sha256": "865c558e988f4a97be23feaea96004ce5495b7e65c9fe649fc94a137b4b578a1"
+    },
+    {
+      "path": "D:\\ProgramFiles\\Desktop\\文献检索\\交付文件\\polycryst_pdf_benchmark_182_v1.0\\provenance\\selection_metrics_v1_1.json",
+      "sha256": "4dbf76fc4adaa036cf7438d27051f4ced114109736d13fba661273f3d553dcb1"
+    },
+    {
+      "path": "D:\\ProgramFiles\\Desktop\\文献检索\\交付文件\\polycryst_pdf_benchmark_182_v1.0\\provenance\\human_review_closure_validation_v0_3.json",
+      "sha256": "c5678ae545444c82c24b72e132bdde597135df08378b27bbe3e979595ed4abe5"
+    },
+    {
+      "path": "D:\\ProgramFiles\\Desktop\\文献检索\\交付文件\\polycryst_pdf_benchmark_182_v1.0\\validation\\DELIVERY_STATIC_VALIDATION.json",
+      "sha256": "7027c8a29c0f6e1063f1207a0a69adeab6a544eb1e2a14e7881a2a5dab892b07"
+    },
+    {
+      "path": "D:\\ProgramFiles\\Desktop\\文献检索\\交付文件\\polycryst_pdf_benchmark_182_v1.0\\provenance\\input_freeze_validation_v1_1.json",
+      "sha256": "91f9726f83f9561fbe6b45e2b6ffd3d5c237bc26065b99659a7d9c10812db132"
+    },
+    {
+      "path": "D:\\ProgramFiles\\Desktop\\文献检索\\交付文件\\polycryst_pdf_benchmark_182_v1.0\\RELEASE_STATUS.json",
+      "sha256": "d98f449a9c09b24c563cf2e6468a9505002992ea51e6ed8bba9708fafddd67c2"
+    }
+  ],
+  "initial_corpus_source": {
+    "path": "D:\\ProgramFiles\\Desktop\\文献检索\\outputs\\pdf_parser_benchmark_v1\\expanded_benchmark_v3\\scenario_census_v1\\90篇986页18项解析场景覆盖清点报告.md",
+    "sha256": "85b3956ac710a34c33f27592af88065f26446fae112337e0a11ba6042df3289d"
+  },
+  "claims_excluded": [
+    "natural-population representativeness",
+    "all-page independent dual-model annotation",
+    "inter-annotator agreement",
+    "measured model performance",
+    "CDM runtime validation",
+    "public redistribution clearance"
+  ],
+  "text_bounds": [
+    {
+      "text": "a",
+      "x": 18,
+      "y": 24,
+      "width": 6.673828125,
+      "size_pt": 12
+    },
+    {
+      "text": "Corpus construction",
+      "x": 35,
+      "y": 24,
+      "width": 108.16845703125,
+      "size_pt": 11
+    },
+    {
+      "text": "Database-led retrieval",
+      "x": 18,
+      "y": 50,
+      "width": 93.54638671875001,
+      "size_pt": 9
+    },
+    {
+      "text": "OpenAlex + Crossref",
+      "x": 18,
+      "y": 65,
+      "width": 80.99326171874999,
+      "size_pt": 8.7
+    },
+    {
+      "text": "Full-text eligibility",
+      "x": 18,
+      "y": 96,
+      "width": 76.50439453125001,
+      "size_pt": 9
+    },
+    {
+      "text": "Unit cell + explicit space group",
+      "x": 18,
+      "y": 112,
+      "width": 112.337744140625,
+      "size_pt": 8.3
+    },
+    {
+      "text": "+ numerical atomic coordinates",
+      "x": 18,
+      "y": 127,
+      "width": 115.101708984375,
+      "size_pt": 8.3
+    },
+    {
+      "text": "Matched to the same phase/model",
+      "x": 18,
+      "y": 142,
+      "width": 115.067138671875,
+      "size_pt": 7.5
+    },
+    {
+      "text": "90 papers",
+      "x": 18,
+      "y": 177,
+      "width": 79.38037109375,
+      "size_pt": 17
+    },
+    {
+      "text": "102 source PDFs | 986 pages",
+      "x": 18,
+      "y": 196,
+      "width": 114.94365234374999,
+      "size_pt": 8.7
+    },
+    {
+      "text": "Main text + PDF supplements",
+      "x": 18,
+      "y": 213,
+      "width": 110.41406250000001,
+      "size_pt": 8.4
+    },
+    {
+      "text": "b",
+      "x": 202,
+      "y": 24,
+      "width": 7.330078125,
+      "size_pt": 12
+    },
+    {
+      "text": "Scenario-balanced selection",
+      "x": 219,
+      "y": 24,
+      "width": 148.5537109375,
+      "size_pt": 11
+    },
+    {
+      "text": "18-scenario page-property audit",
+      "x": 202,
+      "y": 50,
+      "width": 137.03466796875003,
+      "size_pt": 9
+    },
+    {
+      "text": "10 or 11 pages per primary scenario",
+      "x": 202,
+      "y": 65,
+      "width": 139.756494140625,
+      "size_pt": 8.7
+    },
+    {
+      "text": "10",
+      "x": 204.828857421875,
+      "y": 87.0,
+      "width": 8.34228515625,
+      "size_pt": 7.5
+    },
+    {
+      "text": "S01",
+      "x": 202.32763671875,
+      "y": 134,
+      "width": 13.3447265625,
+      "size_pt": 7.5
+    },
+    {
+      "text": "10",
+      "x": 220.90885742187498,
+      "y": 87.0,
+      "width": 8.34228515625,
+      "size_pt": 7.5
+    },
+    {
+      "text": "S02",
+      "x": 218.40763671874998,
+      "y": 134,
+      "width": 13.3447265625,
+      "size_pt": 7.5
+    },
+    {
+      "text": "10",
+      "x": 236.988857421875,
+      "y": 87.0,
+      "width": 8.34228515625,
+      "size_pt": 7.5
+    },
+    {
+      "text": "S03",
+      "x": 234.48763671875,
+      "y": 134,
+      "width": 13.3447265625,
+      "size_pt": 7.5
+    },
+    {
+      "text": "10",
+      "x": 253.068857421875,
+      "y": 87.0,
+      "width": 8.34228515625,
+      "size_pt": 7.5
+    },
+    {
+      "text": "S04",
+      "x": 250.56763671875,
+      "y": 134,
+      "width": 13.3447265625,
+      "size_pt": 7.5
+    },
+    {
+      "text": "10",
+      "x": 269.148857421875,
+      "y": 87.0,
+      "width": 8.34228515625,
+      "size_pt": 7.5
+    },
+    {
+      "text": "S05",
+      "x": 266.64763671875,
+      "y": 134,
+      "width": 13.3447265625,
+      "size_pt": 7.5
+    },
+    {
+      "text": "10",
+      "x": 285.228857421875,
+      "y": 87.0,
+      "width": 8.34228515625,
+      "size_pt": 7.5
+    },
+    {
+      "text": "S06",
+      "x": 282.72763671875,
+      "y": 134,
+      "width": 13.3447265625,
+      "size_pt": 7.5
+    },
+    {
+      "text": "10",
+      "x": 301.308857421875,
+      "y": 87.0,
+      "width": 8.34228515625,
+      "size_pt": 7.5
+    },
+    {
+      "text": "S07",
+      "x": 298.80763671875,
+      "y": 134,
+      "width": 13.3447265625,
+      "size_pt": 7.5
+    },
+    {
+      "text": "10",
+      "x": 317.388857421875,
+      "y": 87.0,
+      "width": 8.34228515625,
+      "size_pt": 7.5
+    },
+    {
+      "text": "S08",
+      "x": 314.88763671875,
+      "y": 134,
+      "width": 13.3447265625,
+      "size_pt": 7.5
+    },
+    {
+      "text": "11",
+      "x": 333.468857421875,
+      "y": 84.1,
+      "width": 8.34228515625,
+      "size_pt": 7.5
+    },
+    {
+      "text": "S09",
+      "x": 330.96763671875,
+      "y": 134,
+      "width": 13.3447265625,
+      "size_pt": 7.5
+    },
+    {
+      "text": "10",
+      "x": 349.54885742187497,
+      "y": 87.0,
+      "width": 8.34228515625,
+      "size_pt": 7.5
+    },
+    {
+      "text": "S10",
+      "x": 347.04763671874997,
+      "y": 134,
+      "width": 13.3447265625,
+      "size_pt": 7.5
+    },
+    {
+      "text": "11",
+      "x": 365.62885742187495,
+      "y": 84.1,
+      "width": 8.34228515625,
+      "size_pt": 7.5
+    },
+    {
+      "text": "S11",
+      "x": 363.12763671874995,
+      "y": 134,
+      "width": 13.3447265625,
+      "size_pt": 7.5
+    },
+    {
+      "text": "10",
+      "x": 381.708857421875,
+      "y": 87.0,
+      "width": 8.34228515625,
+      "size_pt": 7.5
+    },
+    {
+      "text": "S12",
+      "x": 379.20763671875,
+      "y": 134,
+      "width": 13.3447265625,
+      "size_pt": 7.5
+    },
+    {
+      "text": "10",
+      "x": 397.788857421875,
+      "y": 87.0,
+      "width": 8.34228515625,
+      "size_pt": 7.5
+    },
+    {
+      "text": "S13",
+      "x": 395.28763671875,
+      "y": 134,
+      "width": 13.3447265625,
+      "size_pt": 7.5
+    },
+    {
+      "text": "10",
+      "x": 413.86885742187496,
+      "y": 87.0,
+      "width": 8.34228515625,
+      "size_pt": 7.5
+    },
+    {
+      "text": "S14",
+      "x": 411.36763671874996,
+      "y": 134,
+      "width": 13.3447265625,
+      "size_pt": 7.5
+    },
+    {
+      "text": "10",
+      "x": 429.948857421875,
+      "y": 87.0,
+      "width": 8.34228515625,
+      "size_pt": 7.5
+    },
+    {
+      "text": "S15",
+      "x": 427.44763671875,
+      "y": 134,
+      "width": 13.3447265625,
+      "size_pt": 7.5
+    },
+    {
+      "text": "10",
+      "x": 446.028857421875,
+      "y": 87.0,
+      "width": 8.34228515625,
+      "size_pt": 7.5
+    },
+    {
+      "text": "S16",
+      "x": 443.52763671875,
+      "y": 134,
+      "width": 13.3447265625,
+      "size_pt": 7.5
+    },
+    {
+      "text": "10",
+      "x": 462.108857421875,
+      "y": 87.0,
+      "width": 8.34228515625,
+      "size_pt": 7.5
+    },
+    {
+      "text": "S17",
+      "x": 459.60763671875,
+      "y": 134,
+      "width": 13.3447265625,
+      "size_pt": 7.5
+    },
+    {
+      "text": "10",
+      "x": 478.18885742187496,
+      "y": 87.0,
+      "width": 8.34228515625,
+      "size_pt": 7.5
+    },
+    {
+      "text": "S18",
+      "x": 475.68763671874996,
+      "y": 134,
+      "width": 13.3447265625,
+      "size_pt": 7.5
+    },
+    {
+      "text": "Page-level visual verification",
+      "x": 202,
+      "y": 155,
+      "width": 123.05566406250001,
+      "size_pt": 9
+    },
+    {
+      "text": "Diversity: polymer family, year, journal,",
+      "x": 202,
+      "y": 172,
+      "width": 145.956787109375,
+      "size_pt": 8.5
+    },
+    {
+      "text": "publisher and layout",
+      "x": 202,
+      "y": 186,
+      "width": 76.080810546875,
+      "size_pt": 8.5
+    },
+    {
+      "text": "Targeted supplementation for S04",
+      "x": 202,
+      "y": 202,
+      "width": 128.525146484375,
+      "size_pt": 8.5
+    },
+    {
+      "text": "182 pages | 93 papers | 105 source PDFs",
+      "x": 202,
+      "y": 220,
+      "width": 201.9814453125,
+      "size_pt": 10.5
+    },
+    {
+      "text": "c",
+      "x": 18,
+      "y": 267,
+      "width": 6.673828125,
+      "size_pt": 12
+    },
+    {
+      "text": "AI-assisted annotation and human quality control",
+      "x": 35,
+      "y": 267,
+      "width": 258.521484375,
+      "size_pt": 11
+    },
+    {
+      "text": "AI preannotation",
+      "x": 24,
+      "y": 298,
+      "width": 71.49902343750001,
+      "size_pt": 9
+    },
+    {
+      "text": "Human correction",
+      "x": 187,
+      "y": 298,
+      "width": 77.01416015625001,
+      "size_pt": 9
+    },
+    {
+      "text": "Focused adjudication",
+      "x": 355,
+      "y": 298,
+      "width": 92.50927734375001,
+      "size_pt": 9
+    },
+    {
+      "text": "OmniDocBench-guided schema",
+      "x": 24,
+      "y": 316,
+      "width": 117.18076171875,
+      "size_pt": 8.3
+    },
+    {
+      "text": "Boxes, content and reading order",
+      "x": 24,
+      "y": 330,
+      "width": 122.737060546875,
+      "size_pt": 8.3
+    },
+    {
+      "text": "Every page and block reviewed",
+      "x": 187,
+      "y": 316,
+      "width": 115.344873046875,
+      "size_pt": 8.3
+    },
+    {
+      "text": "Redraw, transcription and order",
+      "x": 187,
+      "y": 330,
+      "width": 116.25673828125,
+      "size_pt": 8.3
+    },
+    {
+      "text": "127 review items closed",
+      "x": 355,
+      "y": 316,
+      "width": 88.572509765625,
+      "size_pt": 8.3
+    },
+    {
+      "text": "No recorded items outstanding",
+      "x": 355,
+      "y": 330,
+      "width": 113.034814453125,
+      "size_pt": 8.3
+    },
+    {
+      "text": "2,471 blocks | 113 tables | 88 displayed formulas | 91 continuation links",
+      "x": 24,
+      "y": 352,
+      "width": 303.66650390625006,
+      "size_pt": 9
+    },
+    {
+      "text": "d",
+      "x": 18,
+      "y": 400,
+      "width": 7.330078125,
+      "size_pt": 12
+    },
+    {
+      "text": "Traceable, frozen data release",
+      "x": 35,
+      "y": 400,
+      "width": 157.13134765625,
+      "size_pt": 11
+    },
+    {
+      "text": "182 single-page PDFs",
+      "x": 24,
+      "y": 421,
+      "width": 93.03222656250001,
+      "size_pt": 9
+    },
+    {
+      "text": "182 matched page images",
+      "x": 202,
+      "y": 421,
+      "width": 111.55078125000001,
+      "size_pt": 9
+    },
+    {
+      "text": "Version 1.0.0",
+      "x": 380,
+      "y": 421,
+      "width": 55.52929687500001,
+      "size_pt": 9
+    },
+    {
+      "text": "Original page content retained",
+      "x": 24,
+      "y": 437,
+      "width": 111.202978515625,
+      "size_pt": 8.3
+    },
+    {
+      "text": "300 dpi RGB; no enhancement",
+      "x": 202,
+      "y": 437,
+      "width": 113.97099609375,
+      "size_pt": 8.3
+    },
+    {
+      "text": "SHA-256 manifest",
+      "x": 380,
+      "y": 437,
+      "width": 67.352392578125,
+      "size_pt": 8.3
+    },
+    {
+      "text": "182/182 render-equivalence checks | 364 asset hashes | official-loader/static checks",
+      "x": 24,
+      "y": 456,
+      "width": 309.28037109375,
+      "size_pt": 8.3
+    },
+    {
+      "text": "Page-level challenge set; natural-frequency representativeness is not claimed.",
+      "x": 18,
+      "y": 474,
+      "width": 277.04296875,
+      "size_pt": 8
+    }
+  ]
+}

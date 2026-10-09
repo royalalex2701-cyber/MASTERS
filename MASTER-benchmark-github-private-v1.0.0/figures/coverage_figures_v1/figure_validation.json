@@ -1,0 +1,85 @@
+{
+  "pages_checked": 182,
+  "scene_totals_match_frozen_summary": true,
+  "source_files_unchanged": true,
+  "figures": [
+    {
+      "stem": "A_scene_matrix_zh",
+      "size_inches": [
+        7.086614173228347,
+        6.85
+      ],
+      "svg": "A_scene_matrix_zh.svg",
+      "png": "A_scene_matrix_zh.png"
+    },
+    {
+      "stem": "B_coverage_depth_zh",
+      "size_inches": [
+        7.086614173228347,
+        5.55
+      ],
+      "svg": "B_coverage_depth_zh.svg",
+      "png": "B_coverage_depth_zh.png"
+    },
+    {
+      "stem": "C_source_breadth_zh",
+      "size_inches": [
+        7.086614173228347,
+        9.3
+      ],
+      "svg": "C_source_breadth_zh.svg",
+      "png": "C_source_breadth_zh.png"
+    },
+    {
+      "stem": "D_cross_coverage_zh",
+      "size_inches": [
+        7.086614173228347,
+        5.85
+      ],
+      "svg": "D_cross_coverage_zh.svg",
+      "png": "D_cross_coverage_zh.png"
+    },
+    {
+      "stem": "A_scene_matrix_en",
+      "size_inches": [
+        7.086614173228347,
+        6.85
+      ],
+      "svg": "A_scene_matrix_en.svg",
+      "png": "A_scene_matrix_en.png"
+    },
+    {
+      "stem": "B_coverage_depth_en",
+      "size_inches": [
+        7.086614173228347,
+        5.55
+      ],
+      "svg": "B_coverage_depth_en.svg",
+      "png": "B_coverage_depth_en.png"
+    },
+    {
+      "stem": "C_source_breadth_en",
+      "size_inches": [
+        7.086614173228347,
+        9.3
+      ],
+      "svg": "C_source_breadth_en.svg",
+      "png": "C_source_breadth_en.png"
+    },
+    {
+      "stem": "D_cross_coverage_en",
+      "size_inches": [
+        7.086614173228347,
+        5.85
+      ],
+      "svg": "D_cross_coverage_en.svg",
+      "png": "D_cross_coverage_en.png"
+    }
+  ],
+  "software": {
+    "matplotlib": "3.11.1",
+    "numpy": "2.4.6"
+  },
+  "pdf_pages": 8,
+  "distribution_counts_sum_to_182": true
+}

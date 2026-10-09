@@ -1,0 +1,26 @@
+{
+  "status": "STATIC_INPUT_AND_LOADERS_PASS",
+  "pages": 182,
+  "asset_hashes_checked": 364,
+  "source_reviewed_json_preserved": true,
+  "authorized_latex_changes_only": 2,
+  "boxes_categories_order_relations_preserved": true,
+  "formulas_normalized": 88,
+  "tables_normalized": 113,
+  "official_end2end_loaded_pages": 182,
+  "layout_primary_boxes": 2387,
+  "layout_literal_control_boxes": 2318,
+  "ignored_boxes_removed_from_layout": 84,
+  "reference_boxes_kept_as_text": 153,
+  "gold_frozen": false,
+  "not_run": [
+    "model inference",
+    "prediction matching",
+    "Edit_dist",
+    "TEDS",
+    "CDM",
+    "COCODet",
+    "Oracle"
+  ],
+  "full_scoring_runtime_verified": false
+}

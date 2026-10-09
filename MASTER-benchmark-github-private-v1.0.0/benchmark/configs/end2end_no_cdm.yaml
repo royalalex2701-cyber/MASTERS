@@ -1,0 +1,24 @@
+end2end_eval:
+  metrics:
+    text_block:
+      metric:
+      - Edit_dist
+    display_formula:
+      metric:
+      - Edit_dist
+    table:
+      metric:
+      - TEDS
+      - Edit_dist
+      teds_workers: 1
+    reading_order:
+      metric:
+      - Edit_dist
+  dataset:
+    dataset_name: end2end_dataset
+    ground_truth:
+      data_path: annotations/end2end_scoring.json
+    prediction:
+      data_path: predictions/end2end_markdown
+    match_method: quick_match
+    match_workers: 1

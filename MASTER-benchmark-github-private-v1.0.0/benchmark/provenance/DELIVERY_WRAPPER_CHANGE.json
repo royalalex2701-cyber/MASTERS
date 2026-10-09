@@ -1,0 +1,7 @@
+{
+  "file": "tests/validate_inputs.py",
+  "before_sha256": "08546c1d95965cfd5ce76904ade5f7344cbcee3d468ac35c0cbe6229ef5b939e",
+  "after_sha256": "d97a8020fa624d5785bc5bc1818431fc85b718541672760329c11e75300ddef7",
+  "reason": "Snapshot status wording only; all validation logic unchanged",
+  "official_scorer_modified_this_release": false
+}

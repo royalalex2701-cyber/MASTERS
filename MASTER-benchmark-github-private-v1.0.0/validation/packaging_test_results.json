@@ -1,0 +1,31 @@
+{
+  "packaging_version": "1.0.0",
+  "test_date": "2026-10-09",
+  "adapter_unit_tests": {"status": "PASS", "tests": 8},
+  "input_and_loader_checks": {
+    "status": "STATIC_INPUT_AND_LOADERS_PASS",
+    "pages": 182,
+    "asset_hashes_checked": 364,
+    "authorized_latex_changes_only": 2,
+    "formulas_normalized": 88,
+    "tables_normalized": 113,
+    "layout_primary_boxes": 2387,
+    "full_scoring_runtime_verified": false,
+    "environment": "Local Python 3.11 with NumPy, Pillow and BeautifulSoup4; bundled minimal Python without BeautifulSoup4 was insufficient"
+  },
+  "portable_plotting": {
+    "status": "COMPLETED",
+    "groups": ["coverage", "views", "radar"],
+    "coverage_chart_types": 12,
+    "languages": ["zh", "en"],
+    "pdf_pages_by_group": [8, 12, 4],
+    "matplotlib": "3.11.1",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "output_written_outside_package": true,
+    "byte_identical_plots_promised": false
+  },
+  "metadata_display_fields": {"differences_between_shared_source_fields": 0, "original_metadata_changed": false},
+  "not_executed": ["model inference", "prediction matching", "Edit_dist", "TEDS", "CDM", "COCODet", "Oracle"],
+  "github_repository_created_or_pushed": false
+}

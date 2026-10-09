@@ -1,0 +1,6 @@
+{
+  "preceding_report_description": "input/rendered_png_300dpi/...",
+  "actual_reviewed_annotation_image_path": "rendered_png_300dpi/...",
+  "package_follows_actual_annotation_without_modifying_image_path": true,
+  "historical_report_preserved_not_silently_rewritten": true
+}

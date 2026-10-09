@@ -1,0 +1,40 @@
+{
+  "status": "STATISTICAL_CHECKS_PASS",
+  "six_views": 6,
+  "languages": [
+    "zh",
+    "en"
+  ],
+  "pdf_pages": 12,
+  "counts": {
+    "pages": 182,
+    "papers": 93,
+    "pool_pages": 986,
+    "pool_papers": 90,
+    "comparable_selected_pages": 179,
+    "additional_pages": 3,
+    "additional_papers": 3,
+    "exact_patterns": 136
+  },
+  "all_input_hashes_unchanged": true,
+  "alluvial_transition_totals": [
+    182,
+    182,
+    182
+  ],
+  "upset_full_total": 182,
+  "cluster_order_unique_pages": 182,
+  "atlas_example_pages": 24,
+  "treemap_paper_tiles": 93,
+  "treemap_page_proportional_area_verified": true,
+  "common_page_label_changes": 0,
+  "pdf_reopened_and_rendered": true,
+  "pdf_actual_pages": 12,
+  "rendered_pdf_pages": 12,
+  "text_extractable_all_pages": true,
+  "software": {
+    "figure_engine": "Matplotlib 3.11.1",
+    "clustering": "SciPy 1.17.1",
+    "arrays": "NumPy 2.4.6"
+  }
+}
