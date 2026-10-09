@@ -1,0 +1,21 @@
+{
+  "status": "COUNTS_AND_COORDINATES_PASS",
+  "pages": 182,
+  "clusters": 2,
+  "cluster_counts": {
+    "C01": 74,
+    "C02": 108
+  },
+  "input_file": "visual_cluster_statistics.json",
+  "input_sha256": "d844d433c169336a99ce231c8c851a88a7105dac32646e9ef11eca0b02a75013",
+  "pca_axis_variance_shares": [
+    0.31611209663166817,
+    0.08234908903309786
+  ],
+  "projection_changed": false,
+  "cluster_assignments_changed": false,
+  "jitter_added": false,
+  "label_anchor": "PCA coordinate mean of cluster; label offset to whitespace",
+  "silhouette": 0.17349252974372203,
+  "visual_review": "PASS: Chinese and English PNGs visually inspected; labels and axes unclipped"
+}

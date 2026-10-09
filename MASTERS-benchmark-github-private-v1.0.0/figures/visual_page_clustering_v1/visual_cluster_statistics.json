@@ -1,0 +1,5020 @@
+{
+  "method_version": "raster-layout-v1",
+  "n_pages": 182,
+  "n_papers": 93,
+  "parameters": {
+    "canvas_width": 384,
+    "canvas_height": 528,
+    "foreground_local_sigma": 4.0,
+    "foreground_local_contrast": 0.04,
+    "foreground_absolute_dark": 0.28,
+    "outer_edge_fraction": 0.01,
+    "density_grid": [
+      16,
+      12
+    ],
+    "occupancy_grid": [
+      16,
+      12
+    ],
+    "texture_grid": [
+      8,
+      6
+    ],
+    "dilation_kernel": [
+      3,
+      7
+    ],
+    "projection_bins": [
+      44,
+      32
+    ],
+    "block_weights": {
+      "density": 0.4,
+      "occupancy": 0.3,
+      "projections": 0.2,
+      "texture": 0.07,
+      "global": 0.03
+    },
+    "candidate_cuts": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "minimum_display_cluster_pages": 3,
+    "cut_rule": "Maximum mean Euclidean silhouette among K=2..12 with >=3 pages per cluster; tie prefers smaller K",
+    "clustering": "Ward linkage, full weighted feature space; optimal leaf ordering for display only",
+    "random_seed": 20261009,
+    "sensitivity_runs": 50,
+    "feature_weight_perturbation": "Independent multipliers Uniform(0.8,1.2), renormalized",
+    "source_subsampling": "80% of distinct papers, fixed selected K; ARI restricted to retained pages",
+    "learned_image_embedding": false,
+    "ocr_used": false,
+    "gold_annotations_or_scene_labels_used": false,
+    "metadata_in_clustering_or_cut_selection": false
+  },
+  "feature_block_dimensions": {
+    "density": 192,
+    "occupancy": 192,
+    "projections": 76,
+    "texture": 96,
+    "global": 8
+  },
+  "feature_block_rms_scales": {
+    "density": 2.3505664254853156,
+    "occupancy": 3.3353665316440115,
+    "projections": 1.1557672338444351,
+    "texture": 1.1010344647924504,
+    "global": 0.17328856957131447
+  },
+  "full_feature_dimensions": 564,
+  "selected_k": 2,
+  "selected_cut": {
+    "k": 2,
+    "actual_clusters": 2,
+    "mean_silhouette": 0.17349252974372203,
+    "smallest_cluster_pages": 74,
+    "largest_cluster_pages": 108,
+    "eligible_for_display": true
+  },
+  "candidate_cuts": [
+    {
+      "k": 2,
+      "actual_clusters": 2,
+      "mean_silhouette": 0.17349252974372203,
+      "smallest_cluster_pages": 74,
+      "largest_cluster_pages": 108,
+      "eligible_for_display": true
+    },
+    {
+      "k": 3,
+      "actual_clusters": 3,
+      "mean_silhouette": 0.09822278179935084,
+      "smallest_cluster_pages": 42,
+      "largest_cluster_pages": 74,
+      "eligible_for_display": true
+    },
+    {
+      "k": 4,
+      "actual_clusters": 4,
+      "mean_silhouette": 0.07548729896390527,
+      "smallest_cluster_pages": 31,
+      "largest_cluster_pages": 66,
+      "eligible_for_display": true
+    },
+    {
+      "k": 5,
+      "actual_clusters": 5,
+      "mean_silhouette": 0.07691731948696072,
+      "smallest_cluster_pages": 9,
+      "largest_cluster_pages": 66,
+      "eligible_for_display": true
+    },
+    {
+      "k": 6,
+      "actual_clusters": 6,
+      "mean_silhouette": 0.07923462666771022,
+      "smallest_cluster_pages": 9,
+      "largest_cluster_pages": 66,
+      "eligible_for_display": true
+    },
+    {
+      "k": 7,
+      "actual_clusters": 7,
+      "mean_silhouette": 0.05473163280512596,
+      "smallest_cluster_pages": 9,
+      "largest_cluster_pages": 33,
+      "eligible_for_display": true
+    },
+    {
+      "k": 8,
+      "actual_clusters": 8,
+      "mean_silhouette": 0.05583115684253253,
+      "smallest_cluster_pages": 5,
+      "largest_cluster_pages": 33,
+      "eligible_for_display": true
+    },
+    {
+      "k": 9,
+      "actual_clusters": 9,
+      "mean_silhouette": 0.06009228212549173,
+      "smallest_cluster_pages": 2,
+      "largest_cluster_pages": 33,
+      "eligible_for_display": false
+    },
+    {
+      "k": 10,
+      "actual_clusters": 10,
+      "mean_silhouette": 0.06035443541620579,
+      "smallest_cluster_pages": 2,
+      "largest_cluster_pages": 33,
+      "eligible_for_display": false
+    },
+    {
+      "k": 11,
+      "actual_clusters": 11,
+      "mean_silhouette": 0.05682114555730868,
+      "smallest_cluster_pages": 2,
+      "largest_cluster_pages": 33,
+      "eligible_for_display": false
+    },
+    {
+      "k": 12,
+      "actual_clusters": 12,
+      "mean_silhouette": 0.06046946830614944,
+      "smallest_cluster_pages": 2,
+      "largest_cluster_pages": 33,
+      "eligible_for_display": false
+    }
+  ],
+  "clusters": [
+    {
+      "cluster_id": "C01",
+      "pages": 74,
+      "papers": 45,
+      "medoid": "T0113",
+      "representative_pages": [
+        "T0113",
+        "T0010",
+        "T0163"
+      ],
+      "mean_silhouette": 0.15998175114536028,
+      "page_ids": [
+        "T0001",
+        "T0007",
+        "T0009",
+        "T0010",
+        "T0012",
+        "T0013",
+        "T0016",
+        "T0019",
+        "T0020",
+        "T0022",
+        "T0025",
+        "T0026",
+        "T0027",
+        "T0033",
+        "T0035",
+        "T0036",
+        "T0037",
+        "T0038",
+        "T0049",
+        "T0050",
+        "T0051",
+        "T0052",
+        "T0053",
+        "T0055",
+        "T0056",
+        "T0057",
+        "T0059",
+        "T0060",
+        "T0061",
+        "T0064",
+        "T0065",
+        "T0067",
+        "T0075",
+        "T0078",
+        "T0084",
+        "T0085",
+        "T0086",
+        "T0088",
+        "T0090",
+        "T0094",
+        "T0096",
+        "T0100",
+        "T0101",
+        "T0103",
+        "T0104",
+        "T0105",
+        "T0106",
+        "T0108",
+        "T0109",
+        "T0110",
+        "T0113",
+        "T0115",
+        "T0119",
+        "T0120",
+        "T0122",
+        "T0123",
+        "T0125",
+        "T0126",
+        "T0127",
+        "T0128",
+        "T0131",
+        "T0134",
+        "T0135",
+        "T0146",
+        "T0155",
+        "T0157",
+        "T0159",
+        "T0160",
+        "T0163",
+        "T0164",
+        "T0170",
+        "T0171",
+        "T0175",
+        "T0176"
+      ],
+      "origin_counts": {
+        "scan": 21,
+        "mixed": 20,
+        "native": 33
+      },
+      "journal_counts": {
+        "Acta Crystallographica Section B Structural Science": 2,
+        "Polymer": 14,
+        "Journal of Applied Physics": 4,
+        "Die Makromolekulare Chemie": 1,
+        "Macromolecules": 38,
+        "Proceedings of the Royal Society of London A Mathematical and Physical Sciences": 1,
+        "Polymer Journal": 3,
+        "Journal of the American Chemical Society": 2,
+        "Canadian Journal of Chemistry": 2,
+        "Il Nuovo Cimento": 1,
+        "Sen'i Gakkaishi": 3,
+        "Angewandte Chemie International Edition": 1,
+        "Ferroelectrics": 1,
+        "Journal of Polymer Science: Polymer Physics Edition": 1
+      },
+      "primary_scene_counts": {
+        "S01": 4,
+        "S02": 5,
+        "S03": 4,
+        "S04": 5,
+        "S06": 8,
+        "S07": 6,
+        "S08": 2,
+        "S09": 4,
+        "S10": 3,
+        "S11": 9,
+        "S12": 4,
+        "S13": 6,
+        "S14": 3,
+        "S15": 1,
+        "S16": 4,
+        "S17": 3,
+        "S18": 3
+      }
+    },
+    {
+      "cluster_id": "C02",
+      "pages": 108,
+      "papers": 69,
+      "medoid": "T0014",
+      "representative_pages": [
+        "T0014",
+        "T0011",
+        "T0018"
+      ],
+      "mean_silhouette": 0.18274991507963656,
+      "page_ids": [
+        "T0002",
+        "T0003",
+        "T0004",
+        "T0005",
+        "T0006",
+        "T0008",
+        "T0011",
+        "T0014",
+        "T0015",
+        "T0017",
+        "T0018",
+        "T0021",
+        "T0023",
+        "T0024",
+        "T0028",
+        "T0029",
+        "T0030",
+        "T0031",
+        "T0034",
+        "T0039",
+        "T0040",
+        "T0041",
+        "T0042",
+        "T0043",
+        "T0044",
+        "T0045",
+        "T0046",
+        "T0047",
+        "T0048",
+        "T0054",
+        "T0058",
+        "T0062",
+        "T0063",
+        "T0066",
+        "T0068",
+        "T0069",
+        "T0070",
+        "T0071",
+        "T0072",
+        "T0073",
+        "T0074",
+        "T0076",
+        "T0077",
+        "T0079",
+        "T0080",
+        "T0081",
+        "T0082",
+        "T0083",
+        "T0087",
+        "T0089",
+        "T0091",
+        "T0092",
+        "T0093",
+        "T0095",
+        "T0097",
+        "T0098",
+        "T0099",
+        "T0102",
+        "T0107",
+        "T0111",
+        "T0112",
+        "T0114",
+        "T0116",
+        "T0117",
+        "T0118",
+        "T0121",
+        "T0124",
+        "T0129",
+        "T0130",
+        "T0132",
+        "T0133",
+        "T0136",
+        "T0137",
+        "T0138",
+        "T0139",
+        "T0140",
+        "T0141",
+        "T0142",
+        "T0143",
+        "T0144",
+        "T0145",
+        "T0147",
+        "T0148",
+        "T0149",
+        "T0150",
+        "T0151",
+        "T0152",
+        "T0153",
+        "T0154",
+        "T0156",
+        "T0158",
+        "T0161",
+        "T0162",
+        "T0165",
+        "T0166",
+        "T0167",
+        "T0168",
+        "T0169",
+        "T0172",
+        "T0173",
+        "T0174",
+        "T0177",
+        "T0178",
+        "T0179",
+        "T0180",
+        "T0181",
+        "T0182",
+        "T0184"
+      ],
+      "origin_counts": {
+        "scan": 73,
+        "uncertain": 2,
+        "native": 24,
+        "mixed": 9
+      },
+      "journal_counts": {
+        "Die Makromolekulare Chemie": 21,
+        "Macromolecules": 10,
+        "Polymer Journal": 14,
+        "Journal of Polymer Science": 5,
+        "Japanese Journal of Applied Physics": 1,
+        "Biopolymers": 2,
+        "Journal of Macromolecular Science Part B": 2,
+        "Journal of Macromolecular Science, Part B": 2,
+        "Molecular Crystals and Liquid Crystals Incorporating Nonlinear Optics": 2,
+        "Ferroelectrics": 1,
+        "Journal of Applied Physics": 1,
+        "Proceedings of the Royal Society of London A Mathematical and Physical Sciences": 2,
+        "Journal of Biophysical and Biochemical Cytology": 2,
+        "Journal of Polymer Science Part A: General Papers": 2,
+        "Il Nuovo Cimento": 7,
+        "Polymer": 8,
+        "Sen'i Gakkaishi": 2,
+        "Angewandte Chemie International Edition": 1,
+        "European Polymer Journal": 9,
+        "Polymers": 2,
+        "Journal of Polymer Science: Polymer Letters Edition": 2,
+        "Journal of Polymer Science: Polymer Physics Edition": 3,
+        "Journal of Polymer Science Part B: Polymer Physics": 4,
+        "Journal of Polymer Science Part A-2: Polymer Physics": 2,
+        "Journal of Crystal and Molecular Structure": 1
+      },
+      "primary_scene_counts": {
+        "S01": 6,
+        "S02": 5,
+        "S03": 6,
+        "S04": 5,
+        "S05": 10,
+        "S06": 2,
+        "S07": 4,
+        "S08": 8,
+        "S09": 7,
+        "S10": 7,
+        "S11": 2,
+        "S12": 6,
+        "S13": 4,
+        "S14": 7,
+        "S15": 9,
+        "S16": 6,
+        "S17": 7,
+        "S18": 7
+      }
+    }
+  ],
+  "pages": [
+    {
+      "selection_id": "T0001",
+      "paper_id": "F004",
+      "document_id": "F004-D01",
+      "cluster_id": "C01",
+      "silhouette": 0.04075241798615676,
+      "pca_coordinates": [
+        0.22945144745012339,
+        0.33287713933293206
+      ],
+      "document_origin": "scan",
+      "year": 1994,
+      "title": "Direct determination of polymer crystal structures by electron crystallography – isotactic poly(1-butene), form (III)",
+      "all_scene_labels": "S01;S06;S12;S15;S16;S18",
+      "image_path": "benchmark/rendered_png_300dpi/T0001__F004-D01__p0008.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0001__F004-D01__p0008.pdf",
+      "png_sha256": "f7e5f8337bc00e1bcf8792d8ac86cebdb391623872b695f17ff59135882de907"
+    },
+    {
+      "selection_id": "T0002",
+      "paper_id": "F053",
+      "document_id": "F053-D01",
+      "cluster_id": "C02",
+      "silhouette": 0.15369371102762736,
+      "pca_coordinates": [
+        -0.10665170357938747,
+        0.33609727583266574
+      ],
+      "document_origin": "scan",
+      "year": 1970,
+      "title": "The crystal structure of isotactic polyepichlorohydrin",
+      "all_scene_labels": "S01;S05;S15;S18",
+      "image_path": "benchmark/rendered_png_300dpi/T0002__F053-D01__p0001.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0002__F053-D01__p0001.pdf",
+      "png_sha256": "d2261d22ddd304a824f60bc9ee3f2da6dd1af4df1ab91abb51c164dca307a7e6"
+    },
+    {
+      "selection_id": "T0003",
+      "paper_id": "F059",
+      "document_id": "F059-D02",
+      "cluster_id": "C02",
+      "silhouette": 0.16732832388276186,
+      "pca_coordinates": [
+        -0.24516906092526272,
+        0.141729239721789
+      ],
+      "document_origin": "uncertain",
+      "year": 2002,
+      "title": "Critical Role of Diffraction Simulation in Establishing the Crystal and Molecular Structures of Poly(biaryl ether ketone)s",
+      "all_scene_labels": "S01;S06",
+      "image_path": "benchmark/rendered_png_300dpi/T0003__F059-D02__p0006.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0003__F059-D02__p0006.pdf",
+      "png_sha256": "ea51d099e44851510e140187103cb3d8d5561e25bb901363f2f9702976ea57be"
+    },
+    {
+      "selection_id": "T0004",
+      "paper_id": "F060",
+      "document_id": "F060-D01",
+      "cluster_id": "C02",
+      "silhouette": 0.2736109327790147,
+      "pca_coordinates": [
+        -0.861935586202231,
+        -0.01539572408325506
+      ],
+      "document_origin": "uncertain",
+      "year": 2003,
+      "title": "First Structural Analysis of a Naphthalene-Based Poly(ether ketone):  Crystal and Molecular Simulation from X-ray Powder Data and Diffraction Modeling",
+      "all_scene_labels": "S01;S06",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0004__F060-D01__p0001.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0004__F060-D01__p0001.pdf",
+      "png_sha256": "89813facdcfee251ae2f175284c3b589c77b0b074697b2ba50e1319e46368a1d"
+    },
+    {
+      "selection_id": "T0005",
+      "paper_id": "F069",
+      "document_id": "F069-D01",
+      "cluster_id": "C02",
+      "silhouette": 0.3163858752625122,
+      "pca_coordinates": [
+        -0.7997265230960224,
+        -0.23892529538867682
+      ],
+      "document_origin": "scan",
+      "year": 1967,
+      "title": "Crystal structure of orthorhombic polyselenomethylene",
+      "all_scene_labels": "S01;S05;S14;S18",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0005__F069-D01__p0011.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0005__F069-D01__p0011.pdf",
+      "png_sha256": "ba9c0ac4a20f37f463fdc1d864c362d2cb3a1f1079330616c32d84422779b06e"
+    },
+    {
+      "selection_id": "T0006",
+      "paper_id": "F074",
+      "document_id": "F074-D01",
+      "cluster_id": "C02",
+      "silhouette": 0.0709158858399552,
+      "pca_coordinates": [
+        -0.0035096948281058225,
+        0.287294211119254
+      ],
+      "document_origin": "scan",
+      "year": 1972,
+      "title": "Structural Studies on Polyurethane Fibers. I. Crystal and Molecular Structures of Aliphatic Polyurethanes from Hexamethylene Diisocyanate and Some Linear Glycols",
+      "all_scene_labels": "S01;S06;S08;S12;S16;S17;S18",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0006__F074-D01__p0007.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0006__F074-D01__p0007.pdf",
+      "png_sha256": "eef9643c933634e4e466532b981b046a61a685d3f173920ce7167ea641204c1f"
+    },
+    {
+      "selection_id": "T0007",
+      "paper_id": "F078",
+      "document_id": "F078-D01",
+      "cluster_id": "C01",
+      "silhouette": 0.002973933261486552,
+      "pca_coordinates": [
+        0.2196440444502437,
+        0.1830336088837151
+      ],
+      "document_origin": "scan",
+      "year": 1994,
+      "title": "Molecular and crystal structure of a polycyanoarylether: poly[oxy-1,3-(2-cyanophenylene)-oxy-1,3-phenylene]",
+      "all_scene_labels": "S01;S06;S14;S15;S17",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0007__F078-D01__p0001.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0007__F078-D01__p0001.pdf",
+      "png_sha256": "2f4110264af5b5128619a3758d042eab7f158ef00f530f08532371d4ecb6d813"
+    },
+    {
+      "selection_id": "T0008",
+      "paper_id": "F080",
+      "document_id": "F080-D01",
+      "cluster_id": "C02",
+      "silhouette": 0.23101219898657918,
+      "pca_coordinates": [
+        -0.35734491336908386,
+        -0.1648514983713858
+      ],
+      "document_origin": "scan",
+      "year": 1961,
+      "title": "Structure of isotactic polyaldehydes",
+      "all_scene_labels": "S01;S05;S12;S14;S16;S18",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0008__F080-D01__p0008.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0008__F080-D01__p0008.pdf",
+      "png_sha256": "3bc30cb7a47d712140128a8f2895b88ce515dde6102d2d95a0adcf52f4ade52c"
+    },
+    {
+      "selection_id": "T0009",
+      "paper_id": "K01",
+      "document_id": "K01-D01",
+      "cluster_id": "C01",
+      "silhouette": 0.25722691813987086,
+      "pca_coordinates": [
+        0.8611978720441076,
+        0.19334705211304262
+      ],
+      "document_origin": "mixed",
+      "year": 1971,
+      "title": "Crystal Structure of Alpha Poly-p-Xylylene",
+      "all_scene_labels": "S01;S03;S06;S12;S14;S17;S18",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0009__K01-D01__p0003.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0009__K01-D01__p0003.pdf",
+      "png_sha256": "4159a388aa3d55d34ea4986d865e8b4d7fed683cde8edd79b275ec6eae9e7f8f"
+    },
+    {
+      "selection_id": "T0010",
+      "paper_id": "X18",
+      "document_id": "X18-D01",
+      "cluster_id": "C01",
+      "silhouette": 0.10532145648057431,
+      "pca_coordinates": [
+        0.8168763169873816,
+        0.6794134200533906
+      ],
+      "document_origin": "scan",
+      "year": 1966,
+      "title": "Zur Kristallstruktur der Polycarbonate aus 4,4′-Dihydroxydiphenyl-2,2-propan, 4,4′-Dihydroxydiphenylsulfid und 4,4′-Dihydroxydiphenylmethan",
+      "all_scene_labels": "S01;S05;S18",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0010__X18-D01__p0005.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0010__X18-D01__p0005.pdf",
+      "png_sha256": "79efbcb3bf951469b571c6a69104772deb385b69ff80c91bdc6b648a82f35962"
+    },
+    {
+      "selection_id": "T0011",
+      "paper_id": "E12",
+      "document_id": "E12-D01",
+      "cluster_id": "C02",
+      "silhouette": 0.2725115815363467,
+      "pca_coordinates": [
+        -1.4259860617315707,
+        -0.14839646344069085
+      ],
+      "document_origin": "native",
+      "year": 1975,
+      "title": "Crystal Structure of High Pressure Phase of Polytetrafluoroethylene",
+      "all_scene_labels": "S02;S06;S18",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0011__E12-D01__p0001.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0011__E12-D01__p0001.pdf",
+      "png_sha256": "698ec3f5075cdee933f8e8f60f91a99d19101dcd8b973be47160770e68bb462c"
+    },
+    {
+      "selection_id": "T0012",
+      "paper_id": "F007",
+      "document_id": "F007-D01",
+      "cluster_id": "C01",
+      "silhouette": 0.28396750535831583,
+      "pca_coordinates": [
+        0.9537029487863394,
+        -0.10565526650928003
+      ],
+      "document_origin": "native",
+      "year": 1996,
+      "title": "Crystal Structure of Form I of Syndiotactic Polypropylene",
+      "all_scene_labels": "S02;S06;S12;S17;S18",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0012__F007-D01__p0005.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0012__F007-D01__p0005.pdf",
+      "png_sha256": "0332f060da2c2e222b5fa34205c80dbcd42e1fcd9702ffd2fa88e8fd8fe39bf2"
+    },
+    {
+      "selection_id": "T0013",
+      "paper_id": "F011",
+      "document_id": "F011-D02",
+      "cluster_id": "C01",
+      "silhouette": 0.018063483836727057,
+      "pca_coordinates": [
+        0.10184597999235041,
+        -0.05133785809564317
+      ],
+      "document_origin": "native",
+      "year": 2011,
+      "title": "Crystal Structure Analysis of Poly( l -lactic Acid) α Form On the basis of the 2-Dimensional Wide-Angle Synchrotron X-ray and Neutron Diffraction Measurements",
+      "all_scene_labels": "S02;S05;S12;S14;S18",
+      "image_path": "benchmark/rendered_png_300dpi/T0013__F011-D02__p0007.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0013__F011-D02__p0007.pdf",
+      "png_sha256": "2b6cb274569c9c5e39120206a2a5a6d45073c3fd929fe2280757b9b0ed15ce82"
+    },
+    {
+      "selection_id": "T0014",
+      "paper_id": "F013",
+      "document_id": "F013-D01",
+      "cluster_id": "C02",
+      "silhouette": 0.21897828315665274,
+      "pca_coordinates": [
+        -0.2742297646165182,
+        -0.031170241453608912
+      ],
+      "document_origin": "native",
+      "year": 2019,
+      "title": "X-ray Crystal Structure Analysis of Poly(3-hydroxybutyrate) β-Form and the Proposition of a Mechanism of the Stress-Induced α-to-β Phase Transition",
+      "all_scene_labels": "S02;S05;S12;S14",
+      "image_path": "benchmark/rendered_png_300dpi/T0014__F013-D01__p0002.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0014__F013-D01__p0002.pdf",
+      "png_sha256": "e416b73ceaa396ec94719e4a473b20fa1af13495cd017fcec0666ba266eda4bb"
+    },
+    {
+      "selection_id": "T0015",
+      "paper_id": "F022",
+      "document_id": "F022-D01",
+      "cluster_id": "C02",
+      "silhouette": 0.2814449869128689,
+      "pca_coordinates": [
+        -0.7283523125072,
+        -0.14580475759073486
+      ],
+      "document_origin": "native",
+      "year": 2020,
+      "title": "Introduction of Disorder in the Crystal Structures of Atactic Poly(vinyl Alcohol) and Its Iodine Complex To Solve a Dilemma between X-ray and Neutron Diffraction Data Analyses",
+      "all_scene_labels": "S02;S05;S14;S18",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0015__F022-D01__p0002.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0015__F022-D01__p0002.pdf",
+      "png_sha256": "93491454a10c2fe7f7a04b3413e311fcdc644b9f5ea9e7c728dce289821d5845"
+    },
+    {
+      "selection_id": "T0016",
+      "paper_id": "F029",
+      "document_id": "F029-D02",
+      "cluster_id": "C01",
+      "silhouette": 0.11613846908272636,
+      "pca_coordinates": [
+        0.4415828947455277,
+        -0.06310897089721793
+      ],
+      "document_origin": "native",
+      "year": 2010,
+      "title": "Structural Model of Regioregular Poly(3-hexylthiophene) Obtained by Electron Diffraction Analysis",
+      "all_scene_labels": "S02;S06;S12;S14;S16;S18",
+      "image_path": "benchmark/rendered_png_300dpi/T0016__F029-D02__p0005.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0016__F029-D02__p0005.pdf",
+      "png_sha256": "e968796630fe3662388919969d97ec91305e2b780132b865064b39e243013d99"
+    },
+    {
+      "selection_id": "T0017",
+      "paper_id": "F031",
+      "document_id": "F031-D01",
+      "cluster_id": "C02",
+      "silhouette": 0.08937222888214236,
+      "pca_coordinates": [
+        -0.0830935516986035,
+        -0.4510701432933044
+      ],
+      "document_origin": "native",
+      "year": 2016,
+      "title": "X‐ray crystal structure of anhydrous chitosan at atomic resolution",
+      "all_scene_labels": "S02;S06;S12;S13;S14;S16;S18",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0017__F031-D01__p0004.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0017__F031-D01__p0004.pdf",
+      "png_sha256": "4bf26fdd179c041620ce385058e17dae2c1441aa73dedb561b17098673b3a93b"
+    },
+    {
+      "selection_id": "T0018",
+      "paper_id": "F035",
+      "document_id": "F035-D02",
+      "cluster_id": "C02",
+      "silhouette": 0.23599838471830384,
+      "pca_coordinates": [
+        -0.8831608760197565,
+        0.3751706706241695
+      ],
+      "document_origin": "native",
+      "year": 1973,
+      "title": "Crystal Structure of Poly(vinyl chloride) Single Crystals",
+      "all_scene_labels": "S02;S06;S14",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0018__F035-D02__p0001.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0018__F035-D02__p0001.pdf",
+      "png_sha256": "aabf08b27d2421ea89d34c644f2be6d274733bbc20fc7a0257b34d50944586e9"
+    },
+    {
+      "selection_id": "T0019",
+      "paper_id": "F048",
+      "document_id": "F048-D01",
+      "cluster_id": "C01",
+      "silhouette": 0.006155737026224586,
+      "pca_coordinates": [
+        0.054496963108119925,
+        -0.3695134378716106
+      ],
+      "document_origin": "native",
+      "year": 2023,
+      "title": "Crystal Structure of Poly(7-heptalactone)",
+      "all_scene_labels": "S02;S05;S12;S14;S16;S17;S18",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0019__F048-D01__p0003.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0019__F048-D01__p0003.pdf",
+      "png_sha256": "d16945747e90f4fcd706ffa3f128fb4c5fc4bd40acd26c5a9c698e21dc2dab00"
+    },
+    {
+      "selection_id": "T0020",
+      "paper_id": "F049",
+      "document_id": "F049-D01",
+      "cluster_id": "C01",
+      "silhouette": 0.12099541395353752,
+      "pca_coordinates": [
+        0.2949017764021093,
+        -0.18294023613577703
+      ],
+      "document_origin": "native",
+      "year": 2003,
+      "title": "Crystal Structure of Poly(pyridobisimidazole), PIPD",
+      "all_scene_labels": "S02;S06;S12;S14;S16;S18",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0020__F049-D01__p0002.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0020__F049-D01__p0002.pdf",
+      "png_sha256": "bfab92419e301b4d273cab00904e91520df8df7b0668751495156dd889fefedf"
+    },
+    {
+      "selection_id": "T0021",
+      "paper_id": "F010",
+      "document_id": "F010-D01",
+      "cluster_id": "C02",
+      "silhouette": 0.33620687028960095,
+      "pca_coordinates": [
+        -1.35054713575199,
+        -0.20465494762887512
+      ],
+      "document_origin": "mixed",
+      "year": 1997,
+      "title": "Electron diffraction and computer modeling studies of the crystal structure of poly(butylene terephthalate) α-form single crystals",
+      "all_scene_labels": "S01;S03;S05;S14;S16",
+      "image_path": "benchmark/rendered_png_300dpi/T0021__F010-D01__p0015.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0021__F010-D01__p0015.pdf",
+      "png_sha256": "b6e5b862dbaa4eb4484f450495e66d05aad4a3906dbb35c9c3b2029dc1476911"
+    },
+    {
+      "selection_id": "T0022",
+      "paper_id": "F051",
+      "document_id": "F051-D01",
+      "cluster_id": "C01",
+      "silhouette": 0.16979516088528915,
+      "pca_coordinates": [
+        0.46203506606993894,
+        -0.39401455479283515
+      ],
+      "document_origin": "mixed",
+      "year": 1995,
+      "title": "X-ray Structure Analysis of an Aromatic Polyimide",
+      "all_scene_labels": "S02;S03;S06;S12;S14;S17;S18",
+      "image_path": "benchmark/rendered_png_300dpi/T0022__F051-D01__p0003.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0022__F051-D01__p0003.pdf",
+      "png_sha256": "b8f9b31e92065e98e42b91655c7b284b4a218f8ab1731fb484ab44d2341a8321"
+    },
+    {
+      "selection_id": "T0023",
+      "paper_id": "F054",
+      "document_id": "F054-D01",
+      "cluster_id": "C02",
+      "silhouette": 0.021479840022416735,
+      "pca_coordinates": [
+        0.03750201305998195,
+        0.1402143322428844
+      ],
+      "document_origin": "mixed",
+      "year": 1969,
+      "title": "Structural Studies of the Optically Active and Racemic Poly(propylene sulfides)",
+      "all_scene_labels": "S02;S03;S06;S07;S11;S14;S17;S18",
+      "image_path": "benchmark/rendered_png_300dpi/T0023__F054-D01__p0005.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0023__F054-D01__p0005.pdf",
+      "png_sha256": "a3724bed6ef1eaeece3df63fb229ce5b04f725bf08a64ff2f9850854db1ace8c"
+    },
+    {
+      "selection_id": "T0024",
+      "paper_id": "F055",
+      "document_id": "F055-D01",
+      "cluster_id": "C02",
+      "silhouette": 0.32886674399429583,
+      "pca_coordinates": [
+        -0.9941141711897239,
+        -0.06522497281202383
+      ],
+      "document_origin": "mixed",
+      "year": 1983,
+      "title": "Poly(ethylene sulfide): Reevaluation of the electron diffraction structure analysis",
+      "all_scene_labels": "S01;S03;S05;S08;S09;S10;S14;S16",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0024__F055-D01__p0004.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0024__F055-D01__p0004.pdf",
+      "png_sha256": "ef13704b0539f0c08a229ee39e4d2d10382d6581dfb07fe35d0cff3422458473"
+    },
+    {
+      "selection_id": "T0025",
+      "paper_id": "F061",
+      "document_id": "F061-D01",
+      "cluster_id": "C01",
+      "silhouette": 0.2792548251921347,
+      "pca_coordinates": [
+        0.8534183391543368,
+        -0.1746750138385283
+      ],
+      "document_origin": "mixed",
+      "year": 1992,
+      "title": "X-ray structure analysis of a thermoplastic polyimide",
+      "all_scene_labels": "S01;S03;S06;S12;S13;S14;S16;S18",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0025__F061-D01__p0003.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0025__F061-D01__p0003.pdf",
+      "png_sha256": "2a6922d56817044f9711b25b5e45e4d99f62be9d5eb961362f5ba1ea828d4d72"
+    },
+    {
+      "selection_id": "T0026",
+      "paper_id": "F062",
+      "document_id": "F062-D01",
+      "cluster_id": "C01",
+      "silhouette": 0.23111648253439732,
+      "pca_coordinates": [
+        0.80392133554933,
+        0.0327218596004312
+      ],
+      "document_origin": "mixed",
+      "year": 1982,
+      "title": "Structural studies of poly(ethylenimine). 2. Double-stranded helical chains in the anhydrate",
+      "all_scene_labels": "S01;S03;S06;S12;S14;S16;S18",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0026__F062-D01__p0002.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0026__F062-D01__p0002.pdf",
+      "png_sha256": "4e9b0e209d834ad5d07b172cdcf5cda468ce85548c827602a6b6846dc95a5ce1"
+    },
+    {
+      "selection_id": "T0027",
+      "paper_id": "K01",
+      "document_id": "K01-D01",
+      "cluster_id": "C01",
+      "silhouette": 0.053799899307341276,
+      "pca_coordinates": [
+        0.19803266897523078,
+        -0.12202710106520384
+      ],
+      "document_origin": "mixed",
+      "year": 1971,
+      "title": "Crystal Structure of Alpha Poly-p-Xylylene",
+      "all_scene_labels": "S01;S03;S06;S14;S18",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0027__K01-D01__p0007.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0027__K01-D01__p0007.pdf",
+      "png_sha256": "121269848aa04ba13ca452e27ea264fdd5fb1cd258ca23ef89081ab49a094b19"
+    },
+    {
+      "selection_id": "T0028",
+      "paper_id": "M01",
+      "document_id": "M01-D01",
+      "cluster_id": "C02",
+      "silhouette": 0.2520158553263492,
+      "pca_coordinates": [
+        -0.6358710330820311,
+        0.5295553636510194
+      ],
+      "document_origin": "mixed",
+      "year": 1988,
+      "title": "Crystal Structure of Drawn Polythiophene Film",
+      "all_scene_labels": "S01;S03;S05;S14;S16;S17",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0028__M01-D01__p0004.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0028__M01-D01__p0004.pdf",
+      "png_sha256": "f2a985fa868a95866f769bfb3664af5149ce27572423df3394473bdebc302beb"
+    },
+    {
+      "selection_id": "T0029",
+      "paper_id": "M02",
+      "document_id": "M02-D01",
+      "cluster_id": "C02",
+      "silhouette": 0.272307987391939,
+      "pca_coordinates": [
+        -0.6004875398899131,
+        -0.3066409833170842
+      ],
+      "document_origin": "mixed",
+      "year": 1981,
+      "title": "Pyroelectric response and crystal structure of nylon 11",
+      "all_scene_labels": "S01;S03;S06;S14;S16",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0029__M02-D01__p0003.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0029__M02-D01__p0003.pdf",
+      "png_sha256": "1becc3dec206cbad23cc649b97a81d585856f64bbb2d962f233f4cb5de4c93db"
+    },
+    {
+      "selection_id": "T0030",
+      "paper_id": "M03",
+      "document_id": "M03-D01",
+      "cluster_id": "C02",
+      "silhouette": 0.11874469627219462,
+      "pca_coordinates": [
+        -0.27221105701506265,
+        0.25203817267638995
+      ],
+      "document_origin": "mixed",
+      "year": 1977,
+      "title": "A high-pressure x-ray study of Nylon 11",
+      "all_scene_labels": "S01;S03;S06;S12;S14;S17;S18",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0030__M03-D01__p0005.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0030__M03-D01__p0005.pdf",
+      "png_sha256": "2918af12ac0cb9ee36596360773356f1ddfdaa2fcacdbaa3dbcd33f7570237c9"
+    },
+    {
+      "selection_id": "T0031",
+      "paper_id": "F016",
+      "document_id": "F016-D01",
+      "cluster_id": "C02",
+      "silhouette": 0.20672031178918399,
+      "pca_coordinates": [
+        -0.6436525806908269,
+        -0.22490689430259594
+      ],
+      "document_origin": "scan",
+      "year": 1947,
+      "title": "The crystal structures of two polyamides (‘nylons’)",
+      "all_scene_labels": "S01;S04;S05;S17;S18",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0031__F016-D01__p0013.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0031__F016-D01__p0013.pdf",
+      "png_sha256": "b514c8e6d3306e2a34a0cb737453f64d3d06682416e0bd6cc80bccc225c2d740"
+    },
+    {
+      "selection_id": "T0033",
+      "paper_id": "F016",
+      "document_id": "F016-D01",
+      "cluster_id": "C01",
+      "silhouette": -0.016358079561307814,
+      "pca_coordinates": [
+        0.11208453892020387,
+        0.5832939951481052
+      ],
+      "document_origin": "scan",
+      "year": 1947,
+      "title": "The crystal structures of two polyamides (‘nylons’)",
+      "all_scene_labels": "S01;S04;S05;S17;S18",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0033__F016-D01__p0025.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0033__F016-D01__p0025.pdf",
+      "png_sha256": "539fd9afad7a1fbe0926744ee7a2c1796b47264d4895d309f32a158ee28aa08a"
+    },
+    {
+      "selection_id": "T0034",
+      "paper_id": "F016",
+      "document_id": "F016-D01",
+      "cluster_id": "C02",
+      "silhouette": 0.19360049430719506,
+      "pca_coordinates": [
+        -0.39966031454924805,
+        0.03625373109124352
+      ],
+      "document_origin": "scan",
+      "year": 1947,
+      "title": "The crystal structures of two polyamides (‘nylons’)",
+      "all_scene_labels": "S01;S04;S06;S12;S15;S18",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0034__F016-D01__p0028.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0034__F016-D01__p0028.pdf",
+      "png_sha256": "4b9cda771ac9edef8fd2b1c1c3e460150bb8443ca3f9f54ae476f04a96dadb86"
+    },
+    {
+      "selection_id": "T0035",
+      "paper_id": "F017",
+      "document_id": "F017-D01",
+      "cluster_id": "C01",
+      "silhouette": 0.24294657889527957,
+      "pca_coordinates": [
+        1.0325676035159042,
+        0.00018906964873712377
+      ],
+      "document_origin": "mixed",
+      "year": 1973,
+      "title": "Structural Studies of Polyethers, (-(CH2)m-O-)n. X. Crystal Structure of Poly(ethylene oxide)",
+      "all_scene_labels": "S01;S03;S04;S05;S06;S12;S14;S18",
+      "image_path": "benchmark/rendered_png_300dpi/T0035__F017-D01__p0002.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0035__F017-D01__p0002.pdf",
+      "png_sha256": "5024cc94bbed211d698432fba6fc84e0556c4c4bde5dda941585bd6e00950ecd"
+    },
+    {
+      "selection_id": "T0036",
+      "paper_id": "F035",
+      "document_id": "F035-D01",
+      "cluster_id": "C01",
+      "silhouette": 0.27071475185994026,
+      "pca_coordinates": [
+        0.8834282347142978,
+        -0.06901195034309267
+      ],
+      "document_origin": "mixed",
+      "year": 1973,
+      "title": "Crystal Structure of Poly(vinyl chloride) Single Crystals",
+      "all_scene_labels": "S01;S03;S04;S05;S12;S14",
+      "image_path": "benchmark/rendered_png_300dpi/T0036__F035-D01__p0002.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0036__F035-D01__p0002.pdf",
+      "png_sha256": "f088cfe7f097b91ce0a30377f48125a58603b4f8ce6434dd30eb32d6c767e7c3"
+    },
+    {
+      "selection_id": "T0037",
+      "paper_id": "F054",
+      "document_id": "F054-D01",
+      "cluster_id": "C01",
+      "silhouette": 0.28303293519857375,
+      "pca_coordinates": [
+        0.9502677314058261,
+        0.24371407087918165
+      ],
+      "document_origin": "mixed",
+      "year": 1969,
+      "title": "Structural Studies of the Optically Active and Racemic Poly(propylene sulfides)",
+      "all_scene_labels": "S01;S03;S04;S05;S12;S18",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0037__F054-D01__p0002.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0037__F054-D01__p0002.pdf",
+      "png_sha256": "84a9421dac09120e7a1257ec5ff1cb58223ea78749f13b9086459683b6cc2a71"
+    },
+    {
+      "selection_id": "T0038",
+      "paper_id": "F082",
+      "document_id": "F082-D01",
+      "cluster_id": "C01",
+      "silhouette": 0.23382561987344658,
+      "pca_coordinates": [
+        0.9754357159074605,
+        -0.5247130875091421
+      ],
+      "document_origin": "mixed",
+      "year": 1971,
+      "title": "Crystal Structure of Isotactic Poly(trans-1,4-penta-1,3-diene)",
+      "all_scene_labels": "S01;S03;S04;S05;S06;S07;S09;S10;S12;S14;S15;S17;S18",
+      "image_path": "benchmark/images/T0038__F082-D01__p0003.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0038__F082-D01__p0003.pdf",
+      "png_sha256": "7e664c413314ec2f6e3ca1df3e7217a540ca4e8977bab9a829948a80b4b91217"
+    },
+    {
+      "selection_id": "T0039",
+      "paper_id": "F002",
+      "document_id": "F002-D01",
+      "cluster_id": "C02",
+      "silhouette": 0.24164118892335879,
+      "pca_coordinates": [
+        -0.5501358062707,
+        0.44682566163186277
+      ],
+      "document_origin": "scan",
+      "year": 1957,
+      "title": "The crystal structure of α-chitin (poly-N-acetyl-D-glucosamine)",
+      "all_scene_labels": "S01;S05;S14",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0039__F002-D01__p0007.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0039__F002-D01__p0007.pdf",
+      "png_sha256": "1f68fa856de6fdf91a6a576babc35f7f4bc78eb3904636d42e21acec926cc84c"
+    },
+    {
+      "selection_id": "T0040",
+      "paper_id": "F015",
+      "document_id": "F015-D01",
+      "cluster_id": "C02",
+      "silhouette": 0.10336259661008636,
+      "pca_coordinates": [
+        0.01714166444753828,
+        0.4074123284569939
+      ],
+      "document_origin": "scan",
+      "year": 1955,
+      "title": "The crystal structure of polycaproamide: Nylon 6",
+      "all_scene_labels": "S01;S05;S12;S16;S18",
+      "image_path": "benchmark/rendered_png_300dpi/T0040__F015-D01__p0018.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0040__F015-D01__p0018.pdf",
+      "png_sha256": "00405ba74d9c1ebca0da03e4ac37f9a42df3ec6d39dc5f93ca2d686eea85071b"
+    },
+    {
+      "selection_id": "T0041",
+      "paper_id": "F018",
+      "document_id": "F018-D01",
+      "cluster_id": "C02",
+      "silhouette": 0.19425132569080938,
+      "pca_coordinates": [
+        -0.2374491483520358,
+        -0.019756702629470966
+      ],
+      "document_origin": "scan",
+      "year": 1963,
+      "title": "Crystal structure of a new form of polyoxymethylene",
+      "all_scene_labels": "S01;S05;S14;S16;S18",
+      "image_path": "benchmark/rendered_png_300dpi/T0041__F018-D01__p0004.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0041__F018-D01__p0004.pdf",
+      "png_sha256": "95716b82b85aca9c7b2a2686c92ed7478c171a8082bcabf1355fa23636b6c245"
+    },
+    {
+      "selection_id": "T0042",
+      "paper_id": "F020",
+      "document_id": "F020-D01",
+      "cluster_id": "C02",
+      "silhouette": 0.0900178696122412,
+      "pca_coordinates": [
+        -0.029344348374639742,
+        -0.04001656515650639
+      ],
+      "document_origin": "scan",
+      "year": 1972,
+      "title": "Crystal Structures of Three Crystalline Forms of Poly(vinylidene fluoride)",
+      "all_scene_labels": "S01;S05;S08;S12;S17;S18",
+      "image_path": "benchmark/rendered_png_300dpi/T0042__F020-D01__p0006.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0042__F020-D01__p0006.pdf",
+      "png_sha256": "354d56ea78ad16e5abb0ca4decc14aeb53ce27e7c9fc9ae5583e18c5d9ccb0ab"
+    },
+    {
+      "selection_id": "T0043",
+      "paper_id": "F024",
+      "document_id": "F024-D01",
+      "cluster_id": "C02",
+      "silhouette": 0.0800922171858472,
+      "pca_coordinates": [
+        -0.053461272252818624,
+        -0.5371233448966674
+      ],
+      "document_origin": "scan",
+      "year": 1960,
+      "title": "The crystal structure of cis 1,4 polybutadiene",
+      "all_scene_labels": "S01;S05;S12;S16;S17",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0043__F024-D01__p0001.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0043__F024-D01__p0001.pdf",
+      "png_sha256": "f9b7366fbaff49b58de19a07b267cba05582eb97a205c971d5e673787a2e7186"
+    },
+    {
+      "selection_id": "T0044",
+      "paper_id": "F026",
+      "document_id": "F026-D01",
+      "cluster_id": "C02",
+      "silhouette": 0.26497301615521823,
+      "pca_coordinates": [
+        -1.1837676574084084,
+        -0.31987084319219516
+      ],
+      "document_origin": "native",
+      "year": 2009,
+      "title": "Crystal Structure of A-amylose: A Revisit from Synchrotron Microdiffraction Analysis of Single Crystals",
+      "all_scene_labels": "S02;S05",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0044__F026-D01__p0001.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0044__F026-D01__p0001.pdf",
+      "png_sha256": "060bcd1796660e4d3b4ce89a5fa6c8e1cf5e05407cfca3a0cbc14b769eefcf38"
+    },
+    {
+      "selection_id": "T0045",
+      "paper_id": "F032",
+      "document_id": "F032-D01",
+      "cluster_id": "C02",
+      "silhouette": 0.3056165014414743,
+      "pca_coordinates": [
+        -0.8184047310373337,
+        0.10899344337268516
+      ],
+      "document_origin": "scan",
+      "year": 1973,
+      "title": "The crystal structure of polylauryllactam (nylon 12)",
+      "all_scene_labels": "S01;S05;S12;S14;S18",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0045__F032-D01__p0007.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0045__F032-D01__p0007.pdf",
+      "png_sha256": "66b68fdf7da30aee50e3e8c3c0cbfe6c6da16bd1405a25ec7a5d8462fb99bde8"
+    },
+    {
+      "selection_id": "T0046",
+      "paper_id": "F052",
+      "document_id": "F052-D01",
+      "cluster_id": "C02",
+      "silhouette": 0.08180372343694102,
+      "pca_coordinates": [
+        0.04590573247408006,
+        0.16212160379899568
+      ],
+      "document_origin": "scan",
+      "year": 1966,
+      "title": "The crystal structure of isotactic poly (propylene oxide)",
+      "all_scene_labels": "S01;S05;S14;S18",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0046__F052-D01__p0003.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0046__F052-D01__p0003.pdf",
+      "png_sha256": "7a264c5a00978244bafacdd1cb2ae3b2971b8c2f7a1031126e6ff695c36f498e"
+    },
+    {
+      "selection_id": "T0047",
+      "paper_id": "F055",
+      "document_id": "F055-D01",
+      "cluster_id": "C02",
+      "silhouette": 0.1490691891446281,
+      "pca_coordinates": [
+        -0.09685805973932339,
+        0.467463772099272
+      ],
+      "document_origin": "mixed",
+      "year": 1983,
+      "title": "Poly(ethylene sulfide): Reevaluation of the electron diffraction structure analysis",
+      "all_scene_labels": "S01;S03;S05;S14;S16",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0047__F055-D01__p0009.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0047__F055-D01__p0009.pdf",
+      "png_sha256": "5f5814a2a19294db705b6734cd4dd09b53f36ae5d344a99785746c7c37ecc325"
+    },
+    {
+      "selection_id": "T0048",
+      "paper_id": "F058",
+      "document_id": "F058-D01",
+      "cluster_id": "C02",
+      "silhouette": 0.31362744777784185,
+      "pca_coordinates": [
+        -0.7622217643643412,
+        -0.029708118893985044
+      ],
+      "document_origin": "scan",
+      "year": 1974,
+      "title": "Structural Studies of Polyesters. VII. Molecular and Crystal Structures of Racemic Poly(β-ethyl-β-propiolactone)",
+      "all_scene_labels": "S01;S05;S14;S16;S18",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0048__F058-D01__p0006.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0048__F058-D01__p0006.pdf",
+      "png_sha256": "92f7278918f06f5659e24337746de58f172b29561c4fbe2addbfa5a30f7c51eb"
+    },
+    {
+      "selection_id": "T0049",
+      "paper_id": "F012",
+      "document_id": "F012-D01",
+      "cluster_id": "C01",
+      "silhouette": 0.2595343453965336,
+      "pca_coordinates": [
+        0.6976463416958285,
+        0.12198098978969145
+      ],
+      "document_origin": "native",
+      "year": 2023,
+      "title": "Crystal Structure of Poly(glycolic acid) β Form",
+      "all_scene_labels": "S02;S06;S12;S14;S18",
+      "image_path": "benchmark/rendered_png_300dpi/T0049__F012-D01__p0008.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0049__F012-D01__p0008.pdf",
+      "png_sha256": "d13d5238af8f15c47ffaaa033603d441365afa5aea9190c8468d9d7113fbf4b4"
+    },
+    {
+      "selection_id": "T0050",
+      "paper_id": "F021",
+      "document_id": "F021-D01",
+      "cluster_id": "C01",
+      "silhouette": 0.04928734760290408,
+      "pca_coordinates": [
+        0.24531063616461324,
+        0.21346722992256117
+      ],
+      "document_origin": "scan",
+      "year": 1991,
+      "title": "Crystal Structure of the α-Form of Syndiotactic Polystyrene",
+      "all_scene_labels": "S01;S06;S12;S13;S14;S16;S18",
+      "image_path": "benchmark/rendered_png_300dpi/T0050__F021-D01__p0002.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0050__F021-D01__p0002.pdf",
+      "png_sha256": "9e93fb601572a294718bfd6a47948736fb914a0731d601d235471cf964e0f7f6"
+    },
+    {
+      "selection_id": "T0051",
+      "paper_id": "F038",
+      "document_id": "F038-D01",
+      "cluster_id": "C01",
+      "silhouette": -0.0469910726151237,
+      "pca_coordinates": [
+        -0.04959550031049097,
+        -0.5591964345453507
+      ],
+      "document_origin": "native",
+      "year": 2001,
+      "title": "Crystal Structure of Poly(hexamethylene 2,6-naphthalate)",
+      "all_scene_labels": "S02;S06;S12;S13;S14;S16;S18",
+      "image_path": "benchmark/rendered_png_300dpi/T0051__F038-D01__p0004.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0051__F038-D01__p0004.pdf",
+      "png_sha256": "051ee8606b467a2396ce25c9ee7fc8ccaf84b29c22e8fae3f2935acacbb9ea4b"
+    },
+    {
+      "selection_id": "T0052",
+      "paper_id": "F045",
+      "document_id": "F045-D01",
+      "cluster_id": "C01",
+      "silhouette": 0.19627310910184068,
+      "pca_coordinates": [
+        0.6148046524567219,
+        0.0727760800381669
+      ],
+      "document_origin": "native",
+      "year": 2003,
+      "title": "Crystal Structure of Poly(trimethylene carbonate)",
+      "all_scene_labels": "S02;S06;S12;S14;S16;S18",
+      "image_path": "benchmark/images/T0052__F045-D01__p0001.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0052__F045-D01__p0001.pdf",
+      "png_sha256": "ce4bfe4f49d28657d6c76bacf79c96577e7624f3bce209b6b17bedee5b5447e9"
+    },
+    {
+      "selection_id": "T0053",
+      "paper_id": "F047",
+      "document_id": "F047-D01",
+      "cluster_id": "C01",
+      "silhouette": 0.21136434813918273,
+      "pca_coordinates": [
+        0.5295795168095359,
+        -0.17838222282391505
+      ],
+      "document_origin": "native",
+      "year": 2005,
+      "title": "The crystal structure of poly(2,6-naphthalenebenzobisthiazole)",
+      "all_scene_labels": "S02;S06;S12;S14;S16;S17;S18",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0053__F047-D01__p0005.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0053__F047-D01__p0005.pdf",
+      "png_sha256": "c09540cf4205a0beb068f581aa1fd72b8bde4208f0ad2737af7dcb80e6ad8471"
+    },
+    {
+      "selection_id": "T0054",
+      "paper_id": "F053",
+      "document_id": "F053-D01",
+      "cluster_id": "C02",
+      "silhouette": 0.26433293013674,
+      "pca_coordinates": [
+        -0.595906166271822,
+        0.24285235419414877
+      ],
+      "document_origin": "scan",
+      "year": 1970,
+      "title": "The crystal structure of isotactic polyepichlorohydrin",
+      "all_scene_labels": "S01;S06;S08;S14;S18",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0054__F053-D01__p0004.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0054__F053-D01__p0004.pdf",
+      "png_sha256": "e7941bbe2e2119283a755cf3a7df610ce0a6aceb6885157ba95be9a27b30133b"
+    },
+    {
+      "selection_id": "T0055",
+      "paper_id": "F056",
+      "document_id": "F056-D01",
+      "cluster_id": "C01",
+      "silhouette": 0.2540056198979796,
+      "pca_coordinates": [
+        0.7275278388047691,
+        -0.05112713597992539
+      ],
+      "document_origin": "native",
+      "year": 1998,
+      "title": "Crystal Structure of Poly(tert-Butylethylene sulfide):  A Reappraisal in the Light of Frustration",
+      "all_scene_labels": "S02;S06;S12;S15;S16;S18",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0055__F056-D01__p0001.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0055__F056-D01__p0001.pdf",
+      "png_sha256": "30cfade85e18506759334ed25c463e82d71eac4653c962305d823f28f8521b3b"
+    },
+    {
+      "selection_id": "T0056",
+      "paper_id": "F062",
+      "document_id": "F062-D01",
+      "cluster_id": "C01",
+      "silhouette": 0.1719712652801317,
+      "pca_coordinates": [
+        0.5056393144363531,
+        -0.053309985192954455
+      ],
+      "document_origin": "mixed",
+      "year": 1982,
+      "title": "Structural studies of poly(ethylenimine). 2. Double-stranded helical chains in the anhydrate",
+      "all_scene_labels": "S02;S03;S06;S12;S14;S16;S17;S18",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0056__F062-D01__p0005.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0056__F062-D01__p0005.pdf",
+      "png_sha256": "9e4df73b508426e22b875929b5695dcaf50de20e5f2627e8875863c178b84167"
+    },
+    {
+      "selection_id": "T0057",
+      "paper_id": "F066",
+      "document_id": "F066-D01",
+      "cluster_id": "C01",
+      "silhouette": 0.25101391560521874,
+      "pca_coordinates": [
+        0.7691167841349843,
+        0.03751742146021322
+      ],
+      "document_origin": "scan",
+      "year": 1989,
+      "title": "The structure of γ-polypivalolactone: a combined analysis of single-crystal electron diffraction data and powder X-ray diffraction profiles with the Rietveld method",
+      "all_scene_labels": "S01;S06;S12;S14;S16;S18",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0057__F066-D01__p0006.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0057__F066-D01__p0006.pdf",
+      "png_sha256": "3f93cea970b7f53e2ea43a2550f7756f7dcb967412b42147f631b30e06c5b4c0"
+    },
+    {
+      "selection_id": "T0058",
+      "paper_id": "M01",
+      "document_id": "M01-D01",
+      "cluster_id": "C02",
+      "silhouette": 0.21774185539935653,
+      "pca_coordinates": [
+        -0.37622576543339653,
+        -0.26100267933111154
+      ],
+      "document_origin": "mixed",
+      "year": 1988,
+      "title": "Crystal Structure of Drawn Polythiophene Film",
+      "all_scene_labels": "S01;S03;S06;S14;S16",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0058__M01-D01__p0006.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0058__M01-D01__p0006.pdf",
+      "png_sha256": "578c7065fe71c7c9b39d0d338a40819b5711cb4674be2411d004498d4caed964"
+    },
+    {
+      "selection_id": "T0059",
+      "paper_id": "F004",
+      "document_id": "F004-D01",
+      "cluster_id": "C01",
+      "silhouette": 0.18584449347868776,
+      "pca_coordinates": [
+        0.7200423231085271,
+        0.33844071576588697
+      ],
+      "document_origin": "scan",
+      "year": 1994,
+      "title": "Direct determination of polymer crystal structures by electron crystallography – isotactic poly(1-butene), form (III)",
+      "all_scene_labels": "S01;S06;S07;S14;S16;S17;S18",
+      "image_path": "benchmark/rendered_png_300dpi/T0059__F004-D01__p0006.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0059__F004-D01__p0006.pdf",
+      "png_sha256": "5d7506da51d256fb022bcbb82b1b832b091c436598c5f438ffa36b1b35c5352e"
+    },
+    {
+      "selection_id": "T0060",
+      "paper_id": "F008",
+      "document_id": "F008-D01",
+      "cluster_id": "C01",
+      "silhouette": 0.19782278422660254,
+      "pca_coordinates": [
+        0.5962489541881922,
+        -0.4210266976860641
+      ],
+      "document_origin": "native",
+      "year": 2006,
+      "title": "A low symmetry structure of isotactic poly(4-methyl-pentene-1), Form II. An illustration of the impact of chain folding on polymer crystal structure and unit-cell symmetry",
+      "all_scene_labels": "S02;S06;S07;S12;S13;S14;S16;S18",
+      "image_path": "benchmark/images/T0060__F008-D01__p0013.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0060__F008-D01__p0013.pdf",
+      "png_sha256": "155f8d15ce5b866b9a9b1a0951806280e3e0d9ab1c2f8737c9615b553b1812ce"
+    },
+    {
+      "selection_id": "T0061",
+      "paper_id": "F013",
+      "document_id": "F013-D02",
+      "cluster_id": "C01",
+      "silhouette": 0.1230910783791452,
+      "pca_coordinates": [
+        0.3518382583648696,
+        -0.516677300696158
+      ],
+      "document_origin": "native",
+      "year": 2019,
+      "title": "X-ray Crystal Structure Analysis of Poly(3-hydroxybutyrate) β-Form and the Proposition of a Mechanism of the Stress-Induced α-to-β Phase Transition",
+      "all_scene_labels": "S02;S06;S07;S12;S13;S14;S18",
+      "image_path": "benchmark/rendered_png_300dpi/T0061__F013-D02__p0010.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0061__F013-D02__p0010.pdf",
+      "png_sha256": "ec66e1e0c91658ca6bc996eb62af9d9758074fb29dd31e5ba032b4e7dc162ed3"
+    },
+    {
+      "selection_id": "T0062",
+      "paper_id": "F021",
+      "document_id": "F021-D01",
+      "cluster_id": "C02",
+      "silhouette": 0.055748581027183546,
+      "pca_coordinates": [
+        0.016517054205761206,
+        -0.18786936029680662
+      ],
+      "document_origin": "scan",
+      "year": 1991,
+      "title": "Crystal Structure of the α-Form of Syndiotactic Polystyrene",
+      "all_scene_labels": "S01;S06;S07;S08;S12;S14;S16;S18",
+      "image_path": "benchmark/rendered_png_300dpi/T0062__F021-D01__p0006.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0062__F021-D01__p0006.pdf",
+      "png_sha256": "e680c66b97561401f5539625255cb1bb476d02b4eb8d59fc6ce22c0804268993"
+    },
+    {
+      "selection_id": "T0063",
+      "paper_id": "F023",
+      "document_id": "F023-D01",
+      "cluster_id": "C02",
+      "silhouette": 0.19832607664353522,
+      "pca_coordinates": [
+        -0.4913827329827399,
+        -0.46268346202459326
+      ],
+      "document_origin": "native",
+      "year": 2012,
+      "title": "Experimentally- and theoretically-evaluated ultimate 3-dimensional elastic constants of trans-1,4-polyisoprene α and β crystalline forms on the basis of the newly-refined crystal structure information",
+      "all_scene_labels": "S02;S06;S07;S13;S14;S16;S18",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0063__F023-D01__p0010.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0063__F023-D01__p0010.pdf",
+      "png_sha256": "852d105d69c6f8fc017d1c581ef54c88eed4cd1c5e7a782172dd6b9a1d59e6bb"
+    },
+    {
+      "selection_id": "T0064",
+      "paper_id": "F025",
+      "document_id": "F025-D01",
+      "cluster_id": "C01",
+      "silhouette": 0.062244718999021786,
+      "pca_coordinates": [
+        0.22178649876188855,
+        -0.07532051548794087
+      ],
+      "document_origin": "native",
+      "year": 2002,
+      "title": "Crystal Structure and Hydrogen-Bonding System in Cellulose Iβ from Synchrotron X-ray and Neutron Fiber Diffraction",
+      "all_scene_labels": "S02;S06;S07;S12;S14;S18",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0064__F025-D01__p0006.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0064__F025-D01__p0006.pdf",
+      "png_sha256": "eacd2562f694ce0e0bea274c4f0a7e71a2e26129d00271b4e7e31df82795464b"
+    },
+    {
+      "selection_id": "T0065",
+      "paper_id": "F041",
+      "document_id": "F041-D01",
+      "cluster_id": "C01",
+      "silhouette": -0.024852562619412797,
+      "pca_coordinates": [
+        0.13177964358615457,
+        -0.05273906658903535
+      ],
+      "document_origin": "native",
+      "year": 2004,
+      "title": "Crystal structure identification of poly(trimethylene 2,6-naphthalate) β-form crystal by X-ray diffraction and molecular modeling",
+      "all_scene_labels": "S02;S06;S07;S12;S14;S16",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0065__F041-D01__p0004.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0065__F041-D01__p0004.pdf",
+      "png_sha256": "3a1a01563f53895e3534075d3b5d02312b52783b12e56f4309dc56ca8539af27"
+    },
+    {
+      "selection_id": "T0066",
+      "paper_id": "F047",
+      "document_id": "F047-D01",
+      "cluster_id": "C02",
+      "silhouette": 0.21302740078367502,
+      "pca_coordinates": [
+        -0.3800533860699963,
+        0.045415415045480585
+      ],
+      "document_origin": "native",
+      "year": 2005,
+      "title": "The crystal structure of poly(2,6-naphthalenebenzobisthiazole)",
+      "all_scene_labels": "S02;S06;S07;S12;S13;S14;S16;S18",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0066__F047-D01__p0003.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0066__F047-D01__p0003.pdf",
+      "png_sha256": "82a3d6dd72931bac0c5890e28cc52036077136cb3c0c6d8bf64d83577970a9a1"
+    },
+    {
+      "selection_id": "T0067",
+      "paper_id": "F056",
+      "document_id": "F056-D01",
+      "cluster_id": "C01",
+      "silhouette": 0.1461231835624743,
+      "pca_coordinates": [
+        0.36212618205644986,
+        -0.5180714651771329
+      ],
+      "document_origin": "native",
+      "year": 1998,
+      "title": "Crystal Structure of Poly(tert-Butylethylene sulfide):  A Reappraisal in the Light of Frustration",
+      "all_scene_labels": "S02;S06;S07;S12;S14;S16;S18",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0067__F056-D01__p0006.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0067__F056-D01__p0006.pdf",
+      "png_sha256": "236c785e1a92c948ce866ff29a82c081329f9aa87a92e81eb5235adbcfa3c4c0"
+    },
+    {
+      "selection_id": "T0068",
+      "paper_id": "F070",
+      "document_id": "F070-D01",
+      "cluster_id": "C02",
+      "silhouette": 0.11523618933478617,
+      "pca_coordinates": [
+        -0.0823136580059176,
+        0.0019523005932396544
+      ],
+      "document_origin": "scan",
+      "year": 1989,
+      "title": "Crystal structure of poly(p-benzamide).",
+      "all_scene_labels": "S01;S06;S07;S12;S14",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0068__F070-D01__p0004.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0068__F070-D01__p0004.pdf",
+      "png_sha256": "b5fc131de7e12b8c73d2571a47d44eff8a0002e79c1dc2cbc5e7bc6a3bfaad61"
+    },
+    {
+      "selection_id": "T0069",
+      "paper_id": "F002",
+      "document_id": "F002-D01",
+      "cluster_id": "C02",
+      "silhouette": 0.3106984360681341,
+      "pca_coordinates": [
+        -0.8385538611261611,
+        0.2053597279011128
+      ],
+      "document_origin": "scan",
+      "year": 1957,
+      "title": "The crystal structure of α-chitin (poly-N-acetyl-D-glucosamine)",
+      "all_scene_labels": "S01;S05;S08;S09;S14;S16",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0069__F002-D01__p0004.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0069__F002-D01__p0004.pdf",
+      "png_sha256": "0c4e5ac427816ffe6a0fbc422096a9f0c96df82a0f1feaf1aa0585e42314523a"
+    },
+    {
+      "selection_id": "T0070",
+      "paper_id": "F011",
+      "document_id": "F011-D01",
+      "cluster_id": "C02",
+      "silhouette": 0.2663766413975817,
+      "pca_coordinates": [
+        -0.38613019358494155,
+        0.18130106252367353
+      ],
+      "document_origin": "native",
+      "year": 2011,
+      "title": "Crystal Structure Analysis of Poly( l -lactic Acid) α Form On the basis of the 2-Dimensional Wide-Angle Synchrotron X-ray and Neutron Diffraction Measurements",
+      "all_scene_labels": "S02;S06;S08;S12;S17;S18",
+      "image_path": "benchmark/rendered_png_300dpi/T0070__F011-D01__p0005.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0070__F011-D01__p0005.pdf",
+      "png_sha256": "6ef5e660eb31d9416b5d3d49ced72701c965ad1ea6ee5fb846a48887ec50c2e0"
+    },
+    {
+      "selection_id": "T0071",
+      "paper_id": "F028",
+      "document_id": "F028-D02",
+      "cluster_id": "C02",
+      "silhouette": 0.2907905878533882,
+      "pca_coordinates": [
+        -0.7286467156701648,
+        0.08317378415462932
+      ],
+      "document_origin": "native",
+      "year": 2012,
+      "title": "A Strategy for Revealing the Packing in Semicrystalline π‐Conjugated Polymers: Crystal Structure of Bulk Poly‐3‐hexyl‐thiophene (P3HT)",
+      "all_scene_labels": "S02;S05;S08;S12;S14;S16;S18",
+      "image_path": "benchmark/rendered_png_300dpi/T0071__F028-D02__p0005.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0071__F028-D02__p0005.pdf",
+      "png_sha256": "0b5d117cae619df601e16a1072ebcf91880c22f57b4780deb218787af53e45d9"
+    },
+    {
+      "selection_id": "T0072",
+      "paper_id": "F029",
+      "document_id": "F029-D01",
+      "cluster_id": "C02",
+      "silhouette": 0.2764035986920506,
+      "pca_coordinates": [
+        -0.6725961629957276,
+        0.43736526469780973
+      ],
+      "document_origin": "native",
+      "year": 2010,
+      "title": "Structural Model of Regioregular Poly(3-hexylthiophene) Obtained by Electron Diffraction Analysis",
+      "all_scene_labels": "S02;S05;S08;S09;S12;S16;S18",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0072__F029-D01__p0007.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0072__F029-D01__p0007.pdf",
+      "png_sha256": "ae8f091bcfbe6efe59d27299ba282ebd91e087374a27a9e32834de35f6eee483"
+    },
+    {
+      "selection_id": "T0073",
+      "paper_id": "F031",
+      "document_id": "F031-D02",
+      "cluster_id": "C02",
+      "silhouette": 0.3003557611365258,
+      "pca_coordinates": [
+        -1.5270137278331188,
+        -0.07821270074204048
+      ],
+      "document_origin": "native",
+      "year": 2016,
+      "title": "X‐ray crystal structure of anhydrous chitosan at atomic resolution",
+      "all_scene_labels": "S02;S06;S08;S16",
+      "image_path": "benchmark/rendered_png_300dpi/T0073__F031-D02__p0002.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0073__F031-D02__p0002.pdf",
+      "png_sha256": "bfd334d3e24685cad8efad4c47cba38c8402214481b3e5c69e47f2ea95112fc7"
+    },
+    {
+      "selection_id": "T0074",
+      "paper_id": "F034",
+      "document_id": "F034-D01",
+      "cluster_id": "C02",
+      "silhouette": 0.07173986164972183,
+      "pca_coordinates": [
+        -0.015863001844295305,
+        -0.12865364621261205
+      ],
+      "document_origin": "scan",
+      "year": 1974,
+      "title": "X-ray diffraction study of poly(p-phenylene terephthalamide) fibres",
+      "all_scene_labels": "S01;S06;S08;S14;S16;S18",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0074__F034-D01__p0002.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0074__F034-D01__p0002.pdf",
+      "png_sha256": "1e37c8cfd84341ce5c9c1ac9cc6d7e6d4a929e6c9b35825fc06b5a5f088b72aa"
+    },
+    {
+      "selection_id": "T0075",
+      "paper_id": "F040",
+      "document_id": "F040-D01",
+      "cluster_id": "C01",
+      "silhouette": 0.1781062806084826,
+      "pca_coordinates": [
+        0.6079956784284847,
+        0.01977877877311095
+      ],
+      "document_origin": "scan",
+      "year": 1979,
+      "title": "The crystal structure of poly(trimethylene terephthalate) by X-ray and electron diffraction",
+      "all_scene_labels": "S01;S06;S08;S09;S14;S17;S18",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0075__F040-D01__p0003.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0075__F040-D01__p0003.pdf",
+      "png_sha256": "ae081a9dbd36e213ed483ccbcc876435af5d7f3b6c822c3d9f8f5aa025eb8a92"
+    },
+    {
+      "selection_id": "T0076",
+      "paper_id": "F057",
+      "document_id": "F057-D01",
+      "cluster_id": "C02",
+      "silhouette": 0.12423179486946691,
+      "pca_coordinates": [
+        -0.09791306226731948,
+        0.19435741200010948
+      ],
+      "document_origin": "scan",
+      "year": 1971,
+      "title": "Structural Studies of Polyesters. IV. Molecular and Crystal Structures of Poly(ethylene succinate) and Poly(ethylene oxalate)",
+      "all_scene_labels": "S01;S06;S07;S08;S09;S12;S14;S16;S17;S18",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0076__F057-D01__p0005.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0076__F057-D01__p0005.pdf",
+      "png_sha256": "d7afa050203a14445995dcc1e59a98ce8784dfc9fa0106d0fcb24dc1d2101ee2"
+    },
+    {
+      "selection_id": "T0077",
+      "paper_id": "F072",
+      "document_id": "F072-D01",
+      "cluster_id": "C02",
+      "silhouette": 0.2915261515744978,
+      "pca_coordinates": [
+        -0.801975514307254,
+        -0.22272133006954992
+      ],
+      "document_origin": "scan",
+      "year": 1988,
+      "title": "Molecular and Crystal Structure of Poly(vinylidene chloride)",
+      "all_scene_labels": "S01;S05;S08;S17;S18",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0077__F072-D01__p0007.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0077__F072-D01__p0007.pdf",
+      "png_sha256": "5647533f91eed1d362835e02ba0edacb27e862a495fb24f6e6121126b2081843"
+    },
+    {
+      "selection_id": "T0078",
+      "paper_id": "X19",
+      "document_id": "X19-D01",
+      "cluster_id": "C01",
+      "silhouette": 0.2384227147701164,
+      "pca_coordinates": [
+        0.6961238989460883,
+        -0.3784999297328574
+      ],
+      "document_origin": "scan",
+      "year": 1985,
+      "title": "Conformational features of bisphenol-A polycarbonate",
+      "all_scene_labels": "S01;S06;S08;S12;S14;S18",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0078__X19-D01__p0006.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0078__X19-D01__p0006.pdf",
+      "png_sha256": "625e5877204538223a7e351855da6257a2504c80ef272382fc24eab6f8849935"
+    },
+    {
+      "selection_id": "T0079",
+      "paper_id": "F003",
+      "document_id": "F003-D02",
+      "cluster_id": "C02",
+      "silhouette": 0.2159185554377539,
+      "pca_coordinates": [
+        -0.45573839906327346,
+        0.49395416699268907
+      ],
+      "document_origin": "native",
+      "year": 2018,
+      "title": "Structural Investigation of Poly(ethylene furanoate) Polymorphs",
+      "all_scene_labels": "S02;S05;S08;S09;S12;S14;S16;S18",
+      "image_path": "benchmark/images/T0079__F003-D02__p0006.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0079__F003-D02__p0006.pdf",
+      "png_sha256": "36c401ed7f799213d96d9b580ac2876dce09db8c8aeaa01eb84ec5c2406c585e"
+    },
+    {
+      "selection_id": "T0080",
+      "paper_id": "F006",
+      "document_id": "F006-D01",
+      "cluster_id": "C02",
+      "silhouette": 0.30187791063641534,
+      "pca_coordinates": [
+        -1.1372242292640256,
+        -0.1483184304683686
+      ],
+      "document_origin": "scan",
+      "year": 1975,
+      "title": "Low temperature crystal structure of polyethylene: Results from a neutron diffraction study and from potential energy calculations",
+      "all_scene_labels": "S01;S05;S09;S15;S16;S18",
+      "image_path": "benchmark/rendered_png_300dpi/T0080__F006-D01__p0004.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0080__F006-D01__p0004.pdf",
+      "png_sha256": "3cd606535c6fe116b537b11b793c7d77e0ac1dadbb1a10db68735b03ad0264ad"
+    },
+    {
+      "selection_id": "T0081",
+      "paper_id": "F014",
+      "document_id": "F014-D01",
+      "cluster_id": "C02",
+      "silhouette": 0.19400591772862102,
+      "pca_coordinates": [
+        -0.305769110063916,
+        0.028894822463781333
+      ],
+      "document_origin": "scan",
+      "year": 1970,
+      "title": "Structural Studies of Polyesters. III. Crystal Structure of Poly-ε-caprolactone",
+      "all_scene_labels": "S01;S06;S08;S09;S14;S15;S16;S18",
+      "image_path": "benchmark/rendered_png_300dpi/T0081__F014-D01__p0005.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0081__F014-D01__p0005.pdf",
+      "png_sha256": "c6ba593324df77062a9799195d764700d10fea9e170d2c5c301ec22b8af9931c"
+    },
+    {
+      "selection_id": "T0082",
+      "paper_id": "F027",
+      "document_id": "F027-D01",
+      "cluster_id": "C02",
+      "silhouette": 0.213876566949721,
+      "pca_coordinates": [
+        -0.329618288842042,
+        0.3150393450809769
+      ],
+      "document_origin": "scan",
+      "year": 1971,
+      "title": "The crystal structure of poly-p-phenylene sulphide",
+      "all_scene_labels": "S01;S06;S08;S09;S14;S16",
+      "image_path": "benchmark/rendered_png_300dpi/T0082__F027-D01__p0002.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0082__F027-D01__p0002.pdf",
+      "png_sha256": "e1804c2eb0c6a81051dd5b8b321dc911a09030a79af9af8aae6301a70a7400f6"
+    },
+    {
+      "selection_id": "T0083",
+      "paper_id": "F034",
+      "document_id": "F034-D01",
+      "cluster_id": "C02",
+      "silhouette": 0.07410592780763613,
+      "pca_coordinates": [
+        -0.0381545152611187,
+        0.30382944545388074
+      ],
+      "document_origin": "scan",
+      "year": 1974,
+      "title": "X-ray diffraction study of poly(p-phenylene terephthalamide) fibres",
+      "all_scene_labels": "S01;S06;S08;S09;S12;S14;S16;S18",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0083__F034-D01__p0004.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0083__F034-D01__p0004.pdf",
+      "png_sha256": "747c4bbefa503bdb169d35326b6e4039d8f662ca8042a4d03446b1994b96658a"
+    },
+    {
+      "selection_id": "T0084",
+      "paper_id": "F037",
+      "document_id": "F037-D01",
+      "cluster_id": "C01",
+      "silhouette": 0.026586480885805102,
+      "pca_coordinates": [
+        0.1579369166276461,
+        -0.19326353689749232
+      ],
+      "document_origin": "native",
+      "year": 2002,
+      "title": "Crystal structure of poly(pentamethylene 2,6-naphthalate)",
+      "all_scene_labels": "S02;S06;S07;S08;S09;S10;S12;S14;S15;S16",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0084__F037-D01__p0007.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0084__F037-D01__p0007.pdf",
+      "png_sha256": "2aa937bf58442983d9603f61f6313f35887bd3923858fcbe5c32a89c2f16aa22"
+    },
+    {
+      "selection_id": "T0085",
+      "paper_id": "F040",
+      "document_id": "F040-D01",
+      "cluster_id": "C01",
+      "silhouette": 0.2928450680833589,
+      "pca_coordinates": [
+        0.8456606754655059,
+        -0.17100923641181404
+      ],
+      "document_origin": "scan",
+      "year": 1979,
+      "title": "The crystal structure of poly(trimethylene terephthalate) by X-ray and electron diffraction",
+      "all_scene_labels": "S01;S06;S08;S09;S12;S14;S17;S18",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0085__F040-D01__p0005.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0085__F040-D01__p0005.pdf",
+      "png_sha256": "c96671d48022e378d72241d29e17f60f4b4cbb87dc76a0bd1f322ee4352ce782"
+    },
+    {
+      "selection_id": "T0086",
+      "paper_id": "F050",
+      "document_id": "F050-D01",
+      "cluster_id": "C01",
+      "silhouette": 0.06286539509906898,
+      "pca_coordinates": [
+        0.288592938129511,
+        0.0397808579965356
+      ],
+      "document_origin": "scan",
+      "year": 1994,
+      "title": "The crystal structure of isotactic poly(methyl methacrylate): packing-mode of double stranded helices",
+      "all_scene_labels": "S01;S05;S08;S09;S10;S12;S14;S16;S18",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0086__F050-D01__p0006.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0086__F050-D01__p0006.pdf",
+      "png_sha256": "9052ee61e9a3cb57eb8b0d6465258d23601bf07f67adbcd50ca3697372882fa8"
+    },
+    {
+      "selection_id": "T0087",
+      "paper_id": "F068",
+      "document_id": "F068-D01",
+      "cluster_id": "C02",
+      "silhouette": 0.14449926533376278,
+      "pca_coordinates": [
+        -0.09120725307389092,
+        0.045424017261536054
+      ],
+      "document_origin": "scan",
+      "year": 1977,
+      "title": "Crystal and molecular structure of cis-tactic poly-1-octenylene",
+      "all_scene_labels": "S01;S06;S08;S09;S12;S14;S16",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0087__F068-D01__p0003.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0087__F068-D01__p0003.pdf",
+      "png_sha256": "3375ab850a3da4750acc7064efaa6a584353db25eab0a4145738ffde2b4de764"
+    },
+    {
+      "selection_id": "T0088",
+      "paper_id": "F075",
+      "document_id": "F075-D01",
+      "cluster_id": "C01",
+      "silhouette": 0.14570488635585782,
+      "pca_coordinates": [
+        0.4516932187651782,
+        0.30412927072411233
+      ],
+      "document_origin": "scan",
+      "year": 1960,
+      "title": "Crystal Structure of Poly-ortho-Fluorostyrene",
+      "all_scene_labels": "S01;S05;S08;S09;S14",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0088__F075-D01__p0010.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0088__F075-D01__p0010.pdf",
+      "png_sha256": "1f9d1fc7ec1c6560872c274eb33dfc0d4cf1fe180622469ba9aebf717c9e7230"
+    },
+    {
+      "selection_id": "T0089",
+      "paper_id": "F081",
+      "document_id": "F081-D01",
+      "cluster_id": "C02",
+      "silhouette": 0.221067723149601,
+      "pca_coordinates": [
+        -0.4251031095344348,
+        0.755390552742307
+      ],
+      "document_origin": "scan",
+      "year": 1967,
+      "title": "The crystal structure of trans polydodecenamer",
+      "all_scene_labels": "S01;S05;S08;S09;S12;S14;S16;S18",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0089__F081-D01__p0004.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0089__F081-D01__p0004.pdf",
+      "png_sha256": "6f51318ad9c47a4220bbb3d5c68936b75c3c8d7463f178e3f82e0d099d3e1ac4"
+    },
+    {
+      "selection_id": "T0090",
+      "paper_id": "F012",
+      "document_id": "F012-D01",
+      "cluster_id": "C01",
+      "silhouette": 0.2163003914378111,
+      "pca_coordinates": [
+        0.5734143768934986,
+        -0.02679719480710814
+      ],
+      "document_origin": "native",
+      "year": 2023,
+      "title": "Crystal Structure of Poly(glycolic acid) β Form",
+      "all_scene_labels": "S02;S06;S10;S12;S14;S17;S18",
+      "image_path": "benchmark/rendered_png_300dpi/T0090__F012-D01__p0004.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0090__F012-D01__p0004.pdf",
+      "png_sha256": "5b09695c619cbd72103dff88793eb4ec8b57be62de2be9d81d4a526e913b1de5"
+    },
+    {
+      "selection_id": "T0091",
+      "paper_id": "F015",
+      "document_id": "F015-D01",
+      "cluster_id": "C02",
+      "silhouette": 0.30734768700662546,
+      "pca_coordinates": [
+        -1.3505006731674223,
+        -0.3035444981393149
+      ],
+      "document_origin": "scan",
+      "year": 1955,
+      "title": "The crystal structure of polycaproamide: Nylon 6",
+      "all_scene_labels": "S01;S05;S10;S14;S16;S18",
+      "image_path": "benchmark/rendered_png_300dpi/T0091__F015-D01__p0016.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0091__F015-D01__p0016.pdf",
+      "png_sha256": "7ada1aeb396ae785d21ca1a97e89c4e16b0f371baf0ef2c9ffc634e7f9020d34"
+    },
+    {
+      "selection_id": "T0092",
+      "paper_id": "F018",
+      "document_id": "F018-D01",
+      "cluster_id": "C02",
+      "silhouette": 0.30762596935379777,
+      "pca_coordinates": [
+        -0.6251629824880939,
+        0.10056678830306472
+      ],
+      "document_origin": "scan",
+      "year": 1963,
+      "title": "Crystal structure of a new form of polyoxymethylene",
+      "all_scene_labels": "S01;S06;S10;S14;S16;S18",
+      "image_path": "benchmark/rendered_png_300dpi/T0092__F018-D01__p0014.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0092__F018-D01__p0014.pdf",
+      "png_sha256": "4416afef7da62b5a2a7126449c0c34da0eac9b57cfd681135c7557a2bd05c866"
+    },
+    {
+      "selection_id": "T0093",
+      "paper_id": "F030",
+      "document_id": "F030-D01",
+      "cluster_id": "C02",
+      "silhouette": 0.2839547998570235,
+      "pca_coordinates": [
+        -0.6876435354765108,
+        -0.16192488124106913
+      ],
+      "document_origin": "native",
+      "year": 2000,
+      "title": "Crystal structures of α and β forms of poly(tetramethylene succinate)",
+      "all_scene_labels": "S02;S05;S08;S10;S12;S14;S16;S18",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0093__F030-D01__p0005.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0093__F030-D01__p0005.pdf",
+      "png_sha256": "23928869dbb7750f04e2ea111781b32d33a364fbeb9e7affbc08e386e2927978"
+    },
+    {
+      "selection_id": "T0094",
+      "paper_id": "F036",
+      "document_id": "F036-D01",
+      "cluster_id": "C01",
+      "silhouette": 0.019068037892566808,
+      "pca_coordinates": [
+        0.0781350680117774,
+        -0.6779827813578336
+      ],
+      "document_origin": "scan",
+      "year": 1998,
+      "title": "Crystal structure of poly(butylene-2,6-naphthalate)",
+      "all_scene_labels": "S01;S06;S08;S09;S10;S12;S14;S16;S17;S18",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0094__F036-D01__p0005.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0094__F036-D01__p0005.pdf",
+      "png_sha256": "e5b04538e55750040118a52d85e7eca5e4ee18fc72fb4927ab74cf845a127900"
+    },
+    {
+      "selection_id": "T0095",
+      "paper_id": "F044",
+      "document_id": "F044-D01",
+      "cluster_id": "C02",
+      "silhouette": 0.3148508897319149,
+      "pca_coordinates": [
+        -0.7772953388397753,
+        -0.03874853721261562
+      ],
+      "document_origin": "scan",
+      "year": 1976,
+      "title": "Crystal structure of poly(m‐phenylene isophthalamide)",
+      "all_scene_labels": "S01;S06;S10;S12;S14;S16;S18",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0095__F044-D01__p0004.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0095__F044-D01__p0004.pdf",
+      "png_sha256": "183b5682cd19e16da52f1deb7184c14652ed9674c8f7072e4c98d12a19ceec11"
+    },
+    {
+      "selection_id": "T0096",
+      "paper_id": "F050",
+      "document_id": "F050-D01",
+      "cluster_id": "C01",
+      "silhouette": 0.23264459294863685,
+      "pca_coordinates": [
+        0.7168156894837519,
+        -0.15171390542661028
+      ],
+      "document_origin": "scan",
+      "year": 1994,
+      "title": "The crystal structure of isotactic poly(methyl methacrylate): packing-mode of double stranded helices",
+      "all_scene_labels": "S01;S05;S10;S12;S14;S16;S17;S18",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0096__F050-D01__p0008.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0096__F050-D01__p0008.pdf",
+      "png_sha256": "62b6689929102bf958dbaa0a3fc329c9ae721b814e86dc05b566475249abc94e"
+    },
+    {
+      "selection_id": "T0097",
+      "paper_id": "F052",
+      "document_id": "F052-D01",
+      "cluster_id": "C02",
+      "silhouette": 0.2640073146561616,
+      "pca_coordinates": [
+        -0.37991277044981536,
+        0.09962842334431392
+      ],
+      "document_origin": "scan",
+      "year": 1966,
+      "title": "The crystal structure of isotactic poly (propylene oxide)",
+      "all_scene_labels": "S01;S05;S10;S14;S18",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0097__F052-D01__p0008.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0097__F052-D01__p0008.pdf",
+      "png_sha256": "89cace2de3f1d5a6e8ea11249350ad55932ce99f380944466cee5a3e51054e96"
+    },
+    {
+      "selection_id": "T0098",
+      "paper_id": "F078",
+      "document_id": "F078-D01",
+      "cluster_id": "C02",
+      "silhouette": -0.01582655947021421,
+      "pca_coordinates": [
+        0.14723529500126525,
+        -0.3216282043688946
+      ],
+      "document_origin": "scan",
+      "year": 1994,
+      "title": "Molecular and crystal structure of a polycyanoarylether: poly[oxy-1,3-(2-cyanophenylene)-oxy-1,3-phenylene]",
+      "all_scene_labels": "S01;S06;S08;S10;S12;S14;S17;S18",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0098__F078-D01__p0003.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0098__F078-D01__p0003.pdf",
+      "png_sha256": "47ab9d263b6d9818137b6391249defbf9b4fd5384022b1671d10527c3a9826a6"
+    },
+    {
+      "selection_id": "T0099",
+      "paper_id": "F083",
+      "document_id": "F083-D01",
+      "cluster_id": "C02",
+      "silhouette": 0.18519860845151503,
+      "pca_coordinates": [
+        -0.24648747682237687,
+        -0.11067519809180906
+      ],
+      "document_origin": "scan",
+      "year": 1982,
+      "title": "Structural Studies on Linear Polyurethanes. II. Crystal and Molecular Structures of Aliphatic Polyurethanes from Trimethylene Diisocyanate, and Tetra- and Hexa-Methylene Glycols",
+      "all_scene_labels": "S01;S06;S10;S14;S16;S18",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0099__F083-D01__p0009.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0099__F083-D01__p0009.pdf",
+      "png_sha256": "3bfa831a0bb2e434651e5aef0f6648c27f969d479e90639537a81f55fef8970c"
+    },
+    {
+      "selection_id": "T0100",
+      "paper_id": "F001",
+      "document_id": "F001-D01",
+      "cluster_id": "C01",
+      "silhouette": 0.0896494609974738,
+      "pca_coordinates": [
+        0.3006500219439998,
+        0.01360216756925923
+      ],
+      "document_origin": "scan",
+      "year": 1985,
+      "title": "THE CRYSTAL STRUCTURE AND THE REFRACTIVE INDEX OF DRAWN AND ANNEALED POLY (ETHER-ETHER-KETONE) (PEEK) FIBERS",
+      "all_scene_labels": "S01;S06;S11;S12;S14;S18",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0100__F001-D01__p0004.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0100__F001-D01__p0004.pdf",
+      "png_sha256": "569e7feec2fd015752fc7ffb03fa6b0d6fd47f0329ad88d9822ec73ae8bdde91"
+    },
+    {
+      "selection_id": "T0101",
+      "paper_id": "F001",
+      "document_id": "F001-D01",
+      "cluster_id": "C01",
+      "silhouette": 0.02683619030539236,
+      "pca_coordinates": [
+        0.19389896377608398,
+        0.11279194921567497
+      ],
+      "document_origin": "scan",
+      "year": 1985,
+      "title": "THE CRYSTAL STRUCTURE AND THE REFRACTIVE INDEX OF DRAWN AND ANNEALED POLY (ETHER-ETHER-KETONE) (PEEK) FIBERS",
+      "all_scene_labels": "S01;S06;S11",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0101__F001-D01__p0006.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0101__F001-D01__p0006.pdf",
+      "png_sha256": "bf9abeb11c6b22b97ab6d48a86b97b941e2285c8def1870ed3f7f076de08b0ec"
+    },
+    {
+      "selection_id": "T0102",
+      "paper_id": "F005",
+      "document_id": "F005-D01",
+      "cluster_id": "C02",
+      "silhouette": 0.20250500407158376,
+      "pca_coordinates": [
+        -0.41118776360421416,
+        -0.07930411992156967
+      ],
+      "document_origin": "native",
+      "year": 2004,
+      "title": "Neutron crystal structure analysis of polyethylene‐d4: The application of a neutron imaging plate",
+      "all_scene_labels": "S02;S06;S11;S12;S14;S17;S18",
+      "image_path": "benchmark/rendered_png_300dpi/T0102__F005-D01__p0003.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0102__F005-D01__p0003.pdf",
+      "png_sha256": "32e23eef258a71c6183f704aa60119890c11809e493a9eb3dcccd01b10914a50"
+    },
+    {
+      "selection_id": "T0103",
+      "paper_id": "F017",
+      "document_id": "F017-D01",
+      "cluster_id": "C01",
+      "silhouette": 0.22046626041185682,
+      "pca_coordinates": [
+        0.60871113667869,
+        0.1665077277311343
+      ],
+      "document_origin": "mixed",
+      "year": 1973,
+      "title": "Structural Studies of Polyethers, (-(CH2)m-O-)n. X. Crystal Structure of Poly(ethylene oxide)",
+      "all_scene_labels": "S02;S03;S06;S11;S12;S18",
+      "image_path": "benchmark/rendered_png_300dpi/T0103__F017-D01__p0001.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0103__F017-D01__p0001.pdf",
+      "png_sha256": "8db983b1bf844828c8564b9919a85b1f4a62def752a8bdd436754061f17c55b1"
+    },
+    {
+      "selection_id": "T0104",
+      "paper_id": "F017",
+      "document_id": "F017-D01",
+      "cluster_id": "C01",
+      "silhouette": 0.1774923595668427,
+      "pca_coordinates": [
+        0.49301396451757207,
+        -0.019746784860583278
+      ],
+      "document_origin": "mixed",
+      "year": 1973,
+      "title": "Structural Studies of Polyethers, (-(CH2)m-O-)n. X. Crystal Structure of Poly(ethylene oxide)",
+      "all_scene_labels": "S02;S03;S06;S11;S12;S14;S15;S18",
+      "image_path": "benchmark/rendered_png_300dpi/T0104__F017-D01__p0004.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0104__F017-D01__p0004.pdf",
+      "png_sha256": "7958fc0318f7c50c78b74228705cef6cf61fbac6da732dda35b4da3b04c68c0e"
+    },
+    {
+      "selection_id": "T0105",
+      "paper_id": "F037",
+      "document_id": "F037-D01",
+      "cluster_id": "C01",
+      "silhouette": 0.22543043622902217,
+      "pca_coordinates": [
+        0.6152045520195645,
+        -0.13648425268320732
+      ],
+      "document_origin": "native",
+      "year": 2002,
+      "title": "Crystal structure of poly(pentamethylene 2,6-naphthalate)",
+      "all_scene_labels": "S02;S06;S11;S12;S14;S16;S17;S18",
+      "image_path": "benchmark/images/T0105__F037-D01__p0002.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0105__F037-D01__p0002.pdf",
+      "png_sha256": "16c8a41cd8d7ad9bc5e1e5f55ead72af23029e60ca8194646c4ef67843d20456"
+    },
+    {
+      "selection_id": "T0106",
+      "paper_id": "F038",
+      "document_id": "F038-D01",
+      "cluster_id": "C01",
+      "silhouette": 0.27352759423881606,
+      "pca_coordinates": [
+        0.779892295357539,
+        0.10756061712709876
+      ],
+      "document_origin": "native",
+      "year": 2001,
+      "title": "Crystal Structure of Poly(hexamethylene 2,6-naphthalate)",
+      "all_scene_labels": "S02;S06;S11;S12;S16;S18",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0106__F038-D01__p0002.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0106__F038-D01__p0002.pdf",
+      "png_sha256": "9422e91732e5f8a708577b7098300fdf82fb709766cd55de14a7fd56c0cf1609"
+    },
+    {
+      "selection_id": "T0107",
+      "paper_id": "F048",
+      "document_id": "F048-D02",
+      "cluster_id": "C02",
+      "silhouette": 0.22486100595925212,
+      "pca_coordinates": [
+        -0.4401319769470027,
+        0.014570892538623034
+      ],
+      "document_origin": "native",
+      "year": 2023,
+      "title": "Crystal Structure of Poly(7-heptalactone)",
+      "all_scene_labels": "S02;S05;S11;S12;S16;S18",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0107__F048-D02__p0006.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0107__F048-D02__p0006.pdf",
+      "png_sha256": "20391e3e18dd882e96e5fe34c79feffadcb794a9bfe3409271e29b078994f1c8"
+    },
+    {
+      "selection_id": "T0108",
+      "paper_id": "F051",
+      "document_id": "F051-D01",
+      "cluster_id": "C01",
+      "silhouette": 0.25603365564892655,
+      "pca_coordinates": [
+        0.7223714974293933,
+        -0.19516677502130114
+      ],
+      "document_origin": "mixed",
+      "year": 1995,
+      "title": "X-ray Structure Analysis of an Aromatic Polyimide",
+      "all_scene_labels": "S01;S03;S06;S11;S12;S14;S17;S18",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0108__F051-D01__p0002.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0108__F051-D01__p0002.pdf",
+      "png_sha256": "db61ec1dd826e32f8eba772f9705369dafd822e23c2522584f75896150938200"
+    },
+    {
+      "selection_id": "T0109",
+      "paper_id": "F054",
+      "document_id": "F054-D01",
+      "cluster_id": "C01",
+      "silhouette": -0.004206139573384118,
+      "pca_coordinates": [
+        0.09619995053491681,
+        -0.05930601355470263
+      ],
+      "document_origin": "mixed",
+      "year": 1969,
+      "title": "Structural Studies of the Optically Active and Racemic Poly(propylene sulfides)",
+      "all_scene_labels": "S02;S03;S06;S11;S12;S18",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0109__F054-D01__p0001.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0109__F054-D01__p0001.pdf",
+      "png_sha256": "cc8ae89d90a3994cff765ac0b59535e8a8b1fcfb2e6949dae1511b3c5dd89d76"
+    },
+    {
+      "selection_id": "T0110",
+      "paper_id": "M03",
+      "document_id": "M03-D01",
+      "cluster_id": "C01",
+      "silhouette": 0.09865787567470109,
+      "pca_coordinates": [
+        0.26787740979993035,
+        -0.3916214409051475
+      ],
+      "document_origin": "mixed",
+      "year": 1977,
+      "title": "A high-pressure x-ray study of Nylon 11",
+      "all_scene_labels": "S01;S03;S06;S11;S12;S14;S17;S18",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0110__M03-D01__p0004.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0110__M03-D01__p0004.pdf",
+      "png_sha256": "588a102cd27a90cbbb46ae0841c1440abcfb2dc5eadf2c8f9356612ab0e69cc0"
+    },
+    {
+      "selection_id": "T0111",
+      "paper_id": "F010",
+      "document_id": "F010-D01",
+      "cluster_id": "C02",
+      "silhouette": 0.22734198527870492,
+      "pca_coordinates": [
+        -0.4288455415938156,
+        -0.21007026552464148
+      ],
+      "document_origin": "mixed",
+      "year": 1997,
+      "title": "Electron diffraction and computer modeling studies of the crystal structure of poly(butylene terephthalate) α-form single crystals",
+      "all_scene_labels": "S01;S03;S05;S12;S14;S16",
+      "image_path": "benchmark/rendered_png_300dpi/T0111__F010-D01__p0017.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0111__F010-D01__p0017.pdf",
+      "png_sha256": "a86e0e434b0c93bb744b981968320a22e3c8758492cf59edcfd1cb1f5e0afba7"
+    },
+    {
+      "selection_id": "T0112",
+      "paper_id": "F019",
+      "document_id": "F019-D01",
+      "cluster_id": "C02",
+      "silhouette": 0.19952467539336502,
+      "pca_coordinates": [
+        -0.32108174087915003,
+        0.05353628060563338
+      ],
+      "document_origin": "scan",
+      "year": 1965,
+      "title": "Structural studies of polyethers, [‐(CH2)m‐O‐]n. III1. Molecular and crystal structure of polytetrahydrofuran",
+      "all_scene_labels": "S01;S06;S12;S13;S14;S15;S18",
+      "image_path": "benchmark/rendered_png_300dpi/T0112__F019-D01__p0013.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0112__F019-D01__p0013.pdf",
+      "png_sha256": "cc975f65afde9765e69ab5a4dc26b008408cb2557781b5b7004e0e9fef9e75f2"
+    },
+    {
+      "selection_id": "T0113",
+      "paper_id": "F025",
+      "document_id": "F025-D01",
+      "cluster_id": "C01",
+      "silhouette": 0.3231841366760765,
+      "pca_coordinates": [
+        0.932918022049925,
+        0.1465120802377604
+      ],
+      "document_origin": "native",
+      "year": 2002,
+      "title": "Crystal Structure and Hydrogen-Bonding System in Cellulose Iβ from Synchrotron X-ray and Neutron Fiber Diffraction",
+      "all_scene_labels": "S02;S06;S12;S14;S18",
+      "image_path": "benchmark/rendered_png_300dpi/T0113__F025-D01__p0004.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0113__F025-D01__p0004.pdf",
+      "png_sha256": "7f0247a28e6df1dba63cadb8d9b7e8bcd1dcec66954855940cbdb36ed876d57f"
+    },
+    {
+      "selection_id": "T0114",
+      "paper_id": "F039",
+      "document_id": "F039-D01",
+      "cluster_id": "C02",
+      "silhouette": 0.10485661169841742,
+      "pca_coordinates": [
+        0.030407509503882105,
+        0.5660338578437608
+      ],
+      "document_origin": "scan",
+      "year": 1972,
+      "title": "High‐pressure phase of polytetrafluoroethylene",
+      "all_scene_labels": "S01;S05;S12;S14;S16;S18",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0114__F039-D01__p0010.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0114__F039-D01__p0010.pdf",
+      "png_sha256": "f13deaaeb7ddd0ab2e100af8b5e590b9d17ebe65b34b2fa90868b6b1f21f4ee6"
+    },
+    {
+      "selection_id": "T0115",
+      "paper_id": "F046",
+      "document_id": "F046-D01",
+      "cluster_id": "C01",
+      "silhouette": 0.25149056359916666,
+      "pca_coordinates": [
+        0.7606107360441593,
+        -0.4805975631419065
+      ],
+      "document_origin": "native",
+      "year": 2005,
+      "title": "Crystal Structure of Poly(1,5-naphthalenebenzobisthiazole)",
+      "all_scene_labels": "S02;S06;S07;S12;S13;S14;S16;S18",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0115__F046-D01__p0002.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0115__F046-D01__p0002.pdf",
+      "png_sha256": "ecc04dc7fa7ff7f2346dacf8fcfdf50911544c590c30245b5c324d18674be345"
+    },
+    {
+      "selection_id": "T0116",
+      "paper_id": "F064",
+      "document_id": "F064-D01",
+      "cluster_id": "C02",
+      "silhouette": 0.2945489364064122,
+      "pca_coordinates": [
+        -0.6825529082619539,
+        -0.2126642434972289
+      ],
+      "document_origin": "scan",
+      "year": 1969,
+      "title": "Structural studies of crystalline poly(p‐phenylene oxides) I. Poly(p‐phenylene oxide)",
+      "all_scene_labels": "S01;S05;S12;S14;S18",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0116__F064-D01__p0008.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0116__F064-D01__p0008.pdf",
+      "png_sha256": "6182fedfb35b2f22fadfc5deebc68f65a3efe42f3e884a0c9716f5e52e3b3111"
+    },
+    {
+      "selection_id": "T0117",
+      "paper_id": "F065",
+      "document_id": "F065-D01",
+      "cluster_id": "C02",
+      "silhouette": 0.25459197050836313,
+      "pca_coordinates": [
+        -0.4987068407664788,
+        0.3319237409673796
+      ],
+      "document_origin": "scan",
+      "year": 1970,
+      "title": "Structural studies of crystalline poly(p‐phenylene oxides) II. Poly(2.6‐diphenyl p‐phenylene oxides)",
+      "all_scene_labels": "S01;S06;S12;S14;S18",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0117__F065-D01__p0013.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0117__F065-D01__p0013.pdf",
+      "png_sha256": "8c194d6a5c82bcc313a0b3b4de806c7ac7108dcc0502eb21016c400761e0e2fb"
+    },
+    {
+      "selection_id": "T0118",
+      "paper_id": "F072",
+      "document_id": "F072-D01",
+      "cluster_id": "C02",
+      "silhouette": 0.09766844661632013,
+      "pca_coordinates": [
+        -0.007138678500949287,
+        -0.09290484937298227
+      ],
+      "document_origin": "scan",
+      "year": 1988,
+      "title": "Molecular and Crystal Structure of Poly(vinylidene chloride)",
+      "all_scene_labels": "S01;S05;S12;S15;S18",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0118__F072-D01__p0001.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0118__F072-D01__p0001.pdf",
+      "png_sha256": "e56247facbf3fe028d1dc3dc30daab0d415a4e1e87d5c0748cb830aa3f581556"
+    },
+    {
+      "selection_id": "T0119",
+      "paper_id": "F082",
+      "document_id": "F082-D01",
+      "cluster_id": "C01",
+      "silhouette": 0.197159605568161,
+      "pca_coordinates": [
+        0.5747498190222746,
+        -0.18684420831159523
+      ],
+      "document_origin": "mixed",
+      "year": 1971,
+      "title": "Crystal Structure of Isotactic Poly(trans-1,4-penta-1,3-diene)",
+      "all_scene_labels": "S02;S03;S06;S12;S15;S17;S18",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0119__F082-D01__p0005.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0119__F082-D01__p0005.pdf",
+      "png_sha256": "1dc95a126de3bf16ad1a7cc1704e4f6d89b538d420a1e3c81953b9f2b2290c79"
+    },
+    {
+      "selection_id": "T0120",
+      "paper_id": "M03",
+      "document_id": "M03-D01",
+      "cluster_id": "C01",
+      "silhouette": 0.22529816942473718,
+      "pca_coordinates": [
+        0.9359078069692714,
+        0.20423138468830815
+      ],
+      "document_origin": "mixed",
+      "year": 1977,
+      "title": "A high-pressure x-ray study of Nylon 11",
+      "all_scene_labels": "S01;S03;S06;S12;S13;S14;S18",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0120__M03-D01__p0007.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0120__M03-D01__p0007.pdf",
+      "png_sha256": "e9cc3cfbf40cb994e3a0eed7661de2df8a66c947c134cb432718b0846944fd0b"
+    },
+    {
+      "selection_id": "T0121",
+      "paper_id": "F019",
+      "document_id": "F019-D01",
+      "cluster_id": "C02",
+      "silhouette": 0.09046315227609922,
+      "pca_coordinates": [
+        -0.04115329203202167,
+        0.3360551734977544
+      ],
+      "document_origin": "scan",
+      "year": 1965,
+      "title": "Structural studies of polyethers, [‐(CH2)m‐O‐]n. III1. Molecular and crystal structure of polytetrahydrofuran",
+      "all_scene_labels": "S01;S05;S13;S14;S18",
+      "image_path": "benchmark/rendered_png_300dpi/T0121__F019-D01__p0004.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0121__F019-D01__p0004.pdf",
+      "png_sha256": "a17104973b6b4c37af44bb336f5cd8a839ae47111f2e5ae426ee6da90942e443"
+    },
+    {
+      "selection_id": "T0122",
+      "paper_id": "F022",
+      "document_id": "F022-D02",
+      "cluster_id": "C01",
+      "silhouette": 0.1535102843879206,
+      "pca_coordinates": [
+        0.4470776374323762,
+        -0.5562530629524235
+      ],
+      "document_origin": "native",
+      "year": 2020,
+      "title": "Introduction of Disorder in the Crystal Structures of Atactic Poly(vinyl Alcohol) and Its Iodine Complex To Solve a Dilemma between X-ray and Neutron Diffraction Data Analyses",
+      "all_scene_labels": "S02;S06;S07;S12;S13;S14;S18",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0122__F022-D02__p0011.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0122__F022-D02__p0011.pdf",
+      "png_sha256": "85706a7d70b528fdbc79de1398d24ed18c5b56c654833505cd809e49c3b352b1"
+    },
+    {
+      "selection_id": "T0123",
+      "paper_id": "F026",
+      "document_id": "F026-D02",
+      "cluster_id": "C01",
+      "silhouette": 0.22585056591618308,
+      "pca_coordinates": [
+        0.6293439033462778,
+        -0.3582795571450326
+      ],
+      "document_origin": "native",
+      "year": 2009,
+      "title": "Crystal Structure of A-amylose: A Revisit from Synchrotron Microdiffraction Analysis of Single Crystals",
+      "all_scene_labels": "S02;S06;S12;S13;S14;S17;S18",
+      "image_path": "benchmark/rendered_png_300dpi/T0123__F026-D02__p0005.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0123__F026-D02__p0005.pdf",
+      "png_sha256": "7e9aafa8283a4a674b72c7bffb859c388536ef7ceee72c4c70dfccf05c892463"
+    },
+    {
+      "selection_id": "T0124",
+      "paper_id": "F033",
+      "document_id": "F033-D01",
+      "cluster_id": "C02",
+      "silhouette": 0.2937230392579728,
+      "pca_coordinates": [
+        -0.8534287323776325,
+        -0.3647438993520521
+      ],
+      "document_origin": "scan",
+      "year": 1988,
+      "title": "X‐ray investigation on highly oriented polyacetylene, 1. Crystal structure of cis‐ and trans‐polyacetylene",
+      "all_scene_labels": "S01;S05;S13;S14;S18",
+      "image_path": "benchmark/rendered_png_300dpi/T0124__F033-D01__p0004.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0124__F033-D01__p0004.pdf",
+      "png_sha256": "1519ca7aaf3433fa2995c1f93f56fd0e48b898ccaf5352e0abba7800ef627f1b"
+    },
+    {
+      "selection_id": "T0125",
+      "paper_id": "F042",
+      "document_id": "F042-D01",
+      "cluster_id": "C01",
+      "silhouette": 0.1369676153841499,
+      "pca_coordinates": [
+        0.33141434858687696,
+        -0.48818973257164056
+      ],
+      "document_origin": "native",
+      "year": 2003,
+      "title": "Crystal Structure Determination of Poly(1,4-trans-cylcohexylenedimethylene 2,6-naphthalate) by X-ray Diffraction and Molecular Modeling",
+      "all_scene_labels": "S02;S06;S07;S12;S13;S14;S16;S18",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0125__F042-D01__p0006.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0125__F042-D01__p0006.pdf",
+      "png_sha256": "f3dd6af75aa3c191c390acd97f85f9a79d4d5b59a5868f2f8c682047d2ddaa8c"
+    },
+    {
+      "selection_id": "T0126",
+      "paper_id": "F045",
+      "document_id": "F045-D01",
+      "cluster_id": "C01",
+      "silhouette": 0.19168583188158192,
+      "pca_coordinates": [
+        0.6277354828761955,
+        0.2172221590335908
+      ],
+      "document_origin": "native",
+      "year": 2003,
+      "title": "Crystal Structure of Poly(trimethylene carbonate)",
+      "all_scene_labels": "S02;S06;S13;S14;S16;S17;S18",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0126__F045-D01__p0003.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0126__F045-D01__p0003.pdf",
+      "png_sha256": "8e481c70dac443aea224a94b0c026c40c3a69cd77ae88308aab0cb798f86526c"
+    },
+    {
+      "selection_id": "T0127",
+      "paper_id": "F046",
+      "document_id": "F046-D01",
+      "cluster_id": "C01",
+      "silhouette": 0.15374048868696594,
+      "pca_coordinates": [
+        0.35850754418766634,
+        -0.2359860164154863
+      ],
+      "document_origin": "native",
+      "year": 2005,
+      "title": "Crystal Structure of Poly(1,5-naphthalenebenzobisthiazole)",
+      "all_scene_labels": "S02;S05;S12;S13;S14;S16;S17;S18",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0127__F046-D01__p0004.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0127__F046-D01__p0004.pdf",
+      "png_sha256": "655324f276865d9972e6e5a852c07aca2c50a267f438d98aac4667038d4fe711"
+    },
+    {
+      "selection_id": "T0128",
+      "paper_id": "F059",
+      "document_id": "F059-D01",
+      "cluster_id": "C01",
+      "silhouette": 0.06131830574026451,
+      "pca_coordinates": [
+        0.2717454623253441,
+        0.021170192759560797
+      ],
+      "document_origin": "native",
+      "year": 2002,
+      "title": "Critical Role of Diffraction Simulation in Establishing the Crystal and Molecular Structures of Poly(biaryl ether ketone)s",
+      "all_scene_labels": "S02;S06;S12;S13;S14;S16;S18",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0128__F059-D01__p0006.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0128__F059-D01__p0006.pdf",
+      "png_sha256": "e06e961b5e25af39f09b7ecbbe5d6889b2450368c5aef7dc687161d760d5827c"
+    },
+    {
+      "selection_id": "T0129",
+      "paper_id": "F071",
+      "document_id": "F071-D01",
+      "cluster_id": "C02",
+      "silhouette": 0.17987958789507577,
+      "pca_coordinates": [
+        -0.22041698597514758,
+        0.21823565889306634
+      ],
+      "document_origin": "scan",
+      "year": 1967,
+      "title": "Structural studies of polyethers, [(CH2)mO]n. V. Polyoxacyclobutane",
+      "all_scene_labels": "S01;S05;S12;S13;S14;S18",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0129__F071-D01__p0002.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0129__F071-D01__p0002.pdf",
+      "png_sha256": "7361fdb15522170c39ada9c813f70f70188794c17eddd779195d5705b2771b02"
+    },
+    {
+      "selection_id": "T0130",
+      "paper_id": "F073",
+      "document_id": "F073-D01",
+      "cluster_id": "C02",
+      "silhouette": 0.20274356489844225,
+      "pca_coordinates": [
+        -0.3445202076789846,
+        0.20420118978605592
+      ],
+      "document_origin": "native",
+      "year": 2004,
+      "title": "Poly(thiodiethylene adipate): Melting behavior, crystallization kinetics, morphology, and crystal structure",
+      "all_scene_labels": "S02;S05;S12;S13;S14;S16;S18",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0130__F073-D01__p0007.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0130__F073-D01__p0007.pdf",
+      "png_sha256": "0e3df93b8aa679ae5cdcdffadfd6d76e2eb0462f6f4606cb5a16eb8a23db054d"
+    },
+    {
+      "selection_id": "T0131",
+      "paper_id": "F001",
+      "document_id": "F001-D01",
+      "cluster_id": "C01",
+      "silhouette": 0.004812503520504385,
+      "pca_coordinates": [
+        0.20756945865416784,
+        0.43735540446272286
+      ],
+      "document_origin": "scan",
+      "year": 1985,
+      "title": "THE CRYSTAL STRUCTURE AND THE REFRACTIVE INDEX OF DRAWN AND ANNEALED POLY (ETHER-ETHER-KETONE) (PEEK) FIBERS",
+      "all_scene_labels": "S06;S07;S12;S14;S18",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0131__F001-D01__p0002.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0131__F001-D01__p0002.pdf",
+      "png_sha256": "d57978635d8a3f617554052a267cfbc2ee6f78924f0131ad2e63e510fc2535ee"
+    },
+    {
+      "selection_id": "T0132",
+      "paper_id": "F008",
+      "document_id": "F008-D01",
+      "cluster_id": "C02",
+      "silhouette": 0.1551127379324364,
+      "pca_coordinates": [
+        -0.2822849310194011,
+        -0.27103919917989916
+      ],
+      "document_origin": "native",
+      "year": 2006,
+      "title": "A low symmetry structure of isotactic poly(4-methyl-pentene-1), Form II. An illustration of the impact of chain folding on polymer crystal structure and unit-cell symmetry",
+      "all_scene_labels": "S02;S05;S12;S13;S14;S18",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0132__F008-D01__p0008.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0132__F008-D01__p0008.pdf",
+      "png_sha256": "2c4e0ae397ff93d4ba96dbcab2241cbae698f2f71935cea71c41acc264eaf34e"
+    },
+    {
+      "selection_id": "T0133",
+      "paper_id": "F041",
+      "document_id": "F041-D01",
+      "cluster_id": "C02",
+      "silhouette": 0.1255937100028539,
+      "pca_coordinates": [
+        -0.17838223775985204,
+        -0.16751539257570078
+      ],
+      "document_origin": "native",
+      "year": 2004,
+      "title": "Crystal structure identification of poly(trimethylene 2,6-naphthalate) β-form crystal by X-ray diffraction and molecular modeling",
+      "all_scene_labels": "S02;S06;S08;S09;S12;S14;S16;S18",
+      "image_path": "benchmark/rendered_png_300dpi/T0133__F041-D01__p0005.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0133__F041-D01__p0005.pdf",
+      "png_sha256": "7c2af572c67c9f86d9bc30e29abb6731a7a032f2ee53ae135f573b6fc22e990f"
+    },
+    {
+      "selection_id": "T0134",
+      "paper_id": "F048",
+      "document_id": "F048-D01",
+      "cluster_id": "C01",
+      "silhouette": 0.12938142627179003,
+      "pca_coordinates": [
+        0.3286454153039228,
+        0.08754690428150359
+      ],
+      "document_origin": "native",
+      "year": 2023,
+      "title": "Crystal Structure of Poly(7-heptalactone)",
+      "all_scene_labels": "S02;S05;S12;S14;S16;S18",
+      "image_path": "benchmark/rendered_png_300dpi/T0134__F048-D01__p0007.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0134__F048-D01__p0007.pdf",
+      "png_sha256": "d8faa21dd41fe04dace8296edcee6e3043ed06c69e24de48f31fdb2cc302dcdc"
+    },
+    {
+      "selection_id": "T0135",
+      "paper_id": "F049",
+      "document_id": "F049-D01",
+      "cluster_id": "C01",
+      "silhouette": 0.20879397996600854,
+      "pca_coordinates": [
+        0.5343101334966952,
+        -0.4794899340333974
+      ],
+      "document_origin": "native",
+      "year": 2003,
+      "title": "Crystal Structure of Poly(pyridobisimidazole), PIPD",
+      "all_scene_labels": "S02;S06;S07;S12;S14;S16;S18",
+      "image_path": "benchmark/rendered_png_300dpi/T0135__F049-D01__p0003.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0135__F049-D01__p0003.pdf",
+      "png_sha256": "5176ebea498c6627881f0d728ff453e0fad7d853c2efcde1ffc2cb9f7ece22bc"
+    },
+    {
+      "selection_id": "T0136",
+      "paper_id": "F057",
+      "document_id": "F057-D01",
+      "cluster_id": "C02",
+      "silhouette": 0.30416787976228077,
+      "pca_coordinates": [
+        -0.8088357587934729,
+        -0.3043819469886593
+      ],
+      "document_origin": "scan",
+      "year": 1971,
+      "title": "Structural Studies of Polyesters. IV. Molecular and Crystal Structures of Poly(ethylene succinate) and Poly(ethylene oxalate)",
+      "all_scene_labels": "S01;S05;S12;S14;S16;S18",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0136__F057-D01__p0010.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0136__F057-D01__p0010.pdf",
+      "png_sha256": "7effcb1f0c80b78f2f4557bf5d6a14395b167cac64e7bd1d6bb4998f39b14b3e"
+    },
+    {
+      "selection_id": "T0137",
+      "paper_id": "F067",
+      "document_id": "F067-D01",
+      "cluster_id": "C02",
+      "silhouette": 0.3378149835228447,
+      "pca_coordinates": [
+        -0.8858190257274782,
+        -0.051490552301748746
+      ],
+      "document_origin": "scan",
+      "year": 1970,
+      "title": "Crystal structure of isotactic poly(3 methyl butene-1)",
+      "all_scene_labels": "S01;S05;S14",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0137__F067-D01__p0007.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0137__F067-D01__p0007.pdf",
+      "png_sha256": "4aa166de438bade123a6ff031b361b8812511493d1eb74637eb0b3487147ac34"
+    },
+    {
+      "selection_id": "T0138",
+      "paper_id": "F073",
+      "document_id": "F073-D01",
+      "cluster_id": "C02",
+      "silhouette": 0.14425530911549303,
+      "pca_coordinates": [
+        -0.21195291427054147,
+        0.32022980145418484
+      ],
+      "document_origin": "native",
+      "year": 2004,
+      "title": "Poly(thiodiethylene adipate): Melting behavior, crystallization kinetics, morphology, and crystal structure",
+      "all_scene_labels": "S02;S05;S12;S14;S16;S18",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0138__F073-D01__p0009.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0138__F073-D01__p0009.pdf",
+      "png_sha256": "b95f43d7366c0a065d74a59681adebb75685be230fa5472a0e97931415c9aa0b"
+    },
+    {
+      "selection_id": "T0139",
+      "paper_id": "F076",
+      "document_id": "F076-D01",
+      "cluster_id": "C02",
+      "silhouette": 0.0692671195093955,
+      "pca_coordinates": [
+        0.013036961434495469,
+        0.22955521738393825
+      ],
+      "document_origin": "scan",
+      "year": 1960,
+      "title": "Crystal structure of poly-alpha-vinylnaphtalene",
+      "all_scene_labels": "S01;S05;S12;S14;S17",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0139__F076-D01__p0005.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0139__F076-D01__p0005.pdf",
+      "png_sha256": "1cf29f585cae76957737eb7eb12321bde963bef66b276ad963ae3e01a586651c"
+    },
+    {
+      "selection_id": "T0140",
+      "paper_id": "F077",
+      "document_id": "F077-D01",
+      "cluster_id": "C02",
+      "silhouette": 0.05990055823213371,
+      "pca_coordinates": [
+        0.026927826121326135,
+        0.0800071010358936
+      ],
+      "document_origin": "scan",
+      "year": 1960,
+      "title": "Crystal structure of poly-ortho-methylstyrene",
+      "all_scene_labels": "S01;S06;S12;S14;S16",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0140__F077-D01__p0003.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0140__F077-D01__p0003.pdf",
+      "png_sha256": "f63de4438e81d9740886c0bfff801c00ded2b1eb36c71b32d1305b628f0db402"
+    },
+    {
+      "selection_id": "T0141",
+      "paper_id": "F009",
+      "document_id": "F009-D01",
+      "cluster_id": "C02",
+      "silhouette": 0.2297922935836302,
+      "pca_coordinates": [
+        -0.3399838874453622,
+        0.4453839146148686
+      ],
+      "document_origin": "scan",
+      "year": 1975,
+      "title": "Refinement of the crystal structure of polyethylene terephthalate",
+      "all_scene_labels": "S01;S05;S14;S15;S16",
+      "image_path": "benchmark/rendered_png_300dpi/T0141__F009-D01__p0002.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0141__F009-D01__p0002.pdf",
+      "png_sha256": "f82b67a3adc0b2e2a056f36f44a8bcf3f6914bcb0edaa6c1770997798e6a851b"
+    },
+    {
+      "selection_id": "T0142",
+      "paper_id": "F020",
+      "document_id": "F020-D01",
+      "cluster_id": "C02",
+      "silhouette": 0.003963947326173631,
+      "pca_coordinates": [
+        0.19800970675994226,
+        -0.022814208907476943
+      ],
+      "document_origin": "scan",
+      "year": 1972,
+      "title": "Crystal Structures of Three Crystalline Forms of Poly(vinylidene fluoride)",
+      "all_scene_labels": "S01;S05;S12;S15;S17;S18",
+      "image_path": "benchmark/rendered_png_300dpi/T0142__F020-D01__p0001.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0142__F020-D01__p0001.pdf",
+      "png_sha256": "88804b1b0820f2fe0308032cccf381fd113d47a5acc5e87f070a74f289c2298d"
+    },
+    {
+      "selection_id": "T0143",
+      "paper_id": "F032",
+      "document_id": "F032-D01",
+      "cluster_id": "C02",
+      "silhouette": 0.11896316293244052,
+      "pca_coordinates": [
+        -0.02790615141231988,
+        0.07612546363907116
+      ],
+      "document_origin": "scan",
+      "year": 1973,
+      "title": "The crystal structure of polylauryllactam (nylon 12)",
+      "all_scene_labels": "S01;S05;S15;S18",
+      "image_path": "benchmark/rendered_png_300dpi/T0143__F032-D01__p0001.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0143__F032-D01__p0001.pdf",
+      "png_sha256": "223b98008559eaeb323567ff3a07d16502412eb16d0a1ff0373b7e1e6e072d35"
+    },
+    {
+      "selection_id": "T0144",
+      "paper_id": "F039",
+      "document_id": "F039-D01",
+      "cluster_id": "C02",
+      "silhouette": 0.18093359182092822,
+      "pca_coordinates": [
+        -0.22438369769138186,
+        0.04882104581090781
+      ],
+      "document_origin": "scan",
+      "year": 1972,
+      "title": "High‐pressure phase of polytetrafluoroethylene",
+      "all_scene_labels": "S01;S05;S15;S16;S18",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0144__F039-D01__p0001.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0144__F039-D01__p0001.pdf",
+      "png_sha256": "d92c89f935222319b59f68f72724a531bce97ff8f4e0ae3304057c93924f6b6d"
+    },
+    {
+      "selection_id": "T0145",
+      "paper_id": "F043",
+      "document_id": "F043-D01",
+      "cluster_id": "C02",
+      "silhouette": 0.12071744144629137,
+      "pca_coordinates": [
+        -0.035569010441986584,
+        0.19531072332813137
+      ],
+      "document_origin": "scan",
+      "year": 1971,
+      "title": "Crystal structure of poly(isobutylene oxide)",
+      "all_scene_labels": "S01;S05;S12;S14;S15;S18",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0145__F043-D01__p0004.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0145__F043-D01__p0004.pdf",
+      "png_sha256": "1e65c7423caaa90e9710de2365aef686b39d06393d3b3ee2c5549f7672b65c4e"
+    },
+    {
+      "selection_id": "T0146",
+      "paper_id": "F060",
+      "document_id": "F060-D02",
+      "cluster_id": "C01",
+      "silhouette": 0.04444732255817573,
+      "pca_coordinates": [
+        0.2120906792631204,
+        -0.016893132981734803
+      ],
+      "document_origin": "native",
+      "year": 2003,
+      "title": "First Structural Analysis of a Naphthalene-Based Poly(ether ketone):  Crystal and Molecular Simulation from X-ray Powder Data and Diffraction Modeling",
+      "all_scene_labels": "S02;S06;S12;S15;S16;S17",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0146__F060-D02__p0001.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0146__F060-D02__p0001.pdf",
+      "png_sha256": "f8541b4e8badd4e9a1ecf05898e5267bd336e25c6c947764582725df1662e562"
+    },
+    {
+      "selection_id": "T0147",
+      "paper_id": "F063",
+      "document_id": "F063-D01",
+      "cluster_id": "C02",
+      "silhouette": 0.23565718024147958,
+      "pca_coordinates": [
+        -0.3646769054697081,
+        -0.11307999746319992
+      ],
+      "document_origin": "scan",
+      "year": 1977,
+      "title": "X‐ray structure determination of isotactic poly(2‐vinylpyridine)",
+      "all_scene_labels": "S01;S05;S12;S14;S15;S16;S18",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0147__F063-D01__p0010.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0147__F063-D01__p0010.pdf",
+      "png_sha256": "50657f1ebadf9cb721cd5df5f563ee4cfd918296e33fc596874522ded081937c"
+    },
+    {
+      "selection_id": "T0148",
+      "paper_id": "F064",
+      "document_id": "F064-D01",
+      "cluster_id": "C02",
+      "silhouette": 0.12119280425430205,
+      "pca_coordinates": [
+        -0.02541270027242257,
+        0.43592871306255454
+      ],
+      "document_origin": "scan",
+      "year": 1969,
+      "title": "Structural studies of crystalline poly(p‐phenylene oxides) I. Poly(p‐phenylene oxide)",
+      "all_scene_labels": "S01;S05;S15;S18",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0148__F064-D01__p0005.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0148__F064-D01__p0005.pdf",
+      "png_sha256": "a3efa94b7113f06e596f00bd9692ec35d06750c19feae0f80011ba43574a0b89"
+    },
+    {
+      "selection_id": "T0149",
+      "paper_id": "F065",
+      "document_id": "F065-D01",
+      "cluster_id": "C02",
+      "silhouette": 0.18370397724034646,
+      "pca_coordinates": [
+        -0.1844374586629171,
+        0.1472862771061966
+      ],
+      "document_origin": "scan",
+      "year": 1970,
+      "title": "Structural studies of crystalline poly(p‐phenylene oxides) II. Poly(2.6‐diphenyl p‐phenylene oxides)",
+      "all_scene_labels": "S01;S05;S15",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0149__F065-D01__p0001.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0149__F065-D01__p0001.pdf",
+      "png_sha256": "e5feb7b2198c83e58a571032da046d4dc7343f9634ddcea0688d5fc942ab89b7"
+    },
+    {
+      "selection_id": "T0150",
+      "paper_id": "F074",
+      "document_id": "F074-D01",
+      "cluster_id": "C02",
+      "silhouette": -0.0387671131825813,
+      "pca_coordinates": [
+        0.2762625553760305,
+        -0.058704318175974775
+      ],
+      "document_origin": "scan",
+      "year": 1972,
+      "title": "Structural Studies on Polyurethane Fibers. I. Crystal and Molecular Structures of Aliphatic Polyurethanes from Hexamethylene Diisocyanate and Some Linear Glycols",
+      "all_scene_labels": "S01;S05;S12;S15;S16;S18",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0150__F074-D01__p0001.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0150__F074-D01__p0001.pdf",
+      "png_sha256": "2c4c948a70282b5e1ae1aaad4241482e5fc062e6838a4d9d57337e873aaace5c"
+    },
+    {
+      "selection_id": "T0151",
+      "paper_id": "F003",
+      "document_id": "F003-D01",
+      "cluster_id": "C02",
+      "silhouette": 0.14527510770806965,
+      "pca_coordinates": [
+        -0.11090801530542022,
+        0.05840478445493066
+      ],
+      "document_origin": "native",
+      "year": 2018,
+      "title": "Structural Investigation of Poly(ethylene furanoate) Polymorphs",
+      "all_scene_labels": "S02;S05;S11;S12;S16;S18",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0151__F003-D01__p0003.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0151__F003-D01__p0003.pdf",
+      "png_sha256": "37e897884e4cb39efeca776d53a8179b8b6db3ae29df5c8935fcd606dc31d753"
+    },
+    {
+      "selection_id": "T0152",
+      "paper_id": "F005",
+      "document_id": "F005-D01",
+      "cluster_id": "C02",
+      "silhouette": 0.11118833087302592,
+      "pca_coordinates": [
+        -0.0750431059023015,
+        -0.21298654423986796
+      ],
+      "document_origin": "native",
+      "year": 2004,
+      "title": "Neutron crystal structure analysis of polyethylene‐d4: The application of a neutron imaging plate",
+      "all_scene_labels": "S02;S05;S06;S12;S15;S16;S18",
+      "image_path": "benchmark/rendered_png_300dpi/T0152__F005-D01__p0001.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0152__F005-D01__p0001.pdf",
+      "png_sha256": "fe6eb71c5368406c65a5b78e96d168c065c2b2a62bc4e91fa0215705bc66df85"
+    },
+    {
+      "selection_id": "T0153",
+      "paper_id": "F006",
+      "document_id": "F006-D01",
+      "cluster_id": "C02",
+      "silhouette": 0.23733741960617324,
+      "pca_coordinates": [
+        -0.3780539517720864,
+        0.09453678176407018
+      ],
+      "document_origin": "scan",
+      "year": 1975,
+      "title": "Low temperature crystal structure of polyethylene: Results from a neutron diffraction study and from potential energy calculations",
+      "all_scene_labels": "S01;S05;S12;S16;S17;S18",
+      "image_path": "benchmark/rendered_png_300dpi/T0153__F006-D01__p0001.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0153__F006-D01__p0001.pdf",
+      "png_sha256": "e5a875726243dbab6c392f2ffeb7b7867c92cdf35d821189e2b56a410d1073ad"
+    },
+    {
+      "selection_id": "T0154",
+      "paper_id": "F023",
+      "document_id": "F023-D01",
+      "cluster_id": "C02",
+      "silhouette": 0.07530704602399124,
+      "pca_coordinates": [
+        -0.05782175313063965,
+        0.08912080014857604
+      ],
+      "document_origin": "native",
+      "year": 2012,
+      "title": "Experimentally- and theoretically-evaluated ultimate 3-dimensional elastic constants of trans-1,4-polyisoprene α and β crystalline forms on the basis of the newly-refined crystal structure information",
+      "all_scene_labels": "S02;S05;S12;S13;S14;S16;S18",
+      "image_path": "benchmark/rendered_png_300dpi/T0154__F023-D01__p0003.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0154__F023-D01__p0003.pdf",
+      "png_sha256": "cb18aad3447218ee24b7d8229a15f239e9fcb2e1479b4166f114bec06c779552"
+    },
+    {
+      "selection_id": "T0155",
+      "paper_id": "F028",
+      "document_id": "F028-D01",
+      "cluster_id": "C01",
+      "silhouette": 0.25107681548095095,
+      "pca_coordinates": [
+        0.7419019522785899,
+        0.2404767832349709
+      ],
+      "document_origin": "native",
+      "year": 2012,
+      "title": "A Strategy for Revealing the Packing in Semicrystalline π‐Conjugated Polymers: Crystal Structure of Bulk Poly‐3‐hexyl‐thiophene (P3HT)",
+      "all_scene_labels": "S02;S06;S12;S14;S16;S18",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0155__F028-D01__p0004.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0155__F028-D01__p0004.pdf",
+      "png_sha256": "acb17abe0799121ee58b552667ac3ba7f6aa42d07ed2e84cdcf96d4f1bbd5f91"
+    },
+    {
+      "selection_id": "T0156",
+      "paper_id": "F030",
+      "document_id": "F030-D01",
+      "cluster_id": "C02",
+      "silhouette": 0.1027916791769287,
+      "pca_coordinates": [
+        -0.22718553870006966,
+        0.5626845133537557
+      ],
+      "document_origin": "native",
+      "year": 2000,
+      "title": "Crystal structures of α and β forms of poly(tetramethylene succinate)",
+      "all_scene_labels": "S02;S05;S12;S13;S14;S16;S17;S18",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0156__F030-D01__p0003.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0156__F030-D01__p0003.pdf",
+      "png_sha256": "e846d6c27b7b0b5d8718b00860c55df3b0b16a55eaf32d5db5f9cf20809b7379"
+    },
+    {
+      "selection_id": "T0157",
+      "paper_id": "F061",
+      "document_id": "F061-D01",
+      "cluster_id": "C01",
+      "silhouette": 0.2605462506662876,
+      "pca_coordinates": [
+        0.8450782628365869,
+        -0.19833346662901405
+      ],
+      "document_origin": "mixed",
+      "year": 1992,
+      "title": "X-ray structure analysis of a thermoplastic polyimide",
+      "all_scene_labels": "S02;S03;S06;S12;S14;S16;S17",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0157__F061-D01__p0001.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0157__F061-D01__p0001.pdf",
+      "png_sha256": "43dab9ae822f0b4499869ae10f5bf7df4a694b93ae2bae663cf35562ff2ee314"
+    },
+    {
+      "selection_id": "T0158",
+      "paper_id": "F063",
+      "document_id": "F063-D01",
+      "cluster_id": "C02",
+      "silhouette": 0.06644861778468204,
+      "pca_coordinates": [
+        0.02894503361179191,
+        -0.07788678261115652
+      ],
+      "document_origin": "scan",
+      "year": 1977,
+      "title": "X‐ray structure determination of isotactic poly(2‐vinylpyridine)",
+      "all_scene_labels": "S01;S05;S12;S14;S16;S18",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0158__F063-D01__p0008.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0158__F063-D01__p0008.pdf",
+      "png_sha256": "926cd70e28730fbc046ba6bde8ba5fd0f02f59a45804ae7514cdedfc550530ea"
+    },
+    {
+      "selection_id": "T0159",
+      "paper_id": "F066",
+      "document_id": "F066-D01",
+      "cluster_id": "C01",
+      "silhouette": 0.27332431945768093,
+      "pca_coordinates": [
+        1.1044449584166727,
+        -0.07813728022633634
+      ],
+      "document_origin": "scan",
+      "year": 1989,
+      "title": "The structure of γ-polypivalolactone: a combined analysis of single-crystal electron diffraction data and powder X-ray diffraction profiles with the Rietveld method",
+      "all_scene_labels": "S01;S06;S12;S14;S16;S18",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0159__F066-D01__p0003.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0159__F066-D01__p0003.pdf",
+      "png_sha256": "001a2a081f399262926d26737bc26c64d85056ca8af5f77bc57fa722f276306d"
+    },
+    {
+      "selection_id": "T0160",
+      "paper_id": "M02",
+      "document_id": "M02-D01",
+      "cluster_id": "C01",
+      "silhouette": 0.10473015976866729,
+      "pca_coordinates": [
+        0.35075929808671885,
+        0.21405257708907818
+      ],
+      "document_origin": "mixed",
+      "year": 1981,
+      "title": "Pyroelectric response and crystal structure of nylon 11",
+      "all_scene_labels": "S01;S03;S06;S12;S14;S16;S17",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0160__M02-D01__p0005.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0160__M02-D01__p0005.pdf",
+      "png_sha256": "6643b16ddd91fcc68154ddb1e192233cd656d4b9600782e34655cc348f13031d"
+    },
+    {
+      "selection_id": "T0161",
+      "paper_id": "F014",
+      "document_id": "F014-D01",
+      "cluster_id": "C02",
+      "silhouette": -0.11686636090742929,
+      "pca_coordinates": [
+        0.34213862978805515,
+        -0.16518633935469615
+      ],
+      "document_origin": "scan",
+      "year": 1970,
+      "title": "Structural Studies of Polyesters. III. Crystal Structure of Poly-ε-caprolactone",
+      "all_scene_labels": "S01;S06;S12;S14;S16;S17;S18",
+      "image_path": "benchmark/rendered_png_300dpi/T0161__F014-D01__p0003.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0161__F014-D01__p0003.pdf",
+      "png_sha256": "bc75c1aaa8578e4ce5c82150202219a9b0fa9e4ee6abd6ecd0cfa02f06d1f072"
+    },
+    {
+      "selection_id": "T0162",
+      "paper_id": "F024",
+      "document_id": "F024-D01",
+      "cluster_id": "C02",
+      "silhouette": 0.15901973647229226,
+      "pca_coordinates": [
+        -0.18543000097004408,
+        -0.18440034246013637
+      ],
+      "document_origin": "scan",
+      "year": 1960,
+      "title": "The crystal structure of cis 1,4 polybutadiene",
+      "all_scene_labels": "S01;S05;S14;S17",
+      "image_path": "benchmark/rendered_png_300dpi/T0162__F024-D01__p0008.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0162__F024-D01__p0008.pdf",
+      "png_sha256": "410d7457f1036be3d56fbc0b35b1776dcad6936d85cb0c5187e918354bcb3cf6"
+    },
+    {
+      "selection_id": "T0163",
+      "paper_id": "F036",
+      "document_id": "F036-D01",
+      "cluster_id": "C01",
+      "silhouette": 0.16555303798263027,
+      "pca_coordinates": [
+        0.9521597061631446,
+        0.27619382846571944
+      ],
+      "document_origin": "scan",
+      "year": 1998,
+      "title": "Crystal structure of poly(butylene-2,6-naphthalate)",
+      "all_scene_labels": "S01;S06;S13;S14;S16;S17;S18",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0163__F036-D01__p0002.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0163__F036-D01__p0002.pdf",
+      "png_sha256": "7ba854777ca4a591444f582d789f13dceb39b94a56bf8df3c7457a6b11b9ab6b"
+    },
+    {
+      "selection_id": "T0164",
+      "paper_id": "F042",
+      "document_id": "F042-D01",
+      "cluster_id": "C01",
+      "silhouette": 0.3084698950360652,
+      "pca_coordinates": [
+        0.9796885511792129,
+        -0.010316649423204928
+      ],
+      "document_origin": "native",
+      "year": 2003,
+      "title": "Crystal Structure Determination of Poly(1,4-trans-cylcohexylenedimethylene 2,6-naphthalate) by X-ray Diffraction and Molecular Modeling",
+      "all_scene_labels": "S02;S06;S12;S14;S16;S17;S18",
+      "image_path": "benchmark/rendered_png_300dpi/T0164__F042-D01__p0002.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0164__F042-D01__p0002.pdf",
+      "png_sha256": "5eca8be315df0d4df655d1b85c266c3fa9920b6d4ed680a01251f4a5fe08a4e9"
+    },
+    {
+      "selection_id": "T0165",
+      "paper_id": "F058",
+      "document_id": "F058-D01",
+      "cluster_id": "C02",
+      "silhouette": 0.08033390185761385,
+      "pca_coordinates": [
+        0.004961102111810099,
+        -0.1307639776467553
+      ],
+      "document_origin": "scan",
+      "year": 1974,
+      "title": "Structural Studies of Polyesters. VII. Molecular and Crystal Structures of Racemic Poly(β-ethyl-β-propiolactone)",
+      "all_scene_labels": "S01;S05;S12;S16;S17",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0165__F058-D01__p0001.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0165__F058-D01__p0001.pdf",
+      "png_sha256": "4fdc6c6db47ebe7ce898e73f66c170d8d15c666f52595c05354d2b5f44fc6a6f"
+    },
+    {
+      "selection_id": "T0166",
+      "paper_id": "F076",
+      "document_id": "F076-D01",
+      "cluster_id": "C02",
+      "silhouette": 0.09305134792583192,
+      "pca_coordinates": [
+        -0.02501276393403584,
+        -0.013765418304730844
+      ],
+      "document_origin": "scan",
+      "year": 1960,
+      "title": "Crystal structure of poly-alpha-vinylnaphtalene",
+      "all_scene_labels": "S01;S05;S14;S17",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0166__F076-D01__p0003.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0166__F076-D01__p0003.pdf",
+      "png_sha256": "a86d0ac3d0c7ae7adb311bc3fb0233aab7e83d2c8b6119d86c156a188de43ee0"
+    },
+    {
+      "selection_id": "T0167",
+      "paper_id": "F077",
+      "document_id": "F077-D01",
+      "cluster_id": "C02",
+      "silhouette": 0.10742858579669431,
+      "pca_coordinates": [
+        -0.036888179212139736,
+        0.12378221767795951
+      ],
+      "document_origin": "scan",
+      "year": 1960,
+      "title": "Crystal structure of poly-ortho-methylstyrene",
+      "all_scene_labels": "S01;S05;S12;S14;S16;S17",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0167__F077-D01__p0006.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0167__F077-D01__p0006.pdf",
+      "png_sha256": "cf97a030f614cc6ce881398a80262056701377ddbc1717a48eea34b2a5e6d880"
+    },
+    {
+      "selection_id": "T0168",
+      "paper_id": "F079",
+      "document_id": "F079-D01",
+      "cluster_id": "C02",
+      "silhouette": 0.25811107048135695,
+      "pca_coordinates": [
+        -0.6477686888065958,
+        -0.12690512583473407
+      ],
+      "document_origin": "scan",
+      "year": 1968,
+      "title": "The crystal structure of 1, 2 isotactic poly-4-methyl-pentadiene-1, 3",
+      "all_scene_labels": "S01;S05;S12;S14;S16;S17;S18",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0168__F079-D01__p0008.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0168__F079-D01__p0008.pdf",
+      "png_sha256": "f527eb961db8a5c2170b741bc886291011ac4969f95fbe99769c198d9a99e5a0"
+    },
+    {
+      "selection_id": "T0169",
+      "paper_id": "F080",
+      "document_id": "F080-D01",
+      "cluster_id": "C02",
+      "silhouette": 0.26941060165850167,
+      "pca_coordinates": [
+        -0.7274984930839715,
+        -0.48341987544037096
+      ],
+      "document_origin": "scan",
+      "year": 1961,
+      "title": "Structure of isotactic polyaldehydes",
+      "all_scene_labels": "S01;S05;S12;S14;S16;S17;S18",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0169__F080-D01__p0002.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0169__F080-D01__p0002.pdf",
+      "png_sha256": "278263220f606553cac9bbb3d00f39fb12007c74f8f6d301fee9f89938dd52b5"
+    },
+    {
+      "selection_id": "T0170",
+      "paper_id": "X19",
+      "document_id": "X19-D01",
+      "cluster_id": "C01",
+      "silhouette": 0.23161284462920156,
+      "pca_coordinates": [
+        0.6210420025688921,
+        -0.4221175609376427
+      ],
+      "document_origin": "scan",
+      "year": 1985,
+      "title": "Conformational features of bisphenol-A polycarbonate",
+      "all_scene_labels": "S01;S06;S12;S14;S17;S18",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0170__X19-D01__p0003.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0170__X19-D01__p0003.pdf",
+      "png_sha256": "52f8f2524b72812254730e359c10791b756c2752bdfb08fec3e3fc1d47ed89a5"
+    },
+    {
+      "selection_id": "T0171",
+      "paper_id": "F007",
+      "document_id": "F007-D01",
+      "cluster_id": "C01",
+      "silhouette": 0.21788008934578615,
+      "pca_coordinates": [
+        0.6202702099192617,
+        -0.43254836266642255
+      ],
+      "document_origin": "native",
+      "year": 1996,
+      "title": "Crystal Structure of Form I of Syndiotactic Polypropylene",
+      "all_scene_labels": "S02;S06;S12;S14;S18",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0171__F007-D01__p0007.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0171__F007-D01__p0007.pdf",
+      "png_sha256": "dcce02dcb5789845714cabbb537451e1bcae42ceed59726e169b9f18e8ac1096"
+    },
+    {
+      "selection_id": "T0172",
+      "paper_id": "F027",
+      "document_id": "F027-D01",
+      "cluster_id": "C02",
+      "silhouette": 0.2119783258153511,
+      "pca_coordinates": [
+        -0.4102602837812443,
+        0.09700385134019358
+      ],
+      "document_origin": "scan",
+      "year": 1971,
+      "title": "The crystal structure of poly-p-phenylene sulphide",
+      "all_scene_labels": "S01;S05;S12;S14;S16;S18",
+      "image_path": "benchmark/rendered_png_300dpi/T0172__F027-D01__p0006.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0172__F027-D01__p0006.pdf",
+      "png_sha256": "19c5d99407a75712b441ca6f29d79e21b430173a54dc79406f0714d985efce93"
+    },
+    {
+      "selection_id": "T0173",
+      "paper_id": "F033",
+      "document_id": "F033-D01",
+      "cluster_id": "C02",
+      "silhouette": 0.12287887127005771,
+      "pca_coordinates": [
+        -0.144438588319703,
+        -0.32980893770815656
+      ],
+      "document_origin": "scan",
+      "year": 1988,
+      "title": "X‐ray investigation on highly oriented polyacetylene, 1. Crystal structure of cis‐ and trans‐polyacetylene",
+      "all_scene_labels": "S01;S05;S12;S18",
+      "image_path": "benchmark/rendered_png_300dpi/T0173__F033-D01__p0006.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0173__F033-D01__p0006.pdf",
+      "png_sha256": "49fb5b1dae84f67f1c7af7b3946102732bdf9135112652c777582909e398311e"
+    },
+    {
+      "selection_id": "T0174",
+      "paper_id": "F043",
+      "document_id": "F043-D01",
+      "cluster_id": "C02",
+      "silhouette": 0.3218303923925024,
+      "pca_coordinates": [
+        -0.8526616102252087,
+        -0.16553775037711457
+      ],
+      "document_origin": "scan",
+      "year": 1971,
+      "title": "Crystal structure of poly(isobutylene oxide)",
+      "all_scene_labels": "S01;S05;S14;S18",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0174__F043-D01__p0008.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0174__F043-D01__p0008.pdf",
+      "png_sha256": "0b3cdc74de59ec4facf4d745a86c73f5cb477b60c400fd34c16e419e127b4f95"
+    },
+    {
+      "selection_id": "T0175",
+      "paper_id": "F044",
+      "document_id": "F044-D01",
+      "cluster_id": "C01",
+      "silhouette": 0.04637882191566518,
+      "pca_coordinates": [
+        0.4078327992818201,
+        0.8035079475150424
+      ],
+      "document_origin": "scan",
+      "year": 1976,
+      "title": "Crystal structure of poly(m‐phenylene isophthalamide)",
+      "all_scene_labels": "S01;S05;S12;S14;S16;S18",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0175__F044-D01__p0002.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0175__F044-D01__p0002.pdf",
+      "png_sha256": "6f3b315fc3bc0ebc585e3024771202a8d71ecfbacd62fe51beb083a70a66f0a5"
+    },
+    {
+      "selection_id": "T0176",
+      "paper_id": "F051",
+      "document_id": "F051-D01",
+      "cluster_id": "C01",
+      "silhouette": 0.15854892556478714,
+      "pca_coordinates": [
+        0.7052270796555294,
+        0.771832839869151
+      ],
+      "document_origin": "mixed",
+      "year": 1995,
+      "title": "X-ray Structure Analysis of an Aromatic Polyimide",
+      "all_scene_labels": "S02;S03;S06;S12;S18",
+      "image_path": "benchmark/rendered_png_300dpi/T0176__F051-D01__p0005.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0176__F051-D01__p0005.pdf",
+      "png_sha256": "81134d735b16392a02014c13762f050dd1f118654bc5dd506924d7dd45807152"
+    },
+    {
+      "selection_id": "T0177",
+      "paper_id": "F069",
+      "document_id": "F069-D01",
+      "cluster_id": "C02",
+      "silhouette": 0.16744113686469314,
+      "pca_coordinates": [
+        -0.19576578360904526,
+        -0.2525322772034235
+      ],
+      "document_origin": "scan",
+      "year": 1967,
+      "title": "Crystal structure of orthorhombic polyselenomethylene",
+      "all_scene_labels": "S01;S05;S12;S14;S18",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0177__F069-D01__p0003.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0177__F069-D01__p0003.pdf",
+      "png_sha256": "33fcf3a19fe7433a6c5139a494b5d7efaa87fbcc1204b4aa38693f0972cefa7f"
+    },
+    {
+      "selection_id": "T0178",
+      "paper_id": "F070",
+      "document_id": "F070-D01",
+      "cluster_id": "C02",
+      "silhouette": 0.17628723626639348,
+      "pca_coordinates": [
+        -0.24972351306430027,
+        -0.2911080761997092
+      ],
+      "document_origin": "scan",
+      "year": 1989,
+      "title": "Crystal structure of poly(p-benzamide).",
+      "all_scene_labels": "S01;S05;S15;S18",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0178__F070-D01__p0001.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0178__F070-D01__p0001.pdf",
+      "png_sha256": "ed806b9a2af63a6f07549edf3f1bbc243816cdfc86919921ac514b266e886551"
+    },
+    {
+      "selection_id": "T0179",
+      "paper_id": "F071",
+      "document_id": "F071-D01",
+      "cluster_id": "C02",
+      "silhouette": 0.2386457120624748,
+      "pca_coordinates": [
+        -0.4169977349666599,
+        0.2689652258911123
+      ],
+      "document_origin": "scan",
+      "year": 1967,
+      "title": "Structural studies of polyethers, [(CH2)mO]n. V. Polyoxacyclobutane",
+      "all_scene_labels": "S01;S05;S14;S18",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0179__F071-D01__p0015.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0179__F071-D01__p0015.pdf",
+      "png_sha256": "5b31d497fa862610965bee487eba63cccea9d66a93c638010cff1b8dcc85837f"
+    },
+    {
+      "selection_id": "T0180",
+      "paper_id": "X18",
+      "document_id": "X18-D01",
+      "cluster_id": "C02",
+      "silhouette": -0.002812657926668098,
+      "pca_coordinates": [
+        0.2139807751774548,
+        0.44820592934907033
+      ],
+      "document_origin": "scan",
+      "year": 1966,
+      "title": "Zur Kristallstruktur der Polycarbonate aus 4,4′-Dihydroxydiphenyl-2,2-propan, 4,4′-Dihydroxydiphenylsulfid und 4,4′-Dihydroxydiphenylmethan",
+      "all_scene_labels": "S01;S05;S12;S14;S18",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0180__X18-D01__p0010.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0180__X18-D01__p0010.pdf",
+      "png_sha256": "f8a8846ca3f90d0d84d21dee4fd6eaaebf06f75d2ffb902dcfae25524af404e5"
+    },
+    {
+      "selection_id": "T0181",
+      "paper_id": "F084",
+      "document_id": "F084-D01",
+      "cluster_id": "C02",
+      "silhouette": 0.03394385052979414,
+      "pca_coordinates": [
+        0.033492171943904234,
+        7.233861638844485e-05
+      ],
+      "document_origin": "scan",
+      "year": 1967,
+      "title": "The crystal structure of trans polyalkenamers",
+      "all_scene_labels": "S01;S04;S05;S08;S09;S12;S14;S18",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0181__F084-D01__p0008.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0181__F084-D01__p0008.pdf",
+      "png_sha256": "186d6821b9dc5461fb53f085f2a3a0e55e9ec7a200688d45135c53a3aee6c756"
+    },
+    {
+      "selection_id": "T0182",
+      "paper_id": "F085",
+      "document_id": "F085-D01",
+      "cluster_id": "C02",
+      "silhouette": 0.16088410559179625,
+      "pca_coordinates": [
+        -0.1624080313384597,
+        0.19441299702831516
+      ],
+      "document_origin": "scan",
+      "year": 1960,
+      "title": "Crystal structure of isotactic poly-alpha-butene",
+      "all_scene_labels": "S01;S04;S05;S12;S14;S18",
+      "image_path": "benchmark/rendered_png_300dpi/T0182__F085-D01__p0003.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0182__F085-D01__p0003.pdf",
+      "png_sha256": "b7e0e181885a23748c3348289ec998212e9c346d3d6b67f6bbd52a78f45b5ee2"
+    },
+    {
+      "selection_id": "T0184",
+      "paper_id": "F087",
+      "document_id": "F087-D01",
+      "cluster_id": "C02",
+      "silhouette": 0.11740249572279711,
+      "pca_coordinates": [
+        -0.11201279322057248,
+        0.4978462419483762
+      ],
+      "document_origin": "scan",
+      "year": 1956,
+      "title": "The structure of crystalline 1,2-polybutadiene and of other ‘syndiotactic polymers’",
+      "all_scene_labels": "S01;S04;S05;S08;S12;S18",
+      "image_path": "benchmark/input/rendered_png_300dpi/T0184__F087-D01__p0010.png",
+      "pdf_path": "benchmark/input/source_pages_pdf/T0184__F087-D01__p0010.pdf",
+      "png_sha256": "aa49ea4c3077d119054e0a13f33ef4dce80bc238a80a81bba0b27ea4faba98b0"
+    }
+  ],
+  "leaf_order": [
+    "T0010",
+    "T0175",
+    "T0033",
+    "T0059",
+    "T0176",
+    "T0007",
+    "T0128",
+    "T0146",
+    "T0052",
+    "T0055",
+    "T0103",
+    "T0001",
+    "T0100",
+    "T0101",
+    "T0088",
+    "T0050",
+    "T0160",
+    "T0131",
+    "T0065",
+    "T0120",
+    "T0009",
+    "T0159",
+    "T0105",
+    "T0106",
+    "T0085",
+    "T0075",
+    "T0053",
+    "T0090",
+    "T0049",
+    "T0057",
+    "T0096",
+    "T0056",
+    "T0126",
+    "T0035",
+    "T0036",
+    "T0026",
+    "T0119",
+    "T0012",
+    "T0113",
+    "T0164",
+    "T0155",
+    "T0037",
+    "T0163",
+    "T0038",
+    "T0108",
+    "T0123",
+    "T0135",
+    "T0067",
+    "T0022",
+    "T0061",
+    "T0122",
+    "T0025",
+    "T0115",
+    "T0060",
+    "T0157",
+    "T0170",
+    "T0078",
+    "T0171",
+    "T0104",
+    "T0016",
+    "T0086",
+    "T0109",
+    "T0027",
+    "T0110",
+    "T0084",
+    "T0125",
+    "T0020",
+    "T0127",
+    "T0064",
+    "T0013",
+    "T0134",
+    "T0019",
+    "T0051",
+    "T0094",
+    "T0102",
+    "T0130",
+    "T0138",
+    "T0066",
+    "T0132",
+    "T0111",
+    "T0043",
+    "T0178",
+    "T0017",
+    "T0152",
+    "T0118",
+    "T0142",
+    "T0150",
+    "T0098",
+    "T0161",
+    "T0165",
+    "T0058",
+    "T0041",
+    "T0147",
+    "T0097",
+    "T0158",
+    "T0149",
+    "T0151",
+    "T0143",
+    "T0144",
+    "T0153",
+    "T0114",
+    "T0040",
+    "T0047",
+    "T0141",
+    "T0070",
+    "T0087",
+    "T0172",
+    "T0173",
+    "T0177",
+    "T0162",
+    "T0006",
+    "T0042",
+    "T0062",
+    "T0112",
+    "T0145",
+    "T0082",
+    "T0182",
+    "T0121",
+    "T0180",
+    "T0046",
+    "T0129",
+    "T0148",
+    "T0117",
+    "T0002",
+    "T0179",
+    "T0083",
+    "T0184",
+    "T0181",
+    "T0133",
+    "T0014",
+    "T0099",
+    "T0074",
+    "T0068",
+    "T0139",
+    "T0167",
+    "T0076",
+    "T0140",
+    "T0166",
+    "T0154",
+    "T0023",
+    "T0018",
+    "T0156",
+    "T0030",
+    "T0028",
+    "T0089",
+    "T0079",
+    "T0072",
+    "T0069",
+    "T0039",
+    "T0031",
+    "T0029",
+    "T0063",
+    "T0008",
+    "T0169",
+    "T0174",
+    "T0005",
+    "T0116",
+    "T0124",
+    "T0080",
+    "T0168",
+    "T0137",
+    "T0136",
+    "T0048",
+    "T0015",
+    "T0071",
+    "T0093",
+    "T0077",
+    "T0081",
+    "T0107",
+    "T0034",
+    "T0054",
+    "T0045",
+    "T0092",
+    "T0095",
+    "T0024",
+    "T0004",
+    "T0003",
+    "T0044",
+    "T0091",
+    "T0021",
+    "T0073",
+    "T0011"
+  ],
+  "projection": {
+    "method": "PCA of weighted full raster-layout features; not input for clustering",
+    "variance_shares": [
+      0.31611209663166817,
+      0.08234908903309786
+    ],
+    "two_axis_variance_share": 0.398461185664766,
+    "relative_pairwise_distance_error": 0.45090495594935603
+  },
+  "sensitivity": {
+    "feature_weights_ARI": {
+      "median": 0.6762810035458672,
+      "min": 0.06900989141856272,
+      "q10": 0.1125472305551322,
+      "q90": 0.9779999808281659,
+      "max": 1.0,
+      "runs": 50
+    },
+    "paper_subsample_ARI": {
+      "median": 0.5496298713667745,
+      "min": 0.062125084763444756,
+      "q10": 0.11855217011803594,
+      "q90": 0.769173506657112,
+      "max": 0.9166818799648916,
+      "runs": 50
+    },
+    "feature_weights_runs": [
+      0.5703058761141617,
+      0.6762810035458672,
+      0.07581584152601484,
+      0.0901277269756524,
+      0.9779999808281659,
+      0.6047029572279528,
+      0.732407168933043,
+      0.10537242587695637,
+      0.9134220843408809,
+      0.5534546591149363,
+      0.6762810035458672,
+      0.06900989141856272,
+      0.6762810035458672,
+      0.9779999808281659,
+      0.4726654245590071,
+      0.7709913817390847,
+      0.7134653488546304,
+      0.732407168933043,
+      0.5703058761141617,
+      0.732407168933043,
+      0.6947567089600266,
+      0.42696059194349667,
+      0.4726654245590071,
+      0.48836149944858187,
+      0.9779999808281659,
+      0.5534546591149363,
+      0.5703058761141617,
+      0.9134220843408809,
+      0.5873885832053917,
+      1.0,
+      0.5703058761141617,
+      0.9779999808281659,
+      0.6947567089600266,
+      0.9134220843408809,
+      0.06900989141856272,
+      0.9779999808281659,
+      0.11334443107492952,
+      0.9134220843408809,
+      0.5368347652011971,
+      1.0,
+      0.9779999808281659,
+      0.9134220843408809,
+      0.5703058761141617,
+      0.5703058761141617,
+      0.11334443107492952,
+      1.0,
+      0.732407168933043,
+      0.9134220843408809,
+      0.732407168933043,
+      0.5873885832053917
+    ],
+    "paper_subsample_runs": [
+      0.9166818799648916,
+      0.7172974591205838,
+      0.4160560389366811,
+      0.7939538583929993,
+      0.8389563648982526,
+      0.6899247892606041,
+      0.5611441089867462,
+      0.16217780676497118,
+      0.7650765076507651,
+      0.7914067396501983,
+      0.4617723005936948,
+      0.56360787924492,
+      0.5589215389275977,
+      0.4709787539157473,
+      0.1732988314859397,
+      0.062125084763444756,
+      0.4772832637923041,
+      0.07043468833469962,
+      0.1196680203270977,
+      0.5306414654328939,
+      0.45917249664334675,
+      0.7123540463935116,
+      0.6217955026324854,
+      0.788407452740378,
+      0.523240855960447,
+      0.08114356517928649,
+      0.39805178251166207,
+      0.6751627062206751,
+      0.605489686768473,
+      0.571820023694709,
+      0.46086202182594277,
+      0.5896794011295335,
+      0.6173259357131338,
+      0.5403382038059514,
+      0.10850951823648013,
+      0.14456132183803774,
+      0.09945414930726122,
+      0.2303088548501392,
+      0.5611606354810238,
+      0.7154364381956649,
+      0.7604423863572052,
+      0.12082601054481545,
+      0.7670364015367491,
+      0.5036230592763635,
+      0.41746870187769286,
+      0.7150397251858904,
+      0.12492418501724126,
+      0.7394757307483838,
+      0.7205184434496072,
+      0.5282106745847881
+    ],
+    "interpretation": "Sensitivity at fixed selected K, not annotation reliability or statistical confidence intervals"
+  },
+  "posthoc_metadata_NMI": {
+    "document_origin": 0.1062829701877902,
+    "journal": 0.23054495810343217,
+    "publisher": 0.21102929337781645,
+    "polymer_family": 0.10493404942740822,
+    "decade": 0.10592324320980215
+  },
+  "input_images": [
+    {
+      "selection_id": "T0001",
+      "package_image_path": "benchmark/rendered_png_300dpi/T0001__F004-D01__p0008.png",
+      "png_sha256": "f7e5f8337bc00e1bcf8792d8ac86cebdb391623872b695f17ff59135882de907"
+    },
+    {
+      "selection_id": "T0002",
+      "package_image_path": "benchmark/rendered_png_300dpi/T0002__F053-D01__p0001.png",
+      "png_sha256": "d2261d22ddd304a824f60bc9ee3f2da6dd1af4df1ab91abb51c164dca307a7e6"
+    },
+    {
+      "selection_id": "T0003",
+      "package_image_path": "benchmark/rendered_png_300dpi/T0003__F059-D02__p0006.png",
+      "png_sha256": "ea51d099e44851510e140187103cb3d8d5561e25bb901363f2f9702976ea57be"
+    },
+    {
+      "selection_id": "T0004",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0004__F060-D01__p0001.png",
+      "png_sha256": "89813facdcfee251ae2f175284c3b589c77b0b074697b2ba50e1319e46368a1d"
+    },
+    {
+      "selection_id": "T0005",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0005__F069-D01__p0011.png",
+      "png_sha256": "ba9c0ac4a20f37f463fdc1d864c362d2cb3a1f1079330616c32d84422779b06e"
+    },
+    {
+      "selection_id": "T0006",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0006__F074-D01__p0007.png",
+      "png_sha256": "eef9643c933634e4e466532b981b046a61a685d3f173920ce7167ea641204c1f"
+    },
+    {
+      "selection_id": "T0007",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0007__F078-D01__p0001.png",
+      "png_sha256": "2f4110264af5b5128619a3758d042eab7f158ef00f530f08532371d4ecb6d813"
+    },
+    {
+      "selection_id": "T0008",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0008__F080-D01__p0008.png",
+      "png_sha256": "3bc30cb7a47d712140128a8f2895b88ce515dde6102d2d95a0adcf52f4ade52c"
+    },
+    {
+      "selection_id": "T0009",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0009__K01-D01__p0003.png",
+      "png_sha256": "4159a388aa3d55d34ea4986d865e8b4d7fed683cde8edd79b275ec6eae9e7f8f"
+    },
+    {
+      "selection_id": "T0010",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0010__X18-D01__p0005.png",
+      "png_sha256": "79efbcb3bf951469b571c6a69104772deb385b69ff80c91bdc6b648a82f35962"
+    },
+    {
+      "selection_id": "T0011",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0011__E12-D01__p0001.png",
+      "png_sha256": "698ec3f5075cdee933f8e8f60f91a99d19101dcd8b973be47160770e68bb462c"
+    },
+    {
+      "selection_id": "T0012",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0012__F007-D01__p0005.png",
+      "png_sha256": "0332f060da2c2e222b5fa34205c80dbcd42e1fcd9702ffd2fa88e8fd8fe39bf2"
+    },
+    {
+      "selection_id": "T0013",
+      "package_image_path": "benchmark/rendered_png_300dpi/T0013__F011-D02__p0007.png",
+      "png_sha256": "2b6cb274569c9c5e39120206a2a5a6d45073c3fd929fe2280757b9b0ed15ce82"
+    },
+    {
+      "selection_id": "T0014",
+      "package_image_path": "benchmark/rendered_png_300dpi/T0014__F013-D01__p0002.png",
+      "png_sha256": "e416b73ceaa396ec94719e4a473b20fa1af13495cd017fcec0666ba266eda4bb"
+    },
+    {
+      "selection_id": "T0015",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0015__F022-D01__p0002.png",
+      "png_sha256": "93491454a10c2fe7f7a04b3413e311fcdc644b9f5ea9e7c728dce289821d5845"
+    },
+    {
+      "selection_id": "T0016",
+      "package_image_path": "benchmark/rendered_png_300dpi/T0016__F029-D02__p0005.png",
+      "png_sha256": "e968796630fe3662388919969d97ec91305e2b780132b865064b39e243013d99"
+    },
+    {
+      "selection_id": "T0017",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0017__F031-D01__p0004.png",
+      "png_sha256": "4bf26fdd179c041620ce385058e17dae2c1441aa73dedb561b17098673b3a93b"
+    },
+    {
+      "selection_id": "T0018",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0018__F035-D02__p0001.png",
+      "png_sha256": "aabf08b27d2421ea89d34c644f2be6d274733bbc20fc7a0257b34d50944586e9"
+    },
+    {
+      "selection_id": "T0019",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0019__F048-D01__p0003.png",
+      "png_sha256": "d16945747e90f4fcd706ffa3f128fb4c5fc4bd40acd26c5a9c698e21dc2dab00"
+    },
+    {
+      "selection_id": "T0020",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0020__F049-D01__p0002.png",
+      "png_sha256": "bfab92419e301b4d273cab00904e91520df8df7b0668751495156dd889fefedf"
+    },
+    {
+      "selection_id": "T0021",
+      "package_image_path": "benchmark/rendered_png_300dpi/T0021__F010-D01__p0015.png",
+      "png_sha256": "b6e5b862dbaa4eb4484f450495e66d05aad4a3906dbb35c9c3b2029dc1476911"
+    },
+    {
+      "selection_id": "T0022",
+      "package_image_path": "benchmark/rendered_png_300dpi/T0022__F051-D01__p0003.png",
+      "png_sha256": "b8f9b31e92065e98e42b91655c7b284b4a218f8ab1731fb484ab44d2341a8321"
+    },
+    {
+      "selection_id": "T0023",
+      "package_image_path": "benchmark/rendered_png_300dpi/T0023__F054-D01__p0005.png",
+      "png_sha256": "a3724bed6ef1eaeece3df63fb229ce5b04f725bf08a64ff2f9850854db1ace8c"
+    },
+    {
+      "selection_id": "T0024",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0024__F055-D01__p0004.png",
+      "png_sha256": "ef13704b0539f0c08a229ee39e4d2d10382d6581dfb07fe35d0cff3422458473"
+    },
+    {
+      "selection_id": "T0025",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0025__F061-D01__p0003.png",
+      "png_sha256": "2a6922d56817044f9711b25b5e45e4d99f62be9d5eb961362f5ba1ea828d4d72"
+    },
+    {
+      "selection_id": "T0026",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0026__F062-D01__p0002.png",
+      "png_sha256": "4e9b0e209d834ad5d07b172cdcf5cda468ce85548c827602a6b6846dc95a5ce1"
+    },
+    {
+      "selection_id": "T0027",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0027__K01-D01__p0007.png",
+      "png_sha256": "121269848aa04ba13ca452e27ea264fdd5fb1cd258ca23ef89081ab49a094b19"
+    },
+    {
+      "selection_id": "T0028",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0028__M01-D01__p0004.png",
+      "png_sha256": "f2a985fa868a95866f769bfb3664af5149ce27572423df3394473bdebc302beb"
+    },
+    {
+      "selection_id": "T0029",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0029__M02-D01__p0003.png",
+      "png_sha256": "1becc3dec206cbad23cc649b97a81d585856f64bbb2d962f233f4cb5de4c93db"
+    },
+    {
+      "selection_id": "T0030",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0030__M03-D01__p0005.png",
+      "png_sha256": "2918af12ac0cb9ee36596360773356f1ddfdaa2fcacdbaa3dbcd33f7570237c9"
+    },
+    {
+      "selection_id": "T0031",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0031__F016-D01__p0013.png",
+      "png_sha256": "b514c8e6d3306e2a34a0cb737453f64d3d06682416e0bd6cc80bccc225c2d740"
+    },
+    {
+      "selection_id": "T0033",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0033__F016-D01__p0025.png",
+      "png_sha256": "539fd9afad7a1fbe0926744ee7a2c1796b47264d4895d309f32a158ee28aa08a"
+    },
+    {
+      "selection_id": "T0034",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0034__F016-D01__p0028.png",
+      "png_sha256": "4b9cda771ac9edef8fd2b1c1c3e460150bb8443ca3f9f54ae476f04a96dadb86"
+    },
+    {
+      "selection_id": "T0035",
+      "package_image_path": "benchmark/rendered_png_300dpi/T0035__F017-D01__p0002.png",
+      "png_sha256": "5024cc94bbed211d698432fba6fc84e0556c4c4bde5dda941585bd6e00950ecd"
+    },
+    {
+      "selection_id": "T0036",
+      "package_image_path": "benchmark/rendered_png_300dpi/T0036__F035-D01__p0002.png",
+      "png_sha256": "f088cfe7f097b91ce0a30377f48125a58603b4f8ce6434dd30eb32d6c767e7c3"
+    },
+    {
+      "selection_id": "T0037",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0037__F054-D01__p0002.png",
+      "png_sha256": "84a9421dac09120e7a1257ec5ff1cb58223ea78749f13b9086459683b6cc2a71"
+    },
+    {
+      "selection_id": "T0038",
+      "package_image_path": "benchmark/images/T0038__F082-D01__p0003.png",
+      "png_sha256": "7e664c413314ec2f6e3ca1df3e7217a540ca4e8977bab9a829948a80b4b91217"
+    },
+    {
+      "selection_id": "T0039",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0039__F002-D01__p0007.png",
+      "png_sha256": "1f68fa856de6fdf91a6a576babc35f7f4bc78eb3904636d42e21acec926cc84c"
+    },
+    {
+      "selection_id": "T0040",
+      "package_image_path": "benchmark/rendered_png_300dpi/T0040__F015-D01__p0018.png",
+      "png_sha256": "00405ba74d9c1ebca0da03e4ac37f9a42df3ec6d39dc5f93ca2d686eea85071b"
+    },
+    {
+      "selection_id": "T0041",
+      "package_image_path": "benchmark/rendered_png_300dpi/T0041__F018-D01__p0004.png",
+      "png_sha256": "95716b82b85aca9c7b2a2686c92ed7478c171a8082bcabf1355fa23636b6c245"
+    },
+    {
+      "selection_id": "T0042",
+      "package_image_path": "benchmark/rendered_png_300dpi/T0042__F020-D01__p0006.png",
+      "png_sha256": "354d56ea78ad16e5abb0ca4decc14aeb53ce27e7c9fc9ae5583e18c5d9ccb0ab"
+    },
+    {
+      "selection_id": "T0043",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0043__F024-D01__p0001.png",
+      "png_sha256": "f9b7366fbaff49b58de19a07b267cba05582eb97a205c971d5e673787a2e7186"
+    },
+    {
+      "selection_id": "T0044",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0044__F026-D01__p0001.png",
+      "png_sha256": "060bcd1796660e4d3b4ce89a5fa6c8e1cf5e05407cfca3a0cbc14b769eefcf38"
+    },
+    {
+      "selection_id": "T0045",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0045__F032-D01__p0007.png",
+      "png_sha256": "66b68fdf7da30aee50e3e8c3c0cbfe6c6da16bd1405a25ec7a5d8462fb99bde8"
+    },
+    {
+      "selection_id": "T0046",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0046__F052-D01__p0003.png",
+      "png_sha256": "7a264c5a00978244bafacdd1cb2ae3b2971b8c2f7a1031126e6ff695c36f498e"
+    },
+    {
+      "selection_id": "T0047",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0047__F055-D01__p0009.png",
+      "png_sha256": "5f5814a2a19294db705b6734cd4dd09b53f36ae5d344a99785746c7c37ecc325"
+    },
+    {
+      "selection_id": "T0048",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0048__F058-D01__p0006.png",
+      "png_sha256": "92f7278918f06f5659e24337746de58f172b29561c4fbe2addbfa5a30f7c51eb"
+    },
+    {
+      "selection_id": "T0049",
+      "package_image_path": "benchmark/rendered_png_300dpi/T0049__F012-D01__p0008.png",
+      "png_sha256": "d13d5238af8f15c47ffaaa033603d441365afa5aea9190c8468d9d7113fbf4b4"
+    },
+    {
+      "selection_id": "T0050",
+      "package_image_path": "benchmark/rendered_png_300dpi/T0050__F021-D01__p0002.png",
+      "png_sha256": "9e93fb601572a294718bfd6a47948736fb914a0731d601d235471cf964e0f7f6"
+    },
+    {
+      "selection_id": "T0051",
+      "package_image_path": "benchmark/rendered_png_300dpi/T0051__F038-D01__p0004.png",
+      "png_sha256": "051ee8606b467a2396ce25c9ee7fc8ccaf84b29c22e8fae3f2935acacbb9ea4b"
+    },
+    {
+      "selection_id": "T0052",
+      "package_image_path": "benchmark/images/T0052__F045-D01__p0001.png",
+      "png_sha256": "ce4bfe4f49d28657d6c76bacf79c96577e7624f3bce209b6b17bedee5b5447e9"
+    },
+    {
+      "selection_id": "T0053",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0053__F047-D01__p0005.png",
+      "png_sha256": "c09540cf4205a0beb068f581aa1fd72b8bde4208f0ad2737af7dcb80e6ad8471"
+    },
+    {
+      "selection_id": "T0054",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0054__F053-D01__p0004.png",
+      "png_sha256": "e7941bbe2e2119283a755cf3a7df610ce0a6aceb6885157ba95be9a27b30133b"
+    },
+    {
+      "selection_id": "T0055",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0055__F056-D01__p0001.png",
+      "png_sha256": "30cfade85e18506759334ed25c463e82d71eac4653c962305d823f28f8521b3b"
+    },
+    {
+      "selection_id": "T0056",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0056__F062-D01__p0005.png",
+      "png_sha256": "9e4df73b508426e22b875929b5695dcaf50de20e5f2627e8875863c178b84167"
+    },
+    {
+      "selection_id": "T0057",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0057__F066-D01__p0006.png",
+      "png_sha256": "3f93cea970b7f53e2ea43a2550f7756f7dcb967412b42147f631b30e06c5b4c0"
+    },
+    {
+      "selection_id": "T0058",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0058__M01-D01__p0006.png",
+      "png_sha256": "578c7065fe71c7c9b39d0d338a40819b5711cb4674be2411d004498d4caed964"
+    },
+    {
+      "selection_id": "T0059",
+      "package_image_path": "benchmark/rendered_png_300dpi/T0059__F004-D01__p0006.png",
+      "png_sha256": "5d7506da51d256fb022bcbb82b1b832b091c436598c5f438ffa36b1b35c5352e"
+    },
+    {
+      "selection_id": "T0060",
+      "package_image_path": "benchmark/images/T0060__F008-D01__p0013.png",
+      "png_sha256": "155f8d15ce5b866b9a9b1a0951806280e3e0d9ab1c2f8737c9615b553b1812ce"
+    },
+    {
+      "selection_id": "T0061",
+      "package_image_path": "benchmark/rendered_png_300dpi/T0061__F013-D02__p0010.png",
+      "png_sha256": "ec66e1e0c91658ca6bc996eb62af9d9758074fb29dd31e5ba032b4e7dc162ed3"
+    },
+    {
+      "selection_id": "T0062",
+      "package_image_path": "benchmark/rendered_png_300dpi/T0062__F021-D01__p0006.png",
+      "png_sha256": "e680c66b97561401f5539625255cb1bb476d02b4eb8d59fc6ce22c0804268993"
+    },
+    {
+      "selection_id": "T0063",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0063__F023-D01__p0010.png",
+      "png_sha256": "852d105d69c6f8fc017d1c581ef54c88eed4cd1c5e7a782172dd6b9a1d59e6bb"
+    },
+    {
+      "selection_id": "T0064",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0064__F025-D01__p0006.png",
+      "png_sha256": "eacd2562f694ce0e0bea274c4f0a7e71a2e26129d00271b4e7e31df82795464b"
+    },
+    {
+      "selection_id": "T0065",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0065__F041-D01__p0004.png",
+      "png_sha256": "3a1a01563f53895e3534075d3b5d02312b52783b12e56f4309dc56ca8539af27"
+    },
+    {
+      "selection_id": "T0066",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0066__F047-D01__p0003.png",
+      "png_sha256": "82a3d6dd72931bac0c5890e28cc52036077136cb3c0c6d8bf64d83577970a9a1"
+    },
+    {
+      "selection_id": "T0067",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0067__F056-D01__p0006.png",
+      "png_sha256": "236c785e1a92c948ce866ff29a82c081329f9aa87a92e81eb5235adbcfa3c4c0"
+    },
+    {
+      "selection_id": "T0068",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0068__F070-D01__p0004.png",
+      "png_sha256": "b5fc131de7e12b8c73d2571a47d44eff8a0002e79c1dc2cbc5e7bc6a3bfaad61"
+    },
+    {
+      "selection_id": "T0069",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0069__F002-D01__p0004.png",
+      "png_sha256": "0c4e5ac427816ffe6a0fbc422096a9f0c96df82a0f1feaf1aa0585e42314523a"
+    },
+    {
+      "selection_id": "T0070",
+      "package_image_path": "benchmark/rendered_png_300dpi/T0070__F011-D01__p0005.png",
+      "png_sha256": "6ef5e660eb31d9416b5d3d49ced72701c965ad1ea6ee5fb846a48887ec50c2e0"
+    },
+    {
+      "selection_id": "T0071",
+      "package_image_path": "benchmark/rendered_png_300dpi/T0071__F028-D02__p0005.png",
+      "png_sha256": "0b5d117cae619df601e16a1072ebcf91880c22f57b4780deb218787af53e45d9"
+    },
+    {
+      "selection_id": "T0072",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0072__F029-D01__p0007.png",
+      "png_sha256": "ae8f091bcfbe6efe59d27299ba282ebd91e087374a27a9e32834de35f6eee483"
+    },
+    {
+      "selection_id": "T0073",
+      "package_image_path": "benchmark/rendered_png_300dpi/T0073__F031-D02__p0002.png",
+      "png_sha256": "bfd334d3e24685cad8efad4c47cba38c8402214481b3e5c69e47f2ea95112fc7"
+    },
+    {
+      "selection_id": "T0074",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0074__F034-D01__p0002.png",
+      "png_sha256": "1e37c8cfd84341ce5c9c1ac9cc6d7e6d4a929e6c9b35825fc06b5a5f088b72aa"
+    },
+    {
+      "selection_id": "T0075",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0075__F040-D01__p0003.png",
+      "png_sha256": "ae081a9dbd36e213ed483ccbcc876435af5d7f3b6c822c3d9f8f5aa025eb8a92"
+    },
+    {
+      "selection_id": "T0076",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0076__F057-D01__p0005.png",
+      "png_sha256": "d7afa050203a14445995dcc1e59a98ce8784dfc9fa0106d0fcb24dc1d2101ee2"
+    },
+    {
+      "selection_id": "T0077",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0077__F072-D01__p0007.png",
+      "png_sha256": "5647533f91eed1d362835e02ba0edacb27e862a495fb24f6e6121126b2081843"
+    },
+    {
+      "selection_id": "T0078",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0078__X19-D01__p0006.png",
+      "png_sha256": "625e5877204538223a7e351855da6257a2504c80ef272382fc24eab6f8849935"
+    },
+    {
+      "selection_id": "T0079",
+      "package_image_path": "benchmark/images/T0079__F003-D02__p0006.png",
+      "png_sha256": "36c401ed7f799213d96d9b580ac2876dce09db8c8aeaa01eb84ec5c2406c585e"
+    },
+    {
+      "selection_id": "T0080",
+      "package_image_path": "benchmark/rendered_png_300dpi/T0080__F006-D01__p0004.png",
+      "png_sha256": "3cd606535c6fe116b537b11b793c7d77e0ac1dadbb1a10db68735b03ad0264ad"
+    },
+    {
+      "selection_id": "T0081",
+      "package_image_path": "benchmark/rendered_png_300dpi/T0081__F014-D01__p0005.png",
+      "png_sha256": "c6ba593324df77062a9799195d764700d10fea9e170d2c5c301ec22b8af9931c"
+    },
+    {
+      "selection_id": "T0082",
+      "package_image_path": "benchmark/rendered_png_300dpi/T0082__F027-D01__p0002.png",
+      "png_sha256": "e1804c2eb0c6a81051dd5b8b321dc911a09030a79af9af8aae6301a70a7400f6"
+    },
+    {
+      "selection_id": "T0083",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0083__F034-D01__p0004.png",
+      "png_sha256": "747c4bbefa503bdb169d35326b6e4039d8f662ca8042a4d03446b1994b96658a"
+    },
+    {
+      "selection_id": "T0084",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0084__F037-D01__p0007.png",
+      "png_sha256": "2aa937bf58442983d9603f61f6313f35887bd3923858fcbe5c32a89c2f16aa22"
+    },
+    {
+      "selection_id": "T0085",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0085__F040-D01__p0005.png",
+      "png_sha256": "c96671d48022e378d72241d29e17f60f4b4cbb87dc76a0bd1f322ee4352ce782"
+    },
+    {
+      "selection_id": "T0086",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0086__F050-D01__p0006.png",
+      "png_sha256": "9052ee61e9a3cb57eb8b0d6465258d23601bf07f67adbcd50ca3697372882fa8"
+    },
+    {
+      "selection_id": "T0087",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0087__F068-D01__p0003.png",
+      "png_sha256": "3375ab850a3da4750acc7064efaa6a584353db25eab0a4145738ffde2b4de764"
+    },
+    {
+      "selection_id": "T0088",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0088__F075-D01__p0010.png",
+      "png_sha256": "1f9d1fc7ec1c6560872c274eb33dfc0d4cf1fe180622469ba9aebf717c9e7230"
+    },
+    {
+      "selection_id": "T0089",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0089__F081-D01__p0004.png",
+      "png_sha256": "6f51318ad9c47a4220bbb3d5c68936b75c3c8d7463f178e3f82e0d099d3e1ac4"
+    },
+    {
+      "selection_id": "T0090",
+      "package_image_path": "benchmark/rendered_png_300dpi/T0090__F012-D01__p0004.png",
+      "png_sha256": "5b09695c619cbd72103dff88793eb4ec8b57be62de2be9d81d4a526e913b1de5"
+    },
+    {
+      "selection_id": "T0091",
+      "package_image_path": "benchmark/rendered_png_300dpi/T0091__F015-D01__p0016.png",
+      "png_sha256": "7ada1aeb396ae785d21ca1a97e89c4e16b0f371baf0ef2c9ffc634e7f9020d34"
+    },
+    {
+      "selection_id": "T0092",
+      "package_image_path": "benchmark/rendered_png_300dpi/T0092__F018-D01__p0014.png",
+      "png_sha256": "4416afef7da62b5a2a7126449c0c34da0eac9b57cfd681135c7557a2bd05c866"
+    },
+    {
+      "selection_id": "T0093",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0093__F030-D01__p0005.png",
+      "png_sha256": "23928869dbb7750f04e2ea111781b32d33a364fbeb9e7affbc08e386e2927978"
+    },
+    {
+      "selection_id": "T0094",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0094__F036-D01__p0005.png",
+      "png_sha256": "e5b04538e55750040118a52d85e7eca5e4ee18fc72fb4927ab74cf845a127900"
+    },
+    {
+      "selection_id": "T0095",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0095__F044-D01__p0004.png",
+      "png_sha256": "183b5682cd19e16da52f1deb7184c14652ed9674c8f7072e4c98d12a19ceec11"
+    },
+    {
+      "selection_id": "T0096",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0096__F050-D01__p0008.png",
+      "png_sha256": "62b6689929102bf958dbaa0a3fc329c9ae721b814e86dc05b566475249abc94e"
+    },
+    {
+      "selection_id": "T0097",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0097__F052-D01__p0008.png",
+      "png_sha256": "89cace2de3f1d5a6e8ea11249350ad55932ce99f380944466cee5a3e51054e96"
+    },
+    {
+      "selection_id": "T0098",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0098__F078-D01__p0003.png",
+      "png_sha256": "47ab9d263b6d9818137b6391249defbf9b4fd5384022b1671d10527c3a9826a6"
+    },
+    {
+      "selection_id": "T0099",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0099__F083-D01__p0009.png",
+      "png_sha256": "3bfa831a0bb2e434651e5aef0f6648c27f969d479e90639537a81f55fef8970c"
+    },
+    {
+      "selection_id": "T0100",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0100__F001-D01__p0004.png",
+      "png_sha256": "569e7feec2fd015752fc7ffb03fa6b0d6fd47f0329ad88d9822ec73ae8bdde91"
+    },
+    {
+      "selection_id": "T0101",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0101__F001-D01__p0006.png",
+      "png_sha256": "bf9abeb11c6b22b97ab6d48a86b97b941e2285c8def1870ed3f7f076de08b0ec"
+    },
+    {
+      "selection_id": "T0102",
+      "package_image_path": "benchmark/rendered_png_300dpi/T0102__F005-D01__p0003.png",
+      "png_sha256": "32e23eef258a71c6183f704aa60119890c11809e493a9eb3dcccd01b10914a50"
+    },
+    {
+      "selection_id": "T0103",
+      "package_image_path": "benchmark/rendered_png_300dpi/T0103__F017-D01__p0001.png",
+      "png_sha256": "8db983b1bf844828c8564b9919a85b1f4a62def752a8bdd436754061f17c55b1"
+    },
+    {
+      "selection_id": "T0104",
+      "package_image_path": "benchmark/rendered_png_300dpi/T0104__F017-D01__p0004.png",
+      "png_sha256": "7958fc0318f7c50c78b74228705cef6cf61fbac6da732dda35b4da3b04c68c0e"
+    },
+    {
+      "selection_id": "T0105",
+      "package_image_path": "benchmark/images/T0105__F037-D01__p0002.png",
+      "png_sha256": "16c8a41cd8d7ad9bc5e1e5f55ead72af23029e60ca8194646c4ef67843d20456"
+    },
+    {
+      "selection_id": "T0106",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0106__F038-D01__p0002.png",
+      "png_sha256": "9422e91732e5f8a708577b7098300fdf82fb709766cd55de14a7fd56c0cf1609"
+    },
+    {
+      "selection_id": "T0107",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0107__F048-D02__p0006.png",
+      "png_sha256": "20391e3e18dd882e96e5fe34c79feffadcb794a9bfe3409271e29b078994f1c8"
+    },
+    {
+      "selection_id": "T0108",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0108__F051-D01__p0002.png",
+      "png_sha256": "db61ec1dd826e32f8eba772f9705369dafd822e23c2522584f75896150938200"
+    },
+    {
+      "selection_id": "T0109",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0109__F054-D01__p0001.png",
+      "png_sha256": "cc8ae89d90a3994cff765ac0b59535e8a8b1fcfb2e6949dae1511b3c5dd89d76"
+    },
+    {
+      "selection_id": "T0110",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0110__M03-D01__p0004.png",
+      "png_sha256": "588a102cd27a90cbbb46ae0841c1440abcfb2dc5eadf2c8f9356612ab0e69cc0"
+    },
+    {
+      "selection_id": "T0111",
+      "package_image_path": "benchmark/rendered_png_300dpi/T0111__F010-D01__p0017.png",
+      "png_sha256": "a86e0e434b0c93bb744b981968320a22e3c8758492cf59edcfd1cb1f5e0afba7"
+    },
+    {
+      "selection_id": "T0112",
+      "package_image_path": "benchmark/rendered_png_300dpi/T0112__F019-D01__p0013.png",
+      "png_sha256": "cc975f65afde9765e69ab5a4dc26b008408cb2557781b5b7004e0e9fef9e75f2"
+    },
+    {
+      "selection_id": "T0113",
+      "package_image_path": "benchmark/rendered_png_300dpi/T0113__F025-D01__p0004.png",
+      "png_sha256": "7f0247a28e6df1dba63cadb8d9b7e8bcd1dcec66954855940cbdb36ed876d57f"
+    },
+    {
+      "selection_id": "T0114",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0114__F039-D01__p0010.png",
+      "png_sha256": "f13deaaeb7ddd0ab2e100af8b5e590b9d17ebe65b34b2fa90868b6b1f21f4ee6"
+    },
+    {
+      "selection_id": "T0115",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0115__F046-D01__p0002.png",
+      "png_sha256": "ecc04dc7fa7ff7f2346dacf8fcfdf50911544c590c30245b5c324d18674be345"
+    },
+    {
+      "selection_id": "T0116",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0116__F064-D01__p0008.png",
+      "png_sha256": "6182fedfb35b2f22fadfc5deebc68f65a3efe42f3e884a0c9716f5e52e3b3111"
+    },
+    {
+      "selection_id": "T0117",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0117__F065-D01__p0013.png",
+      "png_sha256": "8c194d6a5c82bcc313a0b3b4de806c7ac7108dcc0502eb21016c400761e0e2fb"
+    },
+    {
+      "selection_id": "T0118",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0118__F072-D01__p0001.png",
+      "png_sha256": "e56247facbf3fe028d1dc3dc30daab0d415a4e1e87d5c0748cb830aa3f581556"
+    },
+    {
+      "selection_id": "T0119",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0119__F082-D01__p0005.png",
+      "png_sha256": "1dc95a126de3bf16ad1a7cc1704e4f6d89b538d420a1e3c81953b9f2b2290c79"
+    },
+    {
+      "selection_id": "T0120",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0120__M03-D01__p0007.png",
+      "png_sha256": "e9cc3cfbf40cb994e3a0eed7661de2df8a66c947c134cb432718b0846944fd0b"
+    },
+    {
+      "selection_id": "T0121",
+      "package_image_path": "benchmark/rendered_png_300dpi/T0121__F019-D01__p0004.png",
+      "png_sha256": "a17104973b6b4c37af44bb336f5cd8a839ae47111f2e5ae426ee6da90942e443"
+    },
+    {
+      "selection_id": "T0122",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0122__F022-D02__p0011.png",
+      "png_sha256": "85706a7d70b528fdbc79de1398d24ed18c5b56c654833505cd809e49c3b352b1"
+    },
+    {
+      "selection_id": "T0123",
+      "package_image_path": "benchmark/rendered_png_300dpi/T0123__F026-D02__p0005.png",
+      "png_sha256": "7e9aafa8283a4a674b72c7bffb859c388536ef7ceee72c4c70dfccf05c892463"
+    },
+    {
+      "selection_id": "T0124",
+      "package_image_path": "benchmark/rendered_png_300dpi/T0124__F033-D01__p0004.png",
+      "png_sha256": "1519ca7aaf3433fa2995c1f93f56fd0e48b898ccaf5352e0abba7800ef627f1b"
+    },
+    {
+      "selection_id": "T0125",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0125__F042-D01__p0006.png",
+      "png_sha256": "f3dd6af75aa3c191c390acd97f85f9a79d4d5b59a5868f2f8c682047d2ddaa8c"
+    },
+    {
+      "selection_id": "T0126",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0126__F045-D01__p0003.png",
+      "png_sha256": "8e481c70dac443aea224a94b0c026c40c3a69cd77ae88308aab0cb798f86526c"
+    },
+    {
+      "selection_id": "T0127",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0127__F046-D01__p0004.png",
+      "png_sha256": "655324f276865d9972e6e5a852c07aca2c50a267f438d98aac4667038d4fe711"
+    },
+    {
+      "selection_id": "T0128",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0128__F059-D01__p0006.png",
+      "png_sha256": "e06e961b5e25af39f09b7ecbbe5d6889b2450368c5aef7dc687161d760d5827c"
+    },
+    {
+      "selection_id": "T0129",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0129__F071-D01__p0002.png",
+      "png_sha256": "7361fdb15522170c39ada9c813f70f70188794c17eddd779195d5705b2771b02"
+    },
+    {
+      "selection_id": "T0130",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0130__F073-D01__p0007.png",
+      "png_sha256": "0e3df93b8aa679ae5cdcdffadfd6d76e2eb0462f6f4606cb5a16eb8a23db054d"
+    },
+    {
+      "selection_id": "T0131",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0131__F001-D01__p0002.png",
+      "png_sha256": "d57978635d8a3f617554052a267cfbc2ee6f78924f0131ad2e63e510fc2535ee"
+    },
+    {
+      "selection_id": "T0132",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0132__F008-D01__p0008.png",
+      "png_sha256": "2c4e0ae397ff93d4ba96dbcab2241cbae698f2f71935cea71c41acc264eaf34e"
+    },
+    {
+      "selection_id": "T0133",
+      "package_image_path": "benchmark/rendered_png_300dpi/T0133__F041-D01__p0005.png",
+      "png_sha256": "7c2af572c67c9f86d9bc30e29abb6731a7a032f2ee53ae135f573b6fc22e990f"
+    },
+    {
+      "selection_id": "T0134",
+      "package_image_path": "benchmark/rendered_png_300dpi/T0134__F048-D01__p0007.png",
+      "png_sha256": "d8faa21dd41fe04dace8296edcee6e3043ed06c69e24de48f31fdb2cc302dcdc"
+    },
+    {
+      "selection_id": "T0135",
+      "package_image_path": "benchmark/rendered_png_300dpi/T0135__F049-D01__p0003.png",
+      "png_sha256": "5176ebea498c6627881f0d728ff453e0fad7d853c2efcde1ffc2cb9f7ece22bc"
+    },
+    {
+      "selection_id": "T0136",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0136__F057-D01__p0010.png",
+      "png_sha256": "7effcb1f0c80b78f2f4557bf5d6a14395b167cac64e7bd1d6bb4998f39b14b3e"
+    },
+    {
+      "selection_id": "T0137",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0137__F067-D01__p0007.png",
+      "png_sha256": "4aa166de438bade123a6ff031b361b8812511493d1eb74637eb0b3487147ac34"
+    },
+    {
+      "selection_id": "T0138",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0138__F073-D01__p0009.png",
+      "png_sha256": "b95f43d7366c0a065d74a59681adebb75685be230fa5472a0e97931415c9aa0b"
+    },
+    {
+      "selection_id": "T0139",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0139__F076-D01__p0005.png",
+      "png_sha256": "1cf29f585cae76957737eb7eb12321bde963bef66b276ad963ae3e01a586651c"
+    },
+    {
+      "selection_id": "T0140",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0140__F077-D01__p0003.png",
+      "png_sha256": "f63de4438e81d9740886c0bfff801c00ded2b1eb36c71b32d1305b628f0db402"
+    },
+    {
+      "selection_id": "T0141",
+      "package_image_path": "benchmark/rendered_png_300dpi/T0141__F009-D01__p0002.png",
+      "png_sha256": "f82b67a3adc0b2e2a056f36f44a8bcf3f6914bcb0edaa6c1770997798e6a851b"
+    },
+    {
+      "selection_id": "T0142",
+      "package_image_path": "benchmark/rendered_png_300dpi/T0142__F020-D01__p0001.png",
+      "png_sha256": "88804b1b0820f2fe0308032cccf381fd113d47a5acc5e87f070a74f289c2298d"
+    },
+    {
+      "selection_id": "T0143",
+      "package_image_path": "benchmark/rendered_png_300dpi/T0143__F032-D01__p0001.png",
+      "png_sha256": "223b98008559eaeb323567ff3a07d16502412eb16d0a1ff0373b7e1e6e072d35"
+    },
+    {
+      "selection_id": "T0144",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0144__F039-D01__p0001.png",
+      "png_sha256": "d92c89f935222319b59f68f72724a531bce97ff8f4e0ae3304057c93924f6b6d"
+    },
+    {
+      "selection_id": "T0145",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0145__F043-D01__p0004.png",
+      "png_sha256": "1e65c7423caaa90e9710de2365aef686b39d06393d3b3ee2c5549f7672b65c4e"
+    },
+    {
+      "selection_id": "T0146",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0146__F060-D02__p0001.png",
+      "png_sha256": "f8541b4e8badd4e9a1ecf05898e5267bd336e25c6c947764582725df1662e562"
+    },
+    {
+      "selection_id": "T0147",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0147__F063-D01__p0010.png",
+      "png_sha256": "50657f1ebadf9cb721cd5df5f563ee4cfd918296e33fc596874522ded081937c"
+    },
+    {
+      "selection_id": "T0148",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0148__F064-D01__p0005.png",
+      "png_sha256": "a3efa94b7113f06e596f00bd9692ec35d06750c19feae0f80011ba43574a0b89"
+    },
+    {
+      "selection_id": "T0149",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0149__F065-D01__p0001.png",
+      "png_sha256": "e5feb7b2198c83e58a571032da046d4dc7343f9634ddcea0688d5fc942ab89b7"
+    },
+    {
+      "selection_id": "T0150",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0150__F074-D01__p0001.png",
+      "png_sha256": "2c4c948a70282b5e1ae1aaad4241482e5fc062e6838a4d9d57337e873aaace5c"
+    },
+    {
+      "selection_id": "T0151",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0151__F003-D01__p0003.png",
+      "png_sha256": "37e897884e4cb39efeca776d53a8179b8b6db3ae29df5c8935fcd606dc31d753"
+    },
+    {
+      "selection_id": "T0152",
+      "package_image_path": "benchmark/rendered_png_300dpi/T0152__F005-D01__p0001.png",
+      "png_sha256": "fe6eb71c5368406c65a5b78e96d168c065c2b2a62bc4e91fa0215705bc66df85"
+    },
+    {
+      "selection_id": "T0153",
+      "package_image_path": "benchmark/rendered_png_300dpi/T0153__F006-D01__p0001.png",
+      "png_sha256": "e5a875726243dbab6c392f2ffeb7b7867c92cdf35d821189e2b56a410d1073ad"
+    },
+    {
+      "selection_id": "T0154",
+      "package_image_path": "benchmark/rendered_png_300dpi/T0154__F023-D01__p0003.png",
+      "png_sha256": "cb18aad3447218ee24b7d8229a15f239e9fcb2e1479b4166f114bec06c779552"
+    },
+    {
+      "selection_id": "T0155",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0155__F028-D01__p0004.png",
+      "png_sha256": "acb17abe0799121ee58b552667ac3ba7f6aa42d07ed2e84cdcf96d4f1bbd5f91"
+    },
+    {
+      "selection_id": "T0156",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0156__F030-D01__p0003.png",
+      "png_sha256": "e846d6c27b7b0b5d8718b00860c55df3b0b16a55eaf32d5db5f9cf20809b7379"
+    },
+    {
+      "selection_id": "T0157",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0157__F061-D01__p0001.png",
+      "png_sha256": "43dab9ae822f0b4499869ae10f5bf7df4a694b93ae2bae663cf35562ff2ee314"
+    },
+    {
+      "selection_id": "T0158",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0158__F063-D01__p0008.png",
+      "png_sha256": "926cd70e28730fbc046ba6bde8ba5fd0f02f59a45804ae7514cdedfc550530ea"
+    },
+    {
+      "selection_id": "T0159",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0159__F066-D01__p0003.png",
+      "png_sha256": "001a2a081f399262926d26737bc26c64d85056ca8af5f77bc57fa722f276306d"
+    },
+    {
+      "selection_id": "T0160",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0160__M02-D01__p0005.png",
+      "png_sha256": "6643b16ddd91fcc68154ddb1e192233cd656d4b9600782e34655cc348f13031d"
+    },
+    {
+      "selection_id": "T0161",
+      "package_image_path": "benchmark/rendered_png_300dpi/T0161__F014-D01__p0003.png",
+      "png_sha256": "bc75c1aaa8578e4ce5c82150202219a9b0fa9e4ee6abd6ecd0cfa02f06d1f072"
+    },
+    {
+      "selection_id": "T0162",
+      "package_image_path": "benchmark/rendered_png_300dpi/T0162__F024-D01__p0008.png",
+      "png_sha256": "410d7457f1036be3d56fbc0b35b1776dcad6936d85cb0c5187e918354bcb3cf6"
+    },
+    {
+      "selection_id": "T0163",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0163__F036-D01__p0002.png",
+      "png_sha256": "7ba854777ca4a591444f582d789f13dceb39b94a56bf8df3c7457a6b11b9ab6b"
+    },
+    {
+      "selection_id": "T0164",
+      "package_image_path": "benchmark/rendered_png_300dpi/T0164__F042-D01__p0002.png",
+      "png_sha256": "5eca8be315df0d4df655d1b85c266c3fa9920b6d4ed680a01251f4a5fe08a4e9"
+    },
+    {
+      "selection_id": "T0165",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0165__F058-D01__p0001.png",
+      "png_sha256": "4fdc6c6db47ebe7ce898e73f66c170d8d15c666f52595c05354d2b5f44fc6a6f"
+    },
+    {
+      "selection_id": "T0166",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0166__F076-D01__p0003.png",
+      "png_sha256": "a86d0ac3d0c7ae7adb311bc3fb0233aab7e83d2c8b6119d86c156a188de43ee0"
+    },
+    {
+      "selection_id": "T0167",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0167__F077-D01__p0006.png",
+      "png_sha256": "cf97a030f614cc6ce881398a80262056701377ddbc1717a48eea34b2a5e6d880"
+    },
+    {
+      "selection_id": "T0168",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0168__F079-D01__p0008.png",
+      "png_sha256": "f527eb961db8a5c2170b741bc886291011ac4969f95fbe99769c198d9a99e5a0"
+    },
+    {
+      "selection_id": "T0169",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0169__F080-D01__p0002.png",
+      "png_sha256": "278263220f606553cac9bbb3d00f39fb12007c74f8f6d301fee9f89938dd52b5"
+    },
+    {
+      "selection_id": "T0170",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0170__X19-D01__p0003.png",
+      "png_sha256": "52f8f2524b72812254730e359c10791b756c2752bdfb08fec3e3fc1d47ed89a5"
+    },
+    {
+      "selection_id": "T0171",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0171__F007-D01__p0007.png",
+      "png_sha256": "dcce02dcb5789845714cabbb537451e1bcae42ceed59726e169b9f18e8ac1096"
+    },
+    {
+      "selection_id": "T0172",
+      "package_image_path": "benchmark/rendered_png_300dpi/T0172__F027-D01__p0006.png",
+      "png_sha256": "19c5d99407a75712b441ca6f29d79e21b430173a54dc79406f0714d985efce93"
+    },
+    {
+      "selection_id": "T0173",
+      "package_image_path": "benchmark/rendered_png_300dpi/T0173__F033-D01__p0006.png",
+      "png_sha256": "49fb5b1dae84f67f1c7af7b3946102732bdf9135112652c777582909e398311e"
+    },
+    {
+      "selection_id": "T0174",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0174__F043-D01__p0008.png",
+      "png_sha256": "0b3cdc74de59ec4facf4d745a86c73f5cb477b60c400fd34c16e419e127b4f95"
+    },
+    {
+      "selection_id": "T0175",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0175__F044-D01__p0002.png",
+      "png_sha256": "6f3b315fc3bc0ebc585e3024771202a8d71ecfbacd62fe51beb083a70a66f0a5"
+    },
+    {
+      "selection_id": "T0176",
+      "package_image_path": "benchmark/rendered_png_300dpi/T0176__F051-D01__p0005.png",
+      "png_sha256": "81134d735b16392a02014c13762f050dd1f118654bc5dd506924d7dd45807152"
+    },
+    {
+      "selection_id": "T0177",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0177__F069-D01__p0003.png",
+      "png_sha256": "33fcf3a19fe7433a6c5139a494b5d7efaa87fbcc1204b4aa38693f0972cefa7f"
+    },
+    {
+      "selection_id": "T0178",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0178__F070-D01__p0001.png",
+      "png_sha256": "ed806b9a2af63a6f07549edf3f1bbc243816cdfc86919921ac514b266e886551"
+    },
+    {
+      "selection_id": "T0179",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0179__F071-D01__p0015.png",
+      "png_sha256": "5b31d497fa862610965bee487eba63cccea9d66a93c638010cff1b8dcc85837f"
+    },
+    {
+      "selection_id": "T0180",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0180__X18-D01__p0010.png",
+      "png_sha256": "f8a8846ca3f90d0d84d21dee4fd6eaaebf06f75d2ffb902dcfae25524af404e5"
+    },
+    {
+      "selection_id": "T0181",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0181__F084-D01__p0008.png",
+      "png_sha256": "186d6821b9dc5461fb53f085f2a3a0e55e9ec7a200688d45135c53a3aee6c756"
+    },
+    {
+      "selection_id": "T0182",
+      "package_image_path": "benchmark/rendered_png_300dpi/T0182__F085-D01__p0003.png",
+      "png_sha256": "b7e0e181885a23748c3348289ec998212e9c346d3d6b67f6bbd52a78f45b5ee2"
+    },
+    {
+      "selection_id": "T0184",
+      "package_image_path": "benchmark/input/rendered_png_300dpi/T0184__F087-D01__p0010.png",
+      "png_sha256": "aa49ea4c3077d119054e0a13f33ef4dce80bc238a80a81bba0b27ea4faba98b0"
+    }
+  ],
+  "software": {
+    "python": "3.11.8",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "Pillow": "12.3.0"
+  },
+  "limits": [
+    "Handcrafted image-layout features, not a pretrained visual-semantic embedding",
+    "Feature definition, weights and candidate K range are operational choices",
+    "No claim that chosen K equals the number of natural layout types",
+    "Low silhouettes and sensitivity indicate overlapping or unstable partitions",
+    "Scan texture, table density and source formatting may still influence grouping",
+    "No annotation-accuracy or population-representativeness claim"
+  ],
+  "references": [
+    {
+      "title": "SciPy linkage documentation",
+      "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.cluster.hierarchy.linkage.html"
+    },
+    {
+      "title": "Silhouette definition",
+      "url": "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.silhouette_score.html"
+    }
+  ]
+}

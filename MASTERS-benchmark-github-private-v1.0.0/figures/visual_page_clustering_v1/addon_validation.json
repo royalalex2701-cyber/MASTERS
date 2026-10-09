@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "pages": 182,
+  "papers": 93,
+  "cluster_counts": [
+    74,
+    108
+  ],
+  "published_figures_and_data_byte_identical": true,
+  "thumbnails": 182,
+  "feature_masks": 182,
+  "portable_scripts_syntax_checked": true,
+  "absolute_file_urls_removed": true,
+  "original_page_assets_included": false,
+  "original_page_links_require_existing_benchmark": true,
+  "annotation_files_modified": false,
+  "existing_frozen_packages_modified": false,
+  "viewer_real_browser_render_tested": false,
+  "browser_script_smoke_test": "PASS: 182 pages, 11 K cuts, 22 boundary pages, mask toggle and escaping",
+  "standalone_local_viewer_assets_checked": true
+}
